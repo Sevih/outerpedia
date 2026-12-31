@@ -504,21 +504,19 @@ Le markup de chaque onglet est dans `tabs/<nom>.html`, son style dans
 `tabs/<nom>.css`. Gear reco, le troisième, n'est plus une section : son
 croquis est sous « Fiche perso », dont il est le dernier sous-onglet (B40).
 
-### Rangs (`wide`, fait — B28)
+### Rangs (`wide`, 1080 px ; refait le 31/12)
 
 ```
-.head  Rangs et rôles — Rien ne s'écrit à la sélection…
-.card.pad  .form : [Nom 30ch] [Rang de ▾] [Rang ▾] [Rôle ▾] [Élément : 5 icônes cliquables] [☐ par transcendance] [☐ modifiés]
-.savebar   129 / 129 persos · 2 modifications · 1 refus   [Annuler] [Enregistrer 2 changements]
-.card > .scroll > table
-   ▸ | vignette 36 px + Nom (+ badge « par transcendance ») | icône Élément | icône Classe | icône Sous-classe | ★★★ | Rôle ▾ | PvE ▾ | PvP ▾ | EE base ▾ | EE +10 ▾
-   tr.sub (fond surface-sunken) : une ligne par transcendance
-   pied de carte : « n lignes montrées sur 129 » · l'échelle des rangs en icônes
+[Chercher un héros] [Tous | 5 éléments en icônes] [classe ▾] [rôle ▾] [rang ▾ : PvE S … EE +10, sans rang] [☐ rang par étoiles] [☐ modifiés]
+table, en-tête collant : Héros | Rôle ▾ | PvE | PvP | EE | EE +10
+  ▸ vignette 32 px · icônes d'élément et de classe · nom (ouvre la fiche) · badge « rang par étoiles »
+  un rang = la lettre du jeu, un select natif transparent par-dessus (Tab, puis S A B C D E)
+  tr.sub : une ligne par palier plein, ouverte par le chevron
+.savebar  « 2 modifications » · « 1 refus »
 ```
 
-Un select modifié prend le bord et le fond `accent` à 12 % (`.badge.edit` pour
-le compte), un refus le bord `danger`. Les icônes d'élément et de classe :
-22 px, depuis `imgBase`, `alt=""` doublées par le nom en texte ou en `title`.
+Une case modifiée est cerclée de `warn`, une refusée de `danger`. Au téléphone, le rôle et
+les icônes se retirent : ils sont dans la fiche du héros.
 
 ### Discord (`wide` ; refait le 31/12)
 
@@ -1339,39 +1337,21 @@ avec des changements en attente : sur confirmation (`canLeave`).
 
 ## Outils — croquis
 
-### Noms (1200 px, fait — B34)
-
-Le nom court d'affichage et les alias de recherche d'un perso, les deux outils
-de l'admin en un onglet. Croquis du rendu :
+### Noms courts (refait le 31/12)
 
 ```
-.head  Noms — Le nom court d'affichage d'un perso et ses alias de recherche…
-.savebar   2 persos modifiés · 1 refus   [Annuler] [Enregistrer]   (un lot : tous les persos modifiés, pas seulement celui à l'écran)
-.card.n-cols — deux colonnes (320 px | le reste ; l'une sous l'autre sous 900 px)
-  gauche .n-side : [Chercher un perso…] [État ▾ : À traiter (défaut) · Nom court trop long · Avec nom court · Avec alias · Tous]
-                   « 3 à traiter sur 129 »
-                   la liste (elle défile dans sa colonne), une ligne = un bouton : vignette 32 px · nom EN · badge d'état · point
-                     badge : « déborde » (ko) = à traiter ; « court trop long » (warn) ; « court » (ok) = un nom court qui tient ; rien quand tout tient
-                     point : accent = modifié, pas enregistré ; rouge = refusé au dernier enregistrement
-                     tri : à traiter, puis court trop long, puis par nom ; le perso ouvert garde sa ligne hors du filtre d'état
-                   .empty « Aucun perso à traiter… » quand la liste est vide
-  droite .n-sheet (le perso choisi, `#names/<id>` ; avant, un .empty « Choisir un perso dans la liste. »)
-     vignette 56 px · nom EN · ses badges (l'état, « refusé : le disque avait changé », « modifié »)
-     p.hint  la règle : le nom court là où le nom complet ne tient pas sur deux lignes de 80 px ; sans valeur, l'anglais sert
-     table  Langue | Nom complet + badge « tient » (ok) / « déborde » (ko) | Nom court : [input 22ch, placeholder = le nom complet] puis le verdict du nom court EFFECTIF
-            verdict : badge « tient » / « déborde » / « — » (aucun nom court) / « … » (le serveur n'a pas encore jugé) ; champ vide = « = en : S.Regina » atténué devant le badge
-     Alias de recherche  « Déjà cherchable » : .chip.base (atténués, sans croix)
-                         « Alias (n) » : un cadre de champ (.n-box) — .chip.alias (accent, ✕), .chip.alias.warn + title « déjà cherchable sans cet alias », puis l'input « + alias (Entrée, virgule)… »
-                         Entrée ou virgule ajoute, Retour arrière sur champ vide retire le dernier, ✕ retire ; le texte encore dans le champ part avec « Enregistrer »
+● Tous les noms tiennent sous leur carte. (ou « 3 noms ne tiennent pas sous la carte. »)
+[Chercher un héros] [À régler | Avec un nom court | Avec des alias | Tous] … [Voir les traductions]
+table, en-tête collant : Héros | Nom court (anglais) | [Nom court (jp), son nom complet dessous] | Alias de recherche, séparés par des virgules
+  sous le nom court : badge warn « nom complet trop long : en jp », « nom court trop long : es » (une langue s'ouvre au clic) ; « tient » après une saisie ; « refusé : … »
+  sous les alias : badge warn « déjà trouvé sans alias : … »
+.savebar  « 2 héros modifiés » · « 1 refus » (un lot)
 ```
 
-Le verdict vient du serveur, jamais de la page : `/api/names/state` le donne
-pour le disque (la liste et les badges d'état ne bougent donc qu'après
-« Enregistrer », quand l'état est relu), `POST /api/names/fit` pour la saisie
-— 300 ms après la dernière frappe, les noms courts effectifs du perso en une
-requête, gardés par texte. Le point d'une ligne et le badge « modifié » suivent
-la saisie aussitôt. Quitter l'onglet avec des persos en attente demande
-confirmation (`canLeave`), comme la Fiche perso.
+Ouvert sur « À régler » s'il y a de quoi. Une langue vide montre l'anglais en attente dans
+son champ. `#names/<id>` montre la ligne d'un héros, quel que soit le filtre ; une ligne
+modifiée reste aussi. Le verdict vient du serveur, jamais de la page : `/api/names/state`
+pour le disque, `POST /api/names/fit` pour la saisie, 300 ms après la dernière frappe.
 
 ### Web Vitals (1200 px, fait — 17/12)
 

@@ -196,7 +196,9 @@ export const GROUPS = [
         wide: true,
         sub: 'Les notes des tier lists, tous les héros à la fois',
         help: [
-          'Les cases modifiées sont entourées ; tout part d’un seul enregistrement.',
+          'Clique une lettre pour la changer, ou va dessus avec Tab et tape S, A, B, C, D, E.',
+          'Les cases modifiées sont entourées en jaune ; tout part d’un seul enregistrement.',
+          'Le chevron ouvre les rangs par étoiles d’un héros.',
           'Les tier lists changent après « Pousser ».',
         ],
       },

@@ -1,63 +1,38 @@
 <section id="tab-ranks" hidden>
-  <div class="card pad" aria-label="Filtres">
-    <div class="form">
-      <div class="field">
-        <label for="r-q">Nom</label>
-        <input id="r-q" class="w-search" placeholder="Chercher un perso…" autocomplete="off" />
-      </div>
-      <div class="field">
-        <label for="r-col">Rang de</label>
-        <select id="r-col">
-          <option value="rank">PvE</option>
-          <option value="rankPvp">PvP</option>
-          <option value="eeRank">EE base</option>
-          <option value="eeRank10">EE +10</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="r-rank">Rang</label>
-        <select id="r-rank"></select>
-      </div>
-      <div class="field">
-        <label for="r-role">Rôle</label>
-        <select id="r-role"></select>
-      </div>
-      <label class="check"><input type="checkbox" id="r-trans" /> par transcendance</label>
-      <label class="check"><input type="checkbox" id="r-dirty" /> modifiés</label>
-    </div>
+  <div class="r-bar" role="group" aria-label="Filtres">
+    <input
+      id="r-q"
+      type="search"
+      placeholder="Chercher un héros"
+      aria-label="Chercher un héros"
+      autocomplete="off"
+    />
+    <span class="seg" id="r-elem" role="group" aria-label="Élément"></span>
+    <select id="r-class" aria-label="Classe"></select>
+    <select id="r-role" aria-label="Rôle"></select>
+    <select id="r-rank" aria-label="Rang"></select>
+    <label class="check"><input type="checkbox" id="r-trans" /> rang par étoiles</label>
+    <label class="check"><input type="checkbox" id="r-dirty" /> modifiés</label>
   </div>
+
+  <table class="r-table">
+    <thead>
+      <tr>
+        <th>Héros</th>
+        <th class="r-role">Rôle</th>
+        <th>PvE</th>
+        <th>PvP</th>
+        <th title="Équipement exclusif, de base">EE</th>
+        <th title="Équipement exclusif, amélioré à +10">EE +10</th>
+      </tr>
+    </thead>
+    <tbody id="r-list"></tbody>
+  </table>
+  <div class="empty" id="r-empty" hidden>Aucun héros ne correspond.</div>
 
   <div class="savebar" role="toolbar" aria-label="Enregistrement">
     <span id="r-count"></span>
     <button class="btn ghost" id="r-reset" disabled>Annuler</button>
     <button class="btn primary" id="r-save" disabled>Enregistrer</button>
-  </div>
-
-  <div class="card" aria-label="Persos">
-    <div class="scroll">
-      <table>
-        <thead>
-          <tr>
-            <th class="fold"><span class="sr">Par transcendance</span></th>
-            <th>Perso</th>
-            <th>Élément</th>
-            <th>Classe</th>
-            <th>Sous-classe</th>
-            <th>Rareté</th>
-            <th>Rôle</th>
-            <th>PvE</th>
-            <th>PvP</th>
-            <th>EE base</th>
-            <th>EE +10</th>
-          </tr>
-        </thead>
-        <tbody id="r-list"></tbody>
-      </table>
-    </div>
-    <div class="empty" id="r-empty" hidden>Aucun perso ne passe les filtres.</div>
-    <div class="card-foot">
-      <span id="r-shown"></span>
-      <span class="scale" id="r-scale"></span>
-    </div>
   </div>
 </section>

@@ -85,6 +85,7 @@ describe('Noms — la page, sur le vrai markup', () => {
   async function names(
     opts: {
       hash?: string;
+      rows?: Row[];
       saved?: (changes: Call['body']) => unknown;
       /** `/api/character/roster` : ses lignes (aucune, par défaut), ou `'down'` — il ne répond pas. */
       heroes?: RosterHero[] | 'down';
@@ -99,7 +100,7 @@ describe('Noms — la page, sur le vrai markup', () => {
       '',
     );
 
-    const disk = { rows: roster() };
+    const disk = { rows: opts.rows ?? roster() };
     const calls: Call[] = [];
     const confirm = vi.fn(() => true);
     const answer = (data: unknown) => {
@@ -128,6 +129,7 @@ describe('Noms — la page, sur le vrai markup', () => {
     });
 
     vi.stubGlobal('window', window);
+    vi.stubGlobal('Event', window.Event);
     vi.stubGlobal('document', document);
     vi.stubGlobal('location', window.location);
     vi.stubGlobal('history', window.history);
@@ -151,12 +153,8 @@ describe('Noms — la page, sur le vrai markup', () => {
     const el = (id: string) => document.getElementById(id) as unknown as HTMLInputElement;
     const all = (selector: string) =>
       [...document.querySelectorAll(selector)] as unknown as HTMLElement[];
-    const fire = (target: HTMLElement, type: string, key?: string) =>
-      target.dispatchEvent(
-        (key
-          ? new window.KeyboardEvent(type, { key, bubbles: true, cancelable: true })
-          : new window.Event(type, { bubbles: true })) as unknown as Event,
-      );
+    const fire = (target: HTMLElement, type: string) =>
+      target.dispatchEvent(new window.Event(type, { bubbles: true }) as unknown as Event);
     return {
       el,
       all,
@@ -167,34 +165,34 @@ describe('Noms — la page, sur le vrai markup', () => {
       rosterReads: () => rosterReads(fetch),
       /** Une venue par un chemin, comme d'une autre section (`sections.go`). */
       go: (path: string) => lib.sections.go(path),
-      /** Les lignes de la liste : nom, badge, point. */
+      /** Les lignes : le nom, puis ce que disent les badges sous le nom court. */
       list: () =>
-        all('#n-list .n-row').map((b) => [
-          b.querySelector('.n-name')?.textContent,
-          b.querySelector('.badge')?.className ?? '',
-          b.querySelector('.pt')?.className ?? '',
+        all('#n-list tr').map((tr) => [
+          tr.querySelector('.n-name')?.textContent,
+          [...tr.querySelectorAll('[data-notes] .badge')]
+            .map((b) =>
+              b.children.length
+                ? `${b.firstChild?.textContent}${[...b.children].map((c) => c.textContent).join(' ')}`
+                : b.textContent,
+            )
+            .join(' | '),
         ]),
-      filter: (value: string) => {
-        el('n-state').value = value;
-        fire(el('n-state'), 'input');
+      dirty: () => all('#n-list tr.dirty').map((tr) => tr.dataset.id),
+      filter: (id: string) => all(`#n-state [data-f="${id}"]`)[0].click(),
+      /** Ouvre une langue à côté de l'anglais. */
+      lang: (l: string) => {
+        if (!all('#n-langs [aria-pressed]').length) all('#n-langs button')[0].click();
+        all(`#n-langs [data-show-lang="${l}"]`)[0].click();
       },
-      open: (id: string) =>
-        all('#n-list .n-row')
-          .find((b) => b.dataset.id === id)
-          ?.click(),
-      /** Le champ du nom court d'une langue, et son verdict tel qu'il se lit. */
-      short: (lang: string) => all(`#n-sheet input[data-lang="${lang}"]`)[0] as HTMLInputElement,
-      verdict: (lang: string) => all(`#n-sheet [data-verdict="${lang}"]`)[0].textContent,
+      short: (id: string, lang: string) =>
+        all(`#n-list tr[data-id="${id}"] input[data-lang="${lang}"]`)[0] as HTMLInputElement,
+      alias: (id: string) =>
+        all(`#n-list tr[data-id="${id}"] input[data-alias]`)[0] as HTMLInputElement,
+      twins: (id: string) => all(`#n-list tr[data-id="${id}"] [data-twins]`)[0].textContent,
       type: (input: HTMLInputElement, value: string) => {
         input.value = value;
         fire(input, 'input');
       },
-      key: (input: HTMLElement, key: string) => fire(input, 'keydown', key),
-      chips: () =>
-        all('#n-chips .chip').map((c) => [
-          c.firstChild?.textContent,
-          c.classList.contains('warn') ? c.title : '',
-        ]),
     };
   }
 
@@ -210,151 +208,96 @@ describe('Noms — la page, sur le vrai markup', () => {
     expect(all('main')[0].classList.contains('wide')).toBe(false);
   });
 
-  it('filtre « À traiter » par défaut, le compte en tête, un badge par état', async () => {
+  it('ouvre sur « À régler » quand il y a de quoi ; les filtres, la recherche', async () => {
     const page = await names();
-    expect(page.el('n-state').value).toBe('todo');
-    expect(page.el('n-total').textContent).toBe('1 à traiter sur 4');
-    expect(page.list()).toEqual([['Overflowing Name Anna', 'badge ko', '']]);
-
-    // À traiter d'abord, puis le nom court trop long, puis par nom.
-    page.filter('all');
+    expect(page.el('n-total').textContent?.trim()).toBe('2 noms ne tiennent pas sous la carte.');
+    expect(page.all('#n-state [aria-pressed="true"]')[0].textContent).toBe('À régler');
     expect(page.list()).toEqual([
-      ['Overflowing Name Anna', 'badge ko', ''],
-      ['Long Bella', 'badge warn', ''],
-      ['Short Carla', 'badge ok', ''],
-      ['Zed', '', ''],
+      ['Long Bella', 'nom court trop long : jp'],
+      ['Overflowing Name Anna', 'nom complet trop long : en fr'],
     ]);
-    expect(page.all('#n-list .badge').map((b) => b.textContent)).toEqual([
-      'déborde',
-      'court trop long',
-      'court',
+    page.filter('all');
+    expect(page.list().map(([name]) => name)).toEqual([
+      'Long Bella',
+      'Overflowing Name Anna',
+      'Short Carla',
+      'Zed',
     ]);
-    // Chaque ligne : la vignette partagée (32 px), le fond neutre — ces persos ne sont pas du roster servi.
-    expect(page.all('#n-list .n-row > .ht').map((t) => t.getAttribute('style'))).toEqual(
-      Array.from({ length: 4 }, () => '--ht:32px'),
-    );
-    expect(page.all('#n-list .n-row .ht-bg')[0].getAttribute('src')).toMatch(
-      /\/images\/ui\/bg\/TI_Slot_Normal\.webp$/,
-    );
-
-    page.filter('long');
-    expect(page.list().map(([name]) => name)).toEqual(['Long Bella']);
     page.filter('short');
     expect(page.list().map(([name]) => name)).toEqual(['Long Bella', 'Short Carla']);
     page.filter('alias');
-    expect(page.list().map(([name]) => name)).toEqual(['Short Carla']);
-
+    expect(page.list()).toEqual([['Short Carla', '']]);
     page.filter('all');
     page.type(page.el('n-q'), 'carl');
     expect(page.list().map(([name]) => name)).toEqual(['Short Carla']);
-  });
-
-  it('rien à traiter : la liste le dit, plutôt que de rester blanche', async () => {
-    const page = await names();
     page.type(page.el('n-q'), 'zzz');
-    expect(page.list()).toEqual([]);
-    expect(page.el('n-empty').hidden).toBe(false);
-    expect(page.el('n-empty').textContent).toBe('Aucun perso ne passe les filtres.');
+    expect([page.el('n-empty').hidden, page.el('n-empty').textContent]).toEqual([
+      false,
+      'Aucun héros ne correspond.',
+    ]);
   });
 
-  it('la fiche : six langues, le verdict du nom complet, « = en » quand la langue est vide', async () => {
-    const page = await names();
-    page.filter('all');
-    page.open('3');
-    expect(page.all('#n-sheet .n-id strong')[0].textContent).toBe('Short Carla');
-    expect(page.all('#n-sheet tbody tr')).toHaveLength(6);
-    expect(page.all('#n-sheet tbody tr td:nth-child(2) .badge').map((b) => b.textContent)).toEqual([
-      'déborde',
-      'tient',
-      'tient',
-      'tient',
-      'tient',
-      'tient',
-    ]);
-    // L'anglais porte sa valeur ; le français, vide, replie dessus.
-    expect(page.short('en').value).toBe('S.Carla');
-    expect(page.verdict('en')).toBe('tient');
-    expect(page.short('fr').value).toBe('');
-    expect(page.short('fr').placeholder).toBe('Short Carla');
-    expect(page.verdict('fr')).toBe('= en : S.Carla' + 'tient');
-    // Le perso ouvert est dans l'adresse.
-    expect(location.hash).toBe('#names/3');
+  it('rien à régler : la page le dit, et montre les noms courts', async () => {
+    const page = await names({ rows: roster().filter((r) => ['3', '4'].includes(r.id)) });
+    expect(page.el('n-total').textContent?.trim()).toBe('Tous les noms tiennent sous leur carte.');
+    expect(page.list()).toEqual([['Short Carla', '']]);
+    page.filter('todo');
+    expect(page.el('n-empty').textContent).toBe('Rien à régler.');
+  });
 
-    // Sans nom court du tout : rien à juger.
-    page.open('4');
-    expect(page.verdict('en')).toBe('—');
-    expect(page.verdict('fr')).toBe('—');
+  it('l’anglais seul, une traduction à la demande ; un badge ouvre la langue en défaut', async () => {
+    const page = await names();
+    expect(page.all('#n-head th')).toHaveLength(3);
+    expect(page.short('2', 'jp')).toBeUndefined();
+    page.all('#n-list tr[data-id="2"] [data-show-lang="jp"]')[0].click();
+    expect(page.short('2', 'jp').value).toBe('とても長いベラの名前です');
+    // Une langue vide prend l'anglais ; le nom complet de la langue est dessous.
+    page.filter('all');
+    page.lang('fr');
+    expect([page.short('3', 'fr').value, page.short('3', 'fr').placeholder]).toEqual([
+      '',
+      'S.Carla',
+    ]);
+    expect(page.all('#n-list tr[data-id="3"] small')[0].textContent).toBe('Short Carla');
   });
 
   it('la saisie relance le verdict, 300 ms après la dernière frappe, en UNE requête', async () => {
     const page = await names();
-    page.open('1');
+    page.lang('jp');
     vi.useFakeTimers();
-    page.type(page.short('en'), 'O.A');
-    page.type(page.short('en'), 'O.Anna');
-    page.type(page.short('jp'), 'とても長いアンナの名前');
-    // Le texte suit aussitôt ; le verdict attend le serveur.
-    expect(page.verdict('fr')).toBe('= en : O.Anna' + '…');
+    page.type(page.short('1', 'en'), 'O.A');
+    page.type(page.short('1', 'en'), 'O.Anna');
+    page.type(page.short('1', 'jp'), 'とても長いアンナの名前');
+    expect(page.list()[1]).toEqual(['Overflowing Name Anna', '…']);
     await vi.advanceTimersByTimeAsync(299);
     expect(page.calls).toEqual([]);
     await vi.advanceTimersByTimeAsync(1);
     expect(page.calls).toEqual([
       { path: '/api/names/fit', body: { texts: ['O.Anna', 'とても長いアンナの名前'] } },
     ]);
-    expect(page.verdict('en')).toBe('tient');
-    expect(page.verdict('jp')).toBe('déborde');
-    expect(page.verdict('fr')).toBe('= en : O.Anna' + 'tient');
+    expect(page.list()[1][1]).toBe('nom court trop long : jp');
+    page.type(page.short('1', 'jp'), '');
+    expect(page.list()[1][1]).toBe('tient');
+    expect(page.short('1', 'jp').placeholder).toBe('O.Anna');
 
-    // Modifié, pas enregistré : le point de la ligne, le badge, la savebar.
-    expect(page.list()).toEqual([['Overflowing Name Anna', 'badge ko', 'pt edit']]);
-    expect(page.el('n-badges').textContent).toContain('modifié');
-    expect(page.el('n-count').textContent).toBe('1 perso modifié');
+    expect(page.dirty()).toEqual(['1']);
+    expect(page.el('n-count').textContent?.trim()).toBe('1 héros modifié');
     expect(page.el('n-save').disabled).toBe(false);
-
     // Revenu à la valeur du disque : plus rien en attente.
-    page.type(page.short('en'), '');
-    page.type(page.short('jp'), '');
-    expect(page.list()).toEqual([['Overflowing Name Anna', 'badge ko', '']]);
-    expect(page.el('n-count').textContent).toBe('aucune modification');
+    page.type(page.short('1', 'en'), '');
+    expect(page.dirty()).toEqual([]);
     expect(page.el('n-save').disabled).toBe(true);
   });
 
-  it('les alias en chips : Entrée, virgule, Retour arrière, ✕, et le doublon en `warn`', async () => {
+  it('un alias que la recherche trouve déjà est signalé', async () => {
     const page = await names();
-    page.filter('all');
-    page.open('3');
-    const input = page.el('n-alias');
-    expect(page.all('#n-sheet .chip.base').map((c) => c.textContent)).toEqual(['short carla', '3']);
-    expect(page.chips()).toEqual([['carlita', '']]);
-
-    page.type(input, 'carla s');
-    page.key(input, 'Enter');
-    expect(input.value).toBe('');
-    // « Short Carla » est déjà cherchable, quelle que soit la casse.
-    page.type(input, 'SHORT CARLA, sc,');
-    expect(input.value).toBe('');
-    expect(page.chips()).toEqual([
-      ['carlita', ''],
-      ['carla s', ''],
-      ['SHORT CARLA', 'déjà cherchable sans cet alias'],
-      ['sc', ''],
-    ]);
-    expect(page.el('n-alias-count').textContent).toBe('Alias (4)');
-
-    // Retour arrière sur un champ vide retire le dernier ; pas sur un champ rempli.
-    page.key(input, 'Backspace');
-    expect(page.chips().map(([a]) => a)).toEqual(['carlita', 'carla s', 'SHORT CARLA']);
-    input.value = 'x';
-    page.key(input, 'Backspace');
-    expect(page.chips()).toHaveLength(3);
-    input.value = '';
-
-    page.all('#n-chips [data-drop="0"]')[0].click();
-    expect(page.chips().map(([a]) => a)).toEqual(['carla s', 'SHORT CARLA']);
-    expect(page.list().find(([name]) => name === 'Short Carla')?.[2]).toBe('pt edit');
+    page.filter('alias');
+    expect(page.alias('3').value).toBe('carlita');
+    page.type(page.alias('3'), 'carlita, SHORT CARLA, sc');
+    expect(page.twins('3')).toBe('déjà trouvé sans alias : SHORT CARLA');
   });
 
-  it('« Enregistrer » : tout le lot, le texte en attente du champ d’alias compris, puis le disque relu', async () => {
+  it('« Enregistrer » : tout le lot, puis le disque relu', async () => {
     const page = await names({
       saved: () => ({
         ok: false,
@@ -365,18 +308,13 @@ describe('Noms — la page, sur le vrai markup', () => {
       }),
     });
     page.filter('all');
-    page.open('1');
-    page.type(page.short('en'), 'O.Anna');
-    page.open('3');
-    // Tapé, jamais validé par Entrée : il part quand même.
-    page.type(page.el('n-alias'), 'carla s');
-    page.open('4');
-    page.type(page.short('fr'), 'Z');
-    expect(page.el('n-count').textContent).toBe('3 persos modifiés');
+    page.lang('fr');
+    page.type(page.short('1', 'en'), 'O.Anna');
+    page.type(page.alias('3'), 'carlita, carla s, ');
+    page.type(page.short('4', 'fr'), 'Z');
+    expect(page.el('n-count').textContent?.trim()).toBe('3 héros modifiés');
     await page.settle();
     page.calls.length = 0;
-
-    // Ce que le disque rendra à la relecture : Anna a son nom court.
     page.disk.rows = roster().map((r) =>
       r.id === '1'
         ? { ...r, short: { en: 'O.Anna' }, todo: false, fits: { ...r.fits, short: per(true) } }
@@ -387,7 +325,6 @@ describe('Noms — la page, sur le vrai markup', () => {
     page.el('n-save').click();
     await page.settle();
     await page.settle();
-
     expect(page.calls.find((c) => c.path === '/api/names')?.body).toEqual({
       changes: [
         { id: '1', short: { en: 'O.Anna' }, aliases: [], was: { short: {}, aliases: [] } },
@@ -400,22 +337,16 @@ describe('Noms — la page, sur le vrai markup', () => {
         { id: '4', short: { fr: 'Z' }, aliases: [], was: { short: {}, aliases: [] } },
       ],
     });
-    // Badges et liste suivent le disque ; le refusé garde un point rouge.
-    expect(page.list()).toEqual([
-      ['Long Bella', 'badge warn', ''],
-      ['Overflowing Name Anna', 'badge ok', ''],
-      ['Short Carla', 'badge ok', ''],
-      ['Zed', '', 'pt ko'],
-    ]);
-    expect(page.el('n-total').textContent).toBe('0 à traiter sur 4');
-    expect(page.el('n-count').textContent).toBe('1 perso modifié' + '1 refus');
+    // Le refusé garde sa saisie, avec la raison.
+    expect(page.dirty()).toEqual(['4']);
+    expect(page.list().at(-1)?.[1]).toContain('refusé : trop long');
+    expect(page.short('4', 'fr').value).toBe('Z');
+    expect(page.el('n-total').textContent?.trim()).toBe('1 nom ne tient pas sous la carte.');
+    expect(page.el('n-count').textContent).toBe('1 héros modifié 1 refus');
     expect(page.el('n-save').disabled).toBe(false);
-    // La fiche montrée (Zed, refusé) garde la saisie, avec la raison.
-    expect(page.short('fr').value).toBe('Z');
-    expect(page.el('n-badges').textContent).toContain('refusé : trop long');
   });
 
-  it('le disque avait changé : la fiche montre le disque, la saisie se copie de l’avis', async () => {
+  it('le disque avait changé : la ligne montre le disque, la saisie se copie de l’avis', async () => {
     const page = await names({
       hash: '#names/4',
       saved: () => ({
@@ -427,12 +358,12 @@ describe('Noms — la page, sur le vrai markup', () => {
         saved: [],
       }),
     });
-    page.type(page.short('fr'), 'Z');
+    page.type(page.short('4', 'en'), 'Z');
     page.el('n-save').click();
     await page.settle();
     await page.settle();
-    expect(page.short('fr').value).toBe('');
-    expect(page.el('n-count').textContent).toBe('aucune modification' + '1 refus');
+    expect(page.short('4', 'en').value).toBe('');
+    expect(page.el('n-count').textContent?.trim()).toBe('1 refus');
     expect(page.all('.stale-note')[0].textContent).toContain('sous Zed');
   });
 
@@ -441,8 +372,7 @@ describe('Noms — la page, sur le vrai markup', () => {
       saved: () => ({ ok: false, log: ['REFUSÉ'], refused: ['4'], reasons: {}, saved: [] }),
     });
     page.filter('all');
-    page.open('4');
-    page.type(page.short('fr'), 'Z');
+    page.type(page.short('4', 'en'), 'Z');
     // Refusé, le lot relit la page : le disque a bougé entre-temps.
     page.disk.rows = roster().map((r) => (r.id === '4' ? { ...r, aliases: ['ailleurs'] } : r));
     for (let i = 0; i < 2; i++) {
@@ -454,43 +384,25 @@ describe('Noms — la page, sur le vrai markup', () => {
     expect(last).toMatchObject({ changes: [{ id: '4', was: { short: {}, aliases: [] } }] });
   });
 
-  it('le perso ouvert garde sa ligne, même hors du filtre d’état — pas hors de la recherche', async () => {
+  it('`#names/<id>`, au démarrage ou par un chemin : la ligne du héros, hors du filtre', async () => {
     const page = await names({ hash: '#names/3' });
-    expect(page.el('n-state').value).toBe('todo');
-    expect(page.list().map(([name]) => name)).toEqual(['Overflowing Name Anna', 'Short Carla']);
-    expect(page.all('#n-list .n-row[aria-current="true"] .n-name')[0].textContent).toBe(
-      'Short Carla',
-    );
-    page.type(page.el('n-q'), 'anna');
-    expect(page.list().map(([name]) => name)).toEqual(['Overflowing Name Anna']);
-    // Un id inconnu dans l'adresse : l'onglet s'ouvre, sans fiche.
-    const ghost = await names({ hash: '#names/ghost' });
-    expect(ghost.el('tab-names').hidden).toBe(false);
-    expect(ghost.el('n-sheet').textContent?.trim()).toBe('Choisir un perso dans la liste.');
-  });
-
-  it("une venue par un chemin (`sections.go('names/<id>')`, le récap de la Fiche perso) ouvre ce perso", async () => {
-    const page = await names({ hash: '#coupons' });
-    expect(page.el('tab-names').hidden).toBe(true);
-    page.go('names/3');
     expect(page.el('tab-names').hidden).toBe(false);
-    expect(page.all('#n-sheet .n-id strong')[0].textContent).toBe('Short Carla');
-    expect(location.hash).toBe('#names/3');
-    // Déjà à l'écran : un autre chemin y change de perso ; un id inconnu ne bouge rien.
-    page.go('names/1');
-    expect(page.all('#n-sheet .n-id strong')[0].textContent).toBe('Overflowing Name Anna');
+    const current = () =>
+      page.all('#n-list tr[aria-current="true"] .n-name').map((n) => n.textContent);
+    expect(current()).toEqual(['Short Carla']);
+    page.go('names/4');
+    expect(current()).toEqual(['Zed']);
+    // Un filtre choisi reprend la main ; un id inconnu ne bouge rien.
+    page.filter('todo');
+    expect(current()).toEqual([]);
     page.go('names/ghost');
-    expect(page.all('#n-sheet .n-id strong')[0].textContent).toBe('Overflowing Name Anna');
+    expect(current()).toEqual([]);
   });
 
-  it('« Annuler » rend le disque ; quitter l’onglet avec des changements demande confirmation', async () => {
+  it('« Annuler » rend le disque ; quitter l’écran avec des changements demande confirmation', async () => {
     const page = await names({ hash: '#names/1' });
-    // `#names/<id>` : l'onglet ouvert sur la fiche, sans clic.
-    expect(page.el('tab-names').hidden).toBe(false);
-    expect(page.all('#n-sheet .n-id strong')[0].textContent).toBe('Overflowing Name Anna');
     expect(page.confirm).not.toHaveBeenCalled();
-
-    page.type(page.short('en'), 'O.Anna');
+    page.type(page.short('1', 'en'), 'O.Anna');
     page.confirm.mockReturnValueOnce(false);
     page.all('#tabs [data-tab="coupons"]')[0].click();
     expect(page.confirm).toHaveBeenCalledTimes(1);
@@ -501,60 +413,38 @@ describe('Noms — la page, sur le vrai markup', () => {
     expect(page.el('n-reset').disabled).toBe(false); // refusé : la saisie reste
     page.el('n-reset').click();
     page.confirm.mockClear();
-    expect(page.short('en').value).toBe('');
-    expect(page.el('n-count').textContent).toBe('aucune modification');
+    expect(page.short('1', 'en').value).toBe('');
     page.all('#tabs [data-tab="coupons"]')[0].click();
     expect(page.confirm).not.toHaveBeenCalled();
     expect(page.el('tab-names').hidden).toBe(true);
   });
 
-  it('la vignette complète : le roster lu une fois, à la première venue ; un id inconnu reste neutre', async () => {
+  it('les vignettes : le roster lu une fois, à la première venue ; illisible, elles restent neutres', async () => {
     const page = await names({
       heroes: [rosterHero('1', 'Overflowing Name Anna'), rosterHero('2', 'Long Bella', RARE_MAGE)],
     });
-    // Paresseux : l'onglet n'est pas venu à l'écran, rien n'est lu.
     expect(page.rosterReads()).toBe(0);
     page.go('names/1');
     await page.settle();
-    expect(page.rosterReads()).toBe(1);
-
-    // La liste : Anna et Bella sont du roster, Carla et Zed n'y sont pas.
     page.filter('all');
-    expect(page.all('#n-list .n-row > .ht').map(tileLook)).toEqual([
-      TILE_FULL,
+    expect(page.all('#n-list .ht').map(tileLook)).toEqual([
       TILE_RARE_MAGE,
+      TILE_FULL,
       TILE_NEUTRAL,
       TILE_NEUTRAL,
     ]);
-    // La fiche : la même vignette, en 56 px.
-    const who = () => page.all('#n-sheet .n-who > .ht')[0];
-    expect(who().getAttribute('style')).toBe('--ht:56px');
-    expect(tileLook(who())).toEqual(TILE_FULL);
-
-    // Quitter l'onglet et y revenir, ouvrir un autre perso : rien n'est relu.
     page.all('#tabs [data-tab="coupons"]')[0].click();
     page.go('names/2');
     await page.settle();
-    expect(tileLook(who())).toEqual(TILE_RARE_MAGE);
-    page.open('3');
-    await page.settle();
-    expect(tileLook(who())).toEqual(TILE_NEUTRAL);
-    expect(page.rosterReads()).toBe(1);
-  });
-
-  it('roster illisible : les vignettes restent neutres, sans un mot au journal, et la venue suivante réessaie', async () => {
-    const page = await names({ heroes: 'down' });
-    page.go('names/1');
-    await page.settle();
-    expect(page.all('#n-list .n-row > .ht').map(tileLook)).toEqual([TILE_NEUTRAL]);
-    expect(tileLook(page.all('#n-sheet .n-who > .ht')[0])).toEqual(TILE_NEUTRAL);
-    // La section se lit quand même, et le journal reste au repos.
-    expect(page.list()).toEqual([['Overflowing Name Anna', 'badge ko', '']]);
-    expect(page.el('journal').hidden).toBe(true);
     expect(page.rosterReads()).toBe(1);
 
-    page.go('names/2');
-    await page.settle();
-    expect(page.rosterReads()).toBe(2);
+    const down = await names({ heroes: 'down' });
+    down.go('names/1');
+    await down.settle();
+    expect(down.all('#n-list .ht').map(tileLook)).toEqual([TILE_NEUTRAL, TILE_NEUTRAL]);
+    expect(down.el('journal').hidden).toBe(true);
+    down.go('names/2');
+    await down.settle();
+    expect(down.rosterReads()).toBe(2);
   });
 });

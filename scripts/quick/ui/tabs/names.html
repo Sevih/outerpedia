@@ -1,34 +1,26 @@
 <section id="tab-names" hidden>
+  <p class="n-total" id="n-total"></p>
+  <div class="n-bar">
+    <input
+      id="n-q"
+      type="search"
+      placeholder="Chercher un héros"
+      aria-label="Chercher un héros"
+      autocomplete="off"
+    />
+    <span class="seg" id="n-state" role="group" aria-label="Héros affichés"></span>
+    <span class="n-langs" id="n-langs"></span>
+  </div>
+
+  <table class="n-table">
+    <thead id="n-head"></thead>
+    <tbody id="n-list"></tbody>
+  </table>
+  <div class="empty" id="n-empty" hidden></div>
+
   <div class="savebar" role="toolbar" aria-label="Enregistrement">
     <span id="n-count"></span>
     <button class="btn ghost" id="n-reset" disabled>Annuler</button>
     <button class="btn primary" id="n-save" disabled>Enregistrer</button>
-  </div>
-
-  <div class="card n-cols">
-    <div class="n-side" aria-label="Persos">
-      <div class="n-filters">
-        <input
-          id="n-q"
-          placeholder="Chercher un perso…"
-          aria-label="Chercher un perso"
-          autocomplete="off"
-        />
-        <select id="n-state" aria-label="État">
-          <option value="todo">À traiter</option>
-          <option value="long">Nom court trop long</option>
-          <option value="short">Avec nom court</option>
-          <option value="alias">Avec alias</option>
-          <option value="all">Tous</option>
-        </select>
-      </div>
-      <p class="n-total" id="n-total"></p>
-      <ul class="n-list" id="n-list"></ul>
-      <div class="empty" id="n-empty" hidden></div>
-    </div>
-
-    <div class="n-sheet" id="n-sheet" aria-live="off">
-      <div class="empty">Choisir un perso dans la liste.</div>
-    </div>
   </div>
 </section>

@@ -1,4 +1,4 @@
-// Onglet « Rangs ».
+// Écran « Rangs » : les notes des tier lists, tous les héros à la fois.
 import {
   $,
   canDiscard,
@@ -19,16 +19,17 @@ let byId = new Map();
 // Rien ne part tant que « Enregistrer » n'est pas cliqué.
 const edits = new Map();
 let refused = new Set(); // cellules écartées au dernier enregistrement
+let element = ''; // le filtre par élément
 const TABLES = [
-  ['rankByTranscend', 'Rang PvE'],
+  ['rankByTranscend', 'PvE'],
   ['roleByTranscend', 'Rôle'],
 ];
-// Le nom de chaque menu pour un lecteur d'écran : sa colonne, puis le perso.
+// Le nom de chaque menu pour un lecteur d'écran : le héros, puis sa colonne.
 const COLUMNS = {
   role: 'Rôle',
   rank: 'PvE',
   rankPvp: 'PvP',
-  eeRank: 'EE base',
+  eeRank: 'EE',
   eeRank10: 'EE +10',
   ...Object.fromEntries(TABLES),
 };
@@ -63,38 +64,32 @@ const src = (path) => `${esc(state.imgBase)}/images/${path}.webp`;
 const rankSrc = (v) => src(`ui/rank/IG_Event_Rank_${v}`);
 let drawnBase = state.imgBase; // la base du dernier dessin (cf. `init`)
 
-/**
- * Élément, classe, sous-classe : l'icône et son nom. L'`alt` porte le nom, le
- * texte à côté est donc caché aux lecteurs d'écran (lu une fois) — et replié
- * en fenêtre étroite, où l'icône reste seule avec son `title`.
- */
+/** L'icône de l'élément ou de la classe d'un héros ; son nom est dans l'`alt` et l'infobulle. */
 const trait = (file, slug) =>
   slug
-    ? `<span class="lab"><img class="ic" src="${src(`ui/${file}${cap(slug)}`)}" alt="${esc(cap(slug))}" title="${esc(cap(slug))}" width="20" height="20" loading="lazy" /><span aria-hidden="true">${esc(cap(slug))}</span></span>`
+    ? `<img class="ic" src="${src(`ui/${file}${cap(slug)}`)}" alt="${esc(cap(slug))}" title="${esc(cap(slug))}" width="20" height="20" loading="lazy" />`
     : '';
+const elemIcon = (slug) => trait('elem/IG_Turn_Element_', slug);
 
 const star = () =>
   `<img class="star" src="${src('ui/star/CM_icon_star_y')}" alt="" width="14" height="14" loading="lazy" />`;
-const stars = (n) => {
-  const label = `${n} étoile${n > 1 ? 's' : ''}`;
-  return `<span class="stars" role="img" aria-label="${label}" title="${label}">${star().repeat(n)}</span>`;
-};
 // « 5★ » : l'étoile du jeu devant le chiffre ; un autre libellé reste du texte.
 const stepMark = (label) =>
   label.endsWith('★') ? `${star()}${esc(label.slice(0, -1))}` : esc(label);
 
-// L'icône d'un rang de l'échelle ; vide ou hors échelle, pas d'image.
-const rankIcon = (v) =>
+// Ce que montre une cellule de rang : la lettre en image, un tiret sans rang ; une valeur
+// héritée hors de l'échelle reste en toutes lettres.
+const rankFace = (v) =>
   ranks.tiers.includes(v)
-    ? `<img class="rkico" src="${rankSrc(v)}" alt="" aria-hidden="true" width="22" height="22" loading="lazy" />`
-    : `<img class="rkico" alt="" aria-hidden="true" width="22" height="22" hidden />`;
+    ? `<img src="${rankSrc(v)}" alt="" width="26" height="26" loading="lazy" />`
+    : `<span class="none">${esc(v) || '–'}</span>`;
 
 const CHEVRON =
   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>';
 
 /**
- * Une cellule éditable : un `select` natif (Tab, flèches, première lettre),
- * l'icône du rang posée dans son cadre, et le point d'une cellule modifiée.
+ * Une cellule éditable : un `select` natif (Tab, flèches, première lettre). Celui d'un
+ * rang est posé, transparent, sur sa lettre en image.
  */
 function cell(row, field, step) {
   const key = cellKey(row.id, field, step);
@@ -102,28 +97,37 @@ function cell(row, field, step) {
   const list = listOf(field);
   // Valeur héritée hors liste : gardée dans le menu pour ne pas la perdre.
   const extra = [...new Set([baseOf(row, field, step), cur])].filter((v) => v && !list.includes(v));
-  const cls = [edits.has(key) && 'dirty', refused.has(key) && 'refused'].filter(Boolean).join(' ');
-  const name = `${COLUMNS[field]}${step ? ` à ${stepLabel(step)}` : ''} — ${row.name}`;
-  return `<span class="cell${isRank(field) ? ' rk' : ''}">${
-    isRank(field) ? rankIcon(cur) : ''
-  }<select class="${cls}" data-id="${row.id}" data-field="${field}"${
-    step ? ` data-step="${step}"` : ''
-  } aria-label="${esc(name)}"${
+  const cls = [
+    'cell',
+    isRank(field) && 'rk',
+    edits.has(key) && 'dirty',
+    refused.has(key) && 'refused',
+  ];
+  const name = `${row.name}, ${COLUMNS[field]}${step ? ` à ${stepLabel(step)}` : ''}`;
+  return `<span class="${cls.filter(Boolean).join(' ')}"${
     refused.has(key) ? ' title="Refusée : la valeur avait changé sur le disque."' : ''
-  }>${['', ...extra, ...list]
+  }>${isRank(field) ? rankFace(cur) : ''}<select data-id="${row.id}" data-field="${field}"${
+    step ? ` data-step="${step}"` : ''
+  } aria-label="${esc(name)}">${['', ...extra, ...list]
     .map(
-      (v) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(v) || '—'}</option>`,
+      (v) =>
+        `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(isRank(field) ? v : cap(v)) || '–'}</option>`,
     )
-    .join('')}</select><i class="pt" aria-hidden="true"></i></span>`;
+    .join('')}</select></span>`;
 }
 
-const badge = (row) =>
-  TABLES.map(([f, label]) => [label.toLowerCase(), stepsOf(row, f)])
+/** Les paliers notés d'un héros, dits par l'infobulle de son badge. */
+const stepsTitle = (row) =>
+  TABLES.map(([f, label]) => [label, stepsOf(row, f)])
     .filter(([, steps]) => steps.length)
-    .map(([label, steps]) => `${label} ${steps.map(stepLabel).join(' ')}`)
-    .join(' · ');
+    .map(([label, steps]) => `${label} : ${steps.map(stepLabel).join(' ')}`)
+    .join(', ');
+const badge = (row) =>
+  hasTrans(row)
+    ? `<span class="badge edit" title="${esc(stepsTitle(row))}">rang par étoiles</span>`
+    : '';
 
-// Les lignes par transcendance d'un perso : une par palier plein, dans la
+// Les lignes par transcendance d'un héros : une par palier plein, dans la
 // grille de la table (le rôle sous « Rôle », le rang PvE sous « PvE »), puis
 // la ligne qui dit comment un palier vide hérite.
 function subRow(row) {
@@ -135,34 +139,23 @@ function subRow(row) {
   return `${ranks.steps
     .map(
       (s) => `<tr class="sub" data-sub="${row.id}">
-    <td></td>
-    <td class="step"><span class="lab">${stepMark(s.label)}</span></td>
-    <td colspan="4"></td>
-    <td>${cell(row, 'roleByTranscend', s.key)}</td>
+    <td class="step">${stepMark(s.label)}</td>
+    <td class="r-role">${cell(row, 'roleByTranscend', s.key)}</td>
     <td>${cell(row, 'rankByTranscend', s.key)}</td>
     <td colspan="3"></td>
   </tr>`,
     )
-    .join('')}<tr class="sub note" data-sub="${row.id}"><td></td><td colspan="10">
-    <p class="hint">
-      Vide = palier non noté : il hérite du palier noté en dessous, sinon de la ligne.${
-        legacy.length
-          ? ` Hérité hors paliers pleins, conservé tel quel : ${legacy.join(', ')}.`
-          : ''
-      }
-    </p>
+    .join('')}<tr class="sub" data-sub="${row.id}"><td class="step" colspan="6">
+    <p class="hint">Un palier vide prend la note du palier d’avant.${
+      legacy.length ? ` Gardé tel quel : ${legacy.join(', ')}.` : ''
+    }</p>
   </td></tr>`;
 }
 
 function mainRow(row, open) {
   return `<tr data-row="${row.id}">
-    <td class="fold"><button class="btn icon disclose" type="button" data-fold="${row.id}" aria-expanded="${open}" aria-label="Réglages par transcendance — ${esc(row.name)}" title="Réglages par transcendance">${CHEVRON}</button></td>
-    <td class="perso"><div class="who">${heroTile(state, row, { px: 36 })}<span class="name">${esc(row.name)} <span class="badge edit" data-badge="${row.id}">${badge(row)}</span></span></div></td>
-    <td>${trait('elem/IG_Turn_Element_', row.element)}</td>
-    <td>${trait('class/IG_Turn_Class_', row.class)}</td>
-    <td class="dim">${trait('class/CM_Sub_Class_', row.subClass)}</td>
-    <td>${stars(row.rarity)}</td>
-    <td>${cell(row, 'role')}</td>
+    <td><div class="who"><button class="btn icon disclose" type="button" data-fold="${row.id}" aria-expanded="${open}" aria-label="Rangs par étoiles de ${esc(row.name)}" title="Rangs par étoiles">${CHEVRON}</button>${heroTile(state, row, { px: 32 })}${elemIcon(row.element)}${trait('class/IG_Turn_Class_', row.class)}<button class="name" type="button" data-hero="${row.id}" title="Ouvrir sa fiche">${esc(row.name)}</button><span data-badge="${row.id}">${badge(row)}</span></div></td>
+    <td class="r-role">${cell(row, 'role')}</td>
     <td>${cell(row, 'rank')}</td>
     <td>${cell(row, 'rankPvp')}</td>
     <td>${row.hasEe ? cell(row, 'eeRank') : ''}</td>
@@ -173,8 +166,9 @@ function mainRow(row, open) {
 function shown(row) {
   const q = $('r-q').value.trim().toLowerCase();
   if (q && !row.name.toLowerCase().includes(q)) return false;
-  const col = $('r-col').value;
-  const rank = $('r-rank').value; // '' = tous, '-' = sans rang
+  if (element && row.element !== element) return false;
+  if ($('r-class').value && row.class !== $('r-class').value) return false;
+  const [col, rank] = $('r-rank').value.split(':'); // « rank:S », « rank:- » = sans rang
   if (rank) {
     if (col.startsWith('ee') && !row.hasEe) return false;
     const v = valueOf(row, col);
@@ -188,19 +182,12 @@ function shown(row) {
 }
 
 function refreshBar() {
-  const rows = $('r-list').querySelectorAll('tr[data-row]').length;
   const n = edits.size;
   const no = refused.size;
   $('r-count').innerHTML =
-    `<strong>${rows} / ${ranks.rows.length} persos</strong>` +
-    (n
-      ? `<span class="badge edit">${n} modification${n > 1 ? 's' : ''}</span>`
-      : '<span>aucune modification</span>') +
-    (no ? `<span class="badge ko">${no} refus</span>` : '');
+    (n ? `<span class="badge edit">${n} modification${n > 1 ? 's' : ''}</span>` : '') +
+    (no ? ` <span class="badge ko">${no} refus</span>` : '');
   $('r-save').disabled = $('r-reset').disabled = !n;
-  $('r-empty').hidden = rows > 0;
-  $('r-shown').textContent =
-    `${rows} ligne${rows > 1 ? 's' : ''} montrée${rows > 1 ? 's' : ''} sur ${ranks.rows.length}`;
 }
 
 // Le tableau n'est redessiné que quand un FILTRE change (ou au rechargement) :
@@ -215,23 +202,32 @@ function renderRanks() {
     .filter(shown)
     .map((row) => mainRow(row, open.has(row.id)) + (open.has(row.id) ? subRow(row) : ''))
     .join('');
+  $('r-empty').hidden = !!$('r-list').querySelector('tr[data-row]');
   refreshBar();
 }
 
-// Le pied de la carte : l'échelle des rangs en icônes, du plus bas au plus haut.
-function renderScale() {
-  const scale = [...ranks.tiers].reverse();
-  $('r-scale').innerHTML =
-    `Échelle des rangs, de ${esc(scale[0])} à ${esc(scale.at(-1))} : ` +
-    scale
-      .map(
-        (v) =>
-          `<img src="${rankSrc(v)}" alt="${esc(v)}" title="${esc(v)}" width="22" height="22" loading="lazy" />`,
-      )
-      .join('');
+/** Les éléments, en icônes : un clic filtre, un second (ou « Tous ») rend tout. */
+function renderElements() {
+  const all = [...new Set(ranks.rows.map((row) => row.element))];
+  $('r-elem').innerHTML = ['', ...all]
+    .map(
+      (e) =>
+        `<button type="button" data-elem="${esc(e)}" aria-pressed="${e === element}">${e ? elemIcon(e) : 'Tous'}</button>`,
+    )
+    .join('');
 }
+$('r-elem').onclick = (e) => {
+  const b = e.target.closest('[data-elem]');
+  if (!b) return;
+  element = b.dataset.elem === element ? '' : b.dataset.elem;
+  for (const o of $('r-elem').children)
+    o.setAttribute('aria-pressed', String(o.dataset.elem === element));
+  renderRanks();
+};
 
 $('r-list').onclick = (e) => {
+  const hero = e.target.closest('[data-hero]');
+  if (hero) return sections.go(`character/${hero.dataset.hero}`);
   const b = e.target.closest('[data-fold]');
   if (!b) return;
   const subs = $('r-list').querySelectorAll(`tr[data-sub="${b.dataset.fold}"]`);
@@ -254,31 +250,41 @@ $('r-list').onchange = (e) => {
   if (s.value === from) edits.delete(key);
   else edits.set(key, { id, field, step, from, to: s.value });
   refused.delete(key);
-  s.className = edits.has(key) ? 'dirty' : '';
-  s.removeAttribute('title');
-  // L'icône du rang suit le menu.
-  const icon = s.parentElement.querySelector('.rkico');
-  if (icon) {
-    icon.hidden = !ranks.tiers.includes(s.value);
-    if (!icon.hidden) icon.src = rankSrc(s.value);
-  }
-  $('r-list').querySelector(`[data-badge="${id}"]`).textContent = badge(row);
+  const box = s.parentElement;
+  box.classList.toggle('dirty', edits.has(key));
+  box.classList.remove('refused');
+  box.removeAttribute('title');
+  // La lettre suit le menu.
+  if (isRank(field)) box.firstElementChild.outerHTML = rankFace(s.value);
+  $('r-list').querySelector(`[data-badge="${id}"]`).innerHTML = badge(row);
   refreshBar();
 };
 
-for (const id of ['r-q', 'r-col', 'r-rank', 'r-role', 'r-trans', 'r-dirty'])
+for (const id of ['r-q', 'r-class', 'r-rank', 'r-role', 'r-trans', 'r-dirty'])
   $(id).oninput = renderRanks;
 
 async function loadRanks() {
   ranks = await getJson('/api/ranks');
   byId = new Map(ranks.rows.map((r) => [r.id, r]));
-  const opts = (list, none) =>
-    `<option value="">tous</option>${list
-      .map((v) => `<option>${v}</option>`)
-      .join('')}<option value="-">${none}</option>`;
-  $('r-rank').innerHTML = opts(ranks.tiers, 'sans rang');
-  $('r-role').innerHTML = opts(ranks.roles, 'sans rôle');
-  renderScale();
+  const opt = (value, label) => `<option value="${esc(value)}">${esc(label)}</option>`;
+  const classes = [...new Set(ranks.rows.map((row) => row.class))].sort();
+  $('r-class').innerHTML =
+    opt('', 'Toutes les classes') + classes.map((c) => opt(c, cap(c))).join('');
+  $('r-role').innerHTML =
+    opt('', 'Tous les rôles') +
+    ranks.roles.map((v) => opt(v, cap(v))).join('') +
+    opt('-', 'Sans rôle');
+  $('r-rank').innerHTML =
+    opt('', 'Tous les rangs') +
+    ['rank', 'rankPvp', 'eeRank', 'eeRank10']
+      .map((f) => {
+        const label = COLUMNS[f];
+        return `<optgroup label="${label}">${listOf(f)
+          .map((v) => opt(`${f}:${v}`, `${label} ${v}`))
+          .join('')}${opt(`${f}:-`, `${label}, sans rang`)}</optgroup>`;
+      })
+      .join('');
+  renderElements();
   renderRanks();
 }
 
@@ -323,7 +329,7 @@ sections.register('ranks', {
   init: () => {
     stateLoaded.then(() => {
       if (state.imgBase === drawnBase || !ranks.rows.length) return;
-      renderScale();
+      renderElements();
       renderRanks();
     });
     return loadRanks().catch((e) => log([`Rangs illisibles : ${e}`], false));
