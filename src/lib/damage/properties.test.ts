@@ -14,9 +14,9 @@
  * sans rien vérifier.
  *
  * Les exceptions voulues par le jeu sont écartées dans la règle, avec leur
- * raison. Les écarts à la spec encore ouverts sont en `it.fails` à la fin : ils
- * deviennent rouges le jour où le moteur est corrigé, l'exception se retire
- * alors avec eux.
+ * raison. Un écart à la spec encore ouvert est en `it.fails` à la fin : il
+ * devient rouge le jour où le moteur est corrigé, son exception se retire
+ * alors avec lui.
  */
 import * as fc from 'fast-check';
 import LZString from 'lz-string';
@@ -225,36 +225,22 @@ function report(s: Scenario): DamageReportResult {
   });
 }
 
-interface Line {
-  skillType: string;
-  damage: number;
-}
-
 /** Les lignes d'un rapport, par slot, burst, état et branche. */
-function linesOf(r: DamageReportResult): Map<string, Line> {
-  const out = new Map<string, Line>();
+function linesOf(r: DamageReportResult): Map<string, number> {
+  const out = new Map<string, number>();
   for (const s of r.slots)
     for (const st of s.report.states)
       for (const b of st.branches)
-        out.set(`${s.slot}b${s.burst ?? 0}#${st.chain} ${b.branch}`, {
-          skillType: data.characters.skills[s.skillId].type,
-          damage: b.totalDamage,
-        });
+        out.set(`${s.slot}b${s.burst ?? 0}#${st.chain} ${b.branch}`, b.totalDamage);
   return out;
 }
 
 /** Chaque ligne de `low` existe dans `high` et n'y fait pas moins de dégâts. */
-function expectNeverLower(
-  low: DamageReportResult,
-  high: DamageReportResult,
-  what: string,
-  skip: (line: Line) => boolean = () => false,
-): void {
+function expectNeverLower(low: DamageReportResult, high: DamageReportResult, what: string): void {
   const h = linesOf(high);
-  for (const [key, line] of linesOf(low)) {
-    if (skip(line)) continue;
+  for (const [key, damage] of linesOf(low)) {
     expect(h.get(key), `${what} : la ligne ${key} disparaît`).toBeDefined();
-    expect(h.get(key)!.damage, `${what} : ${key}`).toBeGreaterThanOrEqual(line.damage);
+    expect(h.get(key)!, `${what} : ${key}`).toBeGreaterThanOrEqual(damage);
   }
 }
 
@@ -290,19 +276,6 @@ const activeEntries = (r: DamageReportResult): Entry[] =>
     r.allyPassives,
     r.bossPassives,
   ].flatMap((i) => ((i?.entries ?? []) as Entry[]).filter((e) => e.active));
-
-/** Le skill baisse-t-il lui-même la DEF de la cible au lancement ? (écart ouvert
- *  « cumul des taux », en fin de fichier) */
-const lowersDefAtLaunch =
-  (r: DamageReportResult) =>
-  (line: Line): boolean =>
-    activeEntries(r).some(
-      (e) =>
-        e.side === 'defender' &&
-        e.buff.type === 'BT_STAT' &&
-        e.buff.stat === 'ST_DEF' &&
-        e.callers?.includes(line.skillType) === true,
-    );
 
 /** Un effet du scénario lit-il le taux critique ? (écart ouvert « plafond du
  *  critique », en fin de fichier) */
@@ -414,8 +387,7 @@ describe('propriétés du calcul complet', { timeout: TIMEOUT }, () => {
         const off = report(withoutChip(s, 'd', chip));
         const on = report(withChip(s, 'd', chip));
         if (chip !== 't_def') {
-          const skip = chip === 't_def_down' ? lowersDefAtLaunch(off) : undefined;
-          expectNeverLower(off, on, `chip ${chip}`, skip);
+          expectNeverLower(off, on, `chip ${chip}`);
           return;
         }
         // Voulu par le jeu (§ 14.1) : une cible qui porte un
@@ -445,13 +417,13 @@ describe('propriétés du calcul complet', { timeout: TIMEOUT }, () => {
           activeEntries(r).some((e) => e.buff.type === 'BT_DMG_NOT_CRITICAL') ||
           (r.combatStats.critical_dmg ?? 0) - (r.targetStats.cdmgRed ?? 0) < 1000;
         const lines = linesOf(r);
-        for (const [key, line] of lines) {
+        for (const [key, damage] of lines) {
           if (!key.endsWith(' normal')) continue;
-          const of = (branch: string) => lines.get(key.replace(/normal$/, branch))?.damage;
-          expect(of('miss')).toBeLessThanOrEqual(line.damage);
+          const of = (branch: string) => lines.get(key.replace(/normal$/, branch));
+          expect(of('miss')).toBeLessThanOrEqual(damage);
           const crit = of('critical');
           if (crit !== undefined && !critCanBeWeaker)
-            expect(crit, key).toBeGreaterThanOrEqual(line.damage);
+            expect(crit, key).toBeGreaterThanOrEqual(damage);
         }
       }),
       params,
@@ -470,7 +442,7 @@ describe('propriétés du calcul complet', { timeout: TIMEOUT }, () => {
           const capped = report(withSheet(s, slug, 100));
           if (slug === 'critical_rate' && readsCritRate(capped)) return;
           const over = linesOf(report(withSheet(s, slug, 100 + extra)));
-          for (const [key, line] of linesOf(capped)) expect(over.get(key)).toEqual(line);
+          for (const [key, damage] of linesOf(capped)) expect(over.get(key)).toBe(damage);
         },
       ),
       params,
@@ -629,13 +601,22 @@ describe('propriétés de la formule', () => {
   });
 });
 
-// ── Écarts à la spec, ouverts ───────────────────────────────────────────────
+// ── Écarts à la spec trouvés par ces règles ─────────────────────────────────
 
-describe('écarts à la spec trouvés le 31/12/2026, en attente de décision', () => {
+describe('cas chiffrés des écarts trouvés le 31/12/2026', () => {
   const base = (a: string, z: Partial<CalculatorUrlState>): Scenario => ({
     z: {
       a,
-      v: { atk: '5000', def: '2000', hp: '20000', critical_rate: '100', critical_dmg: '250' },
+      v: {
+        atk: '5000',
+        def: '2000',
+        hp: '20000',
+        speed: '200',
+        critical_rate: '100',
+        critical_dmg: '250',
+        pierce_power_rate: '20',
+        damage_boost: '20',
+      },
       ...z,
     },
     codex: 0,
@@ -647,20 +628,21 @@ describe('écarts à la spec trouvés le 31/12/2026, en attente de décision', (
     tb: 1,
     tv: { hp: '1000000', def: '2000' },
   };
-  const damageOf = (s: Scenario, slot: string): number | undefined =>
-    report(s).slots.find((l) => l.slot === slot)?.report.states[0].branches[0].totalDamage;
+  const damageOf = (s: Scenario, slot: string, branch = 'normal'): number | undefined =>
+    report(s)
+      .slots.find((l) => l.slot === slot)
+      ?.report.states[0].branches.find((b) => b.branch === branch)?.totalDamage;
 
-  // § 3 : tous les taux de buff d'une stat s'additionnent avant une seule
-  // multiplication. Le débuff que le skill pose au lancement est appliqué après
-  // les autres taux de la cible, donc multiplié. Le cocher à la main, c'est
-  // pourtant le même débuff (il ne se cumule pas avec lui) : même DEF attendue.
-  it.fails('Rhona 2000008, S3 : sa DEF −50 % s’additionne aux autres taux de DEF', () => {
-    const s = base('2000008', { ...manual, d: ['t_def'] });
-    expect(damageOf(s, 'S3')).toBe(damageOf(withChip(s, 'd', 't_def_down'), 'S3'));
-  });
-  it.fails('Rhona 2000008, S3 contre Vlada Assault Suit 4244006 (DEF +1000 % de fiche)', () => {
-    const s = base('2000008', { ti: '74000246:4244006', si: 0 });
-    expect(damageOf(s, 'S3')).toBe(damageOf(withChip(s, 'd', 't_def_down'), 'S3'));
+  // § 3 : la DEF −50 % que le S3 de Rhona pose au lancement s'additionne aux
+  // autres taux de DEF de la cible. Cocher « DEF réduite », le même débuff
+  // (il ne se cumule pas avec lui), ne change donc rien.
+  it.each([
+    ['cible manuelle, DEF augmentée cochée', { ...manual, d: ['t_def'] }, 11725],
+    ['Vlada Assault Suit 4244006, DEF +1000 % de fiche', { ti: '74000246:4244006', si: 0 }, 9607],
+  ])('Rhona 2000008, S3 : %s', (_, z, expected) => {
+    const s = base('2000008', z);
+    expect(damageOf(s, 'S3')).toBe(expected);
+    expect(damageOf(withChip(s, 'd', 't_def_down'), 'S3')).toBe(expected);
   });
 
   // § 16 (`SetFinalValue`) : le taux critique final est borné à 1000 ‰. Le
