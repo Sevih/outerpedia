@@ -6,5 +6,102 @@
     "zh": "防御力提升期间，受到的伤害降低150%，并无视目标50%的防御力：守护者加农炮使其获得4回合的{B/INCREASED_DEFENSE}，{E/Light}或{E/Dark}敌人每次行动后会再获得2回合。守护者切割器对防御力低于自身的敌人造成100%额外伤害，普通攻击击败敌人时获得额外回合。免疫持续伤害。崩塌的次元：每回合攻击力提高5%（力竭时重置），所有敌人的行动值提升效率降低40%，敌人行动结束后自身行动值提高5%。自身生命值不高于40%时，其攻击不会触发反击、复仇或迅速应对。诅咒和固定伤害造成的伤害分别不超过20000。与所有混沌裂隙首领一样，它免疫速度降低。若目标处于无敌状态，普通技能攻击前会解除其2个强化效果；必杀技会立即击杀生命值不高于1%的目标（无视不死）；受到反击时的WG伤害降低50%。每3回合进入狂暴化，狂暴化必杀技会解除所有敌人的全部强化效果并施加{D/BT_SEALED}（无视效果抵抗）。",
     "fr": "Tant que sa Défense est augmentée, il réduit les dégâts subis de 150 % et ignore 50 % de la Défense de ses cibles : Tuteur Cannon lui donne {B/INCREASED_DEFENSE} pour 4 tours, et chaque action d'un ennemi {E/Light} ou {E/Dark} la lui redonne pour 2 tours. Guardian Cutter inflige 100 % de dégâts en plus aux ennemis qui ont moins de Défense que lui, et son attaque de base lui donne un tour supplémentaire quand elle élimine un ennemi. Il est immunisé aux dégâts sur la durée. Dimension en train de s'effondrer : son ATQ augmente de 5 % à chaque tour (remise à zéro quand il est Brisé), tous les ennemis gagnent leur Priorité 40 % moins vite, et il gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus ni Contre-ATQ, ni Vengeance, ni Réponse agile. Les dégâts de malédiction et les dégâts fixes qu'il subit sont plafonnés à 20000 chacun. Comme tous les Boss de la Faille du chaos, sa Vitesse ne peut pas être réduite. Avant une attaque de base, il dissipe 2 buffs d'une cible sous Invulnérabilité, sa compétence ultime élimine sur le coup les cibles à 1 % de PV ou moins (en ignorant Immortalité), et les contre-attaques lui infligent 50 % de dégâts de jauge de faiblesse en moins. Tous les 3 tours, il entre en Rage : sa compétence ultime en rage dissipe tous les buffs et inflige {D/BT_SEALED} à tous les ennemis, en ignorant la Résilience.",
     "es": "Mientras tiene la Defensa aumentada, reduce el daño recibido un 150% e ignora el 50% de la Defensa de sus objetivos: Cañón Guardián le otorga {B/INCREASED_DEFENSE} durante 4 turnos, y cada acción de un enemigo {E/Light} u {E/Dark} se lo vuelve a otorgar durante 2 turnos. Cortador Guardián inflige un 100% más de daño a los enemigos con menos Defensa que él, y su ataque básico le da un turno extra al derrotar a un enemigo. Es inmune al daño en el tiempo. Dimensión en colapso: su Ataque aumenta un 5% cada turno (se reinicia con la Ruptura), todos los enemigos ganan Prioridad un 40% menos eficazmente, y gana un 5% de Prioridad tras cada acción enemiga. Con un 40% de Vida o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta Ágil. El daño que recibe de Maldición y de Daño fijo no supera 20000 en cada caso. Como todos los jefes de la Grieta del Caos, su Velocidad no se puede reducir. Antes de un ataque básico disipa 2 buffs de un objetivo con Invulnerabilidad, su habilidad definitiva elimina al instante a los objetivos con un 1% de Vida o menos (ignorando Inmortal), y los contraataques le infligen un 50% menos de daño al medidor de debilidad. Cada 3 turnos entra en Furia: su habilidad definitiva en Furia disipa todos los buffs y aplica {D/BT_SEALED} a todos los enemigos, ignorando la RES."
-  }
+  },
+  "tips": [
+    {
+      "en": "While his {B/BT_STAT|ST_DEF} is up he takes almost no damage, and his S2 deals 100% additional damage to enemies with lower Defense than him. Take it away with {D/BT_REMOVE_BUFF} or {D/BT_STEAL_BUFF}, or prevent it with {D/BT_SEALED}.",
+      "jp": "{B/BT_STAT|ST_DEF}が付いている間はほとんどダメージを受けず、S2は自分より防御力が低い敵に100%の追加ダメージを与える。{D/BT_REMOVE_BUFF}や{D/BT_STEAL_BUFF}で取り除くか、{D/BT_SEALED}でバフの付与を防ごう。",
+      "kr": "{B/BT_STAT|ST_DEF} 효과가 지속되는 동안 그는 거의 피해를 입지 않으며, 그의 S2 스킬은 자신보다 방어력이 낮은 적에게 100%의 추가 피해를 입힙니다. {D/BT_REMOVE_BUFF}나 {D/BT_STEAL_BUFF}로 제거하거나, {D/BT_SEALED}로 버프가 적용되지 않도록 막아야 합니다.",
+      "zh": "在{B/BT_STAT|ST_DEF}效果持续期间，他几乎不会受到伤害，且他的S2技能对防御力低于他的敌人可造成100%的额外伤害。可通过{D/BT_REMOVE_BUFF}或{D/BT_STEAL_BUFF}将其移除，或通过{D/BT_SEALED}来阻止该增益效果。",
+      "fr": "Tant que son {B/BT_STAT|ST_DEF} est actif, il ne subit pratiquement aucun dégât, et sa compétence S2 inflige 100 % de dégâts supplémentaires aux ennemis dont la Défense est inférieure à la sienne. Retirez-le avec {D/BT_REMOVE_BUFF} ou {D/BT_STEAL_BUFF}, ou empêchez l'application du buff avec {D/BT_SEALED}.",
+      "es": "Mientras tenga activa su {B/BT_STAT|ST_DEF}, apenas recibe daño, y su S2 inflige un 100 % de daño adicional a los enemigos cuya Defensa sea inferior a la suya. Elimínala con {D/BT_REMOVE_BUFF} o {D/BT_STEAL_BUFF}, o evita el buff con {D/BT_SEALED}."
+    },
+    {
+      "en": "Avoid using {E/Light} and {E/Dark} characters, otherwise they will refresh the boss's {B/BT_STAT|ST_DEF} buff.",
+      "jp": "{E/Light}と{E/Dark}のキャラクターは避けよう。行動するたびにボスの{B/BT_STAT|ST_DEF}が再び付与されてしまう。",
+      "kr": "{E/Light}과 {E/Dark} 캐릭터의 사용을 피하십시오. 그렇지 않으면 보스의 {B/BT_STAT|ST_DEF} 버프가 갱신됩니다.",
+      "zh": "请避免使用{E/Light}和{E/Dark}角色，否则会刷新首领的{B/BT_STAT|ST_DEF}增益效果。",
+      "fr": "Évitez les personnages {E/Light} et {E/Dark} : chacune de leurs actions renouvelle le buff {B/BT_STAT|ST_DEF} du boss.",
+      "es": "Evita utilizar personajes de {E/Light} y {E/Dark}, ya que, de lo contrario, renovarán el efecto de {B/BT_STAT|ST_DEF} del jefe."
+    }
+  ],
+  "recommended": [
+    {
+      "characters": ["Primine", "Mene"],
+      "reason": {
+        "en": "{P/Primine} is the best {C/Healer} option here thanks to the bonus {D/BT_WG_DMG} on her Skill Chain.",
+        "jp": "{P/Primine}は、チェーンスキルに{D/BT_WG_DMG}のボーナスが付いているため、ここでは{C/Healer}として最適な選択肢です。",
+        "kr": "{P/Primine}는 스킬 체인에 {D/BT_WG_DMG} 보너스가 적용되기 때문에, 이곳에서 최고의 {C/Healer} 선택지입니다.",
+        "zh": "{P/Primine}是这里最优秀的{C/Healer}选择，这得益于她连携技能所提供的额外{D/BT_WG_DMG}加成。",
+        "fr": "{P/Primine} est la meilleure option de {C/Healer} ici grâce au bonus de {D/BT_WG_DMG} de sa chaîne de compétences.",
+        "es": "{P/Primine} es la mejor opción de {C/Healer} aquí gracias a la bonificación de {D/BT_WG_DMG} que aporta su cadena de habilidades."
+      }
+    },
+    {
+      "characters": ["Luna"],
+      "reason": {
+        "en": "Her {SK/Luna|S3} inflicts {D/BT_SEALED} on the boss, which stops him from getting his {B/BT_STAT|ST_DEF} back.",
+        "jp": "彼女の{SK/Luna|S3}はボスに{D/BT_SEALED}の効果を与え、ボスが{B/BT_STAT|ST_DEF}の効果を取り戻せなくする。",
+        "kr": "그녀의 {SK/Luna|S3} 스킬은 보스에게 {D/BT_SEALED} 효과를 부여하여, 보스가 {B/BT_STAT|ST_DEF} 효과를 다시 얻지 못하게 합니다.",
+        "zh": "她的{SK/Luna|S3}技能会对首领施加{D/BT_SEALED}效果，使其无法恢复{B/BT_STAT|ST_DEF}。",
+        "fr": "Sa compétence {SK/Luna|S3} inflige {D/BT_SEALED} au boss, ce qui l'empêche de récupérer sa {B/BT_STAT|ST_DEF}.",
+        "es": "Su habilidad {SK/Luna|S3} inflige {D/BT_SEALED} al jefe, lo que le impide recuperar su {B/BT_STAT|ST_DEF}."
+      }
+    },
+    {
+      "characters": ["Aisla"],
+      "reason": {
+        "en": "Provides a team-wide {B/COUNTERATTACK} buff, and her {SK/Aisla|S3} inflicts {D/BT_STAT|ST_DEF}, which makes his S2 less of a threat.",
+        "jp": "チーム全体に{B/COUNTERATTACK}を付与し、{SK/Aisla|S3}で{D/BT_STAT|ST_DEF}を付与するので、ボスのS2の脅威が下がる。",
+        "kr": "팀 전체에 {B/COUNTERATTACK}을 부여하며, 그녀의 {SK/Aisla|S3}은 {D/BT_STAT|ST_DEF}를 부여하여 보스의 S2 위협을 낮춥니다.",
+        "zh": "为全队提供{B/COUNTERATTACK}，她的{SK/Aisla|S3}还会施加{D/BT_STAT|ST_DEF}，从而降低首领的S2的威胁。",
+        "fr": "Elle confère {B/COUNTERATTACK} à toute l'équipe, et sa {SK/Aisla|S3} inflige {D/BT_STAT|ST_DEF}, ce qui rend la S2 du boss moins dangereuse.",
+        "es": "Otorga {B/COUNTERATTACK} a todo el equipo, y su habilidad {SK/Aisla|S3} inflige {D/BT_STAT|ST_DEF}, lo que hace que la S2 del jefe sea menos peligrosa."
+      }
+    },
+    {
+      "characters": ["Caren", "Poolside Trickster Regina"],
+      "reason": {
+        "en": "They can take the boss's {B/BT_STAT|ST_DEF} with the {D/BT_STEAL_BUFF} from their {SK/Poolside Trickster Regina|S2} and {SK/Caren|S2}. {P/Poolside Trickster Regina} also deals bonus {D/BT_WG_DMG}.",
+        "jp": "{SK/Poolside Trickster Regina|S2}と{SK/Caren|S2}の{D/BT_STEAL_BUFF}で、ボスの{B/BT_STAT|ST_DEF}を奪える。さらに{P/Poolside Trickster Regina}は追加の{D/BT_WG_DMG}を与える。",
+        "kr": "{SK/Poolside Trickster Regina|S2}과 {SK/Caren|S2}의 {D/BT_STEAL_BUFF}로 보스의 {B/BT_STAT|ST_DEF}를 빼앗을 수 있습니다. 또한 {P/Poolside Trickster Regina}는 추가 {D/BT_WG_DMG}를 입힙니다.",
+        "zh": "她们可以通过{SK/Poolside Trickster Regina|S2}和{SK/Caren|S2}的{D/BT_STEAL_BUFF}夺取首领的{B/BT_STAT|ST_DEF}。{P/Poolside Trickster Regina}还会造成额外的{D/BT_WG_DMG}。",
+        "fr": "Elles peuvent voler la {B/BT_STAT|ST_DEF} du boss grâce au {D/BT_STEAL_BUFF} de {SK/Poolside Trickster Regina|S2} et d'{SK/Caren|S2}. {P/Poolside Trickster Regina} inflige aussi des {D/BT_WG_DMG} supplémentaires.",
+        "es": "Pueden robar la {B/BT_STAT|ST_DEF} del jefe con el {D/BT_STEAL_BUFF} de {SK/Poolside Trickster Regina|S2} y de {SK/Caren|S2}. {P/Poolside Trickster Regina} también inflige {D/BT_WG_DMG} adicional."
+      }
+    },
+    {
+      "characters": ["Core Fusion Veronica", "Dahlia", "Edelweiss"],
+      "reason": {
+        "en": "Other ways to get rid of his {B/BT_STAT|ST_DEF}: {SK/Core Fusion Veronica|S3} and {SK/Dahlia|S2} remove 2 buffs, and {SK/Edelweiss|S3} steals them all.",
+        "jp": "{B/BT_STAT|ST_DEF}を取り除く別の手段：{SK/Core Fusion Veronica|S3}と{SK/Dahlia|S2}はバフを2つ解除し、{SK/Edelweiss|S3}はすべてのバフを奪う。",
+        "kr": "{B/BT_STAT|ST_DEF}를 없애는 다른 방법: {SK/Core Fusion Veronica|S3}과 {SK/Dahlia|S2}는 버프를 2개 해제하고, {SK/Edelweiss|S3}은 버프를 모두 훔칩니다.",
+        "zh": "移除其{B/BT_STAT|ST_DEF}的其他方法：{SK/Core Fusion Veronica|S3}和{SK/Dahlia|S2}可解除2个增益效果，{SK/Edelweiss|S3}则会夺取全部增益效果。",
+        "fr": "Autres moyens de lui retirer sa {B/BT_STAT|ST_DEF} : {SK/Core Fusion Veronica|S3} et {SK/Dahlia|S2} retirent 2 buffs, et {SK/Edelweiss|S3} les vole tous.",
+        "es": "Otras formas de quitarle su {B/BT_STAT|ST_DEF}: {SK/Core Fusion Veronica|S3} y {SK/Dahlia|S2} eliminan 2 buffs, y {SK/Edelweiss|S3} los roba todos."
+      }
+    },
+    {
+      "characters": ["Tamara"],
+      "reason": {
+        "en": "Her {SK/Tamara|S3} can inflict {D/BT_COOL_CHARGE} on the boss, so he uses his skills less often, and the Dual Attacks from her {SK/Tamara|S1} generate a lot of Chain Points.",
+        "jp": "{SK/Tamara|S3}でボスに{D/BT_COOL_CHARGE}を付与できるため、ボスのスキル使用頻度が下がる。また{SK/Tamara|S1}による連携で大量のチェーンポイントを獲得できる。",
+        "kr": "그녀의 {SK/Tamara|S3}은 보스에게 {D/BT_COOL_CHARGE}를 부여할 수 있어 보스가 스킬을 덜 사용하게 되며, {SK/Tamara|S1}의 협공은 많은 체인 포인트를 생성합니다.",
+        "zh": "她的{SK/Tamara|S3}可对首领施加{D/BT_COOL_CHARGE}，从而降低其技能使用频率；她{SK/Tamara|S1}触发的夹攻还能产生大量连携点数。",
+        "fr": "Sa {SK/Tamara|S3} peut infliger {D/BT_COOL_CHARGE} au boss, qui utilise donc ses compétences moins souvent, et les ATQ doubles déclenchées par sa {SK/Tamara|S1} génèrent beaucoup de points de chaîne.",
+        "es": "Su habilidad {SK/Tamara|S3} puede infligir {D/BT_COOL_CHARGE} al jefe, por lo que este usa sus habilidades con menos frecuencia, y los Ataques Duales de su {SK/Tamara|S1} generan muchos puntos de cadena."
+      }
+    },
+    {
+      "characters": ["Resonance Rin", "Lambda", "Laplace"],
+      "reason": {
+        "en": "Other {E/Water} DPS options: {P/Resonance Rin} is recommended because she deals bonus {D/BT_WG_DMG} on her Skill Chain.",
+        "jp": "その他の{E/Water}DPSの選択肢：{P/Resonance Rin}は、チェーンスキルで{D/BT_WG_DMG}の追加ダメージを与えるため、おすすめだ。",
+        "kr": "기타 {E/Water} DPS 옵션: {P/Resonance Rin}은 스킬 체인 시 {D/BT_WG_DMG}를 추가로 입히기 때문에 추천합니다.",
+        "zh": "其他{E/Water}输出选择：推荐{P/Resonance Rin}，因为她的连携技能能造成额外的{D/BT_WG_DMG}。",
+        "fr": "Autres options de DPS {E/Water} : {P/Resonance Rin} est recommandée car elle inflige des {D/BT_WG_DMG} supplémentaires lors de sa chaîne de compétences.",
+        "es": "Otras opciones de DPS de {E/Water}: se recomienda {P/Resonance Rin}, ya que inflige {D/BT_WG_DMG} adicional en su cadena de habilidades."
+      }
+    }
+  ]
 }
