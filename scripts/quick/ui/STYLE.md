@@ -520,30 +520,22 @@ Un select modifié prend le bord et le fond `accent` à 12 % (`.badge.edit` pour
 le compte), un refus le bord `danger`. Les icônes d'élément et de classe :
 22 px, depuis `imgBase`, `alt=""` doublées par le nom en texte ou en `title`.
 
-### Discord (`wide`, fait — C6)
-
-Fait, et le croquis est ici celui du rendu (les écarts au croquis de départ
-sont dans l'entrée DONE du lot C6) :
+### Discord (`wide` ; refait le 31/12)
 
 ```
-.head  Message Discord — Posté par le bot…  badge warn « jeton absent… »
-deux colonnes (flex, 20 px ; la note 30 % — 380 px au moins —, l'éditeur le reste ; l'une sous l'autre sous 1100 px)
-  gauche .card : card-head [▾ replier] « Note officielle » … « ouvrir l'original » ; dessous, le select de la note sur toute la largeur
-                 le cadre de la note (iframe), montré une fois la note chargée — avant, un .empty « Choisir une note »
-         .card : card-head « Anciens résumés » badge « 14 importés » [importer] ; l'état, puis « voir la liste » (details)
-  droite .card.pad : .form sur UNE ligne — [Serveur ▾] [Salon ▾] [Emojis de ▾ : liste de cases déroulante] [☐ sans aperçu des liens] et à droite le segmenté Message | Embed (deux radios)
-         .card.pad (mode Embed seulement) : titre, lien, barre ; vignette, image ; texte au-dessus, pied ; boutons de lien
-         .card : card-head = barre d'outils GROUPÉE (style · blocs · titres · listes et citation · insertions), boutons 32 × 30 avec `title` ; [convertir les dates] à droite
-                 la zone de texte (chasse fixe) — le formulaire de date, le sélecteur d'emojis et l'autocomplétion se posent par-dessus ; la palette dessous, repliable
-                 card-foot, deux rangées : [Insérer le gabarit] [Proposer un brouillon] [Copier la demande] exemples [3]
-                                           badge « 612 / 2000 caractères » … [Copier le message] [Envoyer dans #salon] ; puis la ligne d'état (badge + texte)
-         .card : card-head « Aperçu — tel que Discord le rendra » puis .dc (thème Discord, inchangé)
+trois colonnes, l'une sous l'autre sous 1200 px
+1  [▾] Note officielle … L'original ↗ ; [la note ▾] ; son cadre (iframe en bac à sable) ; .more « Anciens résumés (14) » : importer, exemples donnés à Claude, la liste
+2  Message … [Message | Embed]
+   [G] [I] [Titre] [Liste] [Spoiler] [Plus ▾ : emoji, lien, date, autres styles ; convertir les dates, gabarit, copier la demande] … [Proposer un brouillon]
+   la zone de texte (chasse fixe) : le formulaire de date, le sélecteur d'emojis et l'autocomplétion par-dessus ; la palette dessous, repliable
+   mode Embed : titre, lien, barre, images, texte au-dessus, pied, boutons de lien
+3  Aperçu … badge « 612 / 2000 » ; .dc (thème Discord)
+   [Serveur ▾] [Salon ▾] ; [Copier le message] … [Envoyer dans #salon], ou [Nouveau message] [Mettre à jour le message posté] ; l'état de l'envoi
+   [☑ Sans aperçu des liens] ; .more « Emojis des serveurs : 2 serveurs »
 ```
 
-Note repliée (état retenu) : ses deux cartes se rangent en une ligne au-dessus
-de l'éditeur, qui prend toute la largeur. Propres à l'onglet, dans
-`tabs/discord.css` faute de composant commun : `.d-grp` (boutons d'outil
-accolés), `.d-seg` (bouton segmenté), `.d-menu` (liste de cases déroulante).
+La note se replie (état retenu) : sa colonne ne garde que le bouton. `#discord/note/<id>`
+ouvre une note (celles du Tableau de bord).
 
 ## Données — croquis
 
@@ -918,22 +910,23 @@ disparaît quand on en ouvre une autre. `#changelog/<n>` ouvre la n-ième,
 `#changelog?template=update&guide=…` le formulaire d'un gabarit, prérempli (« ＋ version »
 des Guides).
 
-### Rapport mensuel (1200 px, fait — 17/12)
+### Rapport mensuel (`wide` ; refait le 31/12)
 
 Les nouveautés du site, les guides mis à jour et le trafic, en un mail et un PDF :
 quick n'envoie rien.
 
 ```
-.head  Rapport mensuel — … ouvre le mail dans Thunderbird (ou copie-le), envoie-le, puis « Marquer comme envoyé ».
-.card  card-head : Du [date] au [date] · « Dernier envoi : jusqu'au <date> », ou « Aucun envoi connu sur ce poste : choisis le début de la période. »
-.card.pad  « Site traffic (last 30 days) » [Lire chez Cloudflare et faire le PDF] (ghost sm) : [Visites] [Pages vues] [Pages les plus vues…] [LCP P75] [☑ robots exclus] ; dessous d'où viennent les chiffres ; un champ vide est omis
-   [☑ évolution sur les 30 jours d'avant] (cochée d'office, PDF seulement) [Télécharger le PDF] (ghost, sablier pendant l'impression) · une ligne : où en est le PDF
-.card.pad  [Objet] [Copier l'objet] ; [Texte] (textarea, chasse fixe) ; rouge : « À retirer avant de copier : … » ; avis : les caractères hors ASCII
-   [Ouvrir dans Thunderbird] (primary, éteint sans chiffres lus) [Copier le texte] (ghost) [Marquer comme envoyé] · badge warn « retouché à la main » [Refaire d'après les entrées]
-.card  card-head : Entrées du mail et du PDF … « 6 gardées sur 8 »
-   ul.mr-list, récent → ancien, UNE ligne par entrée, colonnes alignées (subgrid) : [☑] · badge de rubrique (New characters, New guides, Updated guides, Updated pages, Tools, News) · date · [texte, coupé par « … », entier en infobulle] · badge off « déjà envoyée » · chemin (un lien), ou « sans lien » ; sous 700 px, la case et le texte seuls
-   .empty « Aucune nouveauté sur cette période. », ou « Choisis le début de la période, en haut. »
+gauche  1. La période         [Du] [Au] · « Dernier envoi : jusqu'au … »
+        2. Le trafic          [Visites] [Pages vues] [Lire chez Cloudflare] ; d'où viennent les chiffres
+           .more « Pages les plus vues, vitesse, PDF » ; [Télécharger le PDF] · où en est le PDF
+        3. Ce qu'on annonce … « 6 gardées sur 8 »
+           une ligne par entrée : [☑] texte, retouchable sur place · badge de rubrique, ou « déjà envoyée » · ↗
+droite  Le mail … « retouché à la main » [Refaire] [Copier] [Ouvrir dans Thunderbird]
+        [Objet] [Copier l'objet] ; rouge : « À retirer avant de copier : … » ; le texte ; [Marquer comme envoyé]
 ```
+
+Le mail se réécrit à chaque case et reste sous les yeux (collant) ; l'un sous l'autre sous
+1100 px.
 
 `GET /api/monthly-report/state` rend toutes les entrées publiées (ni brouillon,
 ni date à venir) avec leur texte, leur rubrique et leur adresse, le jour UTC

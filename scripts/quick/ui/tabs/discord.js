@@ -1,4 +1,4 @@
-// Onglet « Discord ».
+// Écran « Discord » : un message écrit ici, posté par le bot.
 import { $, esc, log, post, sections } from '../lib.js';
 
 // Brouillon, serveur, salon, cases, mode et messages postés survivent au
@@ -189,10 +189,10 @@ function refreshDiscord() {
   $('d-count').textContent = !p
     ? '…'
     : embed
-      ? `description : ${p.length}${p.messages > 1 ? ` caractères · ${p.messages} messages (${p.limit} au plus par embed)` : ` / ${p.limit} caractères`} · textes de l’embed${p.messages > 1 ? ' le plus chargé' : ''} : ${p.total} / 6000`
+      ? `${p.length} / ${p.limit}${p.messages > 1 ? ` par embed, ${p.messages} messages` : ''} · en tout ${p.total} / 6000`
       : p.messages > 1
-        ? `${p.length} caractères · ${p.messages} messages (2000 au plus chacun)`
-        : `${p.length} / 2000 caractères`;
+        ? `${p.length}, en ${p.messages} messages`
+        : `${p.length} / 2000`;
 
   // Un message posté se met à jour LÀ où il est parti, et dans son mode.
   const away = posted && (posted.guildId !== dGuild || posted.channelId !== channel);
@@ -393,16 +393,6 @@ function renderEmojiGuilds() {
   );
   renderExternal();
 }
-// Un clic ailleurs referme la liste, Échap aussi.
-document.addEventListener('mousedown', (e) => {
-  if (!e.target.closest('#d-emoji-menu')) $('d-emoji-menu').open = false;
-});
-$('d-emoji-menu').onkeydown = (e) => {
-  if (e.key !== 'Escape' || !$('d-emoji-menu').open) return;
-  $('d-emoji-menu').open = false;
-  $('d-emoji-menu').querySelector('summary').focus();
-};
-
 /**
  * Lit les emojis des serveurs COCHÉS que la page n'a pas encore — un
  * serveur décoché n'est jamais lu, un serveur lu ne l'est pas deux fois.
@@ -450,6 +440,9 @@ $('d-emoji-guilds').onchange = async (e) => {
   await previewDiscord();
 };
 
+/** La note que l'adresse demande : `#discord/note/<id>` (les notes du Tableau de bord). */
+const noteIn = () => decodeURIComponent(/^#discord\/note\/(.+)$/.exec(location.hash)?.[1] ?? '');
+
 /** La note choisie d'office au dernier remplissage : la page la suit tant qu'on n'en change pas. */
 let dAutoNote = '';
 
@@ -467,14 +460,16 @@ function fillNotes() {
     .join('');
   const patch = notes.find((n) => n.type === 'update');
   const kept = before !== dAutoNote && notes.some((n) => n.id === before);
-  if (kept) $('d-note').value = before;
+  const asked = noteIn();
+  if (notes.some((n) => n.id === asked)) $('d-note').value = asked;
+  else if (kept) $('d-note').value = before;
   else if (patch) $('d-note').value = dAutoNote = patch.id;
   return $('d-note').value !== before;
 }
 
 /**
  * La liste des serveurs du bot, puis les salons et les emojis qui en
- * dépendent, et les notes officielles. `reload` (« recharger la liste ») : le
+ * dépendent, et les notes officielles. `reload` (« Recharger les serveurs ») : le
  * serveur local oublie tout ce qu'il a lu de Discord, la page aussi — un
  * serveur où le bot vient d'être invité apparaît sans redémarrer l'outil ; les
  * notes, relues par le serveur dès que `posts.json` change, suivent un
@@ -615,7 +610,7 @@ $('d-request').onclick = async () => {
       (copied
         ? 'Demande copiée'
         : '<span class="warn">Presse-papiers refusé : copie le texte ci-dessous à la main (Ctrl+C)</span>') +
-      ` — ${size(r.length)} caractères, ${esc(examples)}${esc(dropped)}${over}. À coller dans claude.ai ; le brouillon rendu se colle ici, puis « convertir les dates ».`;
+      ` — ${size(r.length)} caractères, ${esc(examples)}${esc(dropped)}${over}. À coller dans claude.ai ; le brouillon rendu se colle ici, puis « Convertir les dates ».`;
   } finally {
     $('d-request').disabled = false;
   }
@@ -627,10 +622,9 @@ function renderHistory() {
   const h = dState.history;
   const s = (n) => (n > 1 ? 's' : '');
   $('d-history-state').textContent = h.count
-    ? `${h.count} résumé${s(h.count)} importé${s(h.count)} (dernier : ${isoDay(h.last)}), ${h.paired} apparié${s(h.paired)} à ${h.paired > 1 ? 'leur' : 'sa'} note` +
-      (h.importedAt ? ` — import du ${isoDay(h.importedAt)}.` : '.')
-    : 'Aucun résumé importé : « copier la demande » part sans exemple.';
-  $('d-history-count').textContent = h.count ? `${h.count} importé${s(h.count)}` : '';
+    ? `${h.paired} sur ${h.count} avec leur note, le dernier du ${isoDay(h.last)}${h.importedAt ? `, importé${s(h.count)} le ${isoDay(h.importedAt)}` : ''}.`
+    : 'Aucun pour l’instant : le brouillon se fait sans exemple.';
+  $('d-history-count').textContent = h.count ? `(${h.count})` : '';
   $('d-history-list').hidden = !h.count;
   $('d-history-list').querySelector('ul').innerHTML = h.items
     .map(
@@ -915,7 +909,7 @@ $('d-copy').onclick = async () => {
     ` — ${text.length.toLocaleString('fr-FR')} caractères, couleurs comprises. À coller dans Discord : les <code>:codes:</code> d’emoji et les dates y sont convertis à l’envoi.`;
 };
 
-// « convertir les dates » : chaque `AAAA-MM-JJ HH:MM UTC` du brouillon
+// « Convertir les dates » : chaque `AAAA-MM-JJ HH:MM UTC` du brouillon
 // devient un horodatage — la forme sous laquelle un modèle écrit ses dates.
 $('d-dates').onclick = () => {
   if (!editor) return;
@@ -983,9 +977,9 @@ function renderPalette() {
   // Sans jeton, ou tant qu'un serveur coché n'est pas lu, « absent » ne
   // veut pas encore dire « mal nommé ».
   const unread = !dState.hasToken || checkedGuilds().some((id) => !gEmojis.get(id)?.emojis);
-  $('d-palette-missing').textContent = missing.length
-    ? `absents${unread ? ' (emojis de serveur non lus)' : ''} : ${missing.join(', ')} — ni sur un serveur coché ni standard ; les noms se corrigent dans scripts/quick/discord-palette.json`
-    : '';
+  $('d-palette-missing').textContent =
+    missing.length && !unread ? `Introuvables : ${missing.join(', ')}.` : '';
+  $('d-palette-missing').title = 'Les noms se corrigent dans scripts/quick/discord-palette.json';
 }
 // Elle se replie d'un bouton, état retenu.
 let paletteFolded = mem.get('paletteFolded', false) === true;
@@ -1271,5 +1265,15 @@ async function loadDiscord() {
 }
 
 sections.register('discord', {
-  init: () => loadDiscord().catch((e) => log([`Onglet Discord illisible : ${e}`], false)),
+  init: () => {
+    // `lib.js` ne connaît que `#discord` : c'est le clic sur l'écran qui l'ouvre.
+    if (noteIn()) document.querySelector('#tabs [data-tab="discord"]')?.click();
+    return loadDiscord().catch((e) => log([`Discord illisible : ${e}`], false));
+  },
+  open: () => {
+    const id = noteIn();
+    if (!id || id === $('d-note').value || !dState.notes.some((n) => n.id === id)) return;
+    $('d-note').value = id;
+    loadNote();
+  },
 });

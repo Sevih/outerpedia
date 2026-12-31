@@ -1,84 +1,104 @@
 <section id="tab-monthly-report" hidden>
-  <div class="card" aria-label="Période">
-    <div class="card-head mr-period">
-      <label for="mr-from">Du</label><input id="mr-from" class="w-date" type="date" />
-      <label for="mr-to">au</label><input id="mr-to" class="w-date" type="date" />
-      <span class="lbl" id="mr-last"></span>
-    </div>
-  </div>
+  <div class="mr-cols">
+    <div class="mr-col">
+      <section>
+        <h2>1. La période</h2>
+        <div class="form">
+          <div class="field">
+            <label for="mr-from">Du</label><input id="mr-from" class="w-date" type="date" />
+          </div>
+          <div class="field">
+            <label for="mr-to">Au</label><input id="mr-to" class="w-date" type="date" />
+          </div>
+          <span class="lbl mr-last" id="mr-last"></span>
+        </div>
+      </section>
 
-  <div class="card pad" aria-label="Trafic du site">
-    <div class="actions">
-      <strong>Site traffic (last 30 days)</strong>
-      <button class="btn ghost sm" id="mr-read" disabled>
-        Lire chez Cloudflare et faire le PDF
-      </button>
-    </div>
-    <div class="form">
-      <div class="field">
-        <label for="mr-visits">Visites</label
-        ><input id="mr-visits" class="w-code" placeholder="42.5k" autocomplete="off" />
-      </div>
-      <div class="field">
-        <label for="mr-views">Pages vues</label
-        ><input id="mr-views" class="w-code" placeholder="251,000" autocomplete="off" />
-      </div>
-      <div class="field grow">
-        <label for="mr-top">Pages les plus vues (séparées par des virgules)</label
-        ><input id="mr-top" placeholder="Tier List, Characters" autocomplete="off" />
-      </div>
-      <div class="field">
-        <label for="mr-lcp">LCP P75 (s)</label
-        ><input id="mr-lcp" class="w-qty" placeholder="1.9" autocomplete="off" />
-      </div>
-      <label class="check"><input id="mr-nobots" type="checkbox" checked /> robots exclus</label>
-    </div>
-    <p class="hint" id="mr-read-note"></p>
-    <p class="hint" id="mr-traffic-note"></p>
-    <div class="actions">
-      <label class="check"
-        ><input id="mr-change" type="checkbox" checked /> évolution sur les 30 jours d'avant</label
-      >
-      <button class="btn ghost" id="mr-pdf" disabled>Télécharger le PDF</button>
-      <a id="mr-pdf-link" download hidden></a>
-      <span class="lbl" id="mr-pdf-note"></span>
-    </div>
-  </div>
+      <section>
+        <h2>2. Le trafic</h2>
+        <div class="form">
+          <div class="field">
+            <label for="mr-visits">Visites</label
+            ><input id="mr-visits" class="w-code" placeholder="42.5k" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="mr-views">Pages vues</label
+            ><input id="mr-views" class="w-code" placeholder="251,000" autocomplete="off" />
+          </div>
+          <button
+            class="btn ghost"
+            id="mr-read"
+            title="Les 30 derniers jours, et le PDF qui va avec"
+            disabled
+          >
+            Lire chez Cloudflare
+          </button>
+        </div>
+        <p class="hint" id="mr-read-note"></p>
+        <p class="hint" id="mr-traffic-note"></p>
+        <details class="more">
+          <summary>Pages les plus vues, vitesse, PDF</summary>
+          <div class="form">
+            <div class="field grow">
+              <label for="mr-top">Pages les plus vues, séparées par des virgules</label
+              ><input id="mr-top" placeholder="Tier List, Characters" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label
+                for="mr-lcp"
+                title="Le contenu principal s'affiche en moins de… pour trois visites sur quatre"
+                >Affichage (s)</label
+              ><input id="mr-lcp" class="w-qty" placeholder="1.9" autocomplete="off" />
+            </div>
+          </div>
+          <div class="form">
+            <label class="check"
+              ><input id="mr-nobots" type="checkbox" checked /> Robots exclus</label
+            >
+            <label class="check"
+              ><input id="mr-change" type="checkbox" checked /> Évolution sur les 30 jours d'avant,
+              dans le PDF</label
+            >
+          </div>
+        </details>
+        <div class="mr-row">
+          <button class="btn ghost" id="mr-pdf" disabled>Télécharger le PDF</button>
+          <a id="mr-pdf-link" download hidden></a>
+          <span class="lbl" id="mr-pdf-note"></span>
+        </div>
+      </section>
 
-  <div class="card pad" aria-label="Le mail">
-    <div class="form">
-      <div class="field grow">
-        <label for="mr-subject">Objet</label><input id="mr-subject" autocomplete="off" />
-      </div>
-      <button class="btn ghost" id="mr-copy-subject">Copier l'objet</button>
+      <section>
+        <div class="mr-title">
+          <h2>3. Ce qu'on annonce</h2>
+          <span class="lbl" id="mr-count"></span>
+        </div>
+        <ul class="mr-list" id="mr-list"></ul>
+        <div class="empty" id="mr-empty" hidden>Aucune nouveauté sur cette période.</div>
+      </section>
     </div>
-    <div class="field">
-      <label for="mr-body">Texte</label><textarea id="mr-body" spellcheck="false"></textarea>
-    </div>
-    <p class="mr-ko" id="mr-forbidden" role="alert" hidden></p>
-    <p class="hint" id="mr-exotic"></p>
-    <div class="actions">
-      <button
-        class="btn primary"
-        id="mr-mail"
-        title="PDF joint ; lis d'abord les chiffres"
-        disabled
-      >
-        Ouvrir dans Thunderbird
-      </button>
-      <button class="btn ghost" id="mr-copy">Copier le texte</button>
-      <button class="btn ghost" id="mr-sent">Marquer comme envoyé</button>
-      <span class="badge warn" id="mr-edited" hidden>retouché à la main</span>
-      <button class="btn ghost sm" id="mr-redo" hidden>Refaire d'après les entrées</button>
-    </div>
-  </div>
 
-  <div class="card" aria-label="Entrées du mail">
-    <div class="card-head">
-      <strong>Entrées du mail et du PDF</strong>
-      <span class="mr-count" id="mr-count"></span>
-    </div>
-    <ul class="mr-list" id="mr-list"></ul>
-    <div class="empty" id="mr-empty" hidden>Aucune nouveauté sur cette période.</div>
+    <section class="mr-mail">
+      <div class="mr-title">
+        <h2>Le mail</h2>
+        <span class="badge warn" id="mr-edited" hidden>retouché à la main</span>
+        <button class="btn ghost sm" id="mr-redo" hidden>Refaire</button>
+        <button class="btn ghost" id="mr-copy">Copier</button>
+        <button class="btn primary" id="mr-mail" title="Le PDF est joint" disabled>
+          Ouvrir dans Thunderbird
+        </button>
+      </div>
+      <div class="field">
+        <label for="mr-subject">Objet</label>
+        <div class="mr-row">
+          <input id="mr-subject" autocomplete="off" />
+          <button class="btn ghost" id="mr-copy-subject">Copier l'objet</button>
+        </div>
+      </div>
+      <p class="mr-ko" id="mr-forbidden" role="alert" hidden></p>
+      <p class="hint" id="mr-exotic"></p>
+      <textarea id="mr-body" aria-label="Texte du mail" spellcheck="false"></textarea>
+      <div><button class="btn ghost" id="mr-sent">Marquer comme envoyé</button></div>
+    </section>
   </div>
 </section>

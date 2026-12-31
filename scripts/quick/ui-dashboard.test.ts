@@ -404,7 +404,7 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
     ]);
     expect(page.all('#h-live .badge, #h-live .dot')).toEqual([]);
     expect(page.rows('h-notes')).toEqual([
-      ['[Notice] 10/7 Rolling Patch', '07/10/2026', 'discord'],
+      ['[Notice] 10/7 Rolling Patch', '07/10/2026', 'discord/note/1'],
     ]);
     page.all('#h-live .row-btn')[3].click();
     expect(page.el('tab-coupons').hidden).toBe(false);

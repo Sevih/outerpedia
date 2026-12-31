@@ -395,7 +395,7 @@ describe('Rapport mensuel — la page', () => {
     expect(p.posts).toEqual([
       { path: '/api/monthly-report/sent', body: { to: '2027-01-20', ids: ['new'] } },
     ]);
-    expect(p.el('mr-last').textContent).toBe('Dernier envoi : jusqu’au 2027-01-20');
+    expect(p.el('mr-last').textContent).toBe('Dernier envoi : jusqu’au 20/01/2027');
     expect(p.el('mr-from').value).toBe('2027-01-20');
     expect(p.ids()).toEqual([]);
     expect(p.el('mr-visits').value).toBe('');

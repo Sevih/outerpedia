@@ -1,8 +1,7 @@
-/* Onglet « Discord », à la charte (cf. `STYLE.md`) : la note officielle à
-   gauche, l'éditeur et son aperçu à droite, en cartes. Tout est préfixé par
-   `#tab-discord` : les noms courts (`.em`, `.grp`, `.warn`) que la page pose
-   ne débordent pas sur les autres onglets. L'aperçu (`.dc*`) imite Discord à
-   dessein : il ne prend pas la palette du site. */
+/* Écran « Discord » : la note officielle, le message, son aperçu, côte à côte. Tout est
+   préfixé par `#tab-discord` : les noms courts (`.em`, `.grp`, `.warn`) que la page pose
+   ne débordent pas ailleurs. L'aperçu (`.dc*`) imite Discord à dessein : il ne prend pas
+   la palette du site. */
 
 /* `.btn`, `.card.pad`, `.empty` posent un `display` : sans cette règle,
    l'attribut `hidden` que la page bascule ne les cacherait pas. */
@@ -28,76 +27,66 @@
   white-space: normal;
 }
 
-/* ---------------------------------------------------------------- colonnes
-   La note prend 30 % (380 px au moins), l'éditeur le reste. L'une sous
-   l'autre en fenêtre étroite ; et quand la note est repliée, ses deux cartes
-   se rangent en une ligne au-dessus de l'éditeur, qui prend toute la largeur. */
+#tab-discord .d-token:not(:has(#d-hint:not(:empty))) {
+  display: none;
+}
+#tab-discord p {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- colonnes */
 #tab-discord .d-cols {
-  display: flex;
-  gap: 20px;
-  align-items: flex-start;
-}
-#tab-discord .d-side {
-  flex: 0 0 clamp(380px, 30%, 720px);
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-#tab-discord .d-main {
-  flex: 1 1 620px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
 }
 #tab-discord .d-cols.folded {
+  grid-template-columns: auto repeat(2, minmax(0, 1fr));
+}
+#tab-discord .d-col {
+  display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 18px;
-}
-#tab-discord .d-cols.folded .d-side {
-  flex: none;
-  flex-flow: row wrap;
-  align-items: flex-start;
-}
-#tab-discord .d-cols.folded .d-side > .card {
-  flex: 1 1 380px;
+  gap: 12px;
   min-width: 0;
 }
-#tab-discord .d-cols.folded .d-main {
-  flex: none;
+#tab-discord .d-title,
+#tab-discord .d-row,
+#tab-discord .d-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 34px;
 }
-@media (max-width: 1099px) {
-  #tab-discord .d-cols {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 18px;
+#tab-discord .d-title h2 {
+  margin-right: auto;
+}
+#tab-discord .d-title h2 label {
+  color: inherit;
+  font: inherit;
+}
+#tab-discord .d-end {
+  margin-left: auto;
+}
+#tab-discord .d-cols.folded .d-side h2,
+#tab-discord .d-cols.folded #d-open {
+  display: none;
+}
+@media (max-width: 1200px) {
+  #tab-discord .d-cols,
+  #tab-discord .d-cols.folded {
+    grid-template-columns: minmax(0, 1fr);
   }
-  #tab-discord .d-side,
-  #tab-discord .d-main {
-    flex: none;
+  #tab-discord .d-cols.folded .d-side h2 {
+    display: block;
   }
 }
 
 /* ---------------------------------------------------------------- la note
-   En-tête sur deux rangées : le bouton qui replie, le titre et l'original ;
-   dessous, la liste des notes sur toute la largeur (un titre de note est
-   long). Le cadre occupe la carte jusqu'en bas de la fenêtre ; son fond blanc
-   est celui du document scrapé. */
-#tab-discord .d-note-head label {
-  margin: 0;
-  color: var(--content);
-}
-#d-open {
-  margin-left: auto;
-  font-size: 12.5px;
-  white-space: nowrap;
-}
+   Son fond blanc est celui du document scrapé. */
 #d-note {
-  order: 1;
-  flex: 1 1 100%;
-  min-width: 0;
+  width: 100%;
 }
 /* Le bouton qui replie n'efface rien : pas de rouge au survol. */
 #d-note-fold:hover {
@@ -110,45 +99,24 @@
 #d-note-fold[aria-expanded='false'] svg {
   transform: rotate(-90deg);
 }
-#tab-discord .d-cols.folded .d-note-head {
-  border-bottom: 0;
-}
 #d-frame {
   display: block;
   width: 100%;
-  height: max(420px, calc(100vh - 300px));
+  height: max(420px, calc(100vh - 290px));
   border: 0;
-  border-radius: 0 0 9px 9px;
+  border-radius: 8px;
   background: #fff;
 }
-@media (max-width: 1099px) {
+@media (max-width: 1200px) {
   #d-frame {
     height: max(320px, 50vh);
   }
 }
 
-/* Anciens résumés importés, sous la note : l'état, et la liste repliée. */
-#tab-discord .d-history .card-head .btn {
-  margin-left: auto;
-}
-#tab-discord .d-history-body {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 12px 20px 14px;
-}
-#d-history-list summary {
-  width: max-content;
-  color: var(--content-muted);
-  font-size: 12.5px;
-  cursor: pointer;
-}
-#d-history-list summary:hover {
-  color: var(--content);
-}
+/* Anciens résumés importés : l'état, et la liste. */
 #d-history-list ul {
   max-height: 260px;
-  margin: 8px 0 0;
+  margin: 0;
   padding: 0;
   overflow-y: auto;
   list-style: none;
@@ -166,63 +134,15 @@
   color: var(--content-muted);
 }
 
-/* ---------------------------------------------------------------- options
-   Serveur, salon, serveurs d'emojis, la case et le mode : une ligne. */
-#d-guild {
-  width: 190px;
-}
+/* ---------------------------------------------------------------- l'envoi */
+#d-guild,
 #d-channel {
-  width: 200px;
+  flex: 1 1 160px;
+  min-width: 0;
 }
-/* « Emojis de » : une liste de cases qui se déroule sous son résumé, dessiné
-   comme un select. Bord rouge si un serveur coché a refusé ses emojis. */
-#tab-discord .d-menu {
-  position: relative;
-}
-#tab-discord .d-menu > summary {
-  display: block;
-  width: 130px;
-  height: 34px;
-  padding: 0 28px 0 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface-base)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
-    no-repeat right 9px center;
-  line-height: 32px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  list-style: none;
-  cursor: pointer;
-}
-#tab-discord .d-menu > summary::-webkit-details-marker {
-  display: none;
-}
-#tab-discord .d-menu > summary:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 1px;
-}
-#tab-discord .d-menu.ko > summary {
-  border-color: var(--danger);
-}
-#tab-discord .d-menu-list {
-  position: absolute;
-  z-index: 5;
-  top: 100%;
-  left: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: max-content;
-  min-width: 100%;
-  max-width: min(440px, 80vw);
-  margin-top: 4px;
-  padding: 10px 14px 12px;
-  background: var(--surface-raised);
-  border: 1px solid var(--line-subtle);
-  border-radius: 8px;
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+/* Un serveur coché a refusé ses emojis. */
+#d-emoji-menu.ko > summary {
+  color: var(--danger);
 }
 #d-emoji-guilds {
   display: flex;
@@ -239,9 +159,6 @@
 #d-external:empty {
   display: none;
 }
-#tab-discord .d-menu-list a {
-  font-size: 12.5px;
-}
 #tab-discord .check:has(input:disabled) {
   opacity: 0.55;
   cursor: not-allowed;
@@ -250,7 +167,6 @@
 #tab-discord .d-seg {
   display: inline-flex;
   height: 34px;
-  margin-left: auto;
   border: 1px solid var(--line);
   border-radius: 8px;
   overflow: hidden;
@@ -278,8 +194,9 @@
   color: var(--content);
 }
 #tab-discord .d-seg input:checked + span {
-  background: var(--accent);
-  color: var(--accent-fg);
+  background: var(--accent-bg);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--content-strong);
   font-weight: 600;
 }
 #tab-discord .d-seg input:focus-visible + span {
@@ -292,6 +209,14 @@
 }
 
 /* Formulaire du mode embed : tout y est facultatif. */
+#d-embed {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#d-embed .grow {
+  flex-basis: 200px;
+}
 #d-embed .grow > input,
 #d-embed .grow > textarea {
   width: 100%;
@@ -316,78 +241,18 @@
   min-width: 0;
 }
 
-/* ---------------------------------------------------------------- éditeur
-   La barre d'outils, par groupes de boutons accolés (30 px de haut). */
-#d-tools {
-  padding: 10px 20px;
+/* ---------------------------------------------------------------- éditeur */
+#tab-discord .d-tools {
+  gap: 2px;
 }
-#tab-discord .d-grp {
-  display: inline-flex;
-  border: 1px solid var(--line-subtle);
-  border-radius: 8px;
-  overflow: hidden;
+#tab-discord .d-tools .pop-box {
+  max-height: 60vh;
+  overflow-y: auto;
 }
-#tab-discord .d-grp button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 30px;
-  padding: 0;
-  background: none;
+#tab-discord .d-tools hr {
+  margin: 5px 0;
   border: 0;
-  border-right: 1px solid var(--line-subtle);
-  color: var(--content);
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-#tab-discord .d-grp button:last-child {
-  border-right: 0;
-}
-#tab-discord .d-grp button:hover {
-  background: var(--surface-overlay);
-}
-#tab-discord .d-grp button[aria-expanded='true'] {
-  background: var(--surface-overlay);
-  color: var(--accent);
-}
-#tab-discord .d-grp button:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: -2px;
-}
-#tab-discord .d-grp svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-#tab-discord .d-grp .t1,
-#tab-discord .d-grp .t2,
-#tab-discord .d-grp .t3 {
-  font-weight: 700;
-}
-#tab-discord .d-grp .t2 {
-  font-size: 12px;
-}
-#tab-discord .d-grp .t3,
-#tab-discord .d-grp .sub {
-  font-size: 11px;
-}
-#tab-discord .d-grp .sub {
-  color: var(--content-muted);
-}
-#d-dates {
-  margin-left: auto;
-}
-#tab-discord .d-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 14px 20px;
+  border-top: 1px solid var(--line-subtle);
 }
 #d-dates-info:empty,
 #d-request-info:empty,
@@ -403,7 +268,7 @@
 #d-text {
   display: block;
   width: 100%;
-  min-height: 300px;
+  height: max(320px, calc(100vh - 470px));
   padding: 10px 12px;
   font-family: var(--mono);
   font-size: 13px;
@@ -576,13 +441,7 @@
   height: 22px;
 }
 
-/* Le pied de l'éditeur : rédiger (gabarit, premier jet, demande), puis
-   envoyer (le compte, copier, poster), et ce que la page a à en dire. */
-#tab-discord .d-foot {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 12px;
-}
+/* Le nombre d'exemples, la demande à copier, l'état de l'envoi. */
 #tab-discord .d-k {
   display: inline-flex;
   align-items: center;
@@ -592,9 +451,6 @@
 }
 #d-request-k {
   width: 62px;
-}
-#d-count {
-  margin-right: auto;
 }
 #d-request-text {
   display: block;
@@ -615,7 +471,13 @@
 
 /* ---------------------------------------------------------------- aperçu */
 #d-preview {
-  padding: 14px 20px 18px;
+  max-height: max(320px, calc(100vh - 420px));
+  overflow-y: auto;
+}
+@media (max-width: 1200px) {
+  #d-preview {
+    max-height: none;
+  }
 }
 /* Aperçu : couleurs, tailles et marges du thème sombre de Discord. Le HTML
    vient de `renderDiscord` (scripts/quick/discord.ts). */

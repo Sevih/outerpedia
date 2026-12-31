@@ -1,4 +1,4 @@
-// Onglet « Rapport mensuel » : les nouveautés du site et son trafic, en un mail à copier.
+// Écran « Rapport mensuel » : les nouveautés du site et son trafic, en un mail à copier.
 import { $, esc, getJson, log, post, sections } from '../lib.js';
 import {
   MAIL_SECTIONS,
@@ -106,7 +106,7 @@ function renderMail() {
   ].filter(([, v]) => v.trim() && parseCount(v) === null);
   $('mr-traffic-note').textContent = unread.length
     ? `Nombre illisible, omis du mail : ${unread.map(([label]) => label).join(', ')}.`
-    : 'Un champ vide est omis du mail.';
+    : '';
   renderPdf();
   renderChecks();
 }
@@ -116,14 +116,14 @@ function renderPdf() {
   $('mr-pdf').disabled = !reportRead || printing !== null;
   $('mr-pdf').classList.toggle('busy', printing !== null);
   $('mr-pdf-note').textContent = !reportRead
-    ? 'Lis d’abord les chiffres chez Cloudflare : le PDF se fait avec.'
+    ? 'Il se fait avec les chiffres lus chez Cloudflare.'
     : printing
       ? 'Impression du PDF…'
       : pdfFresh()
-        ? 'PDF prêt : les chiffres lus et les entrées gardées. Ce qui est retouché à la main dans les champs ou dans le mail n’y est pas.'
+        ? 'PDF prêt, sans les retouches à la main.'
         : pdfError
           ? `Le PDF n’a pas pu être fait (${pdfError}). Le clic réessaie.`
-          : 'PDF pas à jour : il sera refait au clic.';
+          : 'PDF pas à jour, refait au clic.';
 }
 
 /** Ce qui interdit la copie, ce qui n'est qu'un avis, et l'état « retouché ». */
@@ -145,18 +145,17 @@ function renderList() {
   $('mr-empty').hidden = list.length > 0;
   $('mr-empty').textContent = $('mr-from').value
     ? 'Aucune nouveauté sur cette période.'
-    : 'Choisis le début de la période, en haut.';
+    : 'Choisis le début de la période.';
   $('mr-last').textContent = data.sent
-    ? `Dernier envoi : jusqu’au ${data.sent.date}`
+    ? `Dernier envoi : jusqu’au ${data.sent.date.split('-').reverse().join('/')}`
     : `Aucun envoi connu sur ce poste${$('mr-from').value ? '' : ' : choisis le début de la période'}.`;
   $('mr-list').innerHTML = list
     .map(
       (e) => `<li data-id="${esc(e.id)}" class="${e.keep ? '' : 'off'}">
         <input type="checkbox" ${e.keep ? 'checked' : ''} aria-label="Garder ${esc(e.text)}" />
-        <span class="badge">${esc(sectionTitle(e.section))}</span>
-        <span class="mono">${esc(e.date)}</span>
         <input class="mr-text" value="${esc(e.text)}" title="${esc(e.text)}" aria-label="Texte de l’entrée" autocomplete="off" />
-        <span class="mr-end">${e.sent ? '<span class="badge off">déjà envoyée</span>' : ''}${e.url ? `<a class="mr-url" href="${esc(e.url)}" title="${esc(e.url)}" target="_blank" rel="noreferrer">${esc(e.url.replace(/^https:\/\/[^/]+/, ''))}</a>` : '<span class="mr-url lbl">sans lien</span>'}</span>
+        <span class="badge ${e.sent ? 'off' : ''}" title="${esc(`${sectionTitle(e.section)}, ${e.date}`)}">${e.sent ? 'déjà envoyée' : esc(sectionTitle(e.section))}</span>
+        ${e.url ? `<a class="mr-url" href="${esc(e.url)}" title="${esc(e.url)}" aria-label="Voir la page" target="_blank" rel="noreferrer">↗</a>` : '<span class="mr-url" title="Sans lien"></span>'}
       </li>`,
     )
     .join('');

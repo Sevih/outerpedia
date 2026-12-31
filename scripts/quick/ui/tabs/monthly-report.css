@@ -1,61 +1,87 @@
-/* Onglet « Rapport mensuel » : les entrées de la période, une par ligne, et le mail. */
+/* Écran « Rapport mensuel » : les trois étapes à gauche, le mail à droite. */
 /* Le `display` de `.btn` et de `.badge` l'emporterait sur `hidden`. */
 #tab-monthly-report [hidden] {
   display: none;
 }
-#tab-monthly-report .mr-count {
-  margin-left: auto;
+#tab-monthly-report .mr-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
 }
-#tab-monthly-report .mr-period {
-  border-bottom: 0;
+#tab-monthly-report .mr-col {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+#tab-monthly-report .mr-cols section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+/* Le mail reste sous les yeux pendant qu'on coche. */
+#tab-monthly-report .mr-mail {
+  position: sticky;
+  top: 0;
+}
+#tab-monthly-report .mr-title,
+#tab-monthly-report .mr-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#tab-monthly-report .mr-title h2 {
+  margin-right: auto;
+}
+#tab-monthly-report .mr-row > input,
+#tab-monthly-report .mr-row > .lbl {
+  flex: 1;
+  min-width: 0;
+}
+#tab-monthly-report .mr-last {
+  align-self: center;
 }
 #tab-monthly-report .mr-list {
   margin: 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  grid-template-columns: auto auto auto minmax(0, 3fr) minmax(0, 2fr);
 }
-/* Une ligne par entrée, les colonnes alignées d'une entrée à l'autre. */
 #tab-monthly-report .mr-list li {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  align-items: center;
-  column-gap: 12px;
-  padding: 4px 20px;
-  border-bottom: 1px solid var(--line-subtle);
-}
-#tab-monthly-report .mr-list li:last-child {
-  border-bottom: 0;
-}
-#tab-monthly-report .mr-list .badge {
-  justify-self: start;
-  white-space: nowrap;
-}
-#tab-monthly-report .mr-end {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-width: 0;
+  gap: 10px;
+  padding: 3px 0;
+}
+#tab-monthly-report .mr-list .badge,
+#tab-monthly-report .mr-url {
+  flex: none;
 }
 #tab-monthly-report .mr-list li.off .mr-text {
   color: var(--content-muted);
 }
+/* Le texte se lit comme une ligne, et se retouche sur place. */
 #tab-monthly-report .mr-text {
-  width: 100%;
-  height: 28px;
+  flex: 1;
+  min-width: 0;
+  border-color: transparent;
+  background: none;
   text-overflow: ellipsis;
 }
+#tab-monthly-report .mr-text:hover,
+#tab-monthly-report .mr-text:focus {
+  border-color: var(--line);
+}
 #tab-monthly-report .mr-url {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 12px;
+  width: 20px;
+  text-align: center;
+  text-decoration: none;
 }
 #tab-monthly-report #mr-body {
   width: 100%;
-  min-height: 420px;
+  height: max(420px, calc(100vh - 330px));
   font-family: var(--mono);
   font-size: 13px;
 }
@@ -63,14 +89,11 @@
   margin: 0;
   color: var(--danger);
 }
-@media (max-width: 700px) {
-  /* Le titre avant tout : la rubrique, la date et le lien laissent leur place. */
-  #tab-monthly-report .mr-list {
-    grid-template-columns: auto minmax(0, 1fr);
+@media (max-width: 1100px) {
+  #tab-monthly-report .mr-cols {
+    grid-template-columns: minmax(0, 1fr);
   }
-  #tab-monthly-report .mr-list li > .badge,
-  #tab-monthly-report .mr-list li > .mono,
-  #tab-monthly-report .mr-end {
-    display: none;
+  #tab-monthly-report .mr-mail {
+    position: static;
   }
 }

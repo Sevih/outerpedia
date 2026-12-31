@@ -241,7 +241,7 @@ function drawLive({ banners, coupons, errors }) {
 
 const drawNotes = ({ notes = [] }) =>
   ($('h-notes').innerHTML = notes.length
-    ? notes.map((n) => row('discord', '', n.title, day(n.date))).join('')
+    ? notes.map((n) => row(`discord/note/${n.id}`, '', n.title, day(n.date))).join('')
     : note('Aucune note lue.'));
 
 // ------------------------------------------------------ la lecture
