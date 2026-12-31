@@ -34,8 +34,9 @@ export function tone(metric, value) {
  */
 export function format(metric, value) {
   if (value === null) return '—';
-  if (metric === 'cls') return value.toFixed(2);
-  return metric === 'lcp' ? `${(value / 1000).toFixed(2)} s` : `${value} ms`;
+  const two = (/** @type {number} */ n) => n.toFixed(2).replace('.', ',');
+  if (metric === 'cls') return two(value);
+  return metric === 'lcp' ? `${two(value / 1000)} s` : `${value} ms`;
 }
 
 /**
@@ -43,7 +44,7 @@ export function format(metric, value) {
  * ce nombre, un P75 ne veut rien dire. À égalité, la plus vue.
  * @template {VitalsRow} R
  * @param {readonly R[]} pages
- * @param {'lcp' | 'inp'} metric
+ * @param {Metric} metric
  * @param {number} min
  * @param {number} [limit]
  * @returns {R[]}

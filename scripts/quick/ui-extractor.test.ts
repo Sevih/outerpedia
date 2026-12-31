@@ -679,13 +679,17 @@ describe('Extraction — la page, sur le vrai markup', () => {
       settle,
       go: lib.sections.go,
       hash: () => window.location.hash,
-      /** Les lignes de la vue d'ensemble : la cible, le fichier, ses comptes, « rien à revoir ». */
-      overview: () =>
-        all('#ex-tbody tr').map((tr) => ({
-          id: tr.dataset.id,
-          quiet: tr.classList.contains('ex-quiet'),
-          cells: [...tr.querySelectorAll('td')].map((td) => td.textContent?.trim()),
-        })),
+      /** La vue d'ensemble : ce qui est à revoir (une carte par famille), puis les familles à jour. */
+      overview: () => ({
+        todo: all('#ex-todo .ex-card').map((c) => [
+          c.dataset.id,
+          c.querySelector('strong')?.textContent,
+          ...[...c.querySelectorAll('.badge')].map((b) => b.textContent),
+        ]),
+        quiet: all('#ex-tbody tr').map((tr) =>
+          [...tr.querySelectorAll('td')].map((td) => td.textContent?.trim()),
+        ),
+      }),
       /** Les entités dessinées : clé, badge, nom, « n champs », dépliée, geste d'item. */
       rows: () =>
         all('#ex-rows .ex-row').map((r) => ({
@@ -825,82 +829,38 @@ describe('Extraction — la page, sur le vrai markup', () => {
     expect(page.el('ex-overview').hidden).toBe(false);
     expect(page.el('ex-target').hidden).toBe(true);
     expect(page.calls).toEqual([{ path: '/api/extractor' }]);
-    expect(page.el('ex-tables').textContent).toBe('tables du jeu présentes');
-    // L'en-tête se compte sur la réponse : quatre cibles, aucune en lecture.
-    expect(page.el('ex-ov-title').textContent).toBe('4 cibles');
-    expect(page.overview()).toEqual([
-      {
-        id: 'character',
-        quiet: false,
-        cells: ['Personnages', 'characters.json', '1', '1', '1', '0', '1', '129', 'Ouvrir'],
-      },
-      {
-        id: 'effect',
-        quiet: true,
-        cells: [
-          'Effets',
-          'glossaries.json',
-          '0',
-          '0',
-          '0',
-          '0',
-          '0',
-          '212',
-          'rien à revoir Ouvrir',
-        ],
-      },
-      {
-        id: 'monster',
-        quiet: false,
-        cells: [
-          'Monstrespérimètre du site',
-          'monsters.json',
-          '0',
-          '0',
-          '2',
-          '0',
-          '0',
-          '2451',
-          'Ouvrir',
-        ],
-      },
-      {
-        id: 'item',
-        quiet: false,
-        cells: ['Items', 'items.json', '1', '0', '0', '0', '1', '1208', 'Ouvrir'],
-      },
-    ]);
+    expect(page.overview()).toEqual({
+      todo: [
+        ['character', 'Héros', '1 nouveau', '1 modifié', '1 retouche', '1 retiré'],
+        ['monster', 'Monstres', '2 retouches'],
+        ['item', 'Items', '1 nouveau', '1 retiré'],
+      ],
+      quiet: [['Effets', 'glossaries.json', '212', 'Ouvrir']],
+    });
+    expect(page.el('ex-quiet-n').textContent).toBe('1 famille à jour');
     expect(page.el('ex-ov-empty').hidden).toBe(true);
   });
 
-  it('sans tables du jeu : la raison en badge, des zéros, et une cible se lit vide avec la raison', async () => {
+  it('sans tables du jeu : la raison, et une cible se lit vide avec elle', async () => {
+    const why = 'Pas de données du jeu : lancer un patch (pull) d’abord.';
     const page = await extractor({ hash: '#extractor', tables: false });
-    expect(page.el('ex-tables').textContent).toBe(
-      'Pas de données du jeu : lancer un patch (pull) d’abord.',
-    );
-    // Les cibles sont servies à zéro : l'en-tête les compte quand même.
-    expect(page.el('ex-ov-title').textContent).toBe('4 cibles');
-    expect(page.overview().map((r) => r.quiet)).toEqual([true, true, true, true]);
-    // Pas de « rien à revoir » quand rien n'a pu être lu.
-    expect(page.overview()[1].cells.at(-1)).toBe('Ouvrir');
+    expect(page.el('ex-todo').textContent?.trim()).toBe(why);
+    // Rien n'a pu être lu : ces familles ne sont pas dites « à jour ».
+    expect(page.overview().quiet).toHaveLength(4);
+    expect(page.el('ex-quiet-n').textContent).toBe('4 familles');
     page.all('[data-open="character"]')[0].click();
     await page.settle();
     expect(page.el('ex-target').hidden).toBe(false);
-    expect(page.el('ex-badges').textContent).toBe(
-      'Pas de données du jeu : lancer un patch (pull) d’abord.',
-    );
+    expect(page.el('ex-badges').textContent).toBe(why);
     expect(page.el('ex-minor').hidden).toBe(true);
     expect(page.el('ex-accept').hidden).toBe(true);
-    expect(page.el('ex-empty').hidden).toBe(false);
-    expect(page.el('ex-empty').textContent).toBe(
-      'Pas de données du jeu : lancer un patch (pull) d’abord.',
-    );
+    expect(page.el('ex-empty').textContent).toBe(why);
   });
 
-  it('la vue d’ensemble en échec : l’en-tête reste « Cibles »', async () => {
+  it('la vue d’ensemble en échec le dit', async () => {
     const page = await extractor({ hash: '#extractor', overviewFails: true });
     expect(page.calls).toEqual([{ path: '/api/extractor' }]);
-    expect(page.el('ex-ov-title').textContent).toBe('Cibles');
+    expect(page.el('ex-ov-empty').textContent).toBe('Extraction illisible.');
   });
 
   it('une cible : l’en-tête, ses gestes, les statuts comptés, les entités repliées, l’adresse', async () => {
@@ -910,16 +870,16 @@ describe('Extraction — la page, sur le vrai markup', () => {
     expect(page.hash()).toBe('#extractor/character');
     expect(page.calls.at(-1)).toEqual({ path: '/api/extractor/target?id=character' });
     expect(page.el('ex-overview').hidden).toBe(true);
-    expect(page.el('ex-title').textContent).toBe('Personnages');
+    expect(page.el('ex-title').textContent).toBe('Héros');
     expect(page.el('ex-meta').textContent).toBe('data/generated/characters.json');
     expect([...page.el('ex-badges').querySelectorAll('.badge')].map((b) => b.textContent)).toEqual([
-      '1 new',
-      '1 diff',
-      '1 minor',
-      '1 removed',
+      '1 nouveau',
+      '1 modifié',
+      '1 retouche',
+      '1 retiré',
     ]);
     expect(page.el('ex-minor').hidden).toBe(false);
-    expect(page.el('ex-minor').textContent).toBe('Appliquer les retouches mineures (1)');
+    expect(page.el('ex-minor').textContent).toBe('Intégrer la retouche');
     // Personnages n'a pas « Confirmer l'extraction » (`whole: false`), malgré ses écarts.
     expect(page.el('ex-accept').hidden).toBe(true);
     expect(
@@ -927,19 +887,32 @@ describe('Extraction — la page, sur le vrai markup', () => {
         .all('#ex-status button')
         .map((b) => `${b.dataset.status}:${b.textContent}:${b.getAttribute('aria-pressed')}`),
     ).toEqual([
-      ':tout4:true',
-      'new:new1:false',
-      'diff:diff1:false',
-      'minor:minor1:false',
-      'typo:typo0:false',
-      'removed:removed1:false',
+      ':Tout (4):true',
+      'new:1 nouveau:false',
+      'diff:1 modifié:false',
+      'minor:1 retouche:false',
+      'removed:1 retiré:false',
     ]);
-    expect(page.el('ex-total').textContent).toBe('4 entités à revoir');
+    expect(page.el('ex-total').textContent).toBe('');
     expect(page.rows()).toEqual([
-      { key: '2000001', badge: 'diff', name: 'Aer', fields: '3 champs', open: false, item: null },
-      { key: '2000003', badge: 'new', name: 'Lambda', fields: '', open: false, item: null },
-      { key: '2000002', badge: 'removed', name: 'Old Hero', fields: '', open: false, item: null },
-      { key: '2000004', badge: 'minor', name: 'Rin', fields: '1 champ', open: false, item: null },
+      {
+        key: '2000001',
+        badge: 'modifié',
+        name: 'Aer',
+        fields: '3 champs',
+        open: false,
+        item: null,
+      },
+      { key: '2000003', badge: 'nouveau', name: 'Lambda', fields: '', open: false, item: null },
+      { key: '2000002', badge: 'retiré', name: 'Old Hero', fields: '', open: false, item: null },
+      {
+        key: '2000004',
+        badge: 'retouche',
+        name: 'Rin',
+        fields: '1 champ',
+        open: false,
+        item: null,
+      },
     ]);
     expect(page.el('ex-foot').hidden).toBe(true);
     // « ← Extraction » rend la vue d'ensemble, relue.
@@ -952,96 +925,56 @@ describe('Extraction — la page, sur le vrai markup', () => {
 
   it('la vue d’ensemble dit le hors-site des monstres, et range « Skills de monstres » dessous, en lecture', async () => {
     const page = await extractor({ hash: '#extractor', offSite: 2 });
-    expect(page.el('ex-ov-title').textContent).toBe('5 cibles, 1 en lecture');
-    const rows = page.overview();
-    expect(rows.map((r) => r.id)).toEqual([
-      'character',
-      'effect',
-      'monster',
-      'monster-skill',
-      'item',
+    expect(page.overview().todo.slice(1, 3)).toEqual([
+      ['monster', 'Monstres', '2 retouches', '+2 hors site'],
+      ['monster-skill', 'Skills de monstres', '1 nouveau', '1 retouche'],
     ]);
-    // Les comptes de la ligne restent ceux du site ; « +2 hors site » s'y ajoute, discret.
-    expect(rows[2].cells).toEqual([
-      'Monstrespérimètre du site · +2 hors site',
-      'monsters.json',
-      '0',
-      '0',
-      '2',
-      '0',
-      '0',
-      '2451',
-      'Ouvrir',
-    ]);
-    const more = page.all('#ex-tbody tr[data-id="monster"] .ex-scope .ex-quiet');
-    expect(more.map((x) => x.textContent)).toEqual(['+2 hors site']);
-    expect(more[0].title).toBe(
-      '2 monstres nouveaux, modifiés ou retirés que le site ne sert pas : la bascule « hors site » de la cible les montre.',
+    expect(page.all('#ex-todo [data-id="monster-skill"] .lbl')[0].textContent).toBe(
+      'partent avec leurs monstres',
     );
-    expect(rows[3].cells).toEqual([
-      'Skills de monstresen lecture — promu avec Monstres',
-      'monster-skills.json',
-      '1',
-      '0',
-      '1',
-      '0',
-      '0',
-      '4064',
-      'Ouvrir',
-    ]);
-    // Rien hors site : la ligne ne dit que son périmètre.
     const none = await extractor({ hash: '#extractor', offSite: 0 });
-    expect(none.overview()[2].cells[0]).toBe('Monstrespérimètre du site');
-    expect(none.all('#ex-tbody .ex-scope .ex-quiet')).toEqual([]);
+    expect(none.overview().todo[1]).toEqual(['monster', 'Monstres', '2 retouches']);
   });
 
   it('la bascule « hors site » de la cible monster : ces entités, leur diff, sans « Fiche », et pourquoi au survol', async () => {
     const page = await extractor({ hash: '#extractor/monster', offSite: 2 });
     expect([...page.el('ex-badges').querySelectorAll('.badge')].map((b) => b.textContent)).toEqual([
-      '2 minor',
+      '2 retouches',
       '+2 hors site',
     ]);
     expect(
       page
         .all('#ex-status button')
         .map((b) => `${b.dataset.status}:${b.textContent}:${b.getAttribute('aria-pressed')}`),
-    ).toEqual([
-      ':tout2:true',
-      'new:new0:false',
-      'diff:diff0:false',
-      'minor:minor2:false',
-      'typo:typo0:false',
-      'removed:removed0:false',
-      'offsite:hors site2:false',
-    ]);
+    ).toEqual([':Tout (2):true', 'minor:2 retouches:false', 'offsite:2 hors site:false']);
     // Au périmètre du site, chaque ligne a sa fiche.
     expect(page.all('#ex-rows [data-sheet]').map((b) => b.dataset.sheet)).toEqual([
       '400101',
       '400103',
     ]);
     expect(page.all('#ex-rows .ex-line').map((l) => l.title)).toEqual(['', '']);
-    expect(page.el('ex-total').textContent).toBe('2 entités à revoir');
+    expect(page.el('ex-total').textContent).toBe('');
 
     page.status('offsite');
     await page.settle();
     expect(page.calls.at(-1)).toEqual({ path: '/api/extractor/target?id=monster&status=offsite' });
     expect(page.all('#ex-status button[aria-pressed="true"]')[0].dataset.status).toBe('offsite');
     expect(page.rows().map((r) => [r.key, r.badge, r.name, r.fields])).toEqual([
-      ['55300006', 'diff', 'Doppelakeus', '2 champs'],
-      ['55300018', 'new', 'Doppelakeus', ''],
+      ['55300006', 'modifié', 'Doppelakeus', '2 champs'],
+      ['55300018', 'nouveau', 'Doppelakeus', ''],
     ]);
     // Le total de la bascule est celui du hors-site ; les badges du site ne bougent pas.
-    expect(page.el('ex-total').textContent).toBe('2 entités hors site');
+    expect(page.el('ex-total').textContent).toBe('2 sur 2');
     expect([...page.el('ex-badges').querySelectorAll('.badge')].map((b) => b.textContent)).toEqual([
-      '2 minor',
+      '2 retouches',
       '+2 hors site',
     ]);
     // Ni fiche ni intégration : la ligne se lit, et dit pourquoi.
     expect(page.all('#ex-rows [data-sheet]')).toEqual([]);
     expect(page.all('#ex-rows [data-item]')).toEqual([]);
     expect(page.all('#ex-rows .ex-line').map((l) => l.title)).toEqual([
-      'Hors périmètre du site : aucune page ne sert ce monstre — ni fiche, ni intégration ici. Il part avec « Promouvoir » de la section Patch.',
-      'Hors périmètre du site : aucune page ne sert ce monstre — ni fiche, ni intégration ici. Il part avec « Promouvoir » de la section Patch.',
+      'Aucune page du site ne montre ce monstre : il part avec « Promouvoir » de Patch.',
+      'Aucune page du site ne montre ce monstre : il part avec « Promouvoir » de Patch.',
     ]);
     // Le diff se déplie comme ailleurs, et la ligne dépliée reste sans geste.
     page.open('55300006');
@@ -1056,7 +989,7 @@ describe('Extraction — la page, sur le vrai markup', () => {
     expect(page.calls.at(-1)).toEqual({
       path: '/api/extractor/target?id=monster&status=offsite&q=zzz',
     });
-    expect(page.el('ex-total').textContent).toBe('0 sur 2 entités hors site');
+    expect(page.el('ex-total').textContent).toBe('0 sur 2');
 
     // Pas de « Confirmer l'extraction » sur les monstres : le hors-site part avec la promotion.
     expect(page.el('ex-accept').hidden).toBe(true);
@@ -1064,16 +997,9 @@ describe('Extraction — la page, sur le vrai markup', () => {
 
     // Rien hors site : pas de bascule, pas de badge.
     const none = await extractor({ hash: '#extractor/monster', offSite: 0 });
-    expect(none.all('#ex-status button').map((b) => b.dataset.status)).toEqual([
-      '',
-      'new',
-      'diff',
-      'minor',
-      'typo',
-      'removed',
-    ]);
+    expect(none.all('#ex-status button').map((b) => b.dataset.status)).toEqual(['', 'minor']);
     expect([...none.el('ex-badges').querySelectorAll('.badge')].map((b) => b.textContent)).toEqual([
-      '2 minor',
+      '2 retouches',
     ]);
   });
 
@@ -1082,20 +1008,19 @@ describe('Extraction — la page, sur le vrai markup', () => {
     expect(page.el('ex-title').textContent).toBe('Skills de monstres');
     expect(page.el('ex-meta').textContent).toBe('data/generated/monster-skills.json');
     expect([...page.el('ex-badges').querySelectorAll('.badge')].map((b) => b.textContent)).toEqual([
-      'en lecture',
-      '1 new',
-      '1 minor',
+      '1 nouveau',
+      '1 retouche',
     ]);
     // Des retouches et des écarts sont là : sur une cible qui s'écrit, les deux gestes seraient montrés.
     expect(page.el('ex-minor').hidden).toBe(true);
     expect(page.el('ex-accept').hidden).toBe(true);
     expect(page.el('ex-mode').hidden).toBe(true);
     expect(page.el('ex-note').textContent).toBe(
-      'À lire seulement : ce que l’extraction fraîche changerait à data/generated/monster-skills.json. Rien ne se confirme ici — le fichier part avec ses monstres : « Promouvoir » de la section Patch (monsters, monster-skills et encounters, le trio à rétention), ou « Intégrer » d’un monstre, qui écrit ses skills avec lui.',
+      'À lire seulement : ces skills partent avec leurs monstres.',
     );
     expect(page.rows().map((r) => [r.key, r.badge, r.name, r.item])).toEqual([
-      ['1120923', 'new', 'Mirror Slash · monster_1', null],
-      ['1120001', 'minor', 'Bite · monster_1', null],
+      ['1120923', 'nouveau', 'Mirror Slash · monster_1', null],
+      ['1120001', 'retouche', 'Bite · monster_1', null],
     ]);
     expect(page.all('#ex-rows [data-sheet]')).toEqual([]);
     expect(page.all('#ex-status button').map((b) => b.dataset.status)).not.toContain('offsite');
@@ -1108,7 +1033,7 @@ describe('Extraction — la page, sur le vrai markup', () => {
     await page.settle();
     expect(page.calls.at(-1)).toEqual({ path: '/api/extractor/target?id=character&status=minor' });
     expect(page.rows().map((r) => r.key)).toEqual(['2000004']);
-    expect(page.el('ex-total').textContent).toBe('1 sur 4 entités');
+    expect(page.el('ex-total').textContent).toBe('1 sur 4');
     expect(page.all('#ex-status button[aria-pressed="true"]')[0].dataset.status).toBe('minor');
     page.status('');
     await page.search('lam');
@@ -1117,7 +1042,7 @@ describe('Extraction — la page, sur le vrai markup', () => {
     await page.search('zzz');
     expect(page.rows()).toEqual([]);
     expect(page.el('ex-empty').hidden).toBe(false);
-    expect(page.el('ex-empty').textContent).toBe('Aucune entité ne correspond.');
+    expect(page.el('ex-empty').textContent).toBe('Rien ne correspond.');
   });
 
   it('une entité dépliée montre son diff : les groupes, un texte en mots colorés, deux arbres ; l’adresse la nomme', async () => {
@@ -1174,13 +1099,13 @@ describe('Extraction — la page, sur le vrai markup', () => {
     ]);
   });
 
-  it('« Confirmer l’extraction » dit d’abord ce qu’il va écrire, puis poste `all` avec `was` ; annuler ne poste rien', async () => {
+  it('« Tout intégrer » dit d’abord ce qu’il va écrire, puis poste `all` avec `was` ; annuler ne poste rien', async () => {
     const page = await extractor({ hash: '#extractor/item' });
     expect(page.el('ex-accept').hidden).toBe(false);
     page.el('ex-accept').click();
     expect(page.el('ex-plan').hidden).toBe(false);
     expect(page.el('ex-plan-text').textContent).toBe(
-      'Écrire l’extraction fraîche ENTIÈRE dans data/generated/items.json : 1 entité nouvelle écrite, 1 entité retirée SUPPRIMÉE — tout ou rien, puis un commit « chore(extractor): item — extraction confirmee ».',
+      'Écrire data/generated/items.json en entier : 1 entité nouvelle écrite, 1 entité retirée SUPPRIMÉE, puis l’enregistrer.',
     );
     page.el('ex-plan-cancel').click();
     expect(page.el('ex-plan').hidden).toBe(true);
@@ -1199,13 +1124,13 @@ describe('Extraction — la page, sur le vrai markup', () => {
     expect(page.calls.at(-1)).toEqual({ path: '/api/extractor/target?id=item' });
   });
 
-  it('Personnages : pas de « Confirmer l’extraction », les retouches mineures restent, la note dit « Fiche » puis « Intégrer » ou Patch', async () => {
+  it('Personnages : pas de « Tout intégrer », les retouches mineures restent, la note dit « Fiche » puis « Intégrer » ou Patch', async () => {
     const page = await extractor({ hash: '#extractor/character' });
-    expect(page.el('ex-title').textContent).toBe('Personnages');
+    expect(page.el('ex-title').textContent).toBe('Héros');
     expect(page.el('ex-accept').hidden).toBe(true);
     expect(page.el('ex-minor').hidden).toBe(false);
     expect(page.el('ex-note').textContent).toBe(
-      'Les retouches mineures (texte reformulé sans nombre changé, costume ajouté, coquille) s’appliquent d’un geste ; les vrais écarts s’intègrent entité par entité — « Fiche », puis « Intégrer » — ou partent avec la section Patch. Pas de « Confirmer l’extraction » : il réécrirait le fichier entier, persos non intégrés compris.',
+      'Chacun s’intègre depuis sa fiche, ou tous ensemble par Patch.',
     );
     // Les lignes gardent leur « Fiche ».
     expect(page.all('#ex-rows [data-sheet]').length).toBeGreaterThan(0);
@@ -1214,7 +1139,7 @@ describe('Extraction — la page, sur le vrai markup', () => {
     expect(item.el('ex-accept').hidden).toBe(false);
   });
 
-  it('« Appliquer les retouches mineures » poste `minor` sans confirmation ; le bilan d’images se lit après', async () => {
+  it('« Intégrer les retouches » poste `minor` sans confirmation ; le bilan d’images se lit après', async () => {
     const page = await extractor({
       hash: '#extractor/monster',
       posted: () => ({
@@ -1229,7 +1154,7 @@ describe('Extraction — la page, sur le vrai markup', () => {
         },
       }),
     });
-    expect(page.el('ex-note').textContent).toMatch(/périmètre du SITE/);
+    expect(page.el('ex-note').textContent).toMatch(/^Les monstres que le site montre/);
     expect(page.el('ex-accept').hidden).toBe(true); // rien d'actionnable : total 0
     expect(page.el('ex-assets').hidden).toBe(true);
     page.el('ex-minor').click();
@@ -1256,17 +1181,23 @@ describe('Extraction — la page, sur le vrai markup', () => {
   it('les items : « Intégrer » ou « Retirer » par ligne, postés avec `was`', async () => {
     const page = await extractor({ hash: '#extractor/item' });
     expect(page.rows()).toEqual([
-      { key: '15003', badge: 'new', name: 'Stamina', fields: '', open: false, item: 'Intégrer' },
+      {
+        key: '15003',
+        badge: 'nouveau',
+        name: 'Stamina',
+        fields: '',
+        open: false,
+        item: 'Intégrer',
+      },
       {
         key: '15002',
-        badge: 'removed',
+        badge: 'retiré',
         name: 'Gone Gem',
         fields: '',
         open: false,
         item: 'Retirer',
       },
     ]);
-    expect(page.el('ex-note').textContent).toMatch(/un par un/);
     page.all('[data-item="15002"]')[0].click();
     await page.settle();
     expect(page.calls.filter((c) => c.body)).toEqual([
@@ -1305,7 +1236,7 @@ describe('Extraction — la page, sur le vrai markup', () => {
     // Déjà sur l'onglet : un autre chemin ouvre l'autre cible, sans quitter la section.
     page.go('extractor/character');
     await page.settle();
-    expect(page.el('ex-title').textContent).toBe('Personnages');
+    expect(page.el('ex-title').textContent).toBe('Héros');
     expect(page.hash()).toBe('#extractor/character');
     // Et un chemin à clé ouvre la fiche, depuis la cible (le lien « extraction » des éditeurs).
     page.go('extractor/monster/400101');
@@ -1327,7 +1258,7 @@ describe('Extraction — la page, sur le vrai markup', () => {
     await page.settle();
     expect(page.el('ex-entity').hidden).toBe(false);
     expect(page.hash()).toBe('#extractor/character/2000003');
-    expect(page.sheet().back).toBe('Personnages');
+    expect(page.sheet().back).toBe('Héros');
     page.el('ex-entity-back').click();
     await page.settle();
     expect(page.el('ex-target').hidden).toBe(false);
@@ -1369,8 +1300,8 @@ describe('Extraction — la page, sur le vrai markup', () => {
       '/api/sprite/CT_2000003',
     );
     expect(s.meta).toBe('2000003firestrikerhumanchaîne start');
-    expect(s.badges).toEqual(['new — pas encore intégré']);
-    expect(s.links).toEqual([['fiche perso', 'character/2000003']]);
+    expect(s.badges).toEqual(['nouveau']);
+    expect(s.links).toEqual([['fiche du héros', 'character/2000003']]);
     expect(s.button).toEqual({ hidden: false, text: 'Intégrer', disabled: false });
     expect(s.missing).toBeNull();
     // Pas de diff pour une nouvelle : ses feuilles, en ajout, dans le même bloc.
@@ -1379,13 +1310,7 @@ describe('Extraction — la page, sur le vrai markup', () => {
       'name',
       'skills',
     ]);
-    expect(s.sections).toEqual([
-      'Stats extraites',
-      'Tags détectés',
-      'Skills',
-      'Statuts référencés',
-      'Costumes',
-    ]);
+    expect(s.sections).toEqual(['Stats', 'Tags', 'Skills', 'Effets', 'Costumes']);
     expect(s.cells).toEqual(['ATK=100 – 1000', 'HP=50']);
     expect(page.all('#ex-sheet .ex-tag').map((t) => t.textContent)).toEqual([
       'festival · Festival · groupe limited',
@@ -1404,10 +1329,10 @@ describe('Extraction — la page, sur le vrai markup', () => {
     expect(page.all('#ex-sheet .ex-skill .pv-fx')[0].getAttribute('style')).toBe(
       "width:22px;height:22px;--x-src:url('https://img.test/images/ui/effect/IC_Burn.webp')",
     );
-    // Un statut référencé mène à sa fiche dans Effets, et dit s'il est caché du live.
+    // Un statut référencé mène à sa fiche dans Effets, et dit s'il est caché sur le site.
     const fx = page.all('#ex-sheet .ex-fxlist .ex-chip')[0];
     expect(fx.querySelector('[data-go]')?.getAttribute('data-go')).toBe('effects/12');
-    expect(fx.querySelector('.badge')?.textContent).toBe('caché du live');
+    expect(fx.querySelector('.badge')?.textContent).toBe('caché sur le site');
     expect(page.all('#ex-sheet .ex-ul li').map((l) => l.textContent)).toEqual(['Base', 'Summer']);
   });
 
@@ -1415,13 +1340,13 @@ describe('Extraction — la page, sur le vrai markup', () => {
     const page = await extractor({ hash: '#extractor/character/2000003', missing: true });
     const s = page.sheet();
     expect(s.button).toMatchObject({ hidden: false, disabled: true });
-    expect(s.missing).toContain('Intégration refusée avant d’écrire');
+    expect(s.missing).toContain('pas de date de sortie');
     expect(s.missing).toContain('2000003 Lambda');
     expect(s.missing).toContain('data/curated/character-release.json');
     expect(s.missing).toContain('"2000003": "AAAA-MM-JJ"');
   });
 
-  it('un perso MODIFIÉ : le diff de la cible en tête, « Ré-intégrer », son plan puis le geste, la fiche relue, le bilan d’images', async () => {
+  it('un perso MODIFIÉ : le diff de la cible en tête, « Intégrer », son plan puis le geste, la fiche relue, le bilan d’images', async () => {
     const page = await extractor({
       hash: '#extractor/character/2000001',
       posted: () => ({
@@ -1437,13 +1362,13 @@ describe('Extraction — la page, sur le vrai markup', () => {
       }),
     });
     const s = page.sheet();
-    expect(s.badges).toEqual(['3 champs divergent']);
+    expect(s.badges).toEqual(['3 champs modifiés']);
     expect(s.diff).toBe('3 champs');
     expect(page.all('#ex-entity-diff .ex-gtitle').map((g) => g.textContent)).toEqual([
       'skills › Fire Strike · second',
       'costumes › #9',
     ]);
-    expect(s.button.text).toBe('Ré-intégrer');
+    expect(s.button.text).toBe('Intégrer');
     // Le plan : les fichiers et le commit, avant le geste.
     expect(page.el('ex-iplan').hidden).toBe(true);
     page.el('ex-integrate').click();
@@ -1484,11 +1409,11 @@ describe('Extraction — la page, sur le vrai markup', () => {
       '/api/sprite/CT_Slot_Boss',
     ]);
     expect(s.meta).toBe('400101bosswaterdefenderbeastIA attack');
-    expect(s.badges).toEqual(['à jour — le committé est l’extraction']);
-    expect(s.links).toEqual([['câbler les chips', 'monsters/400101']]);
+    expect(s.badges).toEqual(['à jour']);
+    expect(s.links).toEqual([['effets de ses skills', 'monsters/400101']]);
     // À jour : rien à intégrer pour un monstre (la règle de l'admin).
     expect(s.button.hidden).toBe(true);
-    expect(s.note).toContain('Figer une version et ré-épingler ses guides : le bloc « Versions ».');
+    expect(s.note).toBe('');
     // Les archives ont quitté les cartes de la fiche pour le bloc « Versions ».
     expect(s.sections).toEqual(['Stats à la rencontre', 'Rencontres', 'Immunités', 'Skills']);
     // Le select : le palier le plus haut d'abord ; l'autre option redessine la grille.
@@ -1541,9 +1466,9 @@ describe('Extraction — la page, sur le vrai markup', () => {
       '/api/sprite/TI_Equipment_EX_2000001',
     ]);
     expect(s.meta).toBe('e1eeunique★ 5EE de 2000001 · confiance 3');
-    expect(s.links).toEqual([['fiche perso › EE', 'character/2000001/ee']]);
+    expect(s.links).toEqual([['EE du héros', 'character/2000001/ee']]);
     expect(s.button).toMatchObject({ hidden: false, text: 'Intégrer' });
-    expect(s.sections).toEqual(['Main stats', 'Passif (base → +10)']);
+    expect(s.sections).toEqual(['Stats principales', 'Passif (base → +10)']);
     expect(page.all('#ex-sheet .ex-pill').map((p) => p.textContent)).toEqual([
       'ATK%',
       'CHC%',
@@ -1557,11 +1482,9 @@ describe('Extraction — la page, sur le vrai markup', () => {
 
   it('une entité absente du frais, et un poste sans tables : la fiche le dit, sans geste', async () => {
     const gone = await extractor({ hash: '#extractor/weapon/9999' });
-    expect(gone.sheet().badges).toEqual(['à jour — le committé est l’extraction']);
+    expect(gone.sheet().badges).toEqual(['à jour']);
     expect(gone.sheet().button.hidden).toBe(true);
-    expect(gone.sheet().note).toBe(
-      'Cette entité n’est pas dans l’extraction fraîche : rien à intégrer.',
-    );
+    expect(gone.sheet().note).toBe('Absent des données du jeu : rien à intégrer.');
     const dark = await extractor({ hash: '#extractor/character/2000003', tables: false });
     expect(dark.sheet().badges).toEqual([
       'Pas de données du jeu : lancer un patch (pull) d’abord.',
@@ -1585,7 +1508,7 @@ describe('Extraction — la page, sur le vrai markup', () => {
     expect(page.calls.at(-1)).toEqual({ path: '/api/extractor/mode?mode=joint_challenge' });
     expect(page.el('ex-mode-box').hidden).toBe(false);
     expect(page.el('ex-mode-text').textContent).toBe(
-      'Écrire 2 monstres du mode Joint Challenge dans data/generated/monsters.json, monster-skills.json et encounters.json (les spawnés, puis leurs adds), re-dériver damage et solver, puis un commit « chore(extractor): mode joint_challenge — 2 monstres integres ».',
+      'Écrire 2 monstres du mode Joint Challenge, puis les enregistrer.',
     );
     expect(
       page.all('#ex-mode-ids .ex-mode-id').map((m) => [m.textContent, m.classList.contains('add')]),
@@ -1617,16 +1540,16 @@ describe('Extraction — la page, sur le vrai markup', () => {
     expect(v.count).toBe('2');
     expect(v.archives).toEqual([
       '400101@1 — 2026-10-01, source abc1234, jeu 1.4.14 — avant la refonte · 1 skill épinglée par joint-challenge/slime · 2026-08, special-request/blob · bossId',
-      '400101@2 — 2026-10-05, source def5678 · 2 skills orpheline',
+      '400101@2 — 2026-10-05, source def5678 · 2 skills suivie par aucun guide',
     ]);
     // Qui épingle mène à Guides, sur la version.
     expect(page.all('#ex-archives [data-go]').map((a) => a.dataset.go)).toEqual([
       'guides/joint-challenge/slime/2026-08',
       'guides/special-request/blob',
     ]);
-    expect(v.live).toBe('2 guides le désignent encore en live');
+    expect(v.live).toBe('2 guides suivent la version actuelle');
     expect(v.button).toEqual({ hidden: false, disabled: false });
-    expect(v.note).toContain('fige l’état COMMITTÉ (HEAD), pas l’extraction fraîche');
+    expect(v.note).toBe('');
     // Le plan ne s'ouvre qu'au geste, et rien n'est en cours.
     expect([v.plan, v.report, v.order]).toEqual([null, null, null]);
     // Pas de bloc sur une fiche qui n'est pas un monstre.
@@ -1642,11 +1565,11 @@ describe('Extraction — la page, sur le vrai markup', () => {
     page.el('ex-freeze').click();
     const plan = page.versions().plan;
     expect(plan?.text).toBe(
-      'Créer 400101@3 : l’état COMMITTÉ de Slime — HEAD abc1234 du 2026-10-12, jeu 1.4.14 — figé dans data/generated/monster-archive/400101@3.json. Les guides touchés :',
+      'Garder Slime tel que le site le montre depuis le 2026-10-12 (jeu 1.4.14), sous 400101@3 :',
     );
     expect(plan?.groups).toEqual([
       {
-        title: 'Guides ré-épinglés',
+        title: 'Guides qui la gardent',
         count: '2',
         lines: [
           'special-request/flat · meta.bossId : 400101 → 400101@3',
@@ -1654,7 +1577,7 @@ describe('Extraction — la page, sur le vrai markup', () => {
         ],
       },
       {
-        title: 'Laissés en live',
+        title: 'Guides qui suivent la version actuelle',
         count: '2',
         lines: [
           'joint-challenge/slime — guide versionné : son bossId porte le portrait et le titre, il suit l’entité courante — jamais épinglé',
@@ -1669,7 +1592,7 @@ describe('Extraction — la page, sur le vrai markup', () => {
         ],
       },
       {
-        title: 'Re-datés (meta.updated)',
+        title: 'Date de mise à jour changée',
         count: '2',
         lines: ['special-request/flat', 'joint-challenge/slime'],
       },
@@ -1682,7 +1605,7 @@ describe('Extraction — la page, sur le vrai markup', () => {
     ).toEqual([['ouvrir dans Guides', '#guides/adventure/S1-1-1']]);
     expect(plan?.dirty).toBeNull();
     expect(plan?.commit).toBe(
-      'Puis UN commit « chore(monsters): Slime (400101) fige en v3, 2 guides re-epingles » : l’archive, les meta.json et les config.json touchés, les meta.json re-datés.',
+      'Enregistré sous « chore(monsters): Slime (400101) fige en v3, 2 guides re-epingles ».',
     );
     expect(plan?.go).toBe(false);
     page.el('ex-fplan-cancel').click();
@@ -1693,7 +1616,7 @@ describe('Extraction — la page, sur le vrai markup', () => {
   it('`#extractor/monster/<id>/freeze` ouvre la fiche sur le plan du figeage, sans rien poster', async () => {
     const page = await extractor({ hash: '#extractor/monster/400101/freeze' });
     expect(page.sheet().title).toBe('Slime — The Blob');
-    expect(page.versions().plan?.text).toContain('Créer 400101@3');
+    expect(page.versions().plan?.text).toContain('sous 400101@3');
     expect(page.calls).toEqual([
       { path: '/api/extractor/entity?target=monster&key=400101' },
       { path: '/api/extractor/freeze?id=400101' },
@@ -1734,15 +1657,15 @@ describe('Extraction — la page, sur le vrai markup', () => {
     const v = page.versions();
     expect(v.plan).toBeNull();
     expect(page.el('ex-fnote').value).toBe('');
-    expect(v.live).toBe('aucun guide à ré-épingler');
+    expect(v.live).toBe('');
     expect(v.report?.head).toBe(
-      'figé 400101@3 — 6 skills, data/generated/monster-archive/400101@3.json. Dépingler une version : dans Guides, onglet Combat.',
+      'figé 400101@3 — 6 skills, data/generated/monster-archive/400101@3.json. Pour défaire : dans Guides, onglet Combat.',
     );
     expect(v.report?.groups.map((g) => [g.title, g.count])).toEqual([
-      ['Guides ré-épinglés', '2'],
-      ['Laissés en live', '2'],
+      ['Guides qui la gardent', '2'],
+      ['Guides qui suivent la version actuelle', '2'],
       ['En attente', '1'],
-      ['Re-datés (meta.updated)', '2'],
+      ['Date de mise à jour changée', '2'],
     ]);
     expect(v.report?.groups[0].lines).toEqual([
       'special-request/flat · meta.bossId : 400101 → 400101@3',
@@ -1761,14 +1684,14 @@ describe('Extraction — la page, sur le vrai markup', () => {
     await page.settle();
     const v = page.versions();
     expect(v.report).toBeNull();
-    expect(v.plan?.text).toContain('Créer 400101@4');
+    expect(v.plan?.text).toContain('sous 400101@4');
     expect(v.plan?.groups).toEqual([
       {
-        title: 'Guides ré-épinglés',
+        title: 'Guides qui la gardent',
         count: '0',
-        lines: ['Aucun guide à ré-épingler : l’archive naîtra orpheline.'],
+        lines: ['Aucun guide ne suivra cette version.'],
       },
-      { title: 'Laissés en live', count: '2', lines: expect.any(Array) },
+      { title: 'Guides qui suivent la version actuelle', count: '2', lines: expect.any(Array) },
     ]);
   });
 
@@ -1787,7 +1710,7 @@ describe('Extraction — la page, sur le vrai markup', () => {
     page.el('ex-freeze').click();
     const plan = page.versions().plan;
     expect(plan?.dirty).toBe(
-      'Le disque diffère de HEAD pour ce monstre (data/generated/monsters.json, data/generated/monster-skills.json) — l’archive figera l’état committé, abc1234 du 2026-10-12, pas ce qui est sur le disque. C’est le flux voulu après « Promouvoir » : figer, puis committer la promotion.',
+      'Ce monstre a changé depuis le dernier enregistrement : c’est la version d’avant qui sera figée, celle du 2026-10-12 (abc1234).',
     );
     // Un avertissement, pas un refus : l'ambre de `.ex-warn`, plus le cadre rouge.
     expect(page.el('ex-fdirty').className).toBe('ex-warn');
@@ -1804,13 +1727,8 @@ describe('Extraction — la page, sur le vrai markup', () => {
     const dirty = { ...FREEZE_PLAN, dirty: ['data/generated/monsters.json'] };
     // La revue dit « à jour » (le disque EST l'extraction, promue) : le second pas renvoie à Patch.
     const page = await extractor({ hash: '#extractor/monster/400101', freeze: [dirty] });
-    expect(page.versions().order).toEqual([
-      "1. Figer l'état actuel",
-      '2. Committer la promotion (Patch)',
-    ]);
-    expect(page.el('ex-order-disk').textContent).toContain(
-      'a changé sur le disque — une promotion pas encore committée',
-    );
+    expect(page.versions().order).toEqual(["1. Figer l'ancienne version", '2. Ouvrir Patch']);
+    expect(page.el('ex-order-disk').textContent).toContain('enregistre la nouvelle dans Patch');
     expect([page.el('ex-order-disk').hidden, page.el('ex-order-changed').hidden]).toEqual([
       false,
       true,
@@ -1818,7 +1736,7 @@ describe('Extraction — la page, sur le vrai markup', () => {
     expect(page.sheet().button.hidden).toBe(true);
     // 1 : le plan du figeage, avec l'avertissement ; rien de posté.
     page.el('ex-order-freeze').click();
-    expect(page.versions().plan?.dirty).toContain('Le disque diffère de HEAD');
+    expect(page.versions().plan?.dirty).toContain('a changé depuis le dernier enregistrement');
     // 2 : un lien vers la section Patch, pas un geste.
     expect(page.el('ex-order-commit').dataset.go).toBe('patch');
     expect(page.calls.filter((c) => c.body)).toEqual([]);
@@ -1828,7 +1746,10 @@ describe('Extraction — la page, sur le vrai markup', () => {
       review: 'changed',
       freeze: [dirty],
     });
-    expect(both.versions().order).toEqual(["1. Figer l'état actuel", "2. Intégrer l'extraction"]);
+    expect(both.versions().order).toEqual([
+      "1. Figer l'ancienne version",
+      '2. Intégrer la nouvelle',
+    ]);
     expect([both.el('ex-order-disk').hidden, both.el('ex-order-changed').hidden]).toEqual([
       true,
       false,
@@ -1843,12 +1764,15 @@ describe('Extraction — la page, sur le vrai markup', () => {
 
   it('l’ordre du flux type : un monstre qui a changé ET que des guides désignent — « 1. Figer », « 2. Intégrer », chacun son plan', async () => {
     const page = await extractor({ hash: '#extractor/monster/400101', review: 'changed' });
-    // Les deux gestes dans cet ordre, à la place du seul « Ré-intégrer ».
-    expect(page.versions().order).toEqual(["1. Figer l'état actuel", "2. Intégrer l'extraction"]);
+    // Les deux gestes dans cet ordre, à la place du seul « Intégrer ».
+    expect(page.versions().order).toEqual([
+      "1. Figer l'ancienne version",
+      '2. Intégrer la nouvelle',
+    ]);
     expect(page.sheet().button.hidden).toBe(true);
     // 1 : le plan du figeage, rien de posté.
     page.el('ex-order-freeze').click();
-    expect(page.versions().plan?.text).toContain('Créer 400101@3');
+    expect(page.versions().plan?.text).toContain('sous 400101@3');
     expect(page.el('ex-iplan').hidden).toBe(true);
     // 2 : le plan de l'intégration ; rien ne s'enchaîne tout seul.
     page.el('ex-order-integrate').click();
@@ -1862,14 +1786,14 @@ describe('Extraction — la page, sur le vrai markup', () => {
         body: { target: 'monster', key: '400101', was: 'sig:monster:v1' },
       },
     ]);
-    // Un monstre qui a changé mais que le figeage ne ré-épinglerait plus : « Ré-intégrer » seul.
+    // Un monstre qui a changé mais que le figeage ne ré-épinglerait plus : « Intégrer » seul.
     const quiet = await extractor({
       hash: '#extractor/monster/400101',
       review: 'changed',
       freeze: [FREEZE_QUIET],
     });
     expect(quiet.versions().order).toBeNull();
-    expect(quiet.sheet().button).toMatchObject({ hidden: false, text: 'Ré-intégrer' });
+    expect(quiet.sheet().button).toMatchObject({ hidden: false, text: 'Intégrer' });
     // Et un monstre à jour que des guides désignent : pas d'ordre non plus, rien à intégrer.
     const same = await extractor({ hash: '#extractor/monster/400101' });
     expect(same.versions().order).toBeNull();
@@ -1880,8 +1804,6 @@ describe('Extraction — la page, sur le vrai markup', () => {
     const v = page.versions();
     expect(v.button.hidden).toBe(true);
     expect(v.live).toBe('');
-    expect(v.note).toBe(
-      'Ce monstre n’est pas encore committé : rien à figer — l’intégrer d’abord.',
-    );
+    expect(v.note).toBe('Pas encore sur le site : à intégrer avant de figer.');
   });
 });

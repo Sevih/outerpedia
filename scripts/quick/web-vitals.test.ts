@@ -78,13 +78,13 @@ describe('webVitals', () => {
 
 describe('seuils et tri', () => {
   it.each([
-    ['lcp', 2500, 'ok', '2.50 s'],
-    ['lcp', 2501, 'warn', '2.50 s'],
-    ['lcp', 4001, 'ko', '4.00 s'],
+    ['lcp', 2500, 'ok', '2,50 s'],
+    ['lcp', 2501, 'warn', '2,50 s'],
+    ['lcp', 4001, 'ko', '4,00 s'],
     ['inp', 200, 'ok', '200 ms'],
     ['inp', 501, 'ko', '501 ms'],
-    ['cls', 0.1, 'ok', '0.10'],
-    ['cls', 0.2, 'warn', '0.20'],
+    ['cls', 0.1, 'ok', '0,10'],
+    ['cls', 0.2, 'warn', '0,20'],
     ['cls', null, 'off', '—'],
   ] as const)('%s %s : %s', (metric, value, badge, text) => {
     expect(tone(metric, value)).toBe(badge);
@@ -106,10 +106,10 @@ describe('Web Vitals — la page', () => {
     for (const w of opened.splice(0)) await w.happyDOM.close();
   });
 
-  async function page(missing: string[] = []) {
+  async function page(missing: string[] = [], hash = '#web-vitals') {
     const { out } = await read();
     vi.resetModules();
-    const window = new Window({ url: 'http://localhost:4747/#web-vitals' });
+    const window = new Window({ url: `http://localhost:4747/${hash}` });
     opened.push(window);
     const { document } = window;
     const html = assemblePage(readFileSync(resolve(UI, 'index.html'), 'utf8'), (name) => {
@@ -150,41 +150,49 @@ describe('Web Vitals — la page', () => {
     };
     const links = (id: string) =>
       [...document.querySelectorAll(`#${id} a`)].map((a) => a.getAttribute('href'));
-    return { el, set, links, asked, settle };
+    const click = (selector: string) =>
+      (document.querySelector(selector) as unknown as HTMLElement).click();
+    const come = () => click('#tabs [data-tab="web-vitals"]');
+    const sort = (metric: string) => click(`#wv-head [data-sort="${metric}"]`);
+    return { el, set, links, asked, settle, come, sort };
   }
 
-  it('ne lit rien avant le clic ; sans variable, le bouton reste éteint et dit laquelle', async () => {
-    const p = await page();
-    p.set('wv-days', '7', 'change');
-    await p.settle();
+  it('lit à la première venue à l’écran ; sans variable, dit laquelle et ne demande rien', async () => {
+    const p = await page([], '#coupons');
     expect(p.asked).toEqual([]);
-    expect(p.el('wv-out').hidden).toBe(true);
+    p.come();
+    await p.settle();
+    expect(p.asked).toEqual(['/api/web-vitals?days=30&device=&host=']);
 
     const off = await page(['CLOUDFLARE_SITE_TAG']);
-    expect(off.el('wv-read').disabled).toBe(true);
+    off.set('wv-days', '7', 'change');
+    await off.settle();
+    expect(off.asked).toEqual([]);
+    expect([off.el('wv-read').disabled, off.el('wv-out').hidden]).toEqual([true, true]);
     expect(off.el('wv-note').textContent).toContain('CLOUDFLARE_SITE_TAG');
   });
 
-  it('montre les mesures et les pages lentes ; un filtre relit, le minimum de vues non', async () => {
+  it('les pages, la plus lente d’abord ; un titre range, un filtre relit, le minimum de vues non', async () => {
     const p = await page();
-    p.el('wv-read').click();
     await p.settle();
-    expect(p.asked).toEqual(['/api/web-vitals?days=30&device=&host=']);
-    expect(p.el('wv-totals').textContent).toMatch(/7 jours1\.90 s150 ms0\.05/);
-    expect(p.el('wv-totals').textContent).toContain('Mobile');
+    expect(p.el('wv-pages').textContent).toMatch(/7 jours1,90 s bon150 ms bon0,05 bon/);
+    expect(p.el('wv-totals').textContent).toContain('Téléphone');
     // 500 vues d'office : une mesure sur dix, en dessous un P75 est du bruit.
-    expect(p.links('wv-lcp')).toEqual(['https://outerpedia.com/']);
+    expect(p.links('wv-pages')).toEqual(['https://outerpedia.com/']);
 
     p.set('wv-min', '50', 'input');
-    expect(p.links('wv-lcp')[0]).toBe('https://outerpedia.com/tier-list');
+    expect(p.links('wv-pages')[0]).toBe('https://outerpedia.com/tier-list');
+    p.sort('inp');
+    expect(p.links('wv-pages')[0]).toBe('https://outerpedia.com/guides');
+    p.sort('lcp');
     p.set('wv-min', '0', 'input');
-    expect(p.links('wv-lcp')[0]).toBe('https://outerpedia.com/rare');
+    expect(p.links('wv-pages')[0]).toBe('https://outerpedia.com/rare');
     expect(p.asked).toHaveLength(1);
 
     p.set('wv-host', 'fr.outerpedia.com', 'change');
     await p.settle();
     expect(p.asked[1]).toBe('/api/web-vitals?days=30&device=&host=fr.outerpedia.com');
-    expect(p.links('wv-lcp')[0]).toBe('https://fr.outerpedia.com/rare');
+    expect(p.links('wv-pages')[0]).toBe('https://fr.outerpedia.com/rare');
     expect(p.el('wv-host').value).toBe('fr.outerpedia.com');
   });
 });

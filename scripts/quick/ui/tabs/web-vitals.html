@@ -1,64 +1,35 @@
 <section id="tab-web-vitals" hidden>
-  <div class="card pad" aria-label="Lecture">
-    <div class="form">
-      <div class="field">
-        <label for="wv-days">Période du détail</label
-        ><select id="wv-days">
-          <option value="30">30 jours</option>
-          <option value="7">7 jours</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="wv-device">Appareil</label
-        ><select id="wv-device"></select>
-      </div>
-      <div class="field">
-        <label for="wv-host">Langue</label
-        ><select id="wv-host"></select>
-      </div>
-      <div class="field">
-        <label for="wv-min">Vues minimum</label
-        ><input id="wv-min" class="w-qty" type="number" min="0" step="50" value="500" />
-      </div>
-      <button class="btn primary" id="wv-read" disabled>Lire chez Cloudflare</button>
-    </div>
-    <p class="hint" id="wv-note"></p>
+  <div class="wv-bar">
+    <select id="wv-days" aria-label="Période">
+      <option value="30">30 jours</option>
+      <option value="7">7 jours</option>
+    </select>
+    <select id="wv-device" aria-label="Appareil"></select>
+    <select id="wv-host" aria-label="Langue"></select>
+    <label class="wv-min"
+      >Pages vues au moins
+      <input id="wv-min" class="w-qty" type="number" min="0" step="50" value="500" /> fois</label
+    >
+    <button class="btn ghost" id="wv-read" disabled>Relire</button>
   </div>
+  <p class="hint" id="wv-note" role="status"></p>
 
   <div id="wv-out" class="wv-out" hidden>
-    <div class="card scroll" aria-label="Mesures au P75">
+    <div class="scroll">
       <table>
         <thead>
-          <tr>
-            <th>P75</th>
-            <th>LCP</th>
-            <th>INP</th>
-            <th>CLS</th>
-            <th class="wv-n">Vues mesurées</th>
-          </tr>
+          <tr id="wv-head"></tr>
         </thead>
-        <tbody id="wv-totals"></tbody>
+        <tbody id="wv-pages"></tbody>
       </table>
     </div>
-    <div class="card" aria-label="Pages les plus lentes au LCP">
-      <div class="card-head">
-        <strong>Les plus lentes à s'afficher (LCP)</strong>
-      </div>
+    <details class="more">
+      <summary>Par appareil et par langue</summary>
       <div class="scroll">
         <table>
-          <tbody id="wv-lcp"></tbody>
+          <tbody id="wv-totals"></tbody>
         </table>
       </div>
-    </div>
-    <div class="card" aria-label="Pages les plus lentes à l'INP">
-      <div class="card-head">
-        <strong>Les plus lentes à répondre (INP)</strong>
-      </div>
-      <div class="scroll">
-        <table>
-          <tbody id="wv-inp"></tbody>
-        </table>
-      </div>
-    </div>
+    </details>
   </div>
 </section>

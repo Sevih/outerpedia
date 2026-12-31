@@ -1,10 +1,33 @@
-/* Onglet « Extraction » : la vue d'ensemble en table, puis une cible — son
-   en-tête et ses gestes, le plan d'une confirmation, le bilan d'images, les
-   filtres, et les entités en lignes repliées dont le diff se déplie : les
-   champs groupés par racine, un texte en diff de mots, le reste en deux
-   arbres. Le reste — carte, `.form`, `.btn`, `.badge`, table — vient de
-   `quick.css`. */
-
+/* Écran « Extraction » : ce qui est à revoir, puis une famille et ses entrées, dont le diff
+   se déplie, puis la fiche d'une entrée. */
+#tab-extractor .ex-view {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+#tab-extractor .ex-view[hidden],
+#tab-extractor .seg[hidden],
+#tab-extractor .more[hidden] {
+  display: none;
+}
+#tab-extractor .ex-row-head,
+#tab-extractor .ex-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#tab-extractor .ex-card {
+  padding: 10px 14px;
+}
+#tab-extractor .ex-todo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#tab-extractor .ex-todo p {
+  margin: 0;
+}
 #tab-extractor .ex-end {
   margin-left: auto;
 }
@@ -25,53 +48,10 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-#tab-extractor td.ex-n.new {
-  color: var(--accent);
-}
-#tab-extractor td.ex-n.diff,
-#tab-extractor td.ex-n.removed {
-  color: var(--danger);
-}
-#tab-extractor td.ex-n.minor,
-#tab-extractor td.ex-n.typo {
-  color: var(--content-muted);
-}
-/* Un zéro ne porte aucune couleur : après les teintes, il les efface. */
-#tab-extractor td.ex-n.zero {
-  color: var(--content-muted);
-  opacity: 0.45;
-}
-/* Une cible sans rien à revoir, atténuée ; une ligne est un chemin vers sa cible. */
-#tab-extractor tr.ex-quiet td {
-  color: var(--content-muted);
-  opacity: 0.7;
-}
-#tab-extractor tr.ex-quiet td.ex-n {
-  opacity: 0.45;
-}
-#tab-extractor .ex-tlabel {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-#tab-extractor .ex-tlabel strong {
-  font-weight: 600;
-}
-#tab-extractor .ex-scope {
-  color: var(--content-muted);
-  font-size: 11.5px;
-}
-/* « +n hors site » : ce que le diff porte en plus des comptes de la ligne, discret. */
-#tab-extractor .ex-scope .ex-quiet {
-  opacity: 0.8;
-  white-space: nowrap;
-}
-#tab-extractor #ex-targets .btn {
-  white-space: nowrap;
-}
-
 /* --------------------------------------------------------------- la cible */
 #tab-extractor .ex-head {
+  display: flex;
+  flex-direction: column;
   gap: 10px;
 }
 #tab-extractor .ex-who {
@@ -86,8 +66,8 @@
   gap: 4px;
   min-width: 0;
 }
-#tab-extractor .ex-id strong {
-  font-size: 16px;
+#tab-extractor .ex-id h2 {
+  font-size: 21px;
 }
 #tab-extractor .ex-meta {
   color: var(--content-muted);
@@ -109,9 +89,9 @@
   flex-direction: column;
   gap: 10px;
   padding: 12px 14px;
-  border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent);
   border-radius: 8px;
-  background: color-mix(in srgb, var(--danger) 7%, transparent);
+  background: color-mix(in srgb, var(--warn) 7%, transparent);
 }
 #tab-extractor .ex-plan[hidden] {
   display: none;
@@ -159,43 +139,6 @@
   font-family: var(--mono);
 }
 
-/* Le groupe segmenté des statuts (celui de Gear reco, recopié), un compte par bouton. */
-#tab-extractor .ex-seg {
-  display: inline-flex;
-  height: 34px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-}
-#tab-extractor .ex-seg button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 10px;
-  border: 0;
-  background: transparent;
-  color: var(--content-muted);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-}
-#tab-extractor .ex-seg button[aria-pressed='true'] {
-  background: var(--accent);
-  color: var(--accent-fg);
-}
-#tab-extractor .ex-seg button:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-#tab-extractor .ex-seg button:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: -2px;
-}
-#tab-extractor .ex-seg .ex-c {
-  font-size: 11px;
-  opacity: 0.8;
-}
 #tab-extractor .ex-total {
   display: inline-flex;
   align-items: center;

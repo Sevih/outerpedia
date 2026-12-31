@@ -498,11 +498,8 @@ une ligne de `.split-list` (image, `.row-txt`, badge), l'ouverte en
 
 ## Les premiers onglets « wide » — croquis
 
-Croquis de départ pour Rangs (fait par B28 le 07/10 : les écarts, et pourquoi,
-sont dans son entrée DONE ; le rendu fait foi), croquis du rendu pour Discord.
 Le markup de chaque onglet est dans `tabs/<nom>.html`, son style dans
-`tabs/<nom>.css`. Gear reco, le troisième, n'est plus une section : son
-croquis est sous « Fiche perso », dont il est le dernier sous-onglet (B40).
+`tabs/<nom>.css` ; le rendu fait foi.
 
 ### Rangs (`wide`, 1080 px ; refait le 31/12)
 
@@ -537,241 +534,61 @@ ouvre une note (celles du Tableau de bord).
 
 ## Données — croquis
 
-Trois onglets : Rangs, dont le croquis est plus haut avec les premiers onglets
-« wide », Tables du jeu, et Extraction (F20). Gear reco, qui était le
-troisième, est le dernier sous-onglet de la « Fiche perso » (B40) : son
-croquis est avec elle.
+Rangs est plus haut, avec les premiers onglets « wide ».
 
-### Tables du jeu (`wide`, fait — B38)
-
-Les tables brutes du jeu (`.gamedata/parsed/`), telles que le parser les
-produit — l'outil d'exploration qui précède l'écriture d'un générateur.
-Lecture seule : ni savebar ni `canLeave`, que des GET. Croquis du rendu :
+### Tables du jeu (`split` ; refait le 31/12)
 
 ```
-.head  Tables du jeu — Les tables brutes extraites du jeu… Lecture seule… Les tables que le code lit sortent d'abord…
-.card.pad  .form : [Table… 30ch, chasse fixe] « 258 tables · 89 lues par 42 fichiers » [Recalculer]
-   PAS de liste : le champ et ses suggestions (.picker + .results, 40 au plus puis « … N autres : préciser le nom. »)
-     une suggestion = le nom (chasse fixe) · la taille · à droite badge ok « utilisée · N » (N fichiers la lisent), ou « jamais lue » atténué en italique
-     dans l'ordre du serveur : les tables lues d'abord, par nombre de lecteurs décroissant puis par nom ; les autres ensuite, par nom
-     le champ vide (ou qui porte le nom de la table ouverte) propose tout ; Entrée prend la première ; Échap ou un clic ailleurs referme
-   .t-info (la table choisie) :
-     nom (chasse fixe, 15 px) · son badge d'usage · « 180 Ko · extraite le 08/10/2026 08:58 » · « CNomInterne · 177 lignes · 32/35 colonnes remplies » (arrive avec la première page ; le nom interne seulement s'il diffère)
-     .chips : un .chip.t-reader par fichier qui la lit (« generators/recruit », chasse fixe, texte seul, `title` = le chemin complet)
-     p.t-note : la première ligne du docblock de chaque lecteur, une par ligne, les `…` en chasse fixe ; au-delà de six lignes elle défile dans son cadre
-     une table que rien ne lit : « Aucun fichier de datagen, de src/lib/data ni de scripts/quick ne lit cette table par son nom. »
-   .empty à la place : « Choisir une table : taper son nom — les 89 tables lues par le code sortent d'abord. » · « table inconnue : X » · sans `.gamedata/parsed/`, le message du serveur
-.card (absente sans table)  card-head.t-bar : [Chercher dans la table… 30ch] [toutes les colonnes ▾ + les colonnes COMPLÈTES] [☐ exact] [☑ résoudre les textes] [☐ colonnes vides] … « 120 lignes sur 177 » [Précédent] « page 1 / 3 » [Suivant]
-   « exact » = égalité stricte sur la colonne choisie, éteinte sans colonne ; la recherche part 200 ms après la dernière frappe et revient à la première page
-   .t-cols — le tableau, et à sa droite la ligne brute (380 px ; dessous sous 1000 px)
-     .scroll > table : il défile dans son cadre, dans les deux sens, en-tête collant ; en-têtes et cellules en chasse fixe, sans repli
-        colonnes jamais remplies masquées (« colonnes vides » les montre), colonnes de langue masquées sauf l'anglais (`HIDDEN_LANG_COLUMNS`, la règle de l'admin, servie par l'état)
-        une colonne `*ID` qui mène à une table : ↗ accent dans l'en-tête (`title` = la cible), et dans la cellule un lien PAR id (une liste CSV en porte plusieurs) ; un `0` reste du texte (B60)
-        une clé de texte : son anglais dessous, en italique atténué (40 ch au plus) ; une valeur longue est coupée à 60 ch (`title` = la valeur)
-        une ligne se clique (ou Entrée) : fond `surface-overlay`, et sa LIGNE BRUTE s'ouvre
-     aside.t-raw  card-head : « Ligne brute » · « 32 champs » … [Copier] ✕
-        dl.t-kv : une paire par champ de la ligne, clé atténuée | valeur entière — toutes les colonnes, toutes les langues, rien de résolu
-        « Copier » : le JSON de la ligne ; le bouton dit « copié » deux secondes, « impossible » si le navigateur refuse — il reprend son libellé dès que le brut change de ligne, se ferme, ou que la section est quittée
-   .empty « Aucune ligne ne correspond. »
-le hash : `#gamedata/<Table>` ouvre l'onglet sur la table (la page l'écrit au choix : recharger y revient) ; un lien croisé est `#gamedata/<Cible>?col=ID&exact=1&q=<valeur>` — égalité stricte, `ID=101` ne ramène pas `1011` ; `&row=<n>` y montre en plus la ligne brute de la n-ième ligne, à partir de 0 (le banc ne clique pas)
+.split-list  [Nom de table] [↻ relire notre code] ; « Lues par notre code (n) » puis « Autres (n) » : nom · taille
+.split-sheet .sheet-head : nom ; taille, date, lignes, colonnes remplies · Lue par <fichiers> · ▸ À quoi elle sert
+  .t-bar  [Chercher dans la table] [Colonne ▾] ☐ mot exact [Affichage ▾ textes en anglais, colonnes vides]   n lignes sur T ‹ 1 / 3 ›
+  table (défile dans son cadre) · au clic sur une ligne : .t-raw « Ligne entière » [Copier] [✕]
 ```
 
-Le catalogue vient de `GET /api/gamedata/tables` (`gameTablesState` : nom,
-taille, date, `usedBy`, `note`, les comptes, `hiddenColumns`), lu à la
-PREMIÈRE venue sur l'onglet, pas au démarrage. L'usage est une passe du
-serveur sur les sources (`tableUsage`), faite une fois par processus ;
-« Recalculer » la refait (`?recompute=1`) et relit le catalogue. Une page de
-lignes vient de `GET /api/gamedata/table` (`queryTable` de l'admin : la
-recherche et la pagination restent au serveur, une table monte à 18 Mo) ; seule
-la dernière demande se dessine, un refus passe par le journal. Suivre un lien
-croisé pose une entrée d'historique : « Précédent » du navigateur revient à la
-table quittée. Propres à l'onglet, dans `tabs/gamedata.css` : `.t-info`,
-`.t-id`, `.t-reader`, `.t-note`, `.t-bar`, `.t-cols`, `.t-grid`, `.t-v`,
-`.t-text`, `.t-raw`, `.t-kv`, `.t-pair`.
+- Lecture seule : aucun POST. La table reste au serveur, page par page ; la
+  recherche part 200 ms après la dernière frappe.
+- `#gamedata/<Table>?col=&exact=1&q=&row=n` ouvre la table filtrée ; une cellule
+  `*ID` qui a une cible est un lien de cette forme, en égalité stricte.
+- « mot exact » porte sur une colonne : éteint sans elle.
+- Le texte anglais se lit sous sa clé ; les autres langues seulement dans la
+  ligne entière. Une colonne que rien ne remplit est masquée d'office.
 
-### Extraction (`wide`, fait — F20 ; fiches et intégration F21 ; versionnage — F22)
+### Extraction (`wide` ; refait le 31/12)
 
-La revue de maintenance de l'admin — l'extraction fraîche des tables du jeu
-contre ce que le site committe —, cible par cible, et ses gestes. Croquis du
-rendu :
+Trois vues, une à la fois : l'ensemble, une famille, la fiche d'une entrée.
 
 ```
-.head  Extraction — Le jeu a bougé : ce que l'extraction fraîche… changerait à ce que le site committe… Un geste écrit le fichier et committe ; les images… attendent dans le staging, que « Committer » de la section Patch pousse…
-LA VUE D'ENSEMBLE (#ex-overview, `#extractor`)
-.card  card-head : « 14 cibles, 1 en lecture » (compté depuis `targets[]` de la réponse : n cibles, k en lecture ; « Cibles » avant la réponse) · badge ok « tables du jeu présentes » (ou badge warn, la raison du serveur) … [Actualiser]
-   table : Cible (le libellé ; dessous, en .ex-scope : « périmètre du site » sous Monstres, suivi de « · +3 hors site » (span.ex-quiet, discret, `title` : ce que c'est et où le lire) quand le diff complet en porte — les comptes de la ligne restent ceux du site ; « en lecture — promu avec Monstres » sous Skills de monstres, la onzième ligne, rangée sous Monstres ; A40) | Fichier committé (chasse fixe) | Nouvelles | Écarts | Mineures | Coquilles | Retirées | Committées | « rien à revoir » atténué … [Ouvrir]
-     les comptes à droite, en chiffres tabulaires : nouveau en accent, écart et retirée en rouge, mineure et coquille atténuées, un zéro à 55 % ; une cible sans rien à revoir est atténuée (.ex-quiet) ; la ligne entière ouvre la cible
-LA CIBLE (#ex-target, `#extractor/<cible>` ; la vue d'ensemble se cache)
-.card.pad.ex-head  [← Extraction] Personnages · data/generated/characters.json · badges « 1 new » (edit) « 2 diff » (ko) « 3 minor » « 1 typo » (off) « 1 removed » (ko), ou « rien à revoir » (ok), ou la raison sans tables (warn) ; sur les monstres « +3 hors site » (off) en dernier, sur une cible en lecture « en lecture » (off) en premier … à droite .ex-acts : [Appliquer les retouches mineures (4)] (.btn.ghost, caché à zéro) [Confirmer l'extraction] (.btn.primary, caché sans rien à revoir, et ABSENT de Personnages et Monstres — `whole: false` servi par la cible, le serveur refuse `all` sur elles) — les deux ABSENTS d'une cible en lecture, quels que soient ses comptes
-   p.hint : la règle de la cible — les monstres « comptés au périmètre du SITE… le reste part avec « Promouvoir » de la section Patch, qui garde les monstres que le jeu a retirés — pas de « Confirmer l'extraction »… » (et, s'il y en a, « « hors site » : 3 monstres que le diff porte en plus — à lire, sans fiche ni intégration. »), une cible en lecture « À lire seulement… Rien ne se confirme ici — le fichier part avec ses monstres : « Promouvoir » de la section Patch (…le trio à rétention), ou « Intégrer » d'un monstre… », les items « un par un, par sa ligne », Personnages « les vrais écarts s'intègrent entité par entité — « Fiche », puis « Intégrer » — ou partent avec la section Patch. Pas de « Confirmer l'extraction »… », les autres « les retouches mineures s'appliquent d'un geste ; les vrais écarts attendent « Confirmer l'extraction », tout ou rien par fichier »
-   .ex-plan (bordé de rouge, caché) — le PLAN de « Confirmer l'extraction », en clair : « Écrire l'extraction fraîche ENTIÈRE dans data/generated/<fichier> : 1 entité nouvelle écrite, 3 entités modifiées (dont 2 mineures et 1 coquille) réécrites, 1 entité retirée SUPPRIMÉE — tout ou rien, puis un commit « chore(extractor): <cible> — extraction confirmee ». » [Écrire et committer] (.btn.danger) [Annuler]
-.card.pad.ex-assets (bordé de vert, caché ; après un geste qui a stagé) — « Images mises en place » [✕] · « 2 produites, 1 refaite, 3 déjà là, 1 manquante. » · ul.ex-missing : `clé` — raison · p.hint « Elles attendent dans le staging (.assets-staging/) : « Committer » de la section Patch les pousse sur R2… » [Ouvrir Patch] (data-go)
-.card.pad  .form : [Chercher 30ch « Début d'un mot du nom, ou la clé »] Statut [tout 12 | new 1 | diff 2 | minor 3 | typo 1 | removed 1] (.ex-seg, le segmenté de Gear reco recopié, le compte en petit dans chaque bouton)   « 12 entités à revoir » ; dès qu'un filtre ou la recherche joue : « 3 sur 12 entités » ; sur les monstres, un septième bouton [hors site 3] quand le diff en porte (A40) — une BASCULE, pas un statut : elle montre ces entités-là À LA PLACE, tous statuts confondus, les comptes des six autres et les badges restant ceux du site ; dessous « 3 entités hors site » (« 1 sur 3 entités hors site » en cherchant)
-.card.ex-list — les entités en LIGNES, repliées, par pages de 100 : card-foot « 100 lignes montrées sur 312 » … [100 de plus]
-   une ligne (.ex-line) : .ex-toggle (un bouton, aria-expanded) = badge du statut (58 px, centré : new = edit, diff et removed = ko, minor et typo = off) · nom · clé (chasse fixe, atténuée) … « 3 champs » (rien pour une nouvelle ou une disparue) · chevron ▶ (tourné quand déplié) ; pour un item, à droite [Intégrer] ou [Retirer] (.btn.ghost.sm, éteints pendant un geste) ; sur une cible à fiches (`sheet`), à droite [Fiche] (.btn.ghost.sm) ; une ligne HORS SITE (sous la bascule) n'a aucun geste, et son `title` dit pourquoi (« Hors périmètre du site : aucune page ne sert ce monstre — ni fiche, ni intégration ici… ») — elle se déplie comme les autres
-.card.pad#ex-mode (la cible monster seule, F21) — .form : [Intégrer un mode ▾ (select, 30ch)] [Planifier] (.btn.ghost) · « Tous les monstres qui spawnent dans ce mode, et leurs adds… UN commit. » ; puis .ex-plan (rouge) : « Écrire n monstres du mode X dans monsters.json, monster-skills.json et encounters.json (les spawnés, puis leurs adds), re-dériver damage et solver, puis un commit « … ». » · .ex-mode-ids : `id` nom, les adds atténués et suffixés « (add) », quarante puis « … n de plus » · [Écrire et committer] (.btn.danger) [Annuler]
-   tri du serveur : diff, new, removed, puis minor et typo ; à statut égal les plus touchées d'abord, puis par clé
-   dépliée, .ex-diff (en retrait de 44 px, sous la ligne) : un .ex-group par racine (fond de page, bordé), titré en capitales « SKILLS › Fire Strike · second » (l'élément résolu en texte normal) ; dans le groupe, un .ex-field par feuille : son chemin sous le groupe en chasse fixe (« desc › en », « (entier) » pour l'élément même), puis
-     un TEXTE : deux bandes l'une sous l'autre — « existant » (fond rouge à 6 %) et « extrait » (vert) —, les mots retirés surlignés rouge à 25 %, les ajoutés vert, le reste atténué ; la couleur d'une balise `<color=#…>` du jeu posée sur ses mots
-     un ARBRE : deux colonnes côte à côte (.ex-trees, l'existant à gauche, l'extrait à droite ; l'une sous l'autre sous 800 px) — une ligne par clé, indentée de 14 px par profondeur (`--d`), la clé en chasse fixe, une branche en gras avec son compte « (2) », « (absent) » en italique pour un côté vide, un id résolu suivi de « — son libellé »
-   .empty « Aucune entité ne correspond. » · « Pas de données du jeu : lancer un patch (pull) d'abord. »
-LA FICHE (#ex-entity, `#extractor/<cible>/<clé>` sur une cible à fiches — perso, monstre, ee, weapon, amulet, talisman, set ; la cible se cache)
-.card.pad.ex-head  [← Personnages] · .ex-face : le portrait du perso (`/api/sprite/CT_<id>`, 56 px arrondi), ou la vignette du monstre sur son fond de slot (`GD_Slot_Bg_*`) avec le badge BOSS, ou la tuile de l'équipement sur son cadre de rareté · .ex-id : le nom en strong (« Slime — The Blob ») · .ex-meta : `id` · badge off du type · icônes d'élément et de classe suivies de leur slug · race · étoiles · « chaîne start » / « IA attack » / « ★ 5/6 · AP · classes : … » / « EE de `id` · confiance 3 » · .ex-badges : « new — pas encore intégré » (edit), « 3 champs divergent » (ko), « absent de l'extraction fraîche » (warn), « à jour — le committé est l'extraction » (ok), ou la raison sans tables (warn) · .ex-links « Voir aussi : fiche perso » / « fiche perso › EE » / « câbler les chips » (data-go) … à droite [Intégrer] / [Ré-intégrer] (.btn.primary ; caché sans frais, et à jour pour un perso ou un monstre ; éteint tant qu'une date de sortie manque)
-   p.hint : ce que le geste écrit, selon la cible — et, pour un monstre, « Figer une version et ré-épingler ses guides : le bloc « Versions ». »
-   .ex-refuse (bordé de rouge, caché) : « Intégration refusée avant d'écrire — ce perso n'a de date de sortie d'aucune source… » · ul : `id` libellé · « Ajouter la clé à la main dans data/curated/character-release.json ("id": "AAAA-MM-JJ"), puis relire la fiche. »
-   .ex-order (bordé d'ambre, caché ; F22) — un monstre qui a CHANGÉ et dont le figeage ré-épinglerait encore des guides : « Ce monstre a changé dans le jeu et des guides le désignent encore en live : figer d'abord l'état committé…, puis intégrer le nouveau. Chaque geste montre son plan et se confirme ; rien ne s'enchaîne tout seul. » [1. Figer l'état actuel] (.btn.primary) [2. Intégrer l'extraction] (.btn.ghost) — ils prennent la place de [Ré-intégrer], caché tant que l'ordre est à l'écran ; le premier ouvre le plan du bloc « Versions », le second le plan d'« Intégrer ». Changé sur le DISQUE et pas dans la revue (« Promouvoir » a écrit, rien n'est committé ; A35) : « Ce monstre a changé sur le disque — une promotion pas encore committée — et des guides le désignent encore en live : figer d'abord l'état committé…, puis committer la promotion dans Patch. Rien ne s'enchaîne tout seul. » [1. Figer l'état actuel] [2. Committer la promotion (Patch)] (.btn.ghost, data-go « patch » : un lien vers la section, pas un geste)
-   .ex-plan (rouge, caché) — le PLAN d'« Intégrer » : « Écrire dans data/generated : » · ul.ex-iplan-files : les fichiers (characters.json, skills.json, …, « data/generated/damage/* et data/generated/solver/* (re-dérivés) », « les images…, stagées ») · « puis UN commit « chore(extractor): <cible> <nom> (<clé>) integre » » · [Écrire et committer] (.btn.danger) [Annuler]
-.card#ex-entity-diff (caché sans écart) — card-head « Ce qui change » · « 3 champs » ; dessous le diff de la cible (.ex-diff, mêmes groupes, mêmes bandes et arbres)
-.card.pad.ex-versions#ex-versions (un monstre seul, F22 ; entre l'écart et la fiche — le geste d'un boss ne se cherche pas sous ses skills) — .ex-ver-head : « VERSIONS » (capitales grises) · badge off du nombre d'archives · .lbl « 2 guides le désignent encore en live » / « aucun guide à ré-épingler » … [Figer et ré-épingler…] (.btn.ghost, caché pour un monstre pas encore committé)
-   ul.ex-archives : `<id>@<n>` — date, source sha, jeu 1.4.14 — note · n skills · .ex-pinby « épinglée par joint-challenge/slime · 2026-08, special-request/blob · bossId » (chaque guide un lien data-go vers `guides/<cat>/<slug>/<version>`), ou badge warn « orpheline »
-   p.hint : « Aucune version figée : les guides suivent le live. » (sans archive) · « « Figer et ré-épingler » fige l'état COMMITTÉ (HEAD), pas l'extraction fraîche, et montre d'abord son plan. Une archive ne se supprime pas ; dépingler une version se fait dans Guides, onglet Combat. » ; ou la raison sans plan : « Ce monstre n'est pas encore committé : rien à figer — l'intégrer d'abord. »
-   .ex-plan (rouge, caché) — le PLAN, AVANT de figer : « Créer `400101@3` : l'état COMMITTÉ de Slime — HEAD `abc1234` du 2026-10-12, jeu 1.4.14 — figé dans `data/generated/monster-archive/400101@3.json`. Les guides touchés : » · .ex-fplan-body : un .ex-fgroup par sort (titre en gras + badge off du compte, puis ul.ex-ul) — « Guides ré-épinglés » (`guide` · `meta.bossId` : `400101` → `400101@3` ; `guide` · version 2026-10 (combat `jc-slime`) : `pinned` + `400101@3` ; vide : « Aucun guide à ré-épingler : l'archive naîtra orpheline. ») · « Laissés en live » (`guide` · version 2026-08 — le motif en français) · « En attente » (`guide` · combat `g` — guide plat, rien d'automatique : [ouvrir dans Guides] data-go) · « Re-datés (meta.updated) » ; un groupe vide ne se dessine pas, sauf le premier
-      p.ex-warn (dans le plan, caché ; ambre — un AVERTISSEMENT, pas un refus, A35) : « Le disque diffère de HEAD pour ce monstre (`data/generated/monsters.json`) — l'archive figera l'état committé, `abc1234` du 2026-10-12, pas ce qui est sur le disque. C'est le flux voulu après « Promouvoir » : figer, puis committer la promotion. » — [Figer] reste actif
-      .form : [Note de l'archive (facultative) 30ch « avant la refonte 1.11 »] · « Puis UN commit « chore(monsters): Slime (400101) fige en v3, 2 guides re-epingles » : l'archive, les meta.json et les config.json touchés, les meta.json re-datés. » · [Figer] (.btn.danger) [Annuler]
-   .ex-freport (bordé de vert, caché ; après un figeage, tant que la fiche reste ouverte) — badge ok « figé » `400101@3` — 6 skills, le fichier · « Dépingler une version : dans Guides, onglet Combat. » · les mêmes .ex-fgroup, tels qu'ÉCRITS (« … · version 2026-10 épinglée »), plus « Non écrits » si le store a refusé un meta.json
-#ex-sheet — deux colonnes de .card.pad.ex-sec (titre en capitales grises + badge off du compte ; `.ex-sec-wide` prend les deux ; une seule sous 1000 px) :
-   PERSO : « Stats extraites » (.ex-grid de .ex-cell : abréviation au-dessus de la valeur « 100 – 1000 ») · « Tags détectés » (.ex-tag : `slug` · libellé · groupe · détail ; le rappel des règles de détection en hint) · « Skills » (wide : .ex-cols, deux .card.ex-skill par rangée — icône 36 px du sprite du jeu, nom, `id · type`, la description du jeu (`gameText`), les chips d'effets .ex-chip avec leur tuile .ex-fx) · « Statuts référencés » (chips : la tuile, le nom en lien vers `#effects/<id>`, badge off « caché du live » ; en hint « Cacher un statut du live se règle dans Éditeurs › Effets ») · « Costumes » (ul)
-   MONSTRE : « Stats à la rencontre » (wide : [Rencontre ▾ « SSS · Lv 120 — Mode · Stage (palier SSS) »] (select, éteint à une seule option, le palier le plus haut d'office) · la grille (HP « × 3 barres ») · .ex-ctx : « Lv 120 · transcendance 2 » / « modificateurs du donjon : ATK +10 % · quirks de compte : RES −10 % » ou « valeurs du templet, interpolées » / « dégâts : 4 250 001 – 5 000 000 · barre du palier : 750 000 · PV du mode : … » / « Passifs du palier : » pastilles) · « Rencontres » (ul : mode · stage (zone) · Lv n · n barres ; « … n de plus » après vingt-cinq ; sinon « Jamais spawné directement — invoqué par : …, lié au kit de : … » ; « Invoque : … » — chaque monstre un lien vers sa fiche) · « Immunités » (chips, et « ⚠ sans entrée au glossaire des effets : 64 “Freeze” » en ambre) · « Skills » (wide, comme le perso ; un rage_enter porte « — à 70 % PV ») — les archives figées ont quitté ces cartes pour le bloc « Versions »
-   ÉQUIPEMENT : « Main stats » (.ex-pill) · « Passif » / « Passif (base → +10) » (.ex-passive : icône 24 px, nom, « niv. 1 (s'ajoute) · 2 paliers », le texte au premier palier, « max : » au dernier ; .ex-variant « variante striker » `id` + ses mains + ses passifs ; les effets structurés en pastilles) · « Pièces (6★) » (.ex-piece : icône 40 px + slot) · « Bonus (base → enchanté) » (ul : base · 2P : … · 4P : …) · « Membres de la famille » (.ex-mono : les ids)
-   .empty « Lecture… » / « Fiche illisible : … »
-le bilan d'images (.ex-assets) vit au niveau de la section : il suit le dernier geste, d'une cible ou d'une fiche
+#extractor                À revoir                                             [Relire les données]
+                          .ex-card  ● Héros  1 nouveau  2 modifiés                    [Voir] (primary)
+                          ou ● Tout est à jour avec le jeu.
+                          ▸ n familles à jour : Famille | Fichier | Entrées | [Ouvrir]
+#extractor/<famille>      [← Extraction] Nom, fichier, badges      [Intégrer les n retouches] [Tout intégrer]
+                          ▸ Intégrer tous les monstres d'un mode de jeu (Monstres seulement)
+                          [Nom, ou identifiant] .seg Tout (n) | 1 nouveau | 2 modifiés | n hors site
+                          une ligne par entrée, qui se déplie sur son diff « avant / après » · [Fiche] ou [Intégrer] / [Retirer]
+#extractor/<famille>/<id> [← Famille] vignette, nom, identité, badge, liens                [Intégrer]
+                          Ce qui change · Versions (monstre) · ce que le jeu en dit, en cartes
 ```
 
-Tout ce qui se lit vient du serveur. `GET /api/extractor` (`extractorOverview`)
-rend les cibles de `TARGETS` (quatorze au 19/10, dont une en lecture) — l'ordre de l'admin, `EXTRACTOR_ENTITIES` —, chacune
-avec les comptes de l'inbox (`bucketsOf`, mémoïsés ; les monstres au
-périmètre du site), son fichier et le nombre d'entités committées ; sans
-`.gamedata`, `tables: false` et la raison. `GET
-/api/extractor/target?id=&status=&q=` (`extractorTarget`) lance la revue
-(`reviewTarget`, `actionableDiff`, `reviewEntities`), nomme chaque entité
-(le frais, puis le committé — un disparu n'a de nom que là), filtre par
-statut et par la règle d'Effets sur le nom et la clé, trie comme la sidebar
-de l'admin, et rend par entité son diff en arbre (`diffTree` de
-`src/lib/admin/diff-tree.ts`, les ids de skills résolus par `diffLabels`) et
-la signature `was` — les tables et le fichier committé.
-
-Le hors-site et la cible en lecture (A40). Les comptes des monstres sont ceux
-du site, et ils le restent — ce sont ceux de l'inbox et de la pastille. Le
-serveur dit en plus ce que le diff COMPLET porte hors du périmètre
-(`offSite`, sur la ligne de la vue d'ensemble comme sur la cible) : le
-complément de ce qu'`actionableDiff` garde, sans relire `siteMonsterIds`. La
-vue d'ensemble ne lance aucune revue pour cela : son compte sort du mémo de
-l'inbox (`offSiteOf` d'`admin-inbox.ts`, la revue même de `bucketsOf`,
-retenue sur l'empreinte de ses entrées — A50) ; zéro si l'extraction ne se
-lit pas. `status=offsite` (la
-bascule) rend ces entités À LA PLACE des autres, chacune marquée `offSite`,
-`buckets` et `total` inchangés ; `q` y joue de même. « Skills de monstres »
-(`monster-skill`, `monster-skills.json`) est une cible `readOnly` du registre
-(`datagen/extractor/targets.ts`) : son `build` est `buildMonsterSkills()`,
-le générateur de `build.ts`, mémoïsé sur les tables. Elle n'est pas une
-entité de l'inbox — `EXTRACTOR_DEPS.targets` la range sous celle qu'elle suit
-dans le registre, et aucune pastille ne la compte. Rien ne l'écrit d'ici :
-`acceptTarget` et `acceptMinor` lèvent (`assertWritable` de `review.ts`), et
-la porte des gestes de quick la refuse avant eux. Son fichier part avec ses
-monstres — le trio à rétention de `promote.ts`, ou « Intégrer » d'un monstre.
-
-La page relit la
-cible à chaque filtre et 200 ms après la dernière frappe (seule la dernière
-demande se dessine), déplie et replie sans rien redemander, et met la clé
-dépliée dans l'adresse. Les gestes : `POST /api/extractor/accept`
-(`acceptExtraction`, `mode: 'all' | 'minor'`, `was`) et `POST
-/api/extractor/item` (`integrateItemAction`, `key`, `was`) — refusés AVANT
-d'écrire sans tables ou si `was` a bougé (`stale`) ; puis `acceptTarget`,
-`acceptMinor` ou `integrateItem` de l'admin, le bilan d'images au journal,
-UN `commitPaths` du fichier (`chore(extractor): <cible> — extraction
-confirmee`, `… — n retouches mineures`, `chore(extractor): item <nom>
-(<clé>)`). Après un geste, la cible est relue (le disque fait foi) et le
-bilan d'images posé dans sa carte. Un seul geste à la fois : les boutons
-sont éteints pendant qu'il tourne. Rien ne se saisit : jamais `dirty`.
-`sections.go('extractor/<cible>')` (le Tableau de bord) ouvre la section sur
-cette cible, même déjà à l'écran ; `sections.go('extractor/<cible>/<clé>')`
-(les liens « extraction » de la Fiche perso et de Monstres) ouvre la fiche.
-
-La fiche (F21) vient de `GET /api/extractor/entity?target=&key=`
-(`extractorEntity`) : le statut de revue de l'entité (`entityReview`) et
-son diff en arbre, puis selon la cible — le perso frais (`extractedBundle`,
-ses cartes par `characterKitCards` sous les règles seules, aux sprites bruts
-du jeu, ses statuts référencés par le glossaire des effets, les dates de
-sortie qui MANQUERAIENT, `missingReleaseDates` de
-`src/lib/admin/release-check.ts`), le monstre (`extractedMonsterBundle`, le
-committé en repli pour un disparu ; les stats par rencontre, les rencontres
-plafonnées, les relations et l'enrage par `src/lib/admin/monster-sheet.ts` ;
-ses cartes par `monsterKitCards` sans curation ; ses immunités ; ses
-archives par `monsterArchiveOf`), l'équipement par famille lu du build
-frais ENTIER (`gearSheet` de `src/lib/admin/gear-sheet.ts`, qui porte aussi
-le pont cible ↔ kind d'intégration) —, le PLAN du geste (les fichiers, le
-commit), les liens croisés et `was`. Une cible sans fiche (effet, armure,
-item) répond 404 : la page ouvre alors la cible sur l'entité dépliée. Les
-sprites : `GET /api/sprite/<nom>` (`spriteFile`, l'index de
-`buildImageIndex` refait quand les tables bougent ; 404 sinon) — une
-adresse `/api/sprite/…` est celle de quick, une adresse `/images/…` passe
-sous `imgBase` (`srcAt`). « Intégrer » : `POST /api/extractor/integrate`
-(`integrateEntity`, `target`, `key`, `was`) — la porte de F20, puis le refus
-« date de sortie manquante » AVANT d'écrire (`missing`), puis
-`integrateCharacter`, `integrateMonster` ou `integrateEquipment` du moteur
-(`syncDerived` est DANS le perso et le monstre) et UN `commitPaths` des
-fichiers du rapport plus ceux de `data/generated/damage` et `solver` tels
-qu'ils sont sur le disque (`derivedFiles`) : `chore(extractor): <cible>
-<nom> (<clé>) integre` — la clé de la FAMILLE pour l'équipement, quel que
-soit le membre cliqué. Après le geste la fiche est relue, le bilan d'images
-posé. « Intégrer un mode » : `GET /api/extractor/mode?mode=` (`planMode` :
-les spawnés puis leurs adds, la règle d'`integrateMonsterMode` rejouée,
-`was`) puis `POST /api/extractor/mode` (`integrateMode`, `chore(extractor):
-mode <mode> — n monstres integres`) ; la liste des modes vient avec la cible
-monster (`modes`).
-
-Le versionnage (F22) est le bloc « Versions » de la fiche monstre. La page
-lit ENSEMBLE la fiche et `GET /api/extractor/freeze?id=` (`freezePlan`) : la
-clé à venir, HEAD (sha, date, version du jeu), le plan de `planRepin` rangé
-par ce qui arrive à chaque guide (`edits`, `pins`, `kept` au motif traduit,
-`pending`), les guides à re-dater, le message du commit, `dirty` et `was` —
-la règle est `src/lib/admin/monster-freeze.ts` ; un monstre absent du
-committé répond 404 et le bloc dit pourquoi. Les archives viennent de la
-fiche, chacune avec `pinnedBy` (`pinIndex` : les `pinned` des `config.json`
-de tous les guides, et les `bossId@n` d'un guide plat). Le plan ne s'ouvre
-qu'au clic ; « Figer » poste `POST /api/extractor/freeze` (`freezeMonster`,
-`id`, `label`, `was`) : le plan RECALCULÉ, le refus `stale` (`was` a bougé),
-rien d'écrit ; sinon `versionMonster(id, { ref: 'HEAD', label })`,
-`applyRepin`, le stamp des seuls guides touchés (`guidesToStamp`, la règle
-de `guide-stamp.ts`), UN `commitPaths`. Un monstre qui diffère de HEAD
-(`plan.dirty` : `monsters.json`, `monster-skills.json` ou `encounters.json`)
-n'est PAS refusé (A35) : le plan l'avertit en ambre, le journal le dit avant
-l'archive, et c'est HEAD qui est figé — l'état où « Promouvoir » laisse un
-boss changé. Après le geste la fiche ET le plan sont relus : un refus laisse
-le plan relu à l'écran, un succès le ferme et pose le rapport (`report`).
-L'ordre « figer puis intégrer » (`.ex-order`) se décide sur les deux
-lectures : `plan.guides > 0` — des guides que le figeage ré-épinglerait, pas
-ceux qu'il laisserait — et `review === 'changed'` ou `plan.dirty` non vide
-(le second pas est alors « Committer la promotion (Patch) », sauf si la revue
-dit aussi « changed ») ; il
-disparaît donc de lui-même une fois le monstre figé. Les tables du jeu ne
-sont pas lues par le figeage, mais la fiche qui le porte, si.
-`#extractor/monster/<id>/freeze` ouvre la fiche sur le plan (le banc de
-captures ne clique pas) ; rien n'est posté.
-
-Propres à l'onglet, dans `tabs/extractor.css` :
-`.ex-end`, `.ex-badges`, `.ex-n`, `.ex-quiet`, `.ex-tlabel`, `.ex-scope`,
-`.ex-head`, `.ex-who`, `.ex-id`, `.ex-meta`, `.ex-acts`, `.ex-plan`,
-`.ex-assets`, `.ex-missing`, `.ex-seg`, `.ex-total`, `.ex-list`,
-`.ex-rows`, `.ex-row`, `.ex-line`, `.ex-toggle`, `.ex-name`, `.ex-key`,
-`.ex-fields`, `.ex-chev`, `.ex-diff`, `.ex-group`, `.ex-gtitle`,
-`.ex-glabel`, `.ex-field`, `.ex-fname`, `.ex-side`, `.ex-text`, `.ex-w`,
-`.ex-trees`, `.ex-tree`, `.ex-tl`, `.ex-tk`, `.ex-tv`, `.ex-tlabel-id`,
-`.ex-tcount` ; et pour le mode et la fiche : `.ex-mode-hint`,
-`.ex-mode-ids`, `.ex-mode-id`, `.ex-face`, `.ex-portrait`, `.ex-slot`,
-`.ex-slot-icon`, `.ex-slot-gear`, `.ex-slot-badge`, `.ex-trait`,
-`.ex-stars`, `.ex-links`, `.ex-link`, `.ex-refuse`, `.ex-iplan-files`,
-`.ex-sec`, `.ex-sec-wide`, `.ex-sec-head`, `.ex-grid`, `.ex-cell`,
-`.ex-cell-k`, `.ex-cell-v`, `.ex-ctx`, `.ex-pass`, `.ex-mstats`, `.ex-ul`,
-`.ex-enc`, `.ex-enc-mode`, `.ex-warn`, `.ex-mono`, `.ex-tags`, `.ex-tag`,
-`.ex-pills`, `.ex-pill`, `.ex-passives`, `.ex-passive`, `.ex-passive-head`,
-`.ex-pico`, `.ex-variant`, `.ex-variant-head`, `.ex-pieces`, `.ex-piece`,
-`.ex-cols`, `.ex-skill`, `.ex-skico`, `.ex-skid`, `.ex-body`, `.ex-desc`,
-`.ex-chips`, `.ex-fxlist`, `.ex-chip`, `.ex-chn` — la tuile d'effet d'une
-chip est celle de `pv.css` (`effectTile`, `.pv-fx`, 22 px), la feuille n'en
-garde rien ; et pour le versionnage : `.ex-order`,
-`.ex-versions`, `.ex-ver-head`, `.ex-archives`, `.ex-pinby`,
-`.ex-fplan-body`, `.ex-fgroup`, `.ex-fgroup-head`, `.ex-freport`.
+- Les familles portent les noms de `ui/families.mjs`, partagés avec le Tableau
+  de bord. Les états se disent en français : nouveau, modifié, retouche (texte
+  sans nombre changé), coquille, retiré ; un compte à zéro ne s'affiche pas.
+- Rien ne s'écrit sans un plan montré d'abord (« Écrire et enregistrer »), sauf
+  les retouches et un item seul. Chaque geste poste `was` : si le diff a bougé
+  entre-temps, le serveur refuse et la page relit.
+- Héros et Monstres n'ont pas « Tout intégrer » : une par une, ou par Patch.
+  « Skills de monstres » se lit seulement, il part avec ses monstres.
+- « hors site » : les monstres qu'aucune page ne montre. À lire, sans fiche.
+- Un héros sans date de sortie : le refus dit la clé à ajouter, le bouton est
+  éteint.
+- **Versions** : « Figer cette version… » garde le monstre tel que le site le
+  montre (l'état enregistré, pas le disque) et y attache les guides qui le
+  suivent. Le plan range les guides : ceux qui la gardent, ceux qui suivent la
+  version actuelle, ceux en attente. `/freeze` au bout de l'adresse l'ouvre.
+- Un monstre qui a changé et que des guides suivent : `#ex-order` impose
+  l'ordre, « 1. Figer l'ancienne version », « 2. Intégrer la nouvelle » (ou
+  « 2. Ouvrir Patch » quand le changement est déjà sur le disque).
+- Après un geste, `#ex-assets` dit les images produites et celles qui manquent.
 
 ## Accueil — croquis
 
@@ -1353,25 +1170,19 @@ son champ. `#names/<id>` montre la ligne d'un héros, quel que soit le filtre ; 
 modifiée reste aussi. Le verdict vient du serveur, jamais de la page : `/api/names/state`
 pour le disque, `POST /api/names/fit` pour la saisie, 300 ms après la dernière frappe.
 
-### Web Vitals (1200 px, fait — 17/12)
-
-LCP, INP et CLS au P75, mesurés chez les visiteurs (Cloudflare Web
-Analytics), et les pages à optimiser d'abord. Rien ne s'écrit.
+### Vitesse du site (`web-vitals`, refait le 31/12)
 
 ```
-.head  Web Vitals — Ce que les visiteurs mesurent, au P75…
-.card.pad  .form [Période du détail ▾ 30 | 7 jours] [Appareil ▾] [Langue ▾] [Vues minimum 500] [Lire chez Cloudflare] (primary) ; dessous : robots exclus ou compris, ou ce qui manque
-.card  table : P75 | LCP | INP | CLS | Vues mesurées — 7 jours, 30 jours, puis « Par appareil », « Par langue » sur la période du détail
-.card  « Les plus lentes à s'afficher (LCP) » : badge · la page (un lien) · vues — 20 au plus
-.card  « Les plus lentes à répondre (INP) » : de même
+[7 | 30 jours ▾] [Tous les appareils ▾] [Toutes les langues ▾]  Pages vues au moins [500] fois  [Relire]
+table : Page | Affichage | Réponse | Stabilité | Vues — « Tout le site » sur 7 et 30 jours, puis les pages, la pire d'abord (50)
+▸ Par appareil et par langue
 ```
 
-Les badges suivent les seuils de Google : `ok` jusqu'à 2,5 s / 200 ms / 0,1,
-`ko` au-delà de 4 s / 500 ms / 0,25, `warn` entre les deux, `off` sans mesure.
-`GET /api/web-vitals/state` dit ce qui manque dans `.env.local`, sans rien
-demander à Cloudflare ; `GET /api/web-vitals?days=&device=&host=` est une
-lecture réelle : le premier clic sur le bouton, puis chaque changement de
-filtre. Les 500 pages les plus vues sont lues, la page les trie et retire
-celles sous « Vues minimum » (`ui/web-vitals.mjs`) : 500 d'office, soit une
-cinquantaine de mesures réelles, Cloudflare n'en gardant qu'une sur dix environ. Un chemin est compté
-toutes langues confondues, sauf langue choisie (la langue est un sous-domaine).
+- Se lit en venant à l'écran, puis à chaque filtre ; un en-tête de colonne trie.
+  Les mesures sont le P75 de Cloudflare Web Analytics (LCP, INP, CLS).
+- Badges aux seuils de Google : `ok` jusqu'à 2,5 s / 200 ms / 0,1, `ko` au-delà
+  de 4 s / 500 ms / 0,25, `warn` entre les deux, `off` sans mesure.
+- `GET /api/web-vitals/state` dit ce qui manque dans `.env.local`.
+- 500 vues d'office : une cinquantaine de mesures réelles, Cloudflare n'en
+  gardant qu'une sur dix. Un chemin est compté toutes langues confondues, sauf
+  langue choisie.

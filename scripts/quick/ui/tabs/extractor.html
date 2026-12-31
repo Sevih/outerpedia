@@ -1,49 +1,43 @@
 <section id="tab-extractor" hidden>
-  <!-- La vue d'ensemble (`#extractor`) : les cibles du registre (`TARGETS`) et leurs comptes, et « Skills de monstres », en lecture. -->
-  <div id="ex-overview">
-    <div class="card" aria-label="Cibles">
-      <div class="card-head">
-        <strong id="ex-ov-title">Cibles</strong>
-        <span class="ex-badges" id="ex-tables"></span>
-        <button class="btn ghost sm ex-end" id="ex-refresh">Actualiser</button>
-      </div>
+  <!-- La vue d'ensemble (`#extractor`) : ce qui est à revoir, puis les familles à jour, repliées. -->
+  <div id="ex-overview" class="ex-view">
+    <div class="ex-row-head">
+      <h2>À revoir</h2>
+      <button class="btn ghost ex-end" id="ex-refresh">Relire les données</button>
+    </div>
+    <div id="ex-todo" class="ex-todo"></div>
+    <div class="empty" id="ex-ov-empty">Lecture…</div>
+    <details class="more" id="ex-quiet" hidden>
+      <summary id="ex-quiet-n"></summary>
       <div class="scroll">
-        <table id="ex-targets" aria-label="Les cibles de l'extraction">
+        <table>
           <thead>
             <tr>
-              <th>Cible</th>
-              <th>Fichier committé</th>
-              <th class="ex-n">Nouvelles</th>
-              <th class="ex-n">Écarts</th>
-              <th class="ex-n">Mineures</th>
-              <th class="ex-n">Coquilles</th>
-              <th class="ex-n">Retirées</th>
-              <th class="ex-n">Committées</th>
+              <th>Famille</th>
+              <th>Fichier</th>
+              <th class="ex-n">Entrées</th>
               <th></th>
             </tr>
           </thead>
           <tbody id="ex-tbody"></tbody>
         </table>
       </div>
-      <div class="empty" id="ex-ov-empty">Lecture…</div>
-    </div>
+    </details>
   </div>
 
   <!-- Une cible (`#extractor/<cible>`) : ses gestes, ses filtres, ses entités. -->
-  <div id="ex-target" hidden>
-    <div class="card pad ex-head" aria-label="Cible">
+  <div id="ex-target" class="ex-view" hidden>
+    <div class="ex-head">
       <div class="ex-who">
         <button class="btn ghost sm" id="ex-back" type="button">← Extraction</button>
         <div class="ex-id">
-          <strong id="ex-title"></strong>
+          <h2 id="ex-title"></h2>
           <span class="ex-meta" id="ex-meta"></span>
           <span class="ex-badges" id="ex-badges"></span>
         </div>
         <div class="ex-acts">
           <button class="btn ghost" id="ex-minor" type="button" hidden></button>
-          <button class="btn primary" id="ex-accept" type="button" hidden>
-            Confirmer l'extraction
-          </button>
+          <button class="btn primary" id="ex-accept" type="button" hidden>Tout intégrer</button>
         </div>
       </div>
       <p class="hint" id="ex-note"></p>
@@ -51,58 +45,52 @@
       <div class="ex-plan" id="ex-plan" hidden>
         <p id="ex-plan-text"></p>
         <div class="actions">
-          <button class="btn danger" id="ex-plan-go" type="button">Écrire et committer</button>
+          <button class="btn danger" id="ex-plan-go" type="button">Écrire et enregistrer</button>
           <button class="btn ghost" id="ex-plan-cancel" type="button">Annuler</button>
         </div>
       </div>
     </div>
 
     <!-- « Intégrer un mode » : la cible monster seule — le select, le plan, la confirmation. -->
-    <div class="card pad" id="ex-mode" aria-label="Intégrer un mode" hidden>
+    <details class="more" id="ex-mode" hidden>
+      <summary>Intégrer tous les monstres d'un mode de jeu</summary>
       <div class="form">
-        <div class="field">
-          <label for="ex-mode-select">Intégrer un mode</label>
-          <select id="ex-mode-select" class="w-search"></select>
-        </div>
-        <button class="btn ghost" id="ex-mode-plan" type="button">Planifier</button>
-        <span class="lbl ex-mode-hint">
-          Tous les monstres qui spawnent dans ce mode, et leurs adds : entités, skills et donjons
-          écrits, damage et solver re-dérivés, UN commit.
-        </span>
+        <select id="ex-mode-select" class="w-search" aria-label="Mode de jeu"></select>
+        <button
+          class="btn ghost"
+          id="ex-mode-plan"
+          type="button"
+          title="Ceux qui apparaissent dans ce mode, et ceux qu'ils invoquent"
+        >
+          Voir la liste
+        </button>
       </div>
       <div class="ex-plan" id="ex-mode-box" hidden>
         <p id="ex-mode-text"></p>
         <p class="ex-mode-ids" id="ex-mode-ids"></p>
         <div class="actions">
-          <button class="btn danger" id="ex-mode-go" type="button">Écrire et committer</button>
+          <button class="btn primary" id="ex-mode-go" type="button">Écrire et enregistrer</button>
           <button class="btn ghost" id="ex-mode-cancel" type="button">Annuler</button>
         </div>
       </div>
-    </div>
+    </details>
 
-    <div class="card pad" aria-label="Recherche et filtres">
-      <div class="form">
-        <div class="field">
-          <label for="ex-q">Chercher</label>
-          <input
-            id="ex-q"
-            type="search"
-            class="w-search"
-            placeholder="Début d'un mot du nom, ou la clé"
-            autocomplete="off"
-          />
-        </div>
-        <div class="field">
-          <span class="lbl" id="ex-status-label">Statut</span>
-          <div class="ex-seg" id="ex-status" role="group" aria-labelledby="ex-status-label"></div>
-        </div>
-        <span class="lbl ex-total" id="ex-total"></span>
-      </div>
+    <div class="form">
+      <input
+        id="ex-q"
+        type="search"
+        class="w-search"
+        placeholder="Nom, ou identifiant"
+        aria-label="Chercher"
+        autocomplete="off"
+      />
+      <div class="seg" id="ex-status" role="group" aria-label="Ce qui change"></div>
+      <span class="lbl ex-total" id="ex-total"></span>
     </div>
 
     <div class="card ex-list" aria-label="Entités">
       <div class="ex-rows" id="ex-rows"></div>
-      <div class="empty" id="ex-empty" hidden>Aucune entité ne correspond.</div>
+      <div class="empty" id="ex-empty" hidden></div>
       <div class="card-foot" id="ex-foot" hidden>
         <span class="lbl" id="ex-shown"></span>
         <button class="btn ghost sm" id="ex-more" type="button"></button>
@@ -119,22 +107,21 @@
     <p id="ex-assets-text"></p>
     <ul class="ex-missing" id="ex-assets-missing"></ul>
     <p class="hint">
-      Elles attendent dans le staging (.assets-staging/) : « Committer » de la section Patch les
-      pousse sur R2 avec le commit de publication — rien ne part d'ici.
+      Elles partent avec l'étape « Committer » de Patch.
       <button class="btn ghost sm" type="button" data-go="patch">Ouvrir Patch</button>
     </p>
   </div>
 
   <!-- La fiche d'une entité (`#extractor/<cible>/<clé>`) : le frais, l'écart, « Intégrer ». -->
-  <div id="ex-entity" hidden>
-    <div class="card pad ex-head" aria-label="Fiche">
+  <div id="ex-entity" class="ex-view" hidden>
+    <div class="ex-head">
       <div class="ex-who">
         <button class="btn ghost sm" id="ex-entity-back" type="button">
           ← <span id="ex-entity-target">cible</span>
         </button>
         <div class="ex-face" id="ex-face"></div>
         <div class="ex-id">
-          <strong id="ex-entity-title"></strong>
+          <h2 id="ex-entity-title"></h2>
           <span class="ex-meta" id="ex-entity-meta"></span>
           <span class="ex-badges" id="ex-entity-badges"></span>
           <span class="ex-links" id="ex-entity-links"></span>
@@ -149,24 +136,22 @@
       <!-- L'ordre du flux type : un monstre qui a changé (dans la revue, ou sur le disque après « Promouvoir ») ET que des guides désignent encore en live. -->
       <div class="ex-order" id="ex-order" hidden>
         <p id="ex-order-changed">
-          Ce monstre a changé dans le jeu et des guides le désignent encore en live : figer d'abord
-          l'état committé — celui contre lequel ils ont été écrits —, puis intégrer le nouveau.
-          Chaque geste montre son plan et se confirme ; rien ne s'enchaîne tout seul.
+          Des guides suivent encore ce monstre : fige d'abord la version pour laquelle ils ont été
+          écrits, puis intègre la nouvelle.
         </p>
         <p id="ex-order-disk" hidden>
-          Ce monstre a changé sur le disque — une promotion pas encore committée — et des guides le
-          désignent encore en live : figer d'abord l'état committé — celui contre lequel ils ont été
-          écrits —, puis committer la promotion dans Patch. Rien ne s'enchaîne tout seul.
+          Des guides suivent encore ce monstre : fige d'abord la version pour laquelle ils ont été
+          écrits, puis enregistre la nouvelle dans Patch.
         </p>
         <div class="actions">
           <button class="btn primary" id="ex-order-freeze" type="button">
-            1. Figer l'état actuel
+            1. Figer l'ancienne version
           </button>
           <button class="btn ghost" id="ex-order-integrate" type="button">
-            2. Intégrer l'extraction
+            2. Intégrer la nouvelle
           </button>
           <button class="btn ghost" id="ex-order-commit" type="button" data-go="patch" hidden>
-            2. Committer la promotion (Patch)
+            2. Ouvrir Patch
           </button>
         </div>
       </div>
@@ -175,7 +160,7 @@
         <p id="ex-iplan-text"></p>
         <ul class="ex-iplan-files" id="ex-iplan-files"></ul>
         <div class="actions">
-          <button class="btn danger" id="ex-iplan-go" type="button">Écrire et committer</button>
+          <button class="btn primary" id="ex-iplan-go" type="button">Écrire et enregistrer</button>
           <button class="btn ghost" id="ex-iplan-cancel" type="button">Annuler</button>
         </div>
       </div>
@@ -197,7 +182,7 @@
         <span class="badge off" id="ex-ver-count">0</span>
         <span class="lbl" id="ex-ver-live"></span>
         <button class="btn ghost ex-end" id="ex-freeze" type="button" hidden>
-          Figer et ré-épingler…
+          Figer cette version…
         </button>
       </div>
       <ul class="ex-ul ex-archives" id="ex-archives"></ul>
@@ -223,7 +208,7 @@
         </div>
         <p id="ex-fplan-commit"></p>
         <div class="actions">
-          <button class="btn danger" id="ex-fplan-go" type="button">Figer</button>
+          <button class="btn primary" id="ex-fplan-go" type="button">Figer</button>
           <button class="btn ghost" id="ex-fplan-cancel" type="button">Annuler</button>
         </div>
       </div>

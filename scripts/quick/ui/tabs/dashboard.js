@@ -1,6 +1,7 @@
 // Onglet « Tableau de bord » : l'accueil de quick. « À faire » ne garde que ce qui
 // demande un geste ; le reste dit où en sont les fiches, le jeu et le site. Un clic
 // ouvre l'écran au bon endroit ; aucune route n'est postée d'ici.
+import { FAMILIES } from '../families.mjs';
 import { $, esc, getJson, gitBar, heroRoster, log, sections, state } from '../lib.js';
 import { heroTile } from '../hero-tile.mjs';
 
@@ -27,22 +28,6 @@ const todo = (dot, what, detail, button = '') =>
 const open = (to, text = 'Ouvrir') =>
   `<button class="btn ghost sm" data-go="${esc(to)}">${esc(text)}</button>`;
 
-/** Les familles de l'extraction, comme l'écran Extraction les nomme. */
-const FAMILIES = {
-  character: 'Héros',
-  effect: 'Effets',
-  ee: 'EE',
-  weapon: 'Armes',
-  amulet: 'Accessoires',
-  armor: 'Armures',
-  helmet: 'Casques',
-  gloves: 'Gants',
-  shoes: 'Bottes',
-  talisman: 'Talismans',
-  set: 'Sets',
-  monster: 'Monstres',
-  item: 'Items',
-};
 /** Ce que l'inbox compte, dit en français (`buildInbox`, `admin-inbox.ts`). */
 const COUNTS = {
   new: 'à intégrer',

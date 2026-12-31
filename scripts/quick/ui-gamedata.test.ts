@@ -223,7 +223,7 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
         all('#tabs [data-tab="gamedata"]')[0].click();
         await settle();
       },
-      /** Tape un nom dans le sélecteur et prend la suggestion `name`. */
+      /** Cherche un nom dans la liste et ouvre la table `name`. */
       pick: async (name: string) => {
         type(el('t-pick'), name);
         all('#t-results [data-id]')
@@ -237,13 +237,13 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
         fire(el(id), 'change');
         await settle();
       },
-      /** Les suggestions : le nom, la taille, l'usage. */
-      hits: () =>
-        all('#t-results [data-id]').map((d) => [
-          d.dataset.id,
-          text(d.querySelector('.lbl')),
-          text(d.lastElementChild),
-        ]),
+      /** La liste : ses titres de groupe et ses tables (le nom, la taille). */
+      list: () =>
+        all('#t-results .row-group, #t-results [data-id]').map((d) =>
+          d.dataset.id ? `${d.dataset.id} ${text(d.querySelector('.lbl'))}` : text(d),
+        ),
+      /** La table ouverte, d'après sa ligne dans la liste. */
+      current: () => all('#t-results [aria-current="true"]').map((d) => d.dataset.id),
       /** Les en-têtes du tableau. */
       head: () => all('#t-head th').map((th) => text(th)),
       /** Les cellules d'une ligne, telles qu'elles se lisent. */
@@ -257,7 +257,7 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
     };
   }
 
-  it('la section est servie, dans Données, après Rangs — `wide` ; rien n’est lu avant d’y venir', async () => {
+  it('la section est servie, dans Données, après Rangs — liste et fiche ; rien n’est lu avant d’y venir', async () => {
     const page = await gamedata();
     expect(
       page.all('#tabs [data-group="data"]').map((b) => [b.dataset.tab, b.textContent]),
@@ -272,12 +272,9 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
 
     await page.come();
     expect(page.el('tab-gamedata').hidden).toBe(false);
-    expect(page.all('main')[0].classList.contains('wide')).toBe(true);
+    expect(page.all('main')[0].classList.contains('split')).toBe(true);
     expect(page.reads).toEqual(['/api/gamedata/tables']);
-    expect(page.text(page.el('t-total'))).toBe('4 tables · 2 lues par 2 fichiers');
-    expect(page.text(page.el('t-none'))).toBe(
-      'Choisir une table : taper son nom — les 2 tables lues par le code sortent d’abord.',
-    );
+    expect(page.text(page.el('t-none'))).toBe('Choisis une table dans la liste.');
     expect(page.el('t-info').hidden).toBe(true);
     expect(page.el('t-card').hidden).toBe(true);
 
@@ -291,70 +288,37 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
     expect(page.posts).toEqual([]);
   });
 
-  it('les suggestions : les tables lues d’abord, le badge « utilisée · N », « jamais lue » sinon', async () => {
+  it('la liste : les tables lues par le code d’abord, chaque groupe compté ; la saisie filtre', async () => {
     const page = await gamedata({ hash: '#gamedata' });
-    expect(page.el('t-results').hidden).toBe(true);
-
-    // Le champ vide propose tout, dans l'ordre du serveur.
-    page.fire(page.el('t-pick'), 'focus');
-    expect(page.el('t-results').hidden).toBe(false);
-    expect(page.hits()).toEqual([
-      ['RecruitGroupTemplet', '180 Ko', 'utilisée · 2'],
-      ['CharacterTemplet', '2,4 Mo', 'utilisée · 1'],
-      ['AreaTemplet', '512 o', 'jamais lue'],
-      ['RecruitRateTemplet', '4 Ko', 'jamais lue'],
+    expect(page.list()).toEqual([
+      'Lues par notre code (2)',
+      'RecruitGroupTemplet 180 Ko',
+      'CharacterTemplet 2,4 Mo',
+      'Autres (2)',
+      'AreaTemplet 512 o',
+      'RecruitRateTemplet 4 Ko',
     ]);
-    expect(page.all('#t-results [data-id]').map((d) => d.lastElementChild?.className)).toEqual([
-      'badge ok',
-      'badge ok',
-      'lbl t-unread',
-      'lbl t-unread',
-    ]);
-
-    // La saisie filtre par sous-chaîne, sans casse, et garde l'ordre.
+    // Par sous-chaîne, sans casse, dans le même ordre.
     page.type(page.el('t-pick'), 'recruit');
-    expect(page.hits().map(([name]) => name)).toEqual([
-      'RecruitGroupTemplet',
-      'RecruitRateTemplet',
+    expect(page.list()).toEqual([
+      'Lues par notre code (1)',
+      'RecruitGroupTemplet 180 Ko',
+      'Autres (1)',
+      'RecruitRateTemplet 4 Ko',
     ]);
     page.type(page.el('t-pick'), 'zzz');
-    expect(page.hits()).toEqual([]);
-    expect(page.text(page.el('t-results'))).toBe('Aucune table ne porte ce nom.');
-
-    // Un clic ailleurs, ou Échap, referme la liste.
-    page.el('t-total').click();
-    expect(page.el('t-results').hidden).toBe(true);
-    page.type(page.el('t-pick'), 'rate');
-    expect(page.el('t-results').hidden).toBe(false);
-    page.fire(page.el('t-pick'), 'keydown', 'Escape');
-    expect(page.el('t-results').hidden).toBe(true);
+    expect(page.text(page.el('t-results'))).toBe('Aucune table ne correspond.');
     expect(page.queries).toEqual([]);
   });
 
-  it('pas le catalogue entier sous le champ : quarante suggestions, et le reste compté', async () => {
-    const many = Array.from({ length: 45 }, (_, i) =>
-      table(`Table${String(i).padStart(2, '0')}Templet`, 1000),
-    );
-    const page = await gamedata({
-      hash: '#gamedata',
-      catalog: catalog({ tables: many, used: 0, readers: 0 }),
-    });
-    page.fire(page.el('t-pick'), 'focus');
-    expect(page.hits()).toHaveLength(40);
-    expect(page.text(page.all('#t-results .t-more')[0])).toBe('… 5 autres : préciser le nom.');
-    page.type(page.el('t-pick'), 'table4');
-    expect(page.hits()).toHaveLength(5);
-    expect(page.all('#t-results .t-more')).toEqual([]);
-  });
-
-  it('Entrée prend la première ; la table choisie : taille, date, lecteurs en chips, note, hash', async () => {
+  it('Entrée prend la première ; la table ouverte : taille, date, lecteurs, note, hash', async () => {
     const page = await gamedata({ hash: '#gamedata' });
     page.type(page.el('t-pick'), 'recruit');
     page.fire(page.el('t-pick'), 'keydown', 'Enter');
     await page.settle();
 
-    expect(page.el('t-pick').value).toBe('RecruitGroupTemplet');
-    expect(page.el('t-results').hidden).toBe(true);
+    expect(page.current()).toEqual(['RecruitGroupTemplet']);
+    expect(page.el('t-split').classList.contains('open')).toBe(true);
     expect(page.window.location.hash).toBe('#gamedata/RecruitGroupTemplet');
     // UNE requête : la première page, textes résolus d'office.
     expect(page.queries).toEqual([
@@ -363,12 +327,11 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
 
     expect(page.el('t-none').hidden).toBe(true);
     expect(page.el('t-info').hidden).toBe(false);
-    expect(page.text(page.all('#t-info .t-id strong')[0])).toBe('RecruitGroupTemplet');
-    expect(page.text(page.all('#t-info .t-id .badge')[0])).toBe('utilisée · 2');
-    expect(page.all('#t-info .t-id .lbl').map((span) => page.text(span))).toEqual([
-      expect.stringMatching(/^180 Ko · extraite le \d{2}\/\d{2}\/2026 \d{2}:\d{2}$/),
+    expect(page.text(page.all('#t-info h2')[0])).toBe('RecruitGroupTemplet');
+    expect(page.all('#t-info .sheet-sub span').map((span) => page.text(span))).toEqual([
+      expect.stringMatching(/^180 Ko, extraite le \d{2}\/\d{2}\/2026 \d{2}:\d{2}$/),
       // Le nom interne du parser, puis ce que la lecture apprend.
-      'CRecruitGroupTemplet · 177 lignes · 6/7 colonnes remplies',
+      'CRecruitGroupTemplet, 177 lignes, 6 colonnes remplies sur 7',
     ]);
     // Un lecteur : du texte seul, son chemin complet au survol.
     expect(page.all('#t-info .t-reader').map((c) => [c.textContent, c.title, c.tagName])).toEqual([
@@ -383,11 +346,8 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
     // Une table que rien ne lit le dit, sans chips.
     await page.pick('AreaTemplet');
     expect(page.window.location.hash).toBe('#gamedata/AreaTemplet');
-    expect(page.all('#t-info .t-id .t-unread').map((s) => page.text(s))).toEqual(['jamais lue']);
     expect(page.all('#t-info .t-reader')).toEqual([]);
-    expect(page.text(page.all('#t-info .t-note')[0])).toMatch(
-      /^Aucun fichier .* ne lit cette table/,
-    );
+    expect(page.text(page.all('#t-info .hint')[0])).toBe('Notre code ne la lit pas.');
   });
 
   it('`#gamedata/<Table>` ouvre l’onglet sur la table, son filtre compris ; une table inconnue le dit', async () => {
@@ -399,7 +359,7 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
     expect(page.queries).toEqual([
       { name: 'CharacterTemplet', q: '2000085', col: 'ID', exact: '1', page: '1', resolve: '1' },
     ]);
-    expect(page.el('t-pick').value).toBe('CharacterTemplet');
+    expect(page.current()).toEqual(['CharacterTemplet']);
     expect(page.el('t-q').value).toBe('2000085');
     expect(page.el('t-col').value).toBe('ID');
     expect(page.el('t-exact').checked).toBe(true);
@@ -415,7 +375,7 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
 
     const none = await gamedata({ hash: '#gamedata/NopeTemplet' });
     expect(none.el('tab-gamedata').hidden).toBe(false);
-    expect(none.text(none.el('t-none'))).toBe('table inconnue : NopeTemplet');
+    expect(none.text(none.el('t-none'))).toBe('Table inconnue : NopeTemplet');
     expect(none.el('t-none').hidden).toBe(false);
     expect(none.el('t-info').hidden).toBe(true);
     expect(none.el('t-card').hidden).toBe(true);
@@ -455,7 +415,7 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
     ]);
     // Le select de la recherche, lui, liste les colonnes complètes.
     expect(page.all('#t-col option').map((o) => o.textContent)).toEqual([
-      'toutes les colonnes',
+      'Toutes les colonnes',
       'ID',
       'RecruitType',
       'CharacterIDs',
@@ -489,8 +449,8 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
       resolve: '1',
     });
     expect(page.window.location.hash).toBe('#gamedata/CharacterTemplet?col=ID&exact=1&q=2000085');
-    expect(page.el('t-pick').value).toBe('CharacterTemplet');
-    expect(page.text(page.all('#t-info .t-id strong')[0])).toBe('CharacterTemplet');
+    expect(page.current()).toEqual(['CharacterTemplet']);
+    expect(page.text(page.all('#t-info h2')[0])).toBe('CharacterTemplet');
     expect(page.el('t-col').value).toBe('ID');
     expect(page.el('t-exact').checked).toBe(true);
     expect(page.cells(0)).toEqual(['2000085', '2000085_Name']);
@@ -501,7 +461,7 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
     page.window.history.replaceState(null, '', '#gamedata/RecruitGroupTemplet');
     page.window.dispatchEvent(new page.window.Event('popstate') as never);
     await page.settle();
-    expect(page.el('t-pick').value).toBe('RecruitGroupTemplet');
+    expect(page.current()).toEqual(['RecruitGroupTemplet']);
     expect(page.queries.at(-1)).toEqual({
       name: 'RecruitGroupTemplet',
       q: '',
@@ -569,7 +529,7 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
     expect(page.window.location.hash).toBe(
       '#gamedata/BuffTemplet?col=BuffID&exact=1&q=COMMON_CLASS_PASSIVE',
     );
-    expect(page.el('t-pick').value).toBe('BuffTemplet');
+    expect(page.current()).toEqual(['BuffTemplet']);
     expect(page.el('t-col').value).toBe('BuffID');
     expect(page.el('t-exact').checked).toBe(true);
     expect(page.cells(0)).toEqual(['1070', 'COMMON_CLASS_PASSIVE']);
@@ -700,10 +660,10 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
     ]);
   });
 
-  it('la pagination : « N lignes sur T », « page N / M », précédent et suivant', async () => {
+  it('la pagination : « N lignes sur T », « N / M », précédent et suivant', async () => {
     const page = await gamedata({ hash: '#gamedata/RecruitGroupTemplet' });
     expect(page.text(page.el('t-count'))).toBe('120 lignes sur 177');
-    expect(page.text(page.el('t-page'))).toBe('page 1 / 3');
+    expect(page.text(page.el('t-page'))).toBe('1 / 3');
     expect(page.el('t-prev').disabled).toBe(true);
     expect(page.el('t-next').disabled).toBe(false);
 
@@ -712,14 +672,14 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
     page.el('t-next').click();
     await page.settle();
     expect(page.queries.map((q) => q.page)).toEqual(['1', '2', '3']);
-    expect(page.text(page.el('t-page'))).toBe('page 3 / 3');
+    expect(page.text(page.el('t-page'))).toBe('3 / 3');
     expect(page.el('t-prev').disabled).toBe(false);
     expect(page.el('t-next').disabled).toBe(true);
 
     page.el('t-prev').click();
     await page.settle();
     expect(page.queries.at(-1)?.page).toBe('2');
-    expect(page.text(page.el('t-page'))).toBe('page 2 / 3');
+    expect(page.text(page.el('t-page'))).toBe('2 / 3');
 
     // Une table sans ligne qui corresponde le dit, sur une seule page.
     const empty = await gamedata({
@@ -727,7 +687,7 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
       rows: () => recruit({ rows: [], matched: 0 }),
     });
     expect(empty.text(empty.el('t-count'))).toBe('0 ligne sur 177');
-    expect(empty.text(empty.el('t-page'))).toBe('page 1 / 1');
+    expect(empty.text(empty.el('t-page'))).toBe('1 / 1');
     expect(empty.el('t-no-rows').hidden).toBe(false);
     expect(empty.el('t-next').disabled).toBe(true);
   });
@@ -777,7 +737,7 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
 
   it('« Recalculer » relit les sources au serveur, et redessine ce qu’il dit maintenant', async () => {
     const page = await gamedata({ hash: '#gamedata/AreaTemplet' });
-    expect(page.all('#t-info .t-unread')).toHaveLength(1);
+    expect(page.all('#t-info .hint')).toHaveLength(1);
 
     page.served.catalog = catalog({
       tables: [
@@ -790,8 +750,7 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
     page.el('t-recompute').click();
     await page.settle();
     expect(page.reads).toEqual(['/api/gamedata/tables', '/api/gamedata/tables?recompute=1']);
-    expect(page.text(page.el('t-total'))).toBe('4 tables · 3 lues par 3 fichiers');
-    expect(page.text(page.all('#t-info .t-id .badge')[0])).toBe('utilisée · 1');
+    expect(page.list()[0]).toBe('Lues par notre code (3)');
     expect(page.all('#t-info .t-reader').map((c) => c.textContent)).toEqual(['generators/areas']);
     expect(page.el('t-recompute').disabled).toBe(false);
     // La table ouverte n'est pas relue.
@@ -799,7 +758,7 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
     expect(page.posts).toEqual([]);
   });
 
-  it('sans données du jeu : le message du serveur, et aucune suggestion', async () => {
+  it('sans données du jeu : le message du serveur, et une liste vide', async () => {
     const page = await gamedata({
       hash: '#gamedata',
       catalog: {
@@ -813,9 +772,7 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
     expect(page.text(page.el('t-none'))).toBe(
       'Pas de données du jeu : lancer un patch (pull) d’abord.',
     );
-    expect(page.text(page.el('t-total'))).toBe('');
-    page.fire(page.el('t-pick'), 'focus');
-    expect(page.el('t-results').hidden).toBe(true);
+    expect(page.list()).toEqual([]);
     expect(page.el('t-card').hidden).toBe(true);
   });
 

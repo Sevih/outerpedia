@@ -205,7 +205,7 @@ export const GROUPS = [
       {
         id: 'gamedata',
         label: 'Tables du jeu',
-        wide: true,
+        split: true,
         sub: 'Les données brutes du jeu, en lecture seule',
         help: [
           'Les tables que notre code lit viennent en premier, avec les fichiers qui s’en servent.',

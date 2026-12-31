@@ -1,10 +1,10 @@
-// Onglet « Extraction » : la revue de maintenance de l'admin — l'extraction
+// Écran « Extraction » : la revue de maintenance de l'admin — l'extraction
 // fraîche des tables du jeu contre ce que le site committe —, cible par cible,
 // et ses gestes : confirmer une extraction, appliquer ses retouches mineures,
 // intégrer ou retirer un item. Les monstres se comptent au périmètre du site :
 // ce que le diff porte en plus se dit (« +n hors site ») et se lit sous sa
 // bascule, sans geste ; « Skills de monstres » est une cible en lecture, sans
-// geste non plus. Puis la FICHE d'une entité — un perso, un
+// geste non plus. Puis la FICHE d'une entité — un héros, un
 // monstre, une famille d'équipement — : ce que le jeu en dit, son écart, et
 // « Intégrer », qui l'écrit ; et « Intégrer un mode » sur la cible monster.
 // Un monstre a de plus son bloc « Versions » : ses archives figées, qui les
@@ -12,6 +12,7 @@
 // figer, la note, puis le rapport. Chaque geste écrit et COMMITTE. Rien ne se
 // saisit que la note d'une archive : la page n'est jamais « sale ».
 import { $, esc, getJson, log, post, sections, state } from '../lib.js';
+import { FAMILIES } from '../families.mjs';
 import { effectTile, gameText } from '../gear-view.mjs';
 
 let ov = null; // la vue d'ensemble : `/api/extractor`
@@ -39,19 +40,22 @@ const SEARCH_DELAY = 200;
 /** Les ids d'un plan de mode montrés avant « n de plus ». */
 const MODE_IDS_SHOWN = 40;
 
-const STATUSES = [
-  ['', 'tout'],
-  ['new', 'new'],
-  ['diff', 'diff'],
-  ['minor', 'minor'],
-  ['typo', 'typo'],
-  ['removed', 'removed'],
-];
+/** Ce qu'une entité a de changé, au singulier. */
+const WORDS = {
+  new: 'nouveau',
+  diff: 'modifié',
+  minor: 'retouche',
+  typo: 'coquille',
+  removed: 'retiré',
+};
+const KINDS = Object.keys(WORDS);
+const counted = (kind, n) => `${n} ${WORDS[kind]}${n > 1 ? (kind === 'new' ? 'x' : 's') : ''}`;
+const familyOf = (t) => FAMILIES[t.id ?? t.target] ?? t.label;
 /** Le `?status=` de la bascule « hors site » (`OFF_SITE_STATUS` du serveur). */
 const OFF_SITE = 'offsite';
 /** Pourquoi une ligne hors site n'a ni « Fiche » ni « Intégrer ». */
 const OFF_SITE_WHY =
-  'Hors périmètre du site : aucune page ne sert ce monstre — ni fiche, ni intégration ici. Il part avec « Promouvoir » de la section Patch.';
+  'Aucune page du site ne montre ce monstre : il part avec « Promouvoir » de Patch.';
 /** La teinte du badge d'un statut : les vrais écarts en rouge, le nouveau en accent, le reste discret. */
 const TONE = { new: 'edit', diff: 'ko', minor: 'off', typo: 'off', removed: 'ko' };
 
@@ -92,33 +96,40 @@ function showView(which) {
 }
 
 // ------------------------------------------------------ la vue d'ensemble
-const cell = (n, kind) => `<td class="ex-n ${kind}${n ? '' : ' zero'}">${n}</td>`;
+/** Les badges d'une cible : ce qui a changé, compté ; un zéro ne se dit pas. */
+const countBadges = (t) =>
+  KINDS.filter((k) => t.buckets[k])
+    .map((k) => `<span class="badge ${TONE[k]}">${counted(k, t.buckets[k])}</span>`)
+    .join('') +
+  (t.offSite
+    ? `<span class="badge off" title="Des monstres qu’aucune page du site ne montre">+${t.offSite} hors site</span>`
+    : '');
 
 function renderOverview() {
   const rows = ov?.targets ?? [];
-  // L'en-tête se compte sur la réponse : le registre grandit (A70), le texte suit.
-  const k = rows.filter((t) => t.readOnly).length;
-  $('ex-ov-title').textContent = ov
-    ? `${plural(rows.length, 'cible')}${k ? `, ${k} en lecture` : ''}`
-    : 'Cibles';
-  $('ex-tables').innerHTML = ov
-    ? ov.tables
-      ? '<span class="badge ok">tables du jeu présentes</span>'
-      : `<span class="badge warn">${esc(ov.reason ?? 'tables du jeu absentes')}</span>`
-    : '';
-  $('ex-tbody').innerHTML = rows
-    .map((t) => {
-      const b = t.buckets;
-      const quiet = !t.actionable && !t.soft;
-      const scope = t.site
-        ? `<span class="ex-scope">périmètre du site${t.offSite ? ` · <span class="ex-quiet" title="${esc(`${plural(t.offSite, 'monstre nouveau, modifié ou retiré', 'monstres nouveaux, modifiés ou retirés')} que le site ne sert pas : la bascule « hors site » de la cible les montre.`)}">+${t.offSite} hors site</span>` : ''}</span>`
-        : t.readOnly
-          ? '<span class="ex-scope">en lecture — promu avec Monstres</span>'
-          : '';
-      return `<tr class="${quiet ? 'ex-quiet' : ''}" data-id="${esc(t.id)}"><td><span class="ex-tlabel"><strong>${esc(t.label)}</strong>${scope}</span></td><td class="code">${esc(t.file)}</td>${cell(b.new, 'new')}${cell(b.diff, 'diff')}${cell(b.minor, 'minor')}${cell(b.typo, 'typo')}${cell(b.removed, 'removed')}<td class="ex-n">${t.committed}</td><td>${
-        quiet && ov.tables ? '<span class="lbl">rien à revoir</span> ' : ''
-      }<button type="button" class="btn ghost sm" data-open="${esc(t.id)}">Ouvrir</button></td></tr>`;
-    })
+  const todo = rows.filter((t) => t.actionable || t.soft);
+  const quiet = rows.filter((t) => !todo.includes(t));
+  $('ex-todo').innerHTML =
+    ov && !ov.tables
+      ? `<p><i class="dot warn"></i> ${esc(ov.reason ?? 'Tables du jeu absentes sur ce poste.')}</p>`
+      : todo
+          .map(
+            (t) =>
+              `<div class="card ex-card" data-id="${esc(t.id)}"><i class="dot ${t.readOnly ? '' : 'warn'}"></i><strong>${esc(familyOf(t))}</strong>${countBadges(t)}${
+                t.readOnly ? '<span class="lbl">partent avec leurs monstres</span>' : ''
+              }<button type="button" class="btn ${t.readOnly ? 'ghost' : 'primary'} ex-end" data-open="${esc(t.id)}">Voir</button></div>`,
+          )
+          .join('') ||
+        (rows.length ? '<p><i class="dot ok"></i> Tout est à jour avec le jeu.</p>' : '');
+  $('ex-quiet').hidden = !quiet.length;
+  $('ex-quiet-n').textContent = ov?.tables
+    ? plural(quiet.length, 'famille à jour', 'familles à jour')
+    : plural(quiet.length, 'famille');
+  $('ex-tbody').innerHTML = quiet
+    .map(
+      (t) =>
+        `<tr data-id="${esc(t.id)}"><td>${esc(familyOf(t))} ${countBadges(t)}</td><td class="code">${esc(t.file)}</td><td class="ex-n">${t.committed.toLocaleString('fr-FR')}</td><td class="ex-n"><button type="button" class="btn ghost sm" data-open="${esc(t.id)}">Ouvrir</button></td></tr>`,
+    )
     .join('');
   $('ex-ov-empty').hidden = rows.length > 0;
 }
@@ -131,6 +142,7 @@ async function loadOverview() {
     ov = await getJson('/api/extractor');
     renderOverview();
   } catch (e) {
+    $('ex-ov-empty').textContent = 'Extraction illisible.';
     log([`Extraction illisible : ${e}`], false);
   } finally {
     btn.disabled = false;
@@ -139,8 +151,8 @@ async function loadOverview() {
 }
 
 $('ex-refresh').onclick = loadOverview;
-$('ex-tbody').onclick = (e) => {
-  const id = e.target.closest('[data-open]')?.dataset.open ?? e.target.closest('tr')?.dataset.id;
+$('ex-overview').onclick = (e) => {
+  const id = e.target.closest('[data-open]')?.dataset.open;
   if (id) openTarget(id);
 };
 
@@ -172,8 +184,8 @@ const tree = (lines) =>
 function fieldHtml(f) {
   const body =
     f.kind === 'text'
-      ? `<div class="ex-text del"><span class="ex-side">existant</span>${segs(f.existing)}</div><div class="ex-text add"><span class="ex-side">extrait</span>${segs(f.extracted)}</div>`
-      : `<div class="ex-trees"><div class="ex-tree del"><span class="ex-side">existant</span>${tree(f.existing)}</div><div class="ex-tree add"><span class="ex-side">extrait</span>${tree(f.extracted)}</div></div>`;
+      ? `<div class="ex-text del"><span class="ex-side">avant</span>${segs(f.existing)}</div><div class="ex-text add"><span class="ex-side">après</span>${segs(f.extracted)}</div>`
+      : `<div class="ex-trees"><div class="ex-tree del"><span class="ex-side">avant</span>${tree(f.existing)}</div><div class="ex-tree add"><span class="ex-side">après</span>${tree(f.extracted)}</div></div>`;
   return `<div class="ex-field"><span class="ex-fname">${esc(f.name)}</span>${body}</div>`;
 }
 
@@ -208,60 +220,54 @@ function rowHtml(e) {
       : tg?.sheet
         ? `<button type="button" class="btn ghost sm" data-sheet="${esc(e.key)}">Fiche</button>`
         : '';
-  return `<div class="ex-row" data-key="${esc(e.key)}"><div class="ex-line"${e.offSite ? ` title="${esc(OFF_SITE_WHY)}"` : ''}><button type="button" class="ex-toggle" data-key="${esc(e.key)}" aria-expanded="${open}"><span class="badge ${TONE[e.status] ?? 'off'}">${esc(e.status)}</span><span class="ex-name">${esc(e.name)}</span><span class="ex-key">${esc(e.key)}</span><span class="ex-fields">${fields}</span><span class="ex-chev" aria-hidden="true">▶</span></button>${action}</div>${open ? diffHtml(e.diff) : ''}</div>`;
+  return `<div class="ex-row" data-key="${esc(e.key)}"><div class="ex-line"${e.offSite ? ` title="${esc(OFF_SITE_WHY)}"` : ''}><button type="button" class="ex-toggle" data-key="${esc(e.key)}" aria-expanded="${open}"><span class="badge ${TONE[e.status] ?? 'off'}">${esc(WORDS[e.status] ?? e.status)}</span><span class="ex-name">${esc(e.name)}</span><span class="ex-key">${esc(e.key)}</span><span class="ex-fields">${fields}</span><span class="ex-chev" aria-hidden="true">▶</span></button>${action}</div>${open ? diffHtml(e.diff) : ''}</div>`;
 }
 
 function renderStatuses() {
   const b = tg?.buckets ?? {};
   // La bascule « hors site » : la cible monster seule, quand le diff en porte
   // (ou qu'elle est tenue — un geste a pu les écrire entre-temps).
-  const off = tg?.offSite || status === OFF_SITE ? [[OFF_SITE, 'hors site']] : [];
-  $('ex-status').innerHTML = [...STATUSES, ...off]
-    .map(([value, label]) => {
-      const n =
-        value === OFF_SITE ? (tg?.offSite ?? 0) : value ? (b[value] ?? 0) : (tg?.total ?? 0);
-      return `<button type="button" data-status="${value}" aria-pressed="${status === value}"${value === OFF_SITE ? ' title="Les monstres nouveaux, modifiés ou retirés que le site ne sert pas : à lire, sans fiche ni intégration."' : ''}>${label}<span class="ex-c">${n}</span></button>`;
-    })
-    .join('');
+  const off = tg?.offSite || status === OFF_SITE;
+  const button = (value, label, title = '') =>
+    `<button type="button" data-status="${value}" aria-pressed="${status === value}"${title && ` title="${title}"`}>${label}</button>`;
+  const kinds = KINDS.filter((k) => b[k] || status === k);
+  $('ex-status').hidden = kinds.length < 2 && !off && !status;
+  $('ex-status').innerHTML =
+    button('', `Tout (${tg?.total ?? 0})`) +
+    kinds.map((k) => button(k, counted(k, b[k] ?? 0))).join('') +
+    (off
+      ? button(
+          OFF_SITE,
+          `${tg?.offSite ?? 0} hors site`,
+          'Des monstres qu’aucune page du site ne montre : à lire seulement',
+        )
+      : '');
 }
 
 function renderHead() {
   const b = tg.buckets;
-  $('ex-title').textContent = tg.label;
+  $('ex-title').textContent = familyOf(tg);
   $('ex-meta').textContent = `data/generated/${tg.file}`;
-  const badges = [];
-  if (!tg.tables)
-    badges.push(`<span class="badge warn">${esc(tg.reason ?? 'tables absentes')}</span>`);
-  else if (!tg.total) badges.push('<span class="badge ok">rien à revoir</span>');
-  if (tg.readOnly) badges.push('<span class="badge off">en lecture</span>');
-  if (b.new) badges.push(`<span class="badge edit">${b.new} new</span>`);
-  if (b.diff) badges.push(`<span class="badge ko">${b.diff} diff</span>`);
-  if (b.minor) badges.push(`<span class="badge off">${b.minor} minor</span>`);
-  if (b.typo) badges.push(`<span class="badge off">${b.typo} typo</span>`);
-  if (b.removed) badges.push(`<span class="badge ko">${b.removed} removed</span>`);
-  if (tg.offSite) badges.push(`<span class="badge off">+${tg.offSite} hors site</span>`);
-  $('ex-badges').innerHTML = badges.join('');
+  $('ex-badges').innerHTML = !tg.tables
+    ? `<span class="badge warn">${esc(tg.reason ?? 'tables absentes')}</span>`
+    : countBadges(tg) || (tg.total ? '' : '<span class="badge ok">à jour</span>');
   const soft = b.minor + b.typo;
   // Une cible en lecture n'a aucun geste : ni retouches, ni confirmation. Une
   // cible sans `whole` (Personnages, Monstres) garde ses retouches, sans « Confirmer ».
   const minor = $('ex-minor');
   minor.hidden = !tg.tables || !soft || Boolean(tg.readOnly);
-  minor.textContent = `Appliquer les retouches mineures (${soft})`;
+  minor.textContent = soft > 1 ? `Intégrer les ${soft} retouches` : 'Intégrer la retouche';
   minor.disabled = busy;
   const accept = $('ex-accept');
   accept.hidden = !tg.tables || !tg.total || Boolean(tg.readOnly) || !tg.whole;
   accept.disabled = busy;
   $('ex-note').textContent = tg.readOnly
-    ? `À lire seulement : ce que l’extraction fraîche changerait à data/generated/${tg.file}. Rien ne se confirme ici — le fichier part avec ses monstres : « Promouvoir » de la section Patch (monsters, monster-skills et encounters, le trio à rétention), ou « Intégrer » d’un monstre, qui écrit ses skills avec lui.`
+    ? 'À lire seulement : ces skills partent avec leurs monstres.'
     : tg.site
-      ? `Les monstres sont comptés au périmètre du SITE (ceux qu’une page sert). « Fiche » : les stats, les rencontres, les skills, les archives et « Intégrer » d’un monstre ; le reste part avec « Promouvoir » de la section Patch, qui garde les monstres que le jeu a retirés — pas de « Confirmer l’extraction », qui réécrirait le fichier entier sans eux.${tg.offSite ? ` « hors site » : ${plural(tg.offSite, 'monstre')} que le diff porte en plus — à lire, sans fiche ni intégration.` : ''}`
-      : isItem()
-        ? 'Un item s’intègre ou se retire un par un, par sa ligne ; « Confirmer l’extraction » écrit tout le catalogue d’un coup.'
-        : tg.sheet && !tg.whole
-          ? 'Les retouches mineures (texte reformulé sans nombre changé, costume ajouté, coquille) s’appliquent d’un geste ; les vrais écarts s’intègrent entité par entité — « Fiche », puis « Intégrer » — ou partent avec la section Patch. Pas de « Confirmer l’extraction » : il réécrirait le fichier entier, persos non intégrés compris.'
-          : tg.sheet
-            ? 'Les retouches mineures (texte reformulé sans nombre changé, costume ajouté, coquille) s’appliquent d’un geste ; les vrais écarts attendent « Confirmer l’extraction », tout ou rien par fichier — ou « Fiche », puis « Intégrer » : cette seule entité.'
-            : 'Les retouches mineures (texte reformulé sans nombre changé, costume ajouté, coquille) s’appliquent d’un geste ; les vrais écarts attendent « Confirmer l’extraction », tout ou rien par fichier.';
+      ? 'Les monstres que le site montre. Chacun s’intègre depuis sa fiche, ou tous ensemble par Patch.'
+      : tg.sheet && !tg.whole && tg.total
+        ? 'Chacun s’intègre depuis sa fiche, ou tous ensemble par Patch.'
+        : '';
   $('ex-plan').hidden = true;
   renderMode();
 }
@@ -272,27 +278,18 @@ function renderList() {
   $('ex-rows').innerHTML = rows.slice(0, drawn).map(rowHtml).join('');
   $('ex-empty').hidden = rows.length > 0;
   $('ex-empty').textContent = tg?.tables
-    ? 'Aucune entité ne correspond.'
+    ? tg.total
+      ? 'Rien ne correspond.'
+      : 'Tout est à jour avec le jeu.'
     : (tg?.reason ?? 'Tables du jeu absentes sur ce poste.');
   $('ex-foot').hidden = rows.length <= drawn;
-  $('ex-shown').textContent = `${drawn} lignes montrées sur ${rows.length}`;
+  $('ex-shown').textContent = `${drawn} sur ${rows.length}`;
   $('ex-more').textContent = `${Math.min(PAGE, rows.length - drawn)} de plus`;
   const q = Boolean($('ex-q').value.trim());
   const filtering = Boolean(status) || q;
   // Sous la bascule, le total est celui du hors-site, pas celui du site.
-  const outside =
-    tg && status === OFF_SITE
-      ? `${q ? `${tg.shown} sur ` : ''}${plural(tg.offSite ?? 0, 'entité')} hors site`
-      : null;
   $('ex-total').textContent =
-    outside ??
-    (tg
-      ? filtering
-        ? `${tg.shown} sur ${plural(tg.total, 'entité')}`
-        : tg.total
-          ? `${plural(tg.total, 'entité')} à revoir`
-          : 'rien à revoir'
-      : '');
+    tg && filtering ? `${tg.shown} sur ${status === OFF_SITE ? (tg.offSite ?? 0) : tg.total}` : '';
 }
 
 function renderTarget() {
@@ -452,7 +449,7 @@ $('ex-minor').onclick = () => {
   if (!tg) return;
   const soft = bk().minor + bk().typo;
   gesture(
-    `${tg.label} : ${plural(soft, 'retouche mineure', 'retouches mineures')} dans data/generated/${tg.file}, puis commit`,
+    `${familyOf(tg)} : ${plural(soft, 'retouche mineure', 'retouches mineures')} dans data/generated/${tg.file}, puis commit`,
     '/api/extractor/accept',
     { id: tg.id, mode: 'minor', was: tg.was },
   );
@@ -475,7 +472,7 @@ $('ex-accept').onclick = () => {
       `${plural(bk().removed, 'entité retirée', 'entités retirées')} SUPPRIMÉE${bk().removed > 1 ? 'S' : ''}`,
     );
   $('ex-plan-text').textContent =
-    `Écrire l’extraction fraîche ENTIÈRE dans data/generated/${tg.file} : ${parts.join(', ') || 'aucun écart'} — tout ou rien, puis un commit « chore(extractor): ${tg.id} — extraction confirmee ».`;
+    `Écrire data/generated/${tg.file} en entier : ${parts.join(', ') || 'aucun écart'}, puis l’enregistrer.`;
   $('ex-plan').hidden = false;
   $('ex-plan-go').focus();
 };
@@ -485,7 +482,7 @@ $('ex-plan-go').onclick = () => {
   if (!tg) return;
   $('ex-plan').hidden = true;
   gesture(
-    `${tg.label} : écriture de l’extraction entière dans data/generated/${tg.file}, puis commit`,
+    `${familyOf(tg)} : écriture de l’extraction entière dans data/generated/${tg.file}, puis commit`,
     '/api/extractor/accept',
     { id: tg.id, mode: 'all', was: tg.was },
   );
@@ -547,7 +544,7 @@ $('ex-mode-plan').onclick = async () => {
   }
   const p = modePlan;
   $('ex-mode-text').textContent = p.count
-    ? `Écrire ${plural(p.count, 'monstre')} du mode ${p.label} dans data/generated/monsters.json, monster-skills.json et encounters.json (les spawnés, puis leurs adds), re-dériver damage et solver, puis un commit « ${p.commit} ».`
+    ? `Écrire ${plural(p.count, 'monstre')} du mode ${p.label}, puis les enregistrer.`
     : `Aucun monstre ne spawne dans le mode ${p.label} : rien à écrire.`;
   const shown = p.ids.slice(0, MODE_IDS_SHOWN);
   $('ex-mode-ids').innerHTML =
@@ -651,22 +648,16 @@ function characterSheet(c) {
         .map(
           (e) =>
             `<span class="chip ex-chip${e.hidden ? ' off' : ''}" title="${esc(e.id)}">${fxTile(e.icon, e.isDebuff)}<a class="ex-link" href="#effects/${encodeURIComponent(e.id)}" data-go="effects/${esc(e.id)}">${esc(e.name)}</a>${
-              e.hidden ? '<span class="badge off">caché du live</span>' : ''
+              e.hidden ? '<span class="badge off">caché sur le site</span>' : ''
             }</span>`,
         )
-        .join(
-          '',
-        )}</div><p class="hint">Cacher un statut du live se règle dans Éditeurs › Effets, sur sa fiche : chaque nom y mène.</p>`
+        .join('')}</div>`
     : '';
   return (
-    section('Stats extraites', gridHtml(c.stats), { count: c.stats.length }) +
-    section(
-      'Tags détectés',
-      `${tags}<p class="hint">Acquisition ← bannière (RecruitGroupTemplet) · ignore-defense ← buffs de pénétration (kit, EE, transcendance) · core-fusion ← lignée. Le seul tag humain (free) est sur la Fiche perso. « festival » est le ruban OUTER_FES du jeu — « limited » est le GROUPE de festival + seasonal + collab, jamais un tag en soi.</p>`,
-      { count: c.tags.length },
-    ) +
+    section('Stats', gridHtml(c.stats), { count: c.stats.length }) +
+    section('Tags', tags, { count: c.tags.length }) +
     section('Skills', skills, { count: c.cards.length, cls: 'ex-sec-wide' }) +
-    (effects ? section('Statuts référencés', effects, { count: c.effects.length }) : '') +
+    (effects ? section('Effets', effects, { count: c.effects.length }) : '') +
     (c.costumes.length
       ? section(
           'Costumes',
@@ -763,7 +754,7 @@ const pills = (list) =>
 function gearSheetHtml(g) {
   const out = [];
   if (g.mainStats.length)
-    out.push(section('Main stats', pills(g.mainStats), { count: g.mainStats.length }));
+    out.push(section('Stats principales', pills(g.mainStats), { count: g.mainStats.length }));
   if (g.passives.length || g.classVariants)
     out.push(
       section(
@@ -815,23 +806,15 @@ function gearSheetHtml(g) {
 
 // --- l'en-tête et le tout
 /** Le libellé de la cible d'une fiche, pour le bouton de retour. */
-const targetLabel = () => en?.label ?? enAt?.target ?? 'cible';
+const targetLabel = () => (en ? familyOf(en) : (FAMILIES[enAt?.target] ?? 'Extraction'));
 
 function entityNote() {
   if (!en.tables) return en.reason ?? 'Tables du jeu absentes sur ce poste.';
-  if (en.target === 'character')
-    return en.character
-      ? '« Intégrer » écrit ce perso et ses skills dans data/generated, régénère les slugs et les dates de sortie, stage ses images, re-dérive damage et solver, puis committe. Un perso sans date de sortie est refusé avant d’écrire.'
-      : 'Ce perso n’est pas dans l’extraction fraîche : rien à intégrer.';
-  if (en.target === 'monster')
-    return en.monster
-      ? en.monster.committedOnly
-        ? 'Ce monstre n’est plus dans l’extraction fraîche : la fiche montre le committé, rien à intégrer.'
-        : '« Intégrer » écrit ce monstre, ses skills et ses donjons dans data/generated, re-dérive damage et solver, puis committe — pas d’images. Figer une version et ré-épingler ses guides : le bloc « Versions ».'
-      : 'Ce monstre n’est connu ni du frais ni du committé.';
-  return en.gear
-    ? '« Intégrer » écrit la famille entière (ses lignes, families.json, les pools, passifs et paliers référencés) dans data/generated/equipment, stage ses icônes, puis committe.'
-    : 'Cette entité n’est pas dans l’extraction fraîche : rien à intégrer.';
+  if (en.target === 'character' ? en.character : en.target === 'monster' ? en.monster : en.gear)
+    return en.monster?.committedOnly
+      ? 'Ce monstre n’est plus dans le jeu : la fiche montre ce que le site garde.'
+      : '';
+  return 'Absent des données du jeu : rien à intégrer.';
 }
 
 function renderEntity() {
@@ -853,7 +836,7 @@ function renderEntity() {
         ? `<span class="ex-slot"><img src="${srcAt(g.frame)}" alt="" aria-hidden="true" /><img class="ex-slot-gear" src="${srcAt(g.iconSrc)}" alt="" aria-hidden="true" /></span>`
         : '';
   $('ex-entity-title').textContent = c
-    ? c.name
+    ? c.name || `Héros ${c.id}`
     : m
       ? `${m.name}${m.nickname ? ` — ${m.nickname}` : ''}`
       : g
@@ -880,26 +863,23 @@ function renderEntity() {
   const badges = [];
   if (!en.tables)
     badges.push(`<span class="badge warn">${esc(en.reason ?? 'tables absentes')}</span>`);
-  else if (en.review === 'added')
-    badges.push('<span class="badge edit">new — pas encore intégré</span>');
+  else if (en.review === 'added') badges.push('<span class="badge edit">nouveau</span>');
   else if (en.review === 'changed')
     badges.push(
-      `<span class="badge ko">${plural(en.fields, 'champ')} diverge${en.fields > 1 ? 'nt' : ''}</span>`,
+      `<span class="badge ko">${plural(en.fields, 'champ modifié', 'champs modifiés')}</span>`,
     );
-  else if (en.review === 'removed')
-    badges.push('<span class="badge warn">absent de l’extraction fraîche</span>');
-  else if (en.review === 'same')
-    badges.push('<span class="badge ok">à jour — le committé est l’extraction</span>');
+  else if (en.review === 'removed') badges.push('<span class="badge warn">plus dans le jeu</span>');
+  else if (en.review === 'same') badges.push('<span class="badge ok">à jour</span>');
   $('ex-entity-badges').innerHTML = badges.join('');
   // Les liens croisés.
   const links = [];
   if (en.links?.sheet)
     links.push(
-      `<a class="ex-link" href="#${esc(en.links.sheet)}" data-go="${esc(en.links.sheet)}">${en.target === 'ee' ? 'fiche perso › EE' : 'fiche perso'}</a>`,
+      `<a class="ex-link" href="#${esc(en.links.sheet)}" data-go="${esc(en.links.sheet)}">${en.target === 'ee' ? 'EE du héros' : 'fiche du héros'}</a>`,
     );
   if (en.links?.chips)
     links.push(
-      `<a class="ex-link" href="#${esc(en.links.chips)}" data-go="${esc(en.links.chips)}">câbler les chips</a>`,
+      `<a class="ex-link" href="#${esc(en.links.chips)}" data-go="${esc(en.links.chips)}">effets de ses skills</a>`,
     );
   $('ex-entity-links').innerHTML = links.length
     ? `<span class="lbl">Voir aussi :</span> ${links.join(' · ')}`
@@ -909,11 +889,11 @@ function renderEntity() {
   const box = $('ex-missing');
   box.hidden = !missing.length;
   box.innerHTML = missing.length
-    ? `<p><strong>Intégration refusée avant d’écrire</strong> — ${missing.length > 1 ? 'ces persos n’ont' : 'ce perso n’a'} de date de sortie d’aucune source (ni les notes de mise à jour, ni le curé) :</p><ul>${missing
+    ? `<p><strong>${missing.length > 1 ? 'Ces héros n’ont' : 'Ce héros n’a'} pas de date de sortie</strong>, à écrire avant d’intégrer :</p><ul>${missing
         .map((x) => `<li><code>${esc(x.id)}</code> ${esc(x.label || '(sans nom)')}</li>`)
         .join(
           '',
-        )}</ul><p>Ajouter la clé à la main dans <code>data/curated/character-release.json</code> (<code>"${esc(missing[0].id)}": "AAAA-MM-JJ"</code>), puis relire la fiche.</p>`
+        )}</ul><p>À ajouter à la main dans <code>data/curated/character-release.json</code> (<code>"${esc(missing[0].id)}": "AAAA-MM-JJ"</code>).</p>`
     : '';
   $('ex-iplan').hidden = true;
   // Le diff de la cible, en tête.
@@ -935,7 +915,7 @@ function renderEntity() {
 
 /**
  * Les gestes de l'en-tête. « Intégrer » : le frais existe ; caché à jour pour
- * un perso ou un monstre (la règle de l'admin) ; refusé tant qu'une date de
+ * un héros ou un monstre (la règle de l'admin) ; refusé tant qu'une date de
  * sortie manque. Pour un monstre qui a CHANGÉ et que le figeage ré-épinglerait
  * encore (des guides le désignent en live), l'ordre du flux type prend sa
  * place : « 1. Figer l'état actuel », « 2. Intégrer l'extraction ». Changé
@@ -955,7 +935,7 @@ function renderGestures() {
   );
   const btn = $('ex-integrate');
   btn.hidden = !en.tables || !fresh || (en.review === 'same' && !g) || ordered;
-  btn.textContent = en.review === 'added' ? 'Intégrer' : 'Ré-intégrer';
+  btn.textContent = en.review === 'same' ? 'Intégrer à nouveau' : 'Intégrer';
   btn.disabled = busy || missing.length > 0;
   btn.title = missing.length ? 'Une date de sortie manque : voir ci-dessous.' : '';
   $('ex-order').hidden = !ordered;
@@ -984,7 +964,7 @@ const archiveHtml = (a) =>
   }${a.label ? ` — ${esc(a.label)}` : ''} <span class="lbl">· ${plural(a.skills, 'skill')}</span> ${
     a.pinnedBy.length
       ? `<span class="ex-pinby">épinglée par ${a.pinnedBy.map(pinRefHtml).join(', ')}</span>`
-      : '<span class="badge warn">orpheline</span>'
+      : '<span class="badge warn">suivie par aucun guide</span>'
   }</li>`;
 
 /** Un groupe du plan ou du rapport : son titre, son compte, ses lignes ; rien s'il est vide. */
@@ -1008,7 +988,7 @@ const pendingLine = (p) =>
 function freezePlanHtml(p) {
   return (
     fgroup(
-      'Guides ré-épinglés',
+      'Guides qui la gardent',
       [
         ...p.edits.map(editLine),
         ...p.pins.map(
@@ -1016,12 +996,12 @@ function freezePlanHtml(p) {
             `${guideLink(x.guide, x.version)} · version <strong>${esc(x.version)}</strong> (combat <code>${esc(x.group)}</code>) : <code>pinned</code> + <code>${esc(p.key)}</code>`,
         ),
       ],
-      'Aucun guide à ré-épingler : l’archive naîtra orpheline.',
+      'Aucun guide ne suivra cette version.',
     ) +
-    fgroup('Laissés en live', p.kept.map(keptLine)) +
+    fgroup('Guides qui suivent la version actuelle', p.kept.map(keptLine)) +
     fgroup('En attente', p.pending.map(pendingLine)) +
     fgroup(
-      'Re-datés (meta.updated)',
+      'Date de mise à jour changée',
       p.stamps.map((g) => guideLink(g)),
     )
   );
@@ -1030,9 +1010,9 @@ function freezePlanHtml(p) {
 /** Ce que le figeage a fait : l'archive, puis les mêmes groupes, tels qu'écrits. */
 function freezeReportHtml(r) {
   return (
-    `<p><span class="badge ok">figé</span> <code>${esc(r.key)}</code> — ${plural(r.skills, 'skill')}, <code>${esc(r.file)}</code>. Dépingler une version : dans Guides, onglet Combat.</p>` +
+    `<p><span class="badge ok">figé</span> <code>${esc(r.key)}</code> — ${plural(r.skills, 'skill')}, <code>${esc(r.file)}</code>. Pour défaire : dans Guides, onglet Combat.</p>` +
     fgroup(
-      'Guides ré-épinglés',
+      'Guides qui la gardent',
       [
         ...r.edits.map(editLine),
         ...r.pinned.map(
@@ -1040,12 +1020,12 @@ function freezeReportHtml(r) {
             `${guideLink(x.guide, x.version)} · version <strong>${esc(x.version)}</strong> épinglée`,
         ),
       ],
-      'Aucun guide ré-épinglé : l’archive est orpheline.',
+      'Aucun guide ne suit cette version.',
     ) +
-    fgroup('Laissés en live', r.kept.map(keptLine)) +
+    fgroup('Guides qui suivent la version actuelle', r.kept.map(keptLine)) +
     fgroup('En attente', r.pending.map(pendingLine)) +
     fgroup(
-      'Re-datés (meta.updated)',
+      'Date de mise à jour changée',
       r.stamped.map((g) => guideLink(g)),
     ) +
     fgroup(
@@ -1062,21 +1042,16 @@ function renderFreezePlan() {
   if (box.hidden) return;
   const p = fz;
   $('ex-fplan-text').innerHTML =
-    `Créer <code>${esc(p.key)}</code> : l’état COMMITTÉ de ${esc(p.name)} — HEAD <code>${esc(p.head.ref)}</code> du ${esc(p.head.committedAt.slice(0, 10))}${
-      p.head.gameVersion ? `, jeu ${esc(p.head.gameVersion)}` : ''
-    } — figé dans <code>${esc(p.file)}</code>. Les guides touchés :`;
+    `Garder ${esc(p.name)} tel que le site le montre depuis le ${esc(p.head.committedAt.slice(0, 10))}${
+      p.head.gameVersion ? ` (jeu ${esc(p.head.gameVersion)})` : ''
+    }, sous <code>${esc(p.key)}</code> :`;
   $('ex-fplan-body').innerHTML = freezePlanHtml(p);
   const dirty = $('ex-fdirty');
   dirty.hidden = !p.dirty.length;
   dirty.innerHTML = p.dirty.length
-    ? `Le disque diffère de HEAD pour ce monstre (${p.dirty
-        .map((f) => `<code>${esc(f)}</code>`)
-        .join(
-          ', ',
-        )}) — l’archive figera l’état committé, <code>${esc(p.head.ref)}</code> du ${esc(p.head.committedAt.slice(0, 10))}, pas ce qui est sur le disque. C’est le flux voulu après « Promouvoir » : figer, puis committer la promotion.`
+    ? `Ce monstre a changé depuis le dernier enregistrement : c’est la version d’avant qui sera figée, celle du ${esc(p.head.committedAt.slice(0, 10))} (<code>${esc(p.head.ref)}</code>).`
     : '';
-  $('ex-fplan-commit').textContent =
-    `Puis UN commit « ${p.commit} » : l’archive, les meta.json et les config.json touchés, les meta.json re-datés.`;
+  $('ex-fplan-commit').textContent = `Enregistré sous « ${p.commit} ».`;
   $('ex-fplan-go').disabled = busy;
 }
 
@@ -1089,17 +1064,17 @@ function renderVersions() {
   $('ex-ver-count').textContent = m.archives.length;
   $('ex-archives').innerHTML = m.archives.map(archiveHtml).join('');
   $('ex-archives').hidden = !m.archives.length;
-  $('ex-ver-live').textContent = fz
-    ? fz.guides
-      ? `${plural(fz.guides, 'guide')} le désigne${fz.guides > 1 ? 'nt' : ''} encore en live`
-      : 'aucun guide à ré-épingler'
+  $('ex-ver-live').textContent = fz?.guides
+    ? `${plural(fz.guides, 'guide')} ${fz.guides > 1 ? 'suivent' : 'suit'} la version actuelle`
     : '';
   const btn = $('ex-freeze');
   btn.hidden = !fz;
   btn.disabled = busy;
-  $('ex-ver-note').textContent = fz
-    ? `${m.archives.length ? '' : 'Aucune version figée : les guides suivent le live. '}« Figer et ré-épingler » fige l’état COMMITTÉ (HEAD), pas l’extraction fraîche, et montre d’abord son plan. Une archive ne se supprime pas ; dépingler une version se fait dans Guides, onglet Combat.`
-    : fzWhy;
+  $('ex-ver-note').textContent = !fz
+    ? fzWhy
+    : m.archives.length
+      ? ''
+      : 'Aucune version figée : les guides suivent la version actuelle.';
   renderFreezePlan();
   const report = $('ex-freport');
   report.hidden = !fzReport;
@@ -1115,7 +1090,7 @@ async function readFreeze(key) {
       plan: null,
       why:
         /HTTP 404/.test(String(e)) && /absent du committé/.test(String(e))
-          ? 'Ce monstre n’est pas encore committé : rien à figer — l’intégrer d’abord.'
+          ? 'Pas encore sur le site : à intégrer avant de figer.'
           : `Plan de figeage illisible : ${e}`,
     };
   }
@@ -1228,7 +1203,7 @@ async function openEntity(target, key, plan = false) {
   $('ex-iplan').hidden = true;
   $('ex-entity-diff').hidden = true;
   $('ex-sheet').innerHTML = '';
-  $('ex-entity-target').textContent = tg?.id === target ? tg.label : target;
+  $('ex-entity-target').textContent = targetLabel();
   $('ex-entity-empty').hidden = false;
   $('ex-entity-empty').textContent = 'Lecture…';
   await loadEntity();
@@ -1293,7 +1268,7 @@ $('tab-extractor').addEventListener('click', (e) => {
   sections.go(el.dataset.go);
 });
 
-// ------------------------------------------------------ l'onglet
+// ------------------------------------------------------ l'écran
 let wanted = null; // ce que le hash demandait au démarrage
 
 /** Ce que le hash demande : la vue d'ensemble, une cible, une fiche (ou une entité dépliée). */
@@ -1317,9 +1292,9 @@ function route() {
 
 sections.register('extractor', {
   init: () => {
-    // `#extractor/<cible>` ouvre l'onglet sur cette cible (le tableau de bord,
+    // `#extractor/<cible>` ouvre l'écran sur cette cible (le tableau de bord,
     // le banc de captures). `lib.js` ne connaît que `#extractor` : c'est le
-    // clic sur l'onglet qui l'ouvre, et l'adresse demandée y revient.
+    // clic sur l'écran qui l'ouvre, et l'adresse demandée y revient.
     wanted = parseHash(location.hash);
     if (wanted?.id) {
       const hash = location.hash;

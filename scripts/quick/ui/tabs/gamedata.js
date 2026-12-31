@@ -1,4 +1,4 @@
-// Onglet « Tables du jeu » : les tables brutes du jeu (`.gamedata/parsed/`),
+// Écran « Tables du jeu » : les tables brutes du jeu (`.gamedata/parsed/`),
 // celles que le code lit d'abord. Lecture seule : aucune route n'est postée d'ici.
 import { $, esc, log, sections } from '../lib.js';
 
@@ -21,8 +21,6 @@ let copyTimer;
 let loading = null; // le premier chargement du catalogue, lancé à la première venue
 let wanted = null; // la table que le hash demandait au démarrage
 
-/** Assez de suggestions pour choisir, pas le catalogue entier sous le champ. */
-const MAX_HITS = 40;
 /** La frappe de l'admin : la requête part 200 ms après la dernière touche. */
 const TYPING_DELAY = 200;
 const COPY = 'Copier';
@@ -46,12 +44,6 @@ const when = (ms) =>
   ms
     ? `extraite le ${new Date(ms).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}`
     : 'date d’extraction inconnue';
-
-/** Lue par N fichiers, ou par aucun : le badge d'une table. */
-const usage = (t) =>
-  t.usedBy.length
-    ? `<span class="badge ok" title="Lue par ${plural(t.usedBy.length, 'fichier')}">utilisée · ${t.usedBy.length}</span>`
-    : '<span class="lbl t-unread">jamais lue</span>';
 
 /** Les `…` d'un docblock, en chasse fixe. */
 const code = (text) => esc(text).replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -80,7 +72,7 @@ const linkHash = (target, id) => {
 
 /**
  * `#gamedata/<Table>` et son filtre facultatif (`?col=&exact=1&q=`), ou `null`.
- * `&row=<n>` y montre en plus la ligne brute de la n-ième ligne de la page, à
+ * `&row=<n>` y montre en plus la ligne entière de la n-ième ligne de la page, à
  * partir de 0 (le banc de captures ne clique pas).
  */
 function parseHash(hash) {
@@ -100,57 +92,55 @@ function parseHash(hash) {
   }
 }
 
-// ------------------------------------------------------ le sélecteur
-/** Les tables dont le nom contient la saisie, dans l'ordre du serveur : les lues d'abord. */
-function suggest() {
-  const typed = $('t-pick').value.trim();
-  // Le champ porte le nom de la table ouverte : y revenir propose tout.
-  const q = typed === current ? '' : typed.toLowerCase();
+// ------------------------------------------------------ la liste
+/** Toutes les tables, celles que notre code lit d'abord, dans l'ordre du serveur. */
+function renderTables() {
+  const q = $('t-pick').value.trim().toLowerCase();
   const hits = data.tables.filter((t) => t.name.toLowerCase().includes(q));
-  const more = hits.length - MAX_HITS;
-  $('t-results').innerHTML = hits.length
-    ? hits
-        .slice(0, MAX_HITS)
-        .map(
-          (t) =>
-            `<div data-id="${esc(t.name)}"><span class="mono">${esc(t.name)}</span><span class="lbl">${size(t.bytes)}</span>${usage(t)}</div>`,
-        )
-        .join('') +
-      (more > 0 ? `<p class="t-more">… ${plural(more, 'autre')} : préciser le nom.</p>` : '')
-    : '<p class="t-more">Aucune table ne porte ce nom.</p>';
-  $('t-results').hidden = !data.tables.length;
+  const group = (title, rows) =>
+    rows.length
+      ? `<div class="row-group">${title} (${rows.length})</div>${rows
+          .map(
+            (t) =>
+              `<button type="button" class="row-btn" data-id="${esc(t.name)}"${t.name === current ? ' aria-current="true"' : ''}><span class="row-txt"><span title="${esc(t.name)}">${esc(t.name)}</span></span><span class="lbl">${size(t.bytes)}</span></button>`,
+          )
+          .join('')}`
+      : '';
+  $('t-results').innerHTML =
+    group(
+      'Lues par notre code',
+      hits.filter((t) => t.usedBy.length),
+    ) +
+      group(
+        'Autres',
+        hits.filter((t) => !t.usedBy.length),
+      ) || (data.tables.length ? '<p class="empty">Aucune table ne correspond.</p>' : '');
 }
 
-$('t-pick').oninput = suggest;
-$('t-pick').onfocus = () => {
-  $('t-pick').select();
-  suggest();
+/** Ouvre une table de la liste ; elle est dans l'adresse : recharger y revient. */
+function pick(name) {
+  history.replaceState(null, '', tableHash(name));
+  $('t-split').classList.add('open');
+  show(name);
+}
+
+$('t-pick').oninput = renderTables;
+$('t-pick').onkeydown = (e) => {
+  const hit = e.key === 'Enter' && $('t-results').querySelector('[data-id]');
+  if (hit) pick(hit.dataset.id);
 };
 $('t-results').onclick = (e) => {
   const hit = e.target.closest('[data-id]');
-  if (!hit) return;
-  // La table ouverte est dans l'adresse : recharger y revient.
-  history.replaceState(null, '', tableHash(hit.dataset.id));
-  show(hit.dataset.id);
+  if (hit) pick(hit.dataset.id);
 };
-// Un clic ailleurs referme la liste.
-document.addEventListener('click', (e) => {
-  if (!$('t-picker').contains(e.target)) $('t-results').hidden = true;
-});
-
-function renderTotal() {
-  $('t-total').textContent = data.tables.length
-    ? `${plural(data.tables.length, 'table')} · ${plural(data.used, 'lue')} par ${plural(data.readers, 'fichier')}`
-    : '';
-}
+$('t-back').onclick = () => $('t-split').classList.remove('open');
 
 // ------------------------------------------------------ la table choisie
 /** Ce que la carte dit quand aucune table n'est montrée ; vide quand il y en a une. */
 function nothing() {
   if (!data.tables.length) return data.error ?? 'Aucune table.';
-  if (current === null)
-    return `Choisir une table : taper son nom — les ${plural(data.used, 'table lue', 'tables lues')} par le code sortent d’abord.`;
-  return byName.has(current) ? '' : `table inconnue : ${current}`;
+  if (current === null) return 'Choisis une table dans la liste.';
+  return byName.has(current) ? '' : `Table inconnue : ${current}`;
 }
 
 function renderInfo() {
@@ -161,10 +151,14 @@ function renderInfo() {
   if (none) return;
   const t = byName.get(current);
   $('t-info').innerHTML =
-    `<div class="t-id"><strong class="mono">${esc(t.name)}</strong>${usage(t)}<span class="lbl">${size(t.bytes)} · ${esc(when(t.mtimeMs))}</span><span class="lbl" id="t-shape"></span></div>` +
+    `<div class="sheet-head"><div class="sheet-id"><h2 class="mono">${esc(t.name)}</h2><div class="sheet-sub"><span>${size(t.bytes)}, ${esc(when(t.mtimeMs))}</span><span id="t-shape"></span></div></div></div>` +
     (t.usedBy.length
-      ? `<div class="chips">${t.usedBy.map((r) => `<span class="chip t-reader" title="${esc(r.path)}">${esc(r.name)}</span>`).join('')}</div><p class="t-note">${code(t.note)}</p>`
-      : '<p class="t-note">Aucun fichier de datagen, de src/lib/data ni de scripts/quick ne lit cette table par son nom.</p>');
+      ? `<div class="t-readers"><span class="lbl">Lue par</span>${t.usedBy.map((r) => `<span class="badge off t-reader" title="${esc(r.path)}">${esc(r.name)}</span>`).join('')}</div>${
+          t.note
+            ? `<details class="more"><summary>À quoi elle sert</summary><p class="t-note">${code(t.note)}</p></details>`
+            : ''
+        }`
+      : '<p class="hint">Notre code ne la lit pas.</p>');
   renderShape();
 }
 
@@ -177,10 +171,10 @@ function renderShape() {
         // Le nom interne du parser (`CAdventureTemplet`) diffère du fichier.
         page.table !== current ? page.table : '',
         plural(page.rowCount, 'ligne'),
-        `${page.filled.length}/${page.columns.length} colonnes remplies`,
+        `${page.filled.length} colonnes remplies sur ${page.columns.length}`,
       ]
         .filter(Boolean)
-        .join(' · ')
+        .join(', ')
     : '';
 }
 
@@ -189,7 +183,7 @@ function renderBar() {
   // Avant la première page, le select ne connaît que la colonne du filtre.
   const columns = page?.columns ?? (filter.col ? [filter.col] : []);
   $('t-col').innerHTML =
-    '<option value="">toutes les colonnes</option>' +
+    '<option value="">Toutes les colonnes</option>' +
     columns.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
   $('t-col').value = filter.col;
   // L'égalité stricte porte sur UNE colonne : sans elle, la case ne dit rien.
@@ -202,7 +196,7 @@ function renderBar() {
   $('t-count').textContent = page
     ? `${plural(page.matched, 'ligne')} sur ${page.rowCount.toLocaleString('fr-FR')}`
     : 'lecture…';
-  $('t-page').textContent = page ? `page ${page.page} / ${pages}` : '';
+  $('t-page').textContent = page ? `${page.page} / ${pages}` : '';
   $('t-prev').disabled = !page || page.page <= 1;
   $('t-next').disabled = !page || page.page >= pages;
 }
@@ -264,7 +258,7 @@ function renderRows() {
   renderRaw();
 }
 
-// ------------------------------------------------------ la ligne brute
+// ------------------------------------------------------ la ligne entière
 /** La ligne telle que le parser l'a produite : toutes ses colonnes, toutes ses langues. */
 function renderRaw() {
   const row = page?.rows[selected];
@@ -374,8 +368,10 @@ function show(name, from = {}) {
   const col = from.col ?? '';
   filter = { q: from.q ?? '', col, exact: Boolean(from.exact && col), page: 1 };
   opening = Number.isInteger(from.row) ? from.row : -1;
-  $('t-pick').value = name;
-  $('t-results').hidden = true;
+  if (byName.size) {
+    renderTables();
+    $('t-results').querySelector('[aria-current]')?.scrollIntoView?.({ block: 'nearest' });
+  }
   $('t-q').value = filter.q;
   renderInfo();
   const known = byName.has(name);
@@ -426,7 +422,7 @@ async function loadTables(recompute = false) {
   data = out;
   byName = new Map(data.tables.map((t) => [t.name, t]));
   hiddenColumns = new Set(data.hiddenColumns);
-  renderTotal();
+  renderTables();
   renderInfo();
   if (current !== null) $('t-card').hidden = !byName.has(current);
 }
@@ -454,9 +450,9 @@ window.addEventListener('popstate', () => {
 
 sections.register('gamedata', {
   init: () => {
-    // `#gamedata/<Table>` ouvre l'onglet sur cette table (un lien croisé ouvert
+    // `#gamedata/<Table>` ouvre l'écran sur cette table (un lien croisé ouvert
     // ailleurs, le banc de captures). `lib.js` ne connaît que `#gamedata` :
-    // c'est le clic sur l'onglet qui l'ouvre.
+    // c'est le clic sur l'écran qui l'ouvre.
     wanted = parseHash(location.hash);
     if (wanted) {
       const hash = location.hash;
@@ -466,16 +462,20 @@ sections.register('gamedata', {
     }
   },
   // Rien n'est lu avant la première venue à l'écran : la passe sur les sources
-  // et le catalogue n'ont pas à peser sur les autres onglets.
+  // et le catalogue n'ont pas à peser sur les autres écrans.
   open: () => {
     if (current !== null && byName.has(current)) history.replaceState(null, '', tableHash(current));
     loading ??= loadTables()
       .then(() => {
-        if (wanted) show(wanted.name, wanted);
+        if (!wanted) return;
+        $('t-split').classList.add('open');
+        show(wanted.name, wanted);
       })
       .catch((e) => {
         loading = null; // la prochaine venue réessaie
+        $('t-none').hidden = false;
         $('t-none').textContent = 'Tables du jeu illisibles.';
+        $('t-results').innerHTML = '';
         log([`Tables du jeu illisibles : ${e}`], false);
       });
   },
