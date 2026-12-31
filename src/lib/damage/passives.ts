@@ -1156,10 +1156,18 @@ function keptBuff(a: BuffRow, b: BuffRow): 'a' | 'b' | undefined {
  *   - sans groupe, `IsTypeOverlap` à faux des deux côtés, même type, même stat
  *     et même polarité (sans stat : même type) : le nouveau remplace l'ancien,
  *     sauf s'il dure moins longtemps que ce qui lui reste.
- * L'ordre de pose n'est pas connu : la durée la plus longue l'emporte, puis la
- * dernière entrée de la liste. Toutes les paires de la donnée ont la même
- * valeur, ce choix ne change donc aucun montant (gardé par un test). Un buff à
- * groupe et un buff sans groupe : l'issue dépend de l'ordre, les deux restent.
+ *     Un permanent (−1) et un temporaire : le premier posé reste, le client
+ *     compare −1 comme un nombre (`CheckCreateBuffRemainTurnCountDisable`).
+ *
+ * L'ordre de pose n'est pas connu, d'où trois choix d'ici, pas du jeu :
+ *   - la durée la plus longue l'emporte, puis la dernière entrée de la liste ;
+ *   - entre un permanent et un temporaire, le permanent ;
+ *   - un buff à groupe et un buff sans groupe : les deux restent. En jeu, c'est
+ *     vrai si celui à groupe arrive en second ; sinon la règle par type
+ *     s'applique aussi entre eux. Une seule paire en donnée, sur la vitesse du
+ *     boss (`4086001_5_10` / `4086007_4_25`).
+ * Les paires que cette fonction départage ont toutes la même valeur en donnée :
+ * aucun montant n'en dépend (gardé par un test).
  */
 export function replacedPassives<T extends Pick<BossPassiveEntry, 'buffId' | 'side' | 'callers'>>(
   entries: readonly T[],
