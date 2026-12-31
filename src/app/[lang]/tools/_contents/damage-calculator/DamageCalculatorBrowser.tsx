@@ -94,6 +94,7 @@ import {
   StackField,
   ApplyChancePair,
   type ApplyChanceRes,
+  BossChipNotes,
   Card,
   CharPicker,
   CharPortrait,
@@ -2472,6 +2473,12 @@ export function DamageCalculatorBrowser({
                                 );
                               })}
                             </div>
+                            <BossChipNotes
+                              chips={relevantFx(group.options)}
+                              states={report?.bossChips}
+                              sameLabel={L.context.bossChipSame}
+                              refusedLabel={L.context.bossChipRefused}
+                            />
                           </div>
                         ))}
                         {side.passives.some(bossPassiveShown) && (

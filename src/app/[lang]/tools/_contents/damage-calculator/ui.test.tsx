@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import {
   AdvLinkedNote,
   ApplyChancePair,
+  BossChipNotes,
   ContentRulesNote,
   UNCHECKED_RULES_MODES,
   UNCOUNTED_RULES_MODES,
@@ -24,6 +25,29 @@ describe('AdvLinkedNote', () => {
 
   it('absente pour une autre cible', () => {
     expect(renderToStaticMarkup(<AdvLinkedNote target={{}} label={LABEL} />)).toBe('');
+  });
+});
+
+/** Une chip que le boss rend sans effet le dit sous les chips. */
+describe('BossChipNotes', () => {
+  const props = {
+    chips: [
+      { key: 't_def', name: 'Increased Defense' },
+      { key: 't_res', name: 'Increased Resilience' },
+    ],
+    sameLabel: '{buff}: once',
+    refusedLabel: '{buff}: not counted',
+  };
+  it('nomme chaque chip concernée, et elle seule', () => {
+    const html = renderToStaticMarkup(<BossChipNotes {...props} states={{ t_def: 'same' }} />);
+    expect(html).toContain('Increased Defense: once');
+    expect(html).not.toContain('Resilience');
+    expect(
+      renderToStaticMarkup(<BossChipNotes {...props} states={{ t_res: 'refused' }} />),
+    ).toContain('Increased Resilience: not counted');
+  });
+  it('rien sans chip concernée', () => {
+    expect(renderToStaticMarkup(<BossChipNotes {...props} states={undefined} />)).toBe('');
   });
 });
 

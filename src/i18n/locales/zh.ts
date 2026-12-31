@@ -815,6 +815,9 @@ const zh: Record<TranslationKey, string> = {
     '资源满时施放的必杀技，「攻击方增益数」+1：隐藏增益',
   'tools.damage-calculator.context.hidden_boss_skill':
     '首领使用技能后，「攻击方增益数」+1：首领施加给防御型队友的隐藏增益',
+  'tools.damage-calculator.context.boss_chip_same': '{buff}：首领已施加相同效果，仅计算一次',
+  'tools.damage-calculator.context.boss_chip_refused':
+    '{buff}：首领对同一属性的效果持续更久，不计入',
   'tools.damage-calculator.context.fallen_allies': '死亡的友军与空位数',
   'tools.damage-calculator.context.kills': '击败敌人的回合数',
   'tools.damage-calculator.context.tgt_buffs': '目标增益数',

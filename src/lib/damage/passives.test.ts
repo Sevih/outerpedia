@@ -553,6 +553,7 @@ describe('passifs du boss dont le jeu ne garde qu’un (`CBuff`)', () => {
       res: r.targetStats.res,
       critRate: r.combatStats.critical_rate,
       unresolvedFx: r.unresolvedFx,
+      bossChips: r.bossChips,
       damage: r.slots
         .filter((l) => /^S[123]$/.test(l.slot) && l.burst === undefined)
         .map((l) => l.report.states[0].branches[0].totalDamage),
@@ -636,6 +637,8 @@ describe('passifs du boss dont le jeu ne garde qu’un (`CBuff`)', () => {
     expect(chip.damage).toEqual([426, 980, 1509]);
     const both = run({ ti, d: ['t_def'], cs: [high] });
     expect(both.replaced).toEqual([[high, 't_def']]);
+    expect(both.bossChips).toEqual({ t_def: 'same' });
+    expect(chip.bossChips).toBeUndefined();
     expect([both.def, both.damage]).toEqual([chip.def, chip.damage]);
     const all = run({ ti, d: ['t_def'], cs: ['very_hard_ep1_2_4_3', high] });
     expect([all.def, all.damage]).toEqual([chip.def, chip.damage]);
@@ -740,6 +743,7 @@ describe('passifs du boss dont le jeu ne garde qu’un (`CBuff`)', () => {
     expect(chip.def).toBe(run({ ti }).def);
     expect(chip.damage).toEqual(run({ ti }).damage);
     expect(chip.unresolvedFx).toEqual(['t_def — remplacée par tower_hard_mob_35_03']);
+    expect(chip.bossChips).toEqual({ t_def: 'refused' });
   });
 
   // Chips du héros face aux buffs que le boss lui pose. 2000001 frappe à l'ATK,

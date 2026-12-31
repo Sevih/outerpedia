@@ -682,3 +682,28 @@ export function SkillTag({ offensive, labels }: { offensive: boolean; labels: Dc
 export function slotLabel(slot: string, labels: { skills: { dualAttack: string } }): string {
   return slot.replace(/^DA(?![a-z])/i, labels.skills.dualAttack);
 }
+
+/** Pourquoi une chip cochée ne change rien : le boss porte ou pose déjà le même
+ *  effet, ou le sien garde la place. En clair sous les chips, pas en infobulle :
+ *  au téléphone, elle ne s'ouvre pas. */
+export function BossChipNotes({
+  chips,
+  states,
+  sameLabel,
+  refusedLabel,
+}: {
+  chips: readonly { key: string; name: string }[];
+  states: Readonly<Record<string, 'same' | 'refused'>> | undefined;
+  sameLabel: string;
+  refusedLabel: string;
+}) {
+  return chips.map((c) => {
+    const state = states?.[c.key];
+    if (!state) return null;
+    return (
+      <p key={c.key} className="text-content-subtle text-2xs">
+        {(state === 'same' ? sameLabel : refusedLabel).replace('{buff}', c.name)}
+      </p>
+    );
+  });
+}

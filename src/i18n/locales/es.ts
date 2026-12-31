@@ -865,6 +865,10 @@ const es: Record<TranslationKey, string> = {
     '+1 a «Bonos en el atacante» en una habilidad definitiva usada con el recurso lleno: un bono oculto',
   'tools.damage-calculator.context.hidden_boss_skill':
     '+1 a «Bonos en el atacante» en cuanto el jefe ha usado una habilidad: un bono oculto que pone a tus Defensores',
+  'tools.damage-calculator.context.boss_chip_same':
+    '{buff}: el jefe ya aplica este efecto, solo cuenta una vez',
+  'tools.damage-calculator.context.boss_chip_refused':
+    '{buff}: no cuenta, el jefe tiene un efecto más largo sobre la misma estadística',
   'tools.damage-calculator.context.fallen_allies': 'Aliados caídos o puestos vacíos',
   'tools.damage-calculator.context.kills': 'Turnos terminados con una baja',
   'tools.damage-calculator.context.tgt_buffs': 'Bonos en el objetivo',

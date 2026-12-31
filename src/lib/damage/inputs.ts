@@ -1094,6 +1094,10 @@ export interface DamageReportResult {
   /** Passifs de boss du preset (entrées évaluées + non-résolus signalés) —
    *  présent dès que la cible porte un `monsterId`. */
   bossPassives?: BossPassivesInfo;
+  /** Chips cochées que le boss rend sans effet, par clé : `same` = il porte ou
+   *  pose déjà le même effet, compté une fois ; `refused` = son passif, plus
+   *  long, garde la place (`chipVersusPassive`). Absent si aucune. */
+  bossChips?: Record<string, 'same' | 'refused'>;
   /** Stats de l'attaquant qui pèsent un MONTANT dans ce scénario (base +
    *  lectures des buffs actifs : § 9.1, § 10.1, § 14) — filtre des chips de
    *  passifs de boss (`passiveAffectsDamageAmount`). */
@@ -3126,6 +3130,12 @@ export function buildDamageReport(
     if (g !== undefined) e.stateGroup = g;
   }
 
+  const bossChips: Record<string, 'same' | 'refused'> = {};
+  const activeKeys = [...(attacker.fx ?? []), ...(target.fx ?? [])];
+  for (const key of activeKeys) {
+    if (chipRefusedBy.has(FX_CATALOG[key] as ActiveBuff)) bossChips[key] = 'refused';
+    else if (bossPassives?.entries.some((e) => e.replacedBy === key)) bossChips[key] = 'same';
+  }
   return {
     combatStats,
     targetStats: tgtStats,
@@ -3140,6 +3150,7 @@ export function buildDamageReport(
     ],
     ...(maxHpBuff ? { maxHpBuff } : {}),
     ...(bossPassives ? { bossPassives } : {}),
+    ...(Object.keys(bossChips).length ? { bossChips } : {}),
     attackerAmountStats: [...attackerAmountStats],
     targetStatsRead: [...targetStatsRead],
     ...(dataIssues.length ? { dataIssues } : {}),

@@ -840,6 +840,10 @@ const jp: Record<TranslationKey, string> = {
     'リソース最大で使う必殺スキルでは「攻撃側のバフ数」+1：隠しバフ',
   'tools.damage-calculator.context.hidden_boss_skill':
     'ボスがスキルを使った後は「攻撃側のバフ数」+1：ボスが防御型の味方に付与する隠しバフ',
+  'tools.damage-calculator.context.boss_chip_same':
+    '{buff}：ボスがすでに同じ効果を付与しているため、1回だけ計算',
+  'tools.damage-calculator.context.boss_chip_refused':
+    '{buff}：同じステータスにボスのより長い効果があるため、計算対象外',
   'tools.damage-calculator.context.fallen_allies': '倒れた味方と空き枠の数',
   'tools.damage-calculator.context.kills': '敵を倒したターン数',
   'tools.damage-calculator.context.tgt_buffs': '対象のバフ数',

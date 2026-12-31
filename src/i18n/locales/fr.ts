@@ -861,6 +861,10 @@ const fr: Record<TranslationKey, string> = {
     '+1 à « Buffs sur l’attaquant » pour un ultime lancé avec la ressource pleine : un buff caché',
   'tools.damage-calculator.context.hidden_boss_skill':
     '+1 à « Buffs sur l’attaquant » dès que le boss a utilisé un skill : un buff caché qu’il pose sur vos Defenders',
+  'tools.damage-calculator.context.boss_chip_same':
+    '{buff} : le boss applique déjà cet effet, il ne compte qu’une fois',
+  'tools.damage-calculator.context.boss_chip_refused':
+    '{buff} : ne compte pas, le boss a un effet plus long sur la même stat',
   'tools.damage-calculator.context.fallen_allies': 'Alliés morts ou places vides',
   'tools.damage-calculator.context.kills': 'Tours finis par une victime',
   'tools.damage-calculator.context.tgt_buffs': 'Buffs sur la cible',
