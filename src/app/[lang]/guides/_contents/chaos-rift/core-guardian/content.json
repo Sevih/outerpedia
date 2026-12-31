@@ -60,14 +60,14 @@
       }
     },
     {
-      "characters": ["Caren", "Poolside Trickster Regina"],
+      "characters": ["Poolside Trickster Regina", "Caren"],
       "reason": {
-        "en": "They can take the boss's {B/BT_STAT|ST_DEF} with the {D/BT_STEAL_BUFF} from their {SK/Poolside Trickster Regina|S2} and {SK/Caren|S2}. {P/Poolside Trickster Regina} also deals bonus {D/BT_WG_DMG}.",
-        "jp": "{SK/Poolside Trickster Regina|S2}と{SK/Caren|S2}の{D/BT_STEAL_BUFF}で、ボスの{B/BT_STAT|ST_DEF}を奪える。さらに{P/Poolside Trickster Regina}は追加の{D/BT_WG_DMG}を与える。",
-        "kr": "{SK/Poolside Trickster Regina|S2}과 {SK/Caren|S2}의 {D/BT_STEAL_BUFF}로 보스의 {B/BT_STAT|ST_DEF}를 빼앗을 수 있습니다. 또한 {P/Poolside Trickster Regina}는 추가 {D/BT_WG_DMG}를 입힙니다.",
-        "zh": "她们可以通过{SK/Poolside Trickster Regina|S2}和{SK/Caren|S2}的{D/BT_STEAL_BUFF}夺取首领的{B/BT_STAT|ST_DEF}。{P/Poolside Trickster Regina}还会造成额外的{D/BT_WG_DMG}。",
-        "fr": "Elles peuvent voler la {B/BT_STAT|ST_DEF} du boss grâce au {D/BT_STEAL_BUFF} de {SK/Poolside Trickster Regina|S2} et d'{SK/Caren|S2}. {P/Poolside Trickster Regina} inflige aussi des {D/BT_WG_DMG} supplémentaires.",
-        "es": "Pueden robar la {B/BT_STAT|ST_DEF} del jefe con el {D/BT_STEAL_BUFF} de {SK/Poolside Trickster Regina|S2} y de {SK/Caren|S2}. {P/Poolside Trickster Regina} también inflige {D/BT_WG_DMG} adicional."
+        "en": "{E/Water} DPS options who can take the boss's {B/BT_STAT|ST_DEF} with {D/BT_STEAL_BUFF} ({SK/Poolside Trickster Regina|S2}, {SK/Caren|S2}). {P/Poolside Trickster Regina} is recommended for the bonus {D/BT_WG_DMG} on her Skill Chain.",
+        "jp": "{D/BT_STEAL_BUFF}でボスの{B/BT_STAT|ST_DEF}を奪える{E/Water}のDPS候補（{SK/Poolside Trickster Regina|S2}、{SK/Caren|S2}）。チェーンスキルで追加の{D/BT_WG_DMG}を与える{P/Poolside Trickster Regina}がおすすめだ。",
+        "kr": "{D/BT_STEAL_BUFF} 효과로 보스의 {B/BT_STAT|ST_DEF} 버프를 빼앗을 수 있는 {E/Water} DPS 선택지({SK/Poolside Trickster Regina|S2}, {SK/Caren|S2}). 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 {P/Poolside Trickster Regina} 캐릭터를 추천합니다.",
+        "zh": "能通过{D/BT_STEAL_BUFF}夺走首领{B/BT_STAT|ST_DEF}的{E/Water}输出选择（{SK/Poolside Trickster Regina|S2}、{SK/Caren|S2}）。推荐{P/Poolside Trickster Regina}，她的连携技能附带额外的{D/BT_WG_DMG}。",
+        "fr": "Options de DPS {E/Water} capables de prendre {B/BT_STAT|ST_DEF} au boss avec {D/BT_STEAL_BUFF} ({SK/Poolside Trickster Regina|S2}, {SK/Caren|S2}). {P/Poolside Trickster Regina} est recommandée pour le bonus de {D/BT_WG_DMG} de sa chaîne de compétences.",
+        "es": "Opciones de DPS de {E/Water} que pueden quitarle {B/BT_STAT|ST_DEF} al jefe con {D/BT_STEAL_BUFF} ({SK/Poolside Trickster Regina|S2}, {SK/Caren|S2}). Se recomienda {P/Poolside Trickster Regina} por el {D/BT_WG_DMG} adicional de su Cadena de Habilidades."
       }
     },
     {
@@ -106,12 +106,12 @@
     {
       "characters": ["Resonance Hanbyul Lee", "Christina"],
       "reason": {
-        "en": "Support options outside {E/Water}: {SK/Resonance Hanbyul Lee|S3} steals 2 buffs, {SK/Christina|S3} removes 1, and both can inflict {D/BT_SEALED} without triggering Counterattack.",
-        "jp": "{E/Water}以外のサポート候補：{SK/Resonance Hanbyul Lee|S3}はバフを2つ奪い、{SK/Christina|S3}は1つ解除する。どちらも反撃を発動させずに{D/BT_SEALED}を付与できる。",
-        "kr": "{E/Water} 이외의 서포트 선택지: {SK/Resonance Hanbyul Lee|S3}은 버프 2개를 훔치고, {SK/Christina|S3}는 1개를 해제하며, 둘 다 반격을 발동시키지 않고 {D/BT_SEALED}를 부여할 수 있습니다.",
-        "zh": "{E/Water}以外的辅助选择：{SK/Resonance Hanbyul Lee|S3}可夺取2个增益效果，{SK/Christina|S3}可解除1个，两者都能施加{D/BT_SEALED}且不会触发反击。",
-        "fr": "Options de soutien hors {E/Water} : {SK/Resonance Hanbyul Lee|S3} vole 2 buffs, {SK/Christina|S3} en retire 1, et toutes deux peuvent infliger {D/BT_SEALED} sans déclencher de contre-attaque.",
-        "es": "Opciones de apoyo que no son de {E/Water}: {SK/Resonance Hanbyul Lee|S3} roba 2 buffs, {SK/Christina|S3} elimina 1, y ambas pueden infligir {D/BT_SEALED} sin activar Contraataque."
+        "en": "Support options outside {E/Water}: {SK/Resonance Hanbyul Lee|S3} steals 2 buffs, {SK/Christina|S3} removes 1, and both inflict {D/BT_SEALED}.",
+        "jp": "{E/Water}以外のサポート候補：{SK/Resonance Hanbyul Lee|S3}はバフを2つ奪い、{SK/Christina|S3}は1つ解除する。どちらも{D/BT_SEALED}を付与する。",
+        "kr": "{E/Water} 이외의 서포트 선택지: {SK/Resonance Hanbyul Lee|S3} 사용 시 버프 2개 강탈, {SK/Christina|S3} 사용 시 버프 1개 제거. 둘 다 {D/BT_SEALED} 효과를 부여합니다.",
+        "zh": "{E/Water}以外的辅助选择：{SK/Resonance Hanbyul Lee|S3}可偷取2个增益效果，{SK/Christina|S3}可移除1个，且两者都能施加{D/BT_SEALED}。",
+        "fr": "Options de soutien hors {E/Water} : {SK/Resonance Hanbyul Lee|S3} vole 2 buffs, {SK/Christina|S3} en retire 1, et les deux infligent {D/BT_SEALED}.",
+        "es": "Opciones de apoyo que no son de {E/Water}: {SK/Resonance Hanbyul Lee|S3} roba 2 buffs, {SK/Christina|S3} elimina 1, y ambas infligen {D/BT_SEALED}."
       }
     },
     {
