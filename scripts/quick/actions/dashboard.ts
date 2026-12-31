@@ -10,9 +10,6 @@ import { type GitState, git, gitState } from './git';
 
 // -------------------------------------------------------- tableau de bord ----
 
-/** Sous combien de jours un code promo actif est « à échéance ». */
-export const COUPON_EXPIRY_DAYS = 7;
-
 /** Jours entiers de `from` à `to`, deux jours du calendrier. */
 const daysBetween = (from: string, to: string): number =>
   Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
@@ -179,7 +176,8 @@ export async function badgesState(disk: BadgesDisk = DASHBOARD_DISK) {
  *     promouvoir a sa route (`proposal.ts`), plus lente : rien ne l'attend ici ;
  *   - `banners` : les actives et les à venir de `banner.json`, et les comptes
  *     de la détection (`missing`, `drift`) — ceux de l'onglet Bannières ;
- *   - `coupons` : les actifs, et ceux qui expirent sous `COUPON_EXPIRY_DAYS`.
+ *   - `coupons` : combien sont actifs, et le jour où le prochain se termine (`next`).
+ *     Une fin de code n'est pas une chose à faire (sevih, 31/12).
  *
  * Chaque bloc est INDÉPENDANT : une lecture qui lève rend `null` pour le sien
  * et sa raison dans `errors`, les autres sont servis — jamais une erreur de
@@ -204,11 +202,7 @@ export async function dashboardState(disk: DashboardDisk = DASHBOARD_DISK) {
     return {
       total: list.length,
       active: active.length,
-      within: COUPON_EXPIRY_DAYS,
-      expiring: active
-        .map((c) => ({ code: c.code, daysLeft: daysBetween(today, c.end) }))
-        .filter((c) => c.daysLeft <= COUPON_EXPIRY_DAYS)
-        .sort((a, b) => a.daysLeft - b.daysLeft || a.code.localeCompare(b.code)),
+      next: active.map((c) => c.end).sort()[0] ?? null,
       // R2 injoignable : c'est l'instantané local qui est compté.
       ...(error ? { error } : {}),
     };

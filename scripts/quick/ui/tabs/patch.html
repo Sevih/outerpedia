@@ -1,130 +1,144 @@
 <section id="tab-patch" hidden>
-  <div class="card" aria-label="Rafraîchir depuis le jeu">
-    <div class="card-head">
-      <strong>1 · Rafraîchir depuis le jeu</strong>
-      <span class="lbl">pull, dump si le code a changé, extract, build, promotion en dry-run</span>
-      <span class="p-state" id="p-refresh-state">Lecture…</span>
-    </div>
-    <div class="p-body">
-      <div class="form">
-        <div class="field">
-          <label id="p-source-label">Source</label>
-          <div class="p-seg" role="radiogroup" aria-labelledby="p-source-label">
-            <label
-              ><input type="radio" name="p-source" value="steam" checked /><span>Steam</span></label
-            >
-            <label
-              ><input type="radio" name="p-source" value="android" /><span>Android</span></label
-            >
+  <div class="p-cols">
+    <div class="p-steps">
+      <div class="p-step" data-step="1">
+        <span class="p-no" aria-hidden="true"></span>
+        <div class="p-in">
+          <button class="p-head" type="button" aria-controls="p-b1">
+            <h2>Rafraîchir depuis le jeu</h2>
+            <span class="p-state" id="p-refresh-state">Lecture…</span>
+          </button>
+          <div class="p-body" id="p-b1">
+            <p class="p-what">
+              Lit le jeu et prépare les nouvelles données. Rien n’est écrit sur le site.
+            </p>
+            <div class="p-row">
+              <span class="seg" id="p-source" role="group" aria-label="Source">
+                <button type="button" data-source="steam" aria-pressed="true">Steam</button>
+                <button type="button" data-source="android" aria-pressed="false">Android</button>
+              </span>
+              <label class="check"><input type="checkbox" id="p-collect" checked /> images</label>
+              <label class="check"
+                ><input type="checkbox" id="p-news" checked /> notes de patch</label
+              >
+            </div>
+            <details class="more">
+              <summary>Options rares</summary>
+              <label class="check"
+                ><input type="checkbox" id="p-force" /> Relire même si rien n’a changé</label
+              >
+              <label class="check"
+                ><input type="checkbox" id="p-nopull" /> Garder les fichiers déjà téléchargés</label
+              >
+              <label
+                class="check"
+                title="Les fichiers manquants du jeu disparaissent alors de nos données"
+                ><input type="checkbox" id="p-allow-incomplete" /> Accepter un jeu pas fini de
+                télécharger, à éviter</label
+              >
+            </details>
+            <p class="p-note warn" id="p-resume" hidden></p>
+            <div class="p-row"><button class="btn primary" id="p-refresh">Lancer</button></div>
           </div>
         </div>
-        <label class="check" title="--force : régénère même si le local est à jour"
-          ><input type="checkbox" id="p-force" /> forcer</label
-        >
-        <label class="check" title="--no-pull : travaille sur ce qui a déjà été tiré"
-          ><input type="checkbox" id="p-nopull" /> sans pull</label
-        >
-        <label class="check" title="--collect : met les images du patch en attente de R2"
-          ><input type="checkbox" id="p-collect" checked /> collecter les images</label
-        >
-        <label class="check" title="--news : relit les notes de patch du site officiel"
-          ><input type="checkbox" id="p-news" checked /> notes de patch</label
-        >
-        <label
-          class="check"
-          title="--allow-incomplete : tire même un client dont le patch en jeu n’est pas fini. À éviter : le pull vide alors .gamedata des bundles manquants"
-          ><input type="checkbox" id="p-allow-incomplete" /> client incomplet (à éviter)</label
-        >
-        <button class="btn primary" id="p-refresh">Lancer</button>
-        <button class="btn warn" id="p-get-news">Get news</button>
-        <span class="lbl"
-          >notes de patch seules (pnpm getNews) — committe posts.json / buff-events.json s’ils
-          changent</span
-        >
       </div>
-      <p class="p-note warn" id="p-resume" hidden></p>
-    </div>
-  </div>
 
-  <div class="card" aria-label="Revue de la promotion">
-    <div class="card-head">
-      <strong>2 · Revue de la promotion</strong>
-      <span class="lbl"
-        >ce que la promotion changerait, par fichier et par entité — rien ne s'écrit</span
-      >
-      <span class="p-state" id="p-review-state">pas encore de dry-run</span>
-    </div>
-    <div class="p-body">
-      <div class="actions"><button class="btn primary" id="p-dry">Dry-run</button></div>
-      <!-- La revue du dernier dry-run réussi : une ligne par fichier différent. -->
-      <div class="p-rev" id="p-rev" hidden></div>
-      <!-- Sa sortie brute, qui reste : repliée dès que la revue est au-dessus. -->
-      <details class="p-raw" id="p-raw" hidden>
-        <summary>Sortie brute du dry-run</summary>
-        <pre class="p-out" id="p-review" tabindex="0" aria-label="Sortie du dry-run"></pre>
-      </details>
-    </div>
-  </div>
-
-  <div class="card" aria-label="Promouvoir">
-    <div class="card-head">
-      <strong>3 · Promouvoir</strong>
-      <span class="lbl">écrit data/generated — se défait par git</span>
-      <span class="p-state" id="p-apply-state">après un dry-run réussi</span>
-    </div>
-    <div class="p-body">
-      <div class="actions">
-        <button class="btn primary" id="p-apply" disabled>Promouvoir (--apply)</button>
-        <!-- Ce que la promotion écrira, lu de la revue. -->
-        <span class="p-plan" id="p-apply-plan" hidden></span>
-        <span class="lbl"
-          >Les persos pas encore intégrés (Données › Extraction) ne partent pas, même ici (la garde
-          de <span class="mono">promote.ts</span>).</span
-        >
-      </div>
-    </div>
-  </div>
-
-  <div class="card" aria-label="Committer les données">
-    <div class="card-head">
-      <strong>4 · Committer les données</strong>
-      <span class="lbl">contrôles, bump de version, images sur R2, commit local</span>
-      <span class="p-state" id="p-commit-state">Lecture…</span>
-    </div>
-    <div class="p-body">
-      <div class="form">
-        <div class="field">
-          <label for="p-message">Message</label
-          ><input id="p-message" class="w-url" autocomplete="off" spellcheck="false" />
+      <div class="p-step" data-step="2">
+        <span class="p-no" aria-hidden="true"></span>
+        <div class="p-in">
+          <button class="p-head" type="button" aria-controls="p-b2">
+            <h2>Vérifier</h2>
+            <span class="p-state" id="p-review-state"></span>
+          </button>
+          <div class="p-body" id="p-b2">
+            <p class="p-what">Montre ce qui changerait, fichier par fichier. Rien n’est écrit.</p>
+            <div class="p-row"><button class="btn primary" id="p-dry">Vérifier</button></div>
+            <!-- Le dernier contrôle réussi : une ligne par fichier différent. -->
+            <div class="p-rev" id="p-rev" hidden></div>
+            <details class="more" id="p-raw" hidden>
+              <summary>Sortie complète</summary>
+              <pre class="p-out" id="p-review" tabindex="0" aria-label="Sortie du contrôle"></pre>
+            </details>
+          </div>
         </div>
-        <div class="field">
-          <label for="p-bump">Version</label
-          ><select id="p-bump">
-            <option value="patch" selected>patch</option>
-            <option value="minor">minor</option>
-            <option value="major">major</option>
-          </select>
-        </div>
-        <button class="btn primary" id="p-commit">Committer (pnpm commit)</button>
       </div>
-      <p class="p-note">
-        Le commit lance format, lint, typecheck et tests : compter dix minutes. Il embarque tout ce
-        qui est modifié dans le dépôt (<span class="mono">git add -A</span>), pas seulement les
-        données.
+
+      <div class="p-step" data-step="3">
+        <span class="p-no" aria-hidden="true"></span>
+        <div class="p-in">
+          <button class="p-head" type="button" aria-controls="p-b3">
+            <h2>Appliquer</h2>
+            <span class="p-state" id="p-apply-state"></span>
+          </button>
+          <div class="p-body" id="p-b3">
+            <p class="p-what">
+              Écrit les nouvelles données du site. Les héros pas encore intégrés (Extraction)
+              restent de côté.
+            </p>
+            <p class="p-note" id="p-apply-plan" hidden></p>
+            <div class="p-row">
+              <button class="btn primary" id="p-apply" disabled>Appliquer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-step" data-step="4">
+        <span class="p-no" aria-hidden="true"></span>
+        <div class="p-in">
+          <button class="p-head" type="button" aria-controls="p-b4">
+            <h2>Enregistrer le patch</h2>
+            <span class="p-state" id="p-commit-state">Lecture…</span>
+          </button>
+          <div class="p-body" id="p-b4">
+            <p class="p-what">
+              Contrôles, images, puis enregistrement de tout ce qui est modifié dans le dépôt.
+              Compter dix minutes.
+            </p>
+            <div class="form">
+              <div class="field grow">
+                <label for="p-message">Message</label
+                ><input id="p-message" autocomplete="off" spellcheck="false" />
+              </div>
+              <div class="field">
+                <label for="p-bump">Version</label
+                ><select id="p-bump">
+                  <option value="patch" selected>patch</option>
+                  <option value="minor">minor</option>
+                  <option value="major">major</option>
+                </select>
+              </div>
+            </div>
+            <div class="p-row"><button class="btn primary" id="p-commit">Enregistrer</button></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="p-done" id="p-done" hidden>
+        <i class="dot ok" aria-hidden="true"></i>Patch enregistré. Il reste à pousser.
       </p>
+      <div class="p-row p-alone">
+        <button class="btn ghost" id="p-get-news">Récupérer seulement les notes de patch</button>
+      </div>
     </div>
-  </div>
 
-  <div class="card" aria-label="Console">
-    <div class="card-head">
-      <strong>Console</strong>
-      <span class="lbl" id="p-console-state">au repos</span>
-      <span class="p-tools">
-        <button class="btn danger sm" id="p-stop" hidden>Arrêter</button>
-        <button class="btn ghost sm" id="p-copy">Copier</button>
-        <button class="btn ghost sm" id="p-clear">Effacer</button>
-      </span>
+    <div class="p-con">
+      <div class="p-row">
+        <h2>Console</h2>
+        <span class="lbl" id="p-console-state">au repos</span>
+        <span class="p-tools">
+          <button class="btn danger sm" id="p-stop" hidden>Arrêter</button>
+          <button class="btn ghost sm" id="p-clear">Effacer</button>
+          <button class="btn ghost sm" id="p-copy">Copier</button>
+        </span>
+      </div>
+      <pre
+        class="p-out"
+        id="p-console"
+        tabindex="0"
+        aria-label="Sortie de la commande"
+        data-empty="La sortie de chaque étape s’affiche ici."
+      ></pre>
     </div>
-    <pre class="p-out" id="p-console" tabindex="0" aria-label="Sortie de la commande"></pre>
   </div>
 </section>

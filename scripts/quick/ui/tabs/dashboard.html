@@ -1,52 +1,31 @@
 <section id="tab-dashboard">
-  <div class="h-top">
-    <div class="h-tools">
-      <span
-        class="lbl"
-        id="h-today"
-        title="Les échéances se comptent au jour UTC du serveur"
-      ></span>
-      <button class="btn ghost sm" id="h-refresh">Actualiser</button>
+  <div class="h-cols">
+    <div class="h-main">
+      <section aria-labelledby="h-todo-t">
+        <div class="h-head">
+          <h2 id="h-todo-t">À faire</h2>
+          <button class="btn ghost sm" id="h-refresh">Actualiser</button>
+        </div>
+        <div id="h-todo" aria-live="polite"><p class="h-note">Lecture…</p></div>
+      </section>
+      <section aria-labelledby="h-cov-t">
+        <div class="h-head"><h2 id="h-cov-t">Fiches à compléter</h2></div>
+        <div id="h-cov"><p class="h-note">Lecture…</p></div>
+      </section>
     </div>
-  </div>
-
-  <div class="h-grid">
-    <div class="card" aria-label="À faire">
-      <div class="card-head">
-        <strong>À faire</strong>
-        <span id="h-inbox-count"></span>
-        <span class="lbl h-end">extraction, tags, assets</span>
-      </div>
-      <div id="h-inbox"><p class="h-note">Lecture…</p></div>
-    </div>
-
-    <div class="card" aria-label="Dépôt">
-      <div class="card-head">
-        <strong>Dépôt</strong>
-        <span class="mono lbl" id="h-git-branch"></span>
-      </div>
-      <div id="h-git"><p class="h-note">Lecture…</p></div>
-    </div>
-
-    <div class="card" aria-label="Jeu">
-      <div class="card-head"><strong>Jeu</strong></div>
-      <div id="h-game"><p class="h-note">Lecture…</p></div>
-      <div id="h-proposal" aria-live="polite"></div>
-    </div>
-
-    <div class="card" aria-label="Publication">
-      <div class="card-head">
-        <strong>Bannières</strong>
-        <span class="h-badges" id="h-banners-count"></span>
-        <button class="btn ghost sm h-end" data-go="banners">Ouvrir Bannières</button>
-      </div>
-      <div id="h-banners"><p class="h-note">Lecture…</p></div>
-      <div class="card-head h-sub">
-        <strong>Codes promo</strong>
-        <span class="h-badges" id="h-coupons-count"></span>
-        <button class="btn ghost sm h-end" data-go="coupons">Ouvrir Codes promo</button>
-      </div>
-      <div id="h-coupons"><p class="h-note">Lecture…</p></div>
+    <div class="h-side">
+      <section class="card pad" aria-labelledby="h-game-t">
+        <h2 id="h-game-t">Jeu</h2>
+        <div id="h-game"><p class="h-note">Lecture…</p></div>
+      </section>
+      <section class="card pad" aria-labelledby="h-live-t">
+        <h2 id="h-live-t">En ligne en ce moment</h2>
+        <div id="h-live"><p class="h-note">Lecture…</p></div>
+      </section>
+      <section class="card pad" aria-labelledby="h-notes-t">
+        <h2 id="h-notes-t">Dernières notes officielles</h2>
+        <div id="h-notes"><p class="h-note">Lecture…</p></div>
+      </section>
     </div>
   </div>
 </section>

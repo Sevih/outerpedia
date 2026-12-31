@@ -55,14 +55,31 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
     coupons: {
       total: number;
       active: number;
-      within: number;
-      expiring: { code: string; daysLeft: number }[];
+      next: string | null;
       error?: string;
     } | null;
+    notes: { id: string; date: string; title: string }[];
     errors: Record<string, string>;
   }
 
   type Proposal = { files: string[]; error?: string };
+
+  const field = (key: string, label: string, done: number, missing: number) => ({
+    key,
+    label,
+    done,
+    missing: Array.from({ length: missing }, (_, i) => ({ id: String(i) })),
+  });
+  const COVER = {
+    total: 132,
+    fields: [
+      field('prosCons', 'Pros / Cons', 49, 83),
+      field('synergies', 'Synergies', 25, 107),
+      field('tags', 'Tags', 44, 88),
+      field('rank', 'Rang PvE', 132, 0),
+      field('shortName', 'Nom court', 36, 96),
+    ],
+  };
 
   /** Un poste où chaque carte a quelque chose à dire. */
   const busy = (over: Partial<Dash> = {}): Dash => ({
@@ -110,12 +127,9 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
     coupons: {
       total: 13,
       active: 8,
-      within: 7,
-      expiring: [
-        { code: 'LASTDAY', daysLeft: 0 },
-        { code: 'OPLIVE09', daysLeft: 3 },
-      ],
+      next: '2026-10-08',
     },
+    notes: [{ id: '1', date: '2026-10-07', title: '[Notice] 10/7 Rolling Patch' }],
     errors: {},
     ...over,
   });
@@ -126,7 +140,8 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
       inbox: [],
       git: { branch: 'main', ahead: 0, behind: 0, last: null, dirty: 0 },
       banners: { active: [], upcoming: [], missing: 0, drift: 0 },
-      coupons: { total: 0, active: 0, within: 7, expiring: [] },
+      coupons: { total: 0, active: 0, next: null },
+      notes: [],
       ...over,
     });
 
@@ -191,6 +206,7 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
         if (path.endsWith('?retry=1')) served.retries += 1;
         return served.proposal === 'never' ? new Promise(() => {}) : answer(served.proposal);
       }
+      if (path === '/api/character/coverage') return answer(COVER);
       if (path === '/api/push')
         return answer(
           opts.pushed ?? {
@@ -238,17 +254,24 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
       posts,
       settle,
       rosterReads: () => rosterReads(fetch),
-      /** Les lignes d'un bloc : la teinte de la pastille, ce qui s'y lit, teintée ? */
+      /** « À faire » : la pastille, ce qui s'y lit, le bouton et où il mène. */
+      todo: () =>
+        all('#h-todo .h-row').map((li) => {
+          const button = li.querySelector('button');
+          return [
+            li.querySelector('.dot')?.className.trim(),
+            text(li.querySelector('span')),
+            button ? `${text(button)} ${button.getAttribute('data-go') ?? ''}`.trim() : '',
+          ];
+        }),
+      /** Les lignes cliquables d'un bloc. */
       rows: (id: string) =>
-        all(`#${id} .h-row`).map((li) => [
-          li.querySelector('.dot')?.className.replace('dot ', ''),
-          text(li),
-          li.classList.contains('tint'),
+        all(`#${id} .row-btn`).map((b) => [
+          ...[...b.querySelectorAll('.row-txt > span, :scope > span:not(.row-txt, .ht)')].map(text),
+          b.dataset.go,
         ]),
-      /** Les phrases d'un bloc sans ligne : rien à montrer, ou illisible. */
-      notes: (id: string) => all(`#${id} .h-note, #${id} .empty`).map((p) => text(p)),
-      /** Les titres des cartes, dans l'ordre de la grille. */
-      cards: () => all('#tab-dashboard .h-grid > .card').map((c) => c.getAttribute('aria-label')),
+      /** Les phrases d'un bloc : rien à montrer, ou illisible. */
+      notes: (id: string) => all(`#${id} .h-note`).map((p) => text(p)),
     };
   }
 
@@ -284,307 +307,265 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
     expect(page.posts).toEqual([]);
   });
 
-  it('les quatre cartes, depuis l’état du serveur', async () => {
+  it('« À faire » : ce qui demande un geste, en français, chacun à son écran', async () => {
     const page = await dashboard();
-    expect(page.cards()).toEqual(['À faire', 'Dépôt', 'Jeu', 'Publication']);
-    expect(page.text(page.el('h-today'))).toBe('au 2026-10-08 (UTC)');
-
-    // « À faire » : l'inbox, dans son ordre, une pastille par teinte. Un item
-    // adressé à quick a son bouton ; celui que rien ne situe, aucun geste.
-    expect(page.rows('h-inbox')).toEqual([
-      ['danger', 'Dead inline tags2 tag(s) resolve to nothing', false],
-      ['warn', 'Character1 newOuvrir', false],
-      ['muted', 'Item3 typoOuvrir', false],
+    expect(page.todo()).toEqual([
+      ['dot warn', '2 enregistrements à mettre en ligne', 'Pousser'],
+      ['dot ko', '2 tags inconnus du site', ''],
+      ['dot warn', 'Héros 1 à intégrer', 'Ouvrir extractor/character'],
+      ['dot', 'Items 3 à corriger', 'Ouvrir names'],
+      ['dot warn', '2 bannières à ajouter, 1 à aligner sur le jeu', 'Ouvrir banners'],
     ]);
-    expect(page.all('#h-inbox [data-go]').map((b) => b.getAttribute('data-go'))).toEqual([
-      'extractor/character',
-      'names',
-    ]);
-    expect(page.text(page.el('h-inbox-count'))).toBe('3');
-    expect(page.el('h-inbox-count').querySelector('.badge')?.className).toBe('badge ko');
-    // Plus aucun lien vers l'admin.
-    expect(page.all('#h-inbox a')).toEqual([]);
-    expect(page.text(page.all('[aria-label="À faire"] .card-head')[0])).toContain(
-      'extraction, tags, assets',
-    );
-    expect(page.text(page.all('[aria-label="À faire"] .card-head')[0])).not.toContain('admin');
-
-    // « Dépôt » : le compte de « Pousser », le dernier commit, l'index.
-    expect(page.text(page.el('h-git-branch'))).toBe('main');
-    expect(page.rows('h-git')).toEqual([
-      ['info', '2 commits à pousser« Pousser », dans l’en-tête', false],
-      ['muted', 'f1b28e5feat(quick): tableau de bord · il y a 3 heures', false],
-      [
-        'warn',
-        '3 fichiers modifiésou non suivis — un enregistrement ne committe que ses fichiers',
-        true,
-      ],
-    ]);
-    // L'en-tête dit le même compte que la carte.
+    // Un code promo qui se termine n'est pas une chose à faire (sevih, 31/12).
+    expect(page.text(page.el('h-todo'))).not.toContain('code');
+    // L'en-tête dit le même compte.
     expect(page.text(page.el('push-count'))).toBe('2');
-
-    // « Jeu » : égal, en vert.
-    expect(page.rows('h-game')).toEqual([['ok', 'site 1.11.404 · client 1.11.404à jour', true]]);
-
-    // « Publication » : les bannières, puis les codes promo.
-    expect(page.rows('h-banners')).toEqual([
-      ['ok', 'Belladernier jour', false],
-      ['ok', 'Anna12 j restants', false],
-      ['info', 'Danadans 5 j', false],
-      ['warn', '2 à insérer · 1 à alignerd’après la table du jeu', true],
-    ]);
-    expect(page.text(page.el('h-banners-count'))).toBe('2 actives1 à venir');
-    expect(page.all('#h-banners .ht .ht-face')[0].getAttribute('src')).toMatch(
-      /\/images\/characters\/faceicon\/FI_2\.webp$/,
-    );
-    expect(page.rows('h-coupons')).toEqual([
-      ['warn', 'LASTDAYdernier jour', false],
-      ['warn', 'OPLIVE09expire dans 3 j', false],
-    ]);
-    expect(page.text(page.el('h-coupons-count'))).toBe('8 actifs');
   });
 
-  it('les tags morts d’un perso : un lien vers sa fiche dans quick, pas un bouton', async () => {
-    const [tags, ...rest] = busy().inbox ?? [];
-    const sheet = 'character/2000012/pros-cons';
+  it('des tags inconnus : où ils sont ; une forme que la page ne connaît pas garde ses mots', async () => {
+    const base = { tone: 'danger', tab: null };
     const page = await dashboard({
-      state: busy({ inbox: [{ ...tags, tab: sheet, sheet }, ...rest] }),
+      state: quiet({
+        inbox: [
+          {
+            ...base,
+            key: 'tags',
+            label: 'Dead inline tags',
+            detail: '1 tag(s) resolve to nothing — gear-presets.json.dps',
+          },
+          {
+            ...base,
+            key: 'tags',
+            label: 'Dead inline tags',
+            detail: '1 tag(s) resolve to nothing',
+            tab: 'character/2000012/pros-cons',
+            sheet: 'character/2000012/pros-cons',
+          },
+          {
+            ...base,
+            key: 'extract',
+            label: 'Extraction',
+            detail: 'contrôle impossible : table absente',
+            tab: 'extractor',
+          },
+          {
+            key: 'extract:monster',
+            label: 'Monster',
+            detail: '2 new · 1 diff · 3 removed',
+            tone: 'danger',
+            tab: 'extractor/monster',
+          },
+          {
+            key: 'assets',
+            label: 'Assets',
+            detail: '40 missing from the pool',
+            tone: 'warn',
+            tab: 'gamedata',
+          },
+        ],
+      }),
     });
-    expect(page.rows('h-inbox')[0]).toEqual([
-      'danger',
-      'Dead inline tags2 tag(s) resolve to nothingfiche du perso ↗',
-      false,
+    expect(page.todo()).toEqual([
+      ['dot ko', '1 tag inconnu du site gear-presets.json.dps', ''],
+      ['dot ko', '1 tag inconnu du site', 'Ouvrir character/2000012/pros-cons'],
+      ['dot ko', 'Extraction contrôle impossible : table absente', 'Ouvrir extractor'],
+      ['dot ko', 'Monstres 2 à intégrer, 1 à revoir, 3 retirés du jeu', 'Ouvrir extractor/monster'],
+      ['dot warn', '40 images du jeu manquantes', 'Ouvrir gamedata'],
     ]);
-    // Un nouvel onglet de quick : la fiche lit ce hash à son chargement.
-    expect(
-      page.all('#h-inbox a').map((a) => [a.getAttribute('href'), a.getAttribute('target')]),
-    ).toEqual([['#character/2000012/pros-cons', '_blank']]);
   });
 
-  it('rien à signaler : « Rien à faire. », et des pastilles vertes', async () => {
+  it('rien à signaler : « Rien à faire. »', async () => {
     const page = await dashboard({ state: quiet() });
-    expect(page.notes('h-inbox')).toEqual(['Rien à faire.']);
-    expect(page.rows('h-inbox')).toEqual([]);
-    expect(page.text(page.el('h-inbox-count'))).toBe('');
-    expect(page.rows('h-git')).toEqual([
-      ['ok', 'rien à pousser', false],
-      ['ok', 'aucun fichier modifié', false],
-    ]);
-    expect(page.notes('h-banners')).toEqual(['Aucune bannière active ni à venir.']);
-    expect(page.notes('h-coupons')).toEqual(['Aucun code n’expire sous 7 jours.']);
-    expect(page.el('h-coupons-count').querySelector('.badge')?.className).toBe('badge off');
-    expect(page.text(page.el('h-coupons-count'))).toBe('0 actif');
+    expect(page.todo()).toEqual([]);
+    expect(page.notes('h-todo')).toEqual(['Rien à faire.']);
+    expect(page.notes('h-live')).toEqual(['Aucune bannière.']);
+    expect(page.rows('h-live')).toEqual([['Aucun code promo actif', '', 'coupons']]);
+    expect(page.notes('h-notes')).toEqual(['Aucune note lue.']);
   });
 
-  it('les teintes du jeu : un patch attend en ambre, sans client atténué, la proposition dite', async () => {
-    const game = async (over: Partial<NonNullable<Dash['game']>>) =>
-      (
-        await dashboard({
-          state: quiet({
-            game: {
-              site: '1.11.404',
-              version: '1.11.404',
-              client: 'same',
-              ...over,
-            },
-          }),
-        })
-      ).rows('h-game');
+  it('« Fiches à compléter » : ce qui manque le plus d’abord, sans les champs facultatifs', async () => {
+    const page = await dashboard();
+    expect(page.rows('h-cov')).toEqual([
+      ['Synergies', '107 à faire', 'character/manque/synergies'],
+      ['Pros / Cons', '83 à faire', 'character/manque/prosCons'],
+    ]);
+    page.all('#h-cov .row-btn')[1].click();
+    expect(page.el('tab-character').hidden).toBe(false);
+    expect(location.hash).toBe('#character/manque/prosCons');
+  });
 
-    // La section « Patch » existe : un bouton y mène.
+  it('« En ligne en ce moment » et les notes : des faits, sans couleur d’alerte', async () => {
+    const page = await dashboard();
+    expect(page.rows('h-live')).toEqual([
+      ['Bella', 'bannière, dernier jour', 'banners'],
+      ['Anna', 'bannière, encore 12 jours', 'banners'],
+      ['Dana', 'bannière, dans 5 jours', 'banners'],
+      ['8 codes promo actifs', 'le prochain se termine le 08/10/2026', 'coupons'],
+    ]);
+    expect(page.all('#h-live .badge, #h-live .dot')).toEqual([]);
+    expect(page.rows('h-notes')).toEqual([
+      ['[Notice] 10/7 Rolling Patch', '07/10/2026', 'discord'],
+    ]);
+    page.all('#h-live .row-btn')[3].click();
+    expect(page.el('tab-coupons').hidden).toBe(false);
+  });
+
+  it('le jeu : à jour, un patch qui attend, sans client, en retard', async () => {
+    const game = async (over: Partial<NonNullable<Dash['game']>>) => {
+      const page = await dashboard({
+        state: quiet({ game: { site: '1.11.404', version: '1.11.404', client: 'same', ...over } }),
+      });
+      return [page.all('#h-game .dot')[0].className, page.text(page.el('h-game')), page.todo()];
+    };
+    expect(await game({})).toEqual(['dot ok', 'Le site est à jour avec le jeu1.11.404', []]);
     expect(await game({ version: '1.11.405', client: 'ahead' })).toEqual([
-      ['warn', 'site 1.11.404 · client 1.11.405un patch attendOnglet Patch', true],
+      'dot warn',
+      'Un patch attend1.11.404',
+      [['dot warn', 'Un patch du jeu attend version 1.11.405', 'Ouvrir patch']],
     ]);
-    expect(await game({ version: null, client: 'absent' })).toEqual([
-      ['muted', 'site 1.11.404 · client —pas de client Steam sur ce poste', true],
-    ]);
-    expect(await game({ version: '1.11.403', client: 'behind' })).toEqual([
-      ['muted', 'site 1.11.404 · client 1.11.403le client de ce poste est en retard', true],
-    ]);
+    expect((await game({ version: null, client: 'absent' }))[1]).toBe(
+      'Le jeu n’est pas installé sur ce poste1.11.404',
+    );
+    expect((await game({ version: '1.11.403', client: 'behind' }))[1]).toBe(
+      'Le jeu de ce poste est en retard sur le site1.11.404',
+    );
   });
 
-  it('à promouvoir : ses fichiers, dans leur bloc ; rien à promouvoir, rien d’affiché', async () => {
-    const rows = async (proposal: Proposal) =>
-      (await dashboard({ state: quiet(), proposal })).rows('h-proposal');
-    expect(await rows({ files: [] })).toEqual([]);
-    expect(await rows({ files: ['glossaries.json', 'solver/version.json'] })).toEqual([
+  it('ce que « Appliquer » écrirait : ses fichiers ; tant qu’il se calcule, « Rien à faire » ne se dit pas', async () => {
+    const rows = async (files: string[]) =>
+      (await dashboard({ state: quiet(), proposal: { files } })).todo();
+    expect(await rows(['glossaries.json', 'solver/version.json'])).toEqual([
       [
-        'warn',
-        '2 fichiers à promouvoirglossaries.json, solver/version.jsonRevoir dans Patch',
-        true,
+        'dot warn',
+        '2 fichiers du jeu à appliquer glossaries.json, solver/version.json',
+        'Ouvrir patch',
       ],
     ]);
-    expect(await rows({ files: ['a', 'b', 'c', 'd', 'e'] })).toEqual([
-      ['warn', '5 fichiers à promouvoira, b, c, d, … et 1 autreRevoir dans Patch', true],
-    ]);
-  });
+    expect((await rows(['a', 'b', 'c', 'd', 'e']))[0][1]).toBe(
+      '5 fichiers du jeu à appliquer a, b, c, d et 1 de plus',
+    );
 
-  it('un dry-run qui traîne ne retient rien : versions, bannières et « Actualiser » sont là', async () => {
-    const page = await dashboard({ proposal: 'never' });
-    expect(page.rows('h-game')).toHaveLength(1);
-    expect(page.rows('h-banners').length).toBeGreaterThan(0);
-    expect(page.el('h-refresh').disabled).toBe(false);
-    expect(page.text(page.el('h-proposal'))).toBe('À promouvoir : lecture…');
+    const slow = await dashboard({ state: quiet(), proposal: 'never' });
+    expect(slow.notes('h-todo')).toEqual(['Comparaison avec le jeu…']);
+    expect(slow.el('h-refresh').disabled).toBe(false);
+    expect((await dashboard({ proposal: 'never' })).todo()).toHaveLength(5);
   });
 
   it('un échec se dit, « Réessayer » le relance, et lui seul', async () => {
     const page = await dashboard({
       state: quiet(),
-      proposal: { files: [], error: 'promote à blanc : délai de 15 s dépassé, arrêté' },
+      proposal: { files: [], error: 'délai de 15 s dépassé, arrêté' },
     });
-    expect(page.rows('h-proposal')).toEqual([
-      ['danger', 'promote à blanc : délai de 15 s dépassé, arrêtéRéessayer', true],
+    expect(page.todo()).toEqual([
+      ['dot ko', 'Comparaison avec le jeu impossible délai de 15 s dépassé, arrêté', 'Réessayer'],
     ]);
     page.served.proposal = { files: [] };
-    page.el('h-retry').click();
+    page.all('#h-todo [data-retry]')[0].click();
     await page.settle();
-    expect(page.rows('h-proposal')).toEqual([]);
+    expect(page.notes('h-todo')).toEqual(['Rien à faire.']);
     expect(page.served.retries).toBe(1);
     expect(page.served.reads).toBe(1);
   });
 
-  it('le dépôt en retard ou sans amont : la règle de l’en-tête', async () => {
+  it('le dépôt en retard : dit avec le geste ; sans amont, rien', async () => {
     const late = await dashboard({
       state: quiet({ git: { branch: 'main', ahead: 1, behind: 3, last: null, dirty: 1 } }),
     });
-    expect(late.rows('h-git')).toEqual([
-      ['info', '1 commit à pousser« Pousser », dans l’en-tête', false],
-      ['warn', '3 commits de retard sur origin`git pull --rebase` d’abord, au terminal', true],
-      [
-        'warn',
-        '1 fichier modifiéou non suivis — un enregistrement ne committe que ses fichiers',
-        true,
-      ],
+    expect(late.todo()).toEqual([
+      ['dot warn', '1 enregistrement à mettre en ligne', 'Pousser'],
+      ['dot warn', '3 commits à récupérer `git pull --rebase`, au terminal, avant de pousser', ''],
     ]);
     expect(late.el('push-count').classList.contains('warn')).toBe(true);
-
     const none = await dashboard({
       state: quiet({ git: { branch: 'essai', ahead: null, behind: 0, last: null, dirty: 0 } }),
     });
-    expect(none.rows('h-git')[0]).toEqual(['muted', 'pas d’amontrien ne peut partir d’ici', false]);
+    expect(none.todo()).toEqual([]);
     expect(none.text(none.el('push-count'))).toBe('pas d’amont');
   });
 
-  it('un bloc illisible le dit dans SA carte, les autres sont servis', async () => {
+  it('un bloc illisible le dit à sa place, les autres sont servis', async () => {
     const page = await dashboard({
       state: busy({
         inbox: null,
         game: null,
-        errors: { inbox: 'extraction indisponible', game: 'manifest.dat illisible' },
+        banners: null,
+        errors: {
+          inbox: 'extraction indisponible',
+          game: 'manifest.dat illisible',
+          banners: 'banner.json cassé',
+        },
       }),
     });
-    expect(page.notes('h-inbox')).toEqual(['Illisible : extraction indisponible']);
-    expect(page.all('#h-inbox .h-note')[0].className).toBe('h-note ko');
+    expect(page.todo().at(-1)).toEqual([
+      'dot ko',
+      'Contrôles illisible extraction indisponible',
+      '',
+    ]);
     expect(page.notes('h-game')).toEqual(['Illisible : manifest.dat illisible']);
-    expect(page.rows('h-git')).toHaveLength(3);
-    expect(page.rows('h-banners')).toHaveLength(4);
-    // Rien dans le journal : la route a répondu.
+    expect(page.notes('h-live')).toEqual(['Illisible : banner.json cassé']);
+    expect(page.rows('h-live')).toHaveLength(1);
     expect(page.el('journal').hidden).toBe(true);
 
-    // Sans table du jeu, R2 injoignable : dits en clair, sous leurs lignes.
-    const partial = await dashboard({
+    const local = await dashboard({
       state: quiet({
-        banners: { active: [], upcoming: [], missing: 0, drift: 0, gameError: 'Pas de données.' },
-        coupons: { total: 1, active: 1, within: 7, expiring: [], error: 'R2 unreadable: x' },
+        coupons: { total: 1, active: 1, next: '2026-10-31', error: 'R2 unreadable' },
       }),
     });
-    expect(partial.notes('h-banners')).toEqual([
-      'Aucune bannière active ni à venir.',
-      'Pas de données.',
-    ]);
-    expect(partial.notes('h-coupons')).toEqual([
-      'Aucun code n’expire sous 7 jours.',
-      'R2 unreadable: x — instantané local.',
+    expect(local.rows('h-live')).toEqual([
+      [
+        '1 code promo actif',
+        'le prochain se termine le 31/10/2026, copie de ce poste, R2 injoignable',
+        'coupons',
+      ],
     ]);
   });
 
   it('une route en erreur passe par le journal, et « Actualiser » se rallume', async () => {
     const page = await dashboard({ status: 500 });
     expect(page.el('journal').dataset.state).toBe('ko');
-    expect(page.text(page.el('log'))).toBe(
-      'Tableau de bord illisible : Error: Error: route cassée',
-    );
+    expect(page.text(page.el('log'))).toContain('Tableau de bord illisible');
+    expect(page.text(page.el('log'))).toContain('Error: route cassée');
     expect(page.el('h-refresh').disabled).toBe(false);
     expect(page.el('h-refresh').classList.contains('busy')).toBe(false);
   });
 
   it('« Actualiser » relit, et redessine ce que le serveur dit maintenant', async () => {
     const page = await dashboard();
-    expect(page.rows('h-inbox')).toHaveLength(3);
     page.served.state = quiet();
     page.el('h-refresh').click();
     expect(page.el('h-refresh').disabled).toBe(true);
     expect(page.el('h-refresh').classList.contains('busy')).toBe(true);
     await page.settle();
     expect(page.served.reads).toBe(2);
-    expect(page.notes('h-inbox')).toEqual(['Rien à faire.']);
+    expect(page.notes('h-todo')).toEqual(['Rien à faire.']);
     expect(page.el('h-refresh').disabled).toBe(false);
-    expect(page.el('h-refresh').classList.contains('busy')).toBe(false);
   });
 
-  it('les boutons renvoient à leur section ; revenir sur l’onglet relit', async () => {
-    const page = await dashboard();
-    const button = (label: string) =>
-      page.all('#tab-dashboard button').find((b) => page.text(b) === label) as HTMLElement;
-
-    button('Ouvrir Bannières').click();
-    expect(page.el('tab-banners').hidden).toBe(false);
-    expect(page.el('tab-dashboard').hidden).toBe(true);
-    await page.settle();
-    expect(page.served.reads).toBe(1);
-
-    // Le menu ramène au tableau de bord, qui se relit.
-    page.all('#tabs [data-tab="dashboard"]')[0].click();
-    await page.settle();
-    expect(page.el('tab-dashboard').hidden).toBe(false);
-    expect(page.served.reads).toBe(2);
-
-    button('Ouvrir Codes promo').click();
-    expect(page.el('tab-coupons').hidden).toBe(false);
-    page.all('#tabs [data-tab="dashboard"]')[0].click();
-    await page.settle();
-    expect(page.served.reads).toBe(3);
-
-    // Un item de l'inbox : son bouton ouvre la section qu'il adresse.
-    (page.all('#h-inbox [data-go="names"]')[0] as HTMLElement).click();
-    expect(page.el('tab-names').hidden).toBe(false);
-  });
-
-  it('un patch attend : « Onglet Patch » ouvre la section, seconde du groupe', async () => {
-    const page = await dashboard({
-      state: quiet({
-        game: { site: '1.11.404', version: '1.11.405', client: 'ahead' },
-      }),
-    });
-    (
-      page.all('#h-game button').find((b) => page.text(b) === 'Onglet Patch') as HTMLElement
-    ).click();
-    expect(page.el('tab-patch').hidden).toBe(false);
-    expect(page.el('tab-dashboard').hidden).toBe(true);
-    expect(page.all('#tabs [data-tab="patch"]')[0].getAttribute('aria-current')).toBe('page');
-    expect(page.all('main')[0].classList.contains('wide')).toBe(true);
-  });
-
-  it('ouvert sur un autre onglet (`#coupons`), il ne lit rien avant qu’on y vienne', async () => {
+  it('quitter puis revenir relit ; ouvert ailleurs, il ne lit rien avant qu’on y vienne', async () => {
     const page = await dashboard({ hash: '#coupons' });
-    expect(page.el('tab-coupons').hidden).toBe(false);
     expect(page.el('tab-dashboard').hidden).toBe(true);
     expect(page.served.reads).toBe(0);
-    page.all('#tabs [data-tab="dashboard"]')[0].click();
+    const menu = page.all('#tabs [data-tab="dashboard"]')[0];
+    menu.click();
     await page.settle();
     expect(page.served.reads).toBe(1);
-    expect(page.rows('h-inbox')).toHaveLength(3);
+    page.all('#h-todo [data-go="names"]')[0].click();
+    expect(page.el('tab-names').hidden).toBe(false);
+    menu.click();
+    await page.settle();
+    expect(page.served.reads).toBe(2);
   });
 
   it('`quick:saved` : un geste réussi relit le tableau s’il est à l’écran — pas autrement', async () => {
     const page = await dashboard();
     expect(page.el('push').disabled).toBe(false);
     page.served.state = quiet();
-    page.el('push').click();
+    // « Pousser » de la liste est celui de l'en-tête.
+    page.all('#h-todo [data-push]')[0].click();
     await page.settle();
     expect(page.posts).toEqual(['/api/push']);
     expect(page.served.reads).toBe(2);
-    expect(page.rows('h-git')[0]).toEqual(['ok', 'rien à pousser', false]);
+    expect(page.notes('h-todo')).toEqual(['Rien à faire.']);
 
     // Un push refusé n'a rien changé : pas de relecture.
     const refused = await dashboard({
@@ -614,11 +595,11 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
   it('les bannières portent la vignette complète ; le roster lu une fois, « Rafraîchir » compris', async () => {
     const heroes = [rosterHero('2', 'Bella'), rosterHero('4', 'Dana', RARE_MAGE)];
     const page = await dashboard({ heroes });
-    const tiles = () => page.all('#h-banners .h-row > .ht');
+    const tiles = () => page.all('#h-live .row-btn > .ht');
     // Bella (active) et Dana (à venir) sont du roster servi ; Anna n'y est pas.
     expect(tiles().map(tileLook)).toEqual([TILE_FULL, TILE_NEUTRAL, TILE_RARE_MAGE]);
     expect(tiles().map((t) => t.getAttribute('style'))).toEqual(
-      Array.from({ length: 3 }, () => '--ht:24px'),
+      Array.from({ length: 3 }, () => '--ht:32px'),
     );
     expect(page.rosterReads()).toBe(1);
 
@@ -631,7 +612,7 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
 
     // Illisible : les vignettes neutres, comme avant, et le journal au repos.
     const down = await dashboard({ heroes: 'down' });
-    expect(down.all('#h-banners .h-row > .ht').map(tileLook)).toEqual([
+    expect(down.all('#h-live .row-btn > .ht').map(tileLook)).toEqual([
       TILE_NEUTRAL,
       TILE_NEUTRAL,
       TILE_NEUTRAL,

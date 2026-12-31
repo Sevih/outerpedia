@@ -545,7 +545,11 @@ async function route(req: IncomingMessage, res: ServerResponse, url: URL): Promi
     // L'accueil : l'inbox de l'admin, git, la version du jeu, les échéances.
     // Relu à chaque appel ; un bloc illisible est `null` avec sa raison dans
     // `errors`, les autres sont servis — pas un 500.
-    json(res, withBench(await dashboardState()));
+    // Avec les dernières notes officielles, une liste vide si elles sont illisibles.
+    const notes = await patchPosts()
+      .then((posts) => latestNotes(posts, 4))
+      .catch(() => []);
+    json(res, withBench({ ...(await dashboardState()), notes }));
     return;
   }
 

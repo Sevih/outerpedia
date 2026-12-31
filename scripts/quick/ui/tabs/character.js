@@ -111,6 +111,7 @@ let roster = null; // les lignes du roster de la page (`readHeroRoster`, `lib.js
 let sheet = null; // l'état du perso ouvert (`/api/character/state`)
 let sub = 'fiche'; // le sous-onglet montré
 let wanted = null; // le perso que le hash demande, tant qu'il n'est pas chargé
+let wantedMiss = ''; // le champ que `#character/manque/<champ>` demande, tant que l'avancement n'est pas lu
 // L'avancement de la curation (`/api/character/coverage`) : le dernier lu, la dernière
 // lecture partie. Il remplit « Il manque », les points des sous-onglets, et l'écran sans héros.
 let cover = null;
@@ -630,6 +631,18 @@ function subTabs() {
 const plainText = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const fieldOf = (key) => cover?.fields.find((f) => f.key === key);
 
+/** La liste réduite aux héros à qui il manque `key` — dès que l'avancement est lu. */
+function listMissing(key) {
+  wantedMiss = cover ? '' : key;
+  if (!cover) return;
+  if (![...$('c-miss').options].some((o) => o.value === key))
+    $('c-miss').insertAdjacentHTML('beforeend', `<option value="${esc(key)}"></option>`);
+  $('c-miss').value = key;
+  drawFilters();
+  drawList();
+  $('c-split').classList.remove('open');
+}
+
 /** « Il manque » et les éléments : les filtres, sans perdre leur choix. */
 function drawFilters() {
   const cur = $('c-miss').value;
@@ -741,6 +754,7 @@ async function readCover() {
     if (mine !== coverSeq) return;
     if (!Array.isArray(c.fields)) throw new Error('réponse sans champs');
     cover = c;
+    if (wantedMiss) listMissing(wantedMiss);
     drawFilters();
     drawList();
     if (sheet) subTabs();
@@ -1798,12 +1812,7 @@ $('c-panel').onclick = (e) => {
   // L'avancement : un champ liste, à gauche, les héros à qui il manque.
   const field = e.target.closest('[data-cov]')?.dataset.cov;
   if (field) {
-    if (![...$('c-miss').options].some((o) => o.value === field))
-      $('c-miss').insertAdjacentHTML('beforeend', `<option value="${esc(field)}"></option>`);
-    $('c-miss').value = field;
-    drawFilters();
-    drawList();
-    $('c-split').classList.remove('open');
+    listMissing(field);
     return $('c-heroes').querySelector('[data-hero-id]')?.focus();
   }
   const el = e.target.closest('[data-act]');
@@ -2254,6 +2263,9 @@ function leave() {
   );
 }
 
+/** `#character/manque/<champ>` : la liste de ceux à qui il manque. */
+const MISSING = /^#character\/manque\/(\w+)$/;
+
 sections.register('character', {
   init: () => {
     // `#character/<id>` ouvre l'onglet sur la fiche de ce perso, et
@@ -2270,6 +2282,8 @@ sections.register('character', {
     const hash = location.hash.replace(/^#gear(?:\/([^/]+))?(?=\/|$)/, (_, id) =>
       id ? `#character/${id}/gear` : '#character',
     );
+    const [, miss] = MISSING.exec(hash) ?? [];
+    if (miss) wantedMiss = miss;
     const [, open, tab, build, pick] =
       /^#character\/([^/]+)(?:\/([a-z-]+))?(?:\/build\/(\d+))?(?:\/picker\/([a-z0-9]+))?$/.exec(
         hash,
@@ -2319,7 +2333,15 @@ sections.register('character', {
   },
   // Chaque venue à l'écran : sans héros, l'avancement relu ; avec, l'adresse — et,
   // s'il n'y a rien en attente, la fiche relue (un rang a pu changer dans Rangs).
+  // Venu d'un lien (« Aller à… », le tableau de bord), l'adresse dit le héros ou le champ.
   open: () => {
+    const [, miss] = MISSING.exec(location.hash) ?? [];
+    if (miss) listMissing(miss);
+    const [, id, to] = (!miss && /^#character\/([^/]+)(?:\/([a-z-]+))?$/.exec(location.hash)) || [];
+    if (id && roster?.some((c) => c.id === id)) {
+      if (id !== sheet?.char.id) return choose(id, SUBS.some((s) => s.id === to) ? to : undefined);
+      if (to) showSub(to);
+    }
     if (!sheet) {
       showRecap();
       return;

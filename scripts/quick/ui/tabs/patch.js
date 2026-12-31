@@ -1,10 +1,9 @@
-// Onglet « Patch » : la chaîne des données à chaque patch du jeu, en quatre
-// gestes — rafraîchir, relire la promotion (dry-run), promouvoir, committer.
-// Chacun lance UNE commande du dépôt côté serveur (`patch.ts`), un seul travail
-// à la fois ; sa sortie arrive ligne à ligne dans la console du bas. Le
-// dry-run rend en plus sa revue, lue de sa sortie par le serveur : une ligne
-// par fichier différent, et ce que « Promouvoir » écrira. Un cinquième, à part :
-// « Get news », les notes de patch seules (`pnpm getNews`, qui peut committer).
+// Onglet « Patch » : la chaîne des données à chaque patch du jeu, en quatre étapes —
+// rafraîchir, vérifier (dry-run de la promotion), appliquer (promotion), enregistrer
+// (`pnpm commit`). Une seule est ouverte : la prochaine à faire ; un clic sur un titre
+// ouvre la sienne. Chacune lance UNE commande du dépôt côté serveur (`patch.ts`), un
+// seul travail à la fois ; sa sortie arrive ligne à ligne dans la console. À part :
+// les notes de patch seules (`pnpm getNews`, qui peut committer).
 import { $, BENCH_TITLE, esc, gitBar, log, post, sections } from '../lib.js';
 
 /**
@@ -28,7 +27,7 @@ let st = null;
 let running = null;
 /**
  * Où en est la revue, dans cette session de page : `none`, `ok` (un dry-run a
- * réussi : « Promouvoir » s'allume), `ko`, `stale` (la proposition a pu changer
+ * réussi : « Appliquer » s'allume), `ko`, `stale` (la proposition a pu changer
  * depuis), `applied`. Rien n'est retenu au rechargement — la revue se refait.
  */
 let review = 'none';
@@ -48,9 +47,18 @@ const POLL_MS = 3000;
 let seq = 0;
 let poll;
 
+/** Ce qui est fait dans cette session de page, et l'étape ouverte d'un clic. */
+let refreshed = false;
+let committed = false;
+let picked = 0;
+
 const plural = (n, one, many = `${one}s`) => `${n} ${n > 1 ? many : one}`;
 const hhmm = () => new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-const source = () => document.querySelector('input[name="p-source"]:checked').value;
+const source = () => $('p-source').querySelector('[aria-pressed="true"]').dataset.source;
+function setSource(to) {
+  for (const b of $('p-source').children)
+    b.setAttribute('aria-pressed', String(b.dataset.source === to));
+}
 /** Le travail qui tient le verrou : celui d'ici, sinon celui que dit le serveur. */
 const busy = () => running ?? st?.job ?? null;
 
@@ -79,8 +87,10 @@ function renderRefresh() {
   const ahead =
     st.client && st.site && st.client.localeCompare(st.site, 'en', { numeric: true }) > 0;
   state.textContent = st.steam
-    ? `client ${st.client ?? '—'} · ${site}${ahead ? ' — un patch attend' : ''}`
-    : `pas de client Steam · ${site}`;
+    ? ahead
+      ? `un patch attend, ${st.client} (${site})`
+      : `jeu ${st.client ?? '—'}, ${site}`
+    : `jeu absent de ce poste, ${site}`;
   state.className = `p-state${ahead ? ' warn' : ''}`;
   state.title = st.steam
     ? (st.errors?.client ?? st.errors?.site ?? '')
@@ -96,16 +106,16 @@ function renderRefresh() {
       hour: '2-digit',
       minute: '2-digit',
     });
-    resume.textContent = `une reprise attend (checkpoint du ${when}) : « Lancer » reprend où la chaîne a cassé, « forcer » repart de zéro.`;
+    resume.textContent = `Le ${when}, la lecture s’est arrêtée en route : « Lancer » la reprend, « Relire même si rien n’a changé » repart de zéro.`;
   }
 }
 
 const REVIEW_STATES = {
-  none: ['pas encore de dry-run', ''],
-  ok: ['dry-run réussi', 'ok'],
-  ko: ['dry-run en échec', 'ko'],
-  stale: ['dry-run à refaire : la proposition a pu changer', 'warn'],
-  applied: ['promue — un nouveau dry-run avant une autre promotion', ''],
+  none: ['', ''],
+  ok: ['vérifié', 'ok'],
+  ko: ['échec', 'ko'],
+  stale: ['à refaire, les données ont pu changer', 'warn'],
+  applied: ['', ''],
 };
 
 /** Les comptes d'un fichier, comme `promote.ts` les écrit. */
@@ -114,10 +124,10 @@ const counts = (f) => `+${f.added} · ~${f.changed} · −${f.removed}`;
 /** Une ligne de la revue : le fichier, ses comptes, ce qu'il y a à en savoir, « voir ». */
 function fileRow(f) {
   const held = f.status === 'retained';
-  const what = held ? 'retenu, non promu' : f.status === 'new' ? 'nouveau fichier' : counts(f);
+  const what = held ? 'laissé de côté' : f.status === 'new' ? 'nouveau fichier' : counts(f);
   const why = [
     f.note,
-    f.offSite ? `dont ${f.offSite} hors périmètre du site — aucune action dans Extraction` : '',
+    f.offSite ? `dont ${f.offSite} hors du site, rien à faire dans Extraction` : '',
   ].filter(Boolean);
   const see = f.target
     ? `<button class="btn ghost sm" data-go="extractor/${esc(f.target)}" title="Ouvrir Extraction sur cette cible">voir</button>`
@@ -137,31 +147,29 @@ function renderSheet() {
     return;
   }
   if (!sheet.ok) {
-    box.innerHTML =
-      '<p class="p-note warn">Sortie du dry-run non reconnue : la lire ci-dessous.</p>';
+    box.innerHTML = '<p class="p-note warn">Sortie non reconnue : la lire ci-dessous.</p>';
     return;
   }
   const same = plural(sheet.identical, 'fichier identique', 'fichiers identiques');
   const notes = [
     sheet.files.length
       ? `<p class="p-note">${same}.</p>`
-      : `<p class="p-note">Rien à promouvoir : la proposition est identique au validé (${same}).</p>`,
+      : `<p class="p-note">Rien à appliquer : ${same}.</p>`,
   ];
   if (sheet.stripped.length)
     notes.push(
-      `<p class="p-note warn">Persos non intégrés, jamais promus — l’intégration se fait par entité, dans Extraction : <span class="mono">${esc(sheet.stripped.join(', '))}</span></p>`,
+      `<p class="p-note warn">Héros à intégrer un par un, dans Extraction : <span class="mono">${esc(sheet.stripped.join(', '))}</span></p>`,
     );
   if (sheet.orphans.length)
     notes.push(
-      `<p class="p-note warn">Validés sans équivalent extrait, à trancher : <span class="mono">${esc(sheet.orphans.join(', '))}</span></p>`,
+      `<p class="p-note warn">Sur le site mais plus dans le jeu, à trancher : <span class="mono">${esc(sheet.orphans.join(', '))}</span></p>`,
     );
-  notes.push('<p class="p-note">Dry-run : rien n’a été écrit.</p>');
   box.innerHTML =
     (sheet.files.length ? `<ul class="p-files">${sheet.files.map(fileRow).join('')}</ul>` : '') +
     notes.join('');
 }
 
-/** Combien de fichiers l'annonce de « Promouvoir » nomme ; le `title` les dit tous. */
+/** Combien de fichiers l'annonce de « Appliquer » nomme ; le `title` les dit tous. */
 const PLAN_SHOWN = 4;
 
 /** Un fichier de l'annonce : « monsters.json (~3) ». */
@@ -172,7 +180,7 @@ function planned(f) {
   return `${f.file} (${n || (f.status === 'new' ? 'nouveau' : (f.note ?? 'modifié'))})`;
 }
 
-/** « Promouvoir » annonce ce qu'il écrira, d'après la revue — tant qu'elle vaut. */
+/** « Appliquer » annonce ce qu'il écrira, d'après la revue — tant qu'elle vaut. */
 function renderPlan() {
   const text = $('p-apply-plan');
   const usable = review === 'ok' && sheet?.ok;
@@ -182,15 +190,13 @@ function renderPlan() {
   if (!usable) return;
   const writes = sheet.files.filter((f) => f.status !== 'retained').map(planned);
   const held = sheet.files.length - writes.length;
-  const kept = held
-    ? ` — ${plural(held, 'retenu', 'retenus')}, non promu${held > 1 ? 's' : ''}`
-    : '';
+  const kept = held ? `, ${held} laissé${held > 1 ? 's' : ''} de côté` : '';
   if (!writes.length) {
-    text.textContent = `n’écrira rien${kept || ' : la proposition est identique au validé'}`;
+    text.textContent = `N’écrira rien${kept || ' : tout est déjà à jour'}.`;
     $('p-apply').title = text.textContent;
     return;
   }
-  const head = `écrira ${plural(writes.length, 'fichier')} : `;
+  const head = `Écrira ${plural(writes.length, 'fichier')} : `;
   const more = writes.length - PLAN_SHOWN;
   text.textContent =
     head +
@@ -206,19 +212,18 @@ function renderReview() {
   const state = $('p-review-state');
   state.textContent =
     running === DRY.label
-      ? 'dry-run en cours…'
-      : (review === 'ok' || review === 'ko') && reviewAt
+      ? 'en cours…'
+      : text && reviewAt && tone !== 'warn'
         ? `${text} à ${reviewAt}`
         : text;
   state.className = `p-state${tone ? ` ${tone}` : ''}`;
+  // Vérifié : la revue reste, et c'est « Appliquer » le geste suivant.
+  $('p-dry').textContent = sheet || review === 'ok' ? 'Vérifier à nouveau' : 'Vérifier';
+  $('p-dry').classList.toggle('primary', review !== 'ok');
 
   const apply = $('p-apply-state');
   apply.textContent =
-    review === 'ok'
-      ? 'prêt : la revue est au-dessus'
-      : review === 'applied'
-        ? `promue à ${reviewAt} — reste à committer`
-        : 'après un dry-run réussi';
+    review === 'applied' ? `appliqué à ${reviewAt}` : review === 'ok' ? '' : 'après « Vérifier »';
   apply.className = `p-state${review === 'applied' ? ' ok' : ''}`;
 }
 
@@ -234,12 +239,43 @@ function renderCommit() {
   state.textContent =
     (dirty ? plural(dirty, 'fichier modifié', 'fichiers modifiés') : 'aucun fichier modifié') +
     (st.bench
-      ? ' · quick de banc : commit des données et « Pousser » désactivés'
+      ? ', enregistrement éteint sur un quick de banc'
       : ahead
-        ? ` · ${plural(ahead, 'commit')} à pousser — « Pousser », dans l’en-tête`
+        ? `, ${plural(ahead, 'commit')} à pousser`
         : '');
-  state.className = `p-state${dirty ? ' warn' : ''}`;
+  state.className = 'p-state';
 }
+
+/** Les étapes : ce qui est fait, celle qui est ouverte. */
+const STEP_OF = { [REFRESH.label]: 1, [DRY.label]: 2, [APPLY.label]: 3, [COMMIT.label]: 4 };
+function renderSteps() {
+  const done = [
+    refreshed,
+    review === 'ok' || review === 'applied',
+    review === 'applied',
+    committed,
+  ];
+  // La suite de la dernière étape faite ; toutes faites, aucune.
+  const next = done.lastIndexOf(true) + 2;
+  const open = STEP_OF[running] ?? (picked || next);
+  for (const step of $('tab-patch').querySelectorAll('.p-step')) {
+    const n = Number(step.dataset.step);
+    // La revue reste sous les yeux tant que « Appliquer » attend.
+    const shown = n === open || (n === 2 && open === 3 && review === 'ok');
+    step.classList.toggle('on', n === open);
+    step.classList.toggle('done', done[n - 1]);
+    step.querySelector('.p-no').textContent = done[n - 1] ? '✓' : String(n);
+    step.querySelector('.p-head').setAttribute('aria-expanded', String(shown));
+    step.querySelector('.p-body').hidden = !shown;
+  }
+  $('p-done').hidden = !committed || !st?.git?.ahead;
+}
+for (const step of $('tab-patch').querySelectorAll('.p-step'))
+  step.querySelector('.p-head').onclick = () => {
+    if (running) return;
+    picked = Number(step.dataset.step);
+    renderSteps();
+  };
 
 /** Les boutons, « Arrêter », la ligne de la console : d'après le verrou. */
 function render() {
@@ -257,7 +293,7 @@ function render() {
   $('p-commit').title = bench
     ? BENCH_TITLE
     : nothing && !locked
-      ? 'Aucun fichier modifié : rien à committer'
+      ? 'Aucun fichier modifié : rien à enregistrer'
       : '';
   // Le 409 du serveur reste la vraie garde ; `gitBar` rallume « Pousser » après.
   if (locked) $('push').disabled = true;
@@ -266,21 +302,21 @@ function render() {
   $('p-console-state').textContent = running
     ? `en cours : ${running}`
     : job
-      ? `un travail tourne : ${job} — lancé avant, sa sortie n’est pas ici`
+      ? `un travail tourne, lancé avant : ${job}`
       : lines.length
         ? plural(lines.length, 'ligne') +
-          (lines.length > MAX_SHOWN ? ` — les ${MAX_SHOWN} dernières affichées` : '')
+          (lines.length > MAX_SHOWN ? `, les ${MAX_SHOWN} dernières affichées` : '')
         : 'au repos';
 
   renderRefresh();
   renderReview();
   renderCommit();
+  renderSteps();
 }
 
 /** Au premier état : la source par défaut du poste, et la borne du message. */
 function seed() {
-  const radio = document.querySelector(`input[name="p-source"][value="${st.source}"]`);
-  if (radio) radio.checked = true;
+  if (['steam', 'android'].includes(st.source)) setSource(st.source);
   if (st.messageMax) $('p-message').maxLength = st.messageMax;
 }
 
@@ -318,6 +354,7 @@ async function load() {
  */
 async function run({ label, path, payload, button, onLine, after, writes }) {
   running = label;
+  picked = 0;
   button.classList.add('busy');
   // Les sorties s'enchaînent dans la console : une ligne vide les sépare.
   if (lines.length) print('');
@@ -361,6 +398,12 @@ $('p-refresh').onclick = () => {
       news: $('p-news').checked,
       allowIncomplete: $('p-allow-incomplete').checked,
     },
+    after: (data) => {
+      refreshed = Boolean(data.ok);
+      committed = false;
+      // Une revue déjà appliquée est celle du patch d'avant.
+      if (data.ok) review = 'none';
+    },
   });
 };
 
@@ -374,10 +417,7 @@ $('p-get-news').onclick = () =>
     payload: {},
     after: (data) => {
       if (data.ok)
-        log(
-          [...(data.log ?? []), 'notes de patch à jour : onglet Discord, « recharger la liste »'],
-          true,
-        );
+        log([...(data.log ?? []), 'notes de patch à jour : visibles dans Discord'], true);
     },
   });
 
@@ -420,6 +460,7 @@ $('p-apply').onclick = () =>
     payload: { apply: true },
     after: (data) => {
       review = data.ok ? 'applied' : 'stale';
+      committed = false;
       reviewAt = hhmm();
     },
   });
@@ -429,6 +470,7 @@ $('p-commit').onclick = () =>
     ...COMMIT,
     button: $('p-commit'),
     payload: { message: $('p-message').value.trim(), bump: $('p-bump').value },
+    after: (data) => (committed = Boolean(data.ok)),
   });
 
 // « Arrêter » : SIGTERM au travail en cours. Sa réponse va dans la console —
@@ -476,7 +518,12 @@ $('p-clear').onclick = () => {
 };
 
 $('p-message').oninput = render;
-for (const radio of document.querySelectorAll('input[name="p-source"]')) radio.onchange = render;
+$('p-source').onclick = (e) => {
+  const to = e.target.closest('[data-source]')?.dataset.source;
+  if (!to) return;
+  setSource(to);
+  render();
+};
 
 // Le message de tous les patchs, au jour du poste : à retoucher si besoin.
 {

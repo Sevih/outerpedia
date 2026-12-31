@@ -1,21 +1,78 @@
-/* Onglet « Patch » : quatre cartes dans l'ordre du flux — le titre et l'état
-   en tête, le geste dessous — puis la console commune. Le reste — carte,
-   `.form`, `.check`, `.btn`, `.actions` — vient de `quick.css`. */
-
-/* Le corps d'une carte : la marge de `.card.pad`, sous la tête. */
-#tab-patch .p-body {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 14px 20px 16px;
+/* Onglet « Patch » : les quatre étapes à gauche, une seule ouverte, la console à
+   droite (dessous quand la fenêtre est étroite). `.seg`, `.more`, `.form`, `.btn`
+   viennent de `quick.css`. */
+#tab-patch .p-cols {
+  display: grid;
+  gap: 28px;
+  align-items: start;
+}
+@media (min-width: 1100px) {
+  #tab-patch .p-cols {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+  #tab-patch .p-con {
+    position: sticky;
+    top: 0;
+  }
 }
 
-/* L'état d'une étape, poussé à droite de sa tête. */
-#tab-patch .p-state {
-  margin-left: auto;
+/* Une étape : son numéro, sa coche une fois faite ; son titre ouvre la sienne. */
+#tab-patch .p-step {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-subtle);
+}
+#tab-patch .p-no {
+  flex: 0 0 26px;
+  height: 26px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
   color: var(--content-muted);
-  font-size: 12.5px;
-  text-align: right;
+  font-size: 13px;
+  line-height: 24px;
+  text-align: center;
+}
+#tab-patch .p-step.on .p-no {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+#tab-patch .p-step.done .p-no {
+  border-color: var(--success);
+  color: var(--success);
+}
+#tab-patch .p-in {
+  flex: 1;
+  min-width: 0;
+}
+#tab-patch .p-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  width: 100%;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+#tab-patch .p-head:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+#tab-patch .p-step:not(.on) .p-head h2 {
+  color: var(--content-muted);
+}
+#tab-patch .p-head:hover h2 {
+  color: var(--content-strong);
+}
+#tab-patch .p-state {
+  color: var(--content-muted);
+  font-size: 13px;
 }
 #tab-patch .p-state.ok {
   color: var(--success);
@@ -26,65 +83,54 @@
 #tab-patch .p-state.ko {
   color: var(--danger);
 }
-
-/* Une phrase sous le geste : ce qu'il embarque, la reprise qui attend. */
-#tab-patch .p-note {
+#tab-patch .p-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 0 8px;
+}
+#tab-patch .p-body[hidden],
+#tab-patch .p-note[hidden],
+#tab-patch .p-done[hidden] {
+  display: none;
+}
+#tab-patch .p-what,
+#tab-patch .p-note,
+#tab-patch .p-done {
   margin: 0;
   color: var(--content-muted);
-  font-size: 12.5px;
+}
+#tab-patch .p-note {
+  font-size: 13px;
 }
 #tab-patch .p-note.warn {
   color: var(--warn);
 }
-#tab-patch .p-note[hidden] {
-  display: none;
-}
-
-/* Steam | Android : deux radios dessinées en un bouton segmenté (comme
-   `.d-seg` de Discord, faute de composant commun). */
-#tab-patch .p-seg {
-  display: inline-flex;
-  height: 34px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-}
-#tab-patch .p-seg label {
-  position: relative;
+#tab-patch .p-done {
   display: flex;
-  margin: 0;
-  cursor: pointer;
-}
-#tab-patch .p-seg input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-#tab-patch .p-seg span {
-  display: inline-flex;
   align-items: center;
-  padding: 0 14px;
-  color: var(--content-muted);
-  font-size: 14px;
-  font-weight: 500;
-}
-#tab-patch .p-seg label:hover span {
+  gap: 10px;
+  padding-top: 16px;
   color: var(--content);
 }
-#tab-patch .p-seg input:checked + span {
-  background: var(--accent);
-  color: var(--accent-fg);
-  font-weight: 600;
+#tab-patch .p-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
 }
-#tab-patch .p-seg input:focus-visible + span {
-  outline: 2px solid var(--ring);
-  outline-offset: -3px;
+#tab-patch .p-alone {
+  padding-top: 18px;
 }
-
-/* Les boutons de la console, à droite de sa tête. */
+#tab-patch .p-con {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
 #tab-patch .p-tools {
   display: inline-flex;
-  gap: 10px;
+  gap: 6px;
   margin-left: auto;
 }
 
@@ -144,26 +190,6 @@
   color: var(--warn);
 }
 
-/* La sortie brute du dry-run, sous la revue : un clic la déplie. */
-#tab-patch .p-raw summary {
-  width: fit-content;
-  color: var(--content-muted);
-  font-size: 12.5px;
-  cursor: pointer;
-}
-#tab-patch .p-raw summary:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
-#tab-patch .p-raw[open] summary {
-  margin-bottom: 8px;
-}
-
-/* Ce que « Promouvoir » écrira, à côté du bouton. */
-#tab-patch .p-plan {
-  font-size: 12.5px;
-}
-
 /* Une sortie de commande : chasse fixe, lignes repliées, défilement dans son
    cadre. La console commune tient 40 % de la fenêtre ; la sortie brute du
    dry-run, dans sa carte, 32 % au plus. */
@@ -183,9 +209,13 @@
   outline-offset: -2px;
 }
 #tab-patch #p-console {
-  height: 40vh;
-  padding: 12px 20px;
-  border-radius: 0 0 10px 10px;
+  height: min(62vh, 640px);
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+#tab-patch #p-console:empty::before {
+  content: attr(data-empty);
 }
 #tab-patch #p-review {
   max-height: 32vh;

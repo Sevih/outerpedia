@@ -21,7 +21,8 @@ export const GROUPS = [
         sub: 'Ce qui t’attend aujourd’hui',
         help: [
           '« À faire » ne montre que ce qui demande un geste : un clic ouvre l’écran au bon endroit.',
-          'Les échéances se comptent au jour UTC du serveur.',
+          '« Fiches à compléter » : un clic liste les héros à qui il manque ce champ.',
+          'Les jours se comptent en UTC.',
         ],
       },
       {
@@ -30,8 +31,8 @@ export const GROUPS = [
         wide: true,
         sub: 'Mettre le site à jour après un patch du jeu',
         help: [
-          'Les quatre étapes se font dans l’ordre, une à la fois ; la sortie s’affiche dans la console.',
-          '« Promouvoir » se défait par git tant que rien n’est poussé.',
+          'Les quatre étapes se font dans l’ordre ; la suivante s’ouvre seule, un clic sur un titre ouvre la sienne.',
+          '« Appliquer » se défait par git tant que rien n’est poussé.',
           '« Android » lit la version du téléphone au lieu de Steam.',
           'Rien ne part en ligne avant « Pousser ».',
         ],

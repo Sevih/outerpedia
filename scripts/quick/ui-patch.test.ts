@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { assemblePage } from './ui-serve';
@@ -168,13 +167,20 @@ describe('Patch — la page, sur le vrai markup', () => {
         held.close();
         await settle();
       },
-      /** Éteints ? Les quatre gestes, dans l'ordre du flux, puis « Get news ». */
+      /** Éteints ? Les quatre gestes, dans l'ordre du flux, puis « Récupérer seulement les notes ». */
       disabled: () => BUTTONS.map((id) => el(id).disabled),
       /** L'état de chaque étape, à droite de sa tête. */
       states: () =>
         ['p-refresh-state', 'p-review-state', 'p-apply-state', 'p-commit-state'].map((id) =>
           text(el(id)),
         ),
+      /** Les étapes : leur numéro ou leur coche, « ouverte » quand leur corps se voit. */
+      steps: () =>
+        all('#tab-patch .p-step').map(
+          (step) =>
+            `${text(step.querySelector('.p-no'))}${(step.querySelector('.p-body') as unknown as HTMLElement).hidden ? '' : ' ouverte'}`,
+        ),
+      source: () => all('#p-source [aria-pressed="true"]')[0].dataset.source,
       console: () => el('p-console').textContent ?? '',
     };
   }
@@ -220,47 +226,30 @@ describe('Patch — la page, sur le vrai markup', () => {
     expect(elsewhere.served.reads).toBe(1);
   });
 
-  it('les quatre cartes au repos, dans l’ordre du flux, puis la console', async () => {
+  it('les quatre étapes au repos : la première ouverte, un seul bouton bleu', async () => {
     const page = await patch();
-    expect(page.all('#tab-patch > .card').map((c) => c.getAttribute('aria-label'))).toEqual([
+    expect(page.all('#tab-patch .p-head h2').map((h) => page.text(h))).toEqual([
       'Rafraîchir depuis le jeu',
-      'Revue de la promotion',
-      'Promouvoir',
-      'Committer les données',
-      'Console',
+      'Vérifier',
+      'Appliquer',
+      'Enregistrer le patch',
     ]);
-    expect(page.all('#tab-patch > .card .card-head strong').map((s) => page.text(s))).toEqual([
-      '1 · Rafraîchir depuis le jeu',
-      '2 · Revue de la promotion',
-      '3 · Promouvoir',
-      '4 · Committer les données',
-      'Console',
-    ]);
+    expect(page.steps()).toEqual(['1 ouverte', '2', '3', '4']);
     expect(page.states()).toEqual([
-      'client 1.11.404 · site 1.11.402 — un patch attend',
-      'pas encore de dry-run',
-      'après un dry-run réussi',
+      'un patch attend, 1.11.404 (site 1.11.402)',
+      '',
+      'après « Vérifier »',
       '3 fichiers modifiés',
     ]);
-    // Chaque carte a son bouton ; seul « Promouvoir » attend la revue.
-    expect(
-      ['p-refresh', 'p-dry', 'p-apply', 'p-commit'].map((id) => page.text(page.el(id))),
-    ).toEqual(['Lancer', 'Dry-run', 'Promouvoir (--apply)', 'Committer (pnpm commit)']);
+    // Seul « Appliquer » attend le contrôle.
     expect(page.disabled()).toEqual([false, false, true, false, false]);
     // Les options de « Rafraîchir », comme `pnpm dev` : images et notes cochées.
     expect(['p-force', 'p-nopull', 'p-collect', 'p-news'].map((id) => page.el(id).checked)).toEqual(
       [false, false, true, true],
     );
-    expect(
-      page
-        .all('input[name="p-source"]')
-        .map((r) => [(r as HTMLInputElement).value, (r as HTMLInputElement).checked]),
-    ).toEqual([
-      ['steam', true],
-      ['android', false],
-    ]);
+    expect(page.source()).toBe('steam');
     expect(page.el('p-resume').hidden).toBe(true);
-    // Le commit : message prérempli au jour du poste, borné, bump `patch`.
+    // L'enregistrement : message prérempli au jour du poste, borné, version `patch`.
     expect(page.el('p-message').value).toMatch(/^chore\(data\): patch du \d\d\/\d\d$/);
     expect(page.el('p-message').maxLength).toBe(200);
     expect(page.el('p-bump').value).toBe('patch');
@@ -269,12 +258,6 @@ describe('Patch — la page, sur le vrai markup', () => {
       'minor',
       'major',
     ]);
-    expect(page.text(page.all('[aria-label="Committer les données"] .p-note')[0])).toContain(
-      'Le commit lance format, lint, typecheck et tests : compter dix minutes.',
-    );
-    expect(page.text(page.all('[aria-label="Promouvoir"] .actions')[0])).toContain(
-      'Les persos pas encore intégrés (Données › Extraction) ne partent pas',
-    );
     // La console : vide, au repos, « Arrêter » absent, la revue pas encore là.
     expect(page.console()).toBe('');
     expect(page.text(page.el('p-console-state'))).toBe('au repos');
@@ -282,37 +265,63 @@ describe('Patch — la page, sur le vrai markup', () => {
     expect(page.el('p-raw').hidden).toBe(true);
     expect(page.el('p-rev').hidden).toBe(true);
     expect(page.el('p-apply-plan').hidden).toBe(true);
-    expect(readFileSync(resolve(UI, 'tabs', 'patch.css'), 'utf8')).toMatch(
-      /#p-console \{\s*height: 40vh;/,
-    );
-    // L'en-tête suit le dépôt : rien à pousser.
     expect(page.el('push').disabled).toBe(true);
+
+    // Un titre ouvre son étape, celle-là seule.
+    page.all('#tab-patch .p-head')[3].click();
+    expect(page.steps()).toEqual(['1', '2', '3', '4 ouverte']);
   });
 
-  it('« Get news » est un bouton ambre de la rangée de « Lancer »', async () => {
+  it('d’une étape à la suivante : la faite est cochée, la prochaine s’ouvre seule', async () => {
     const page = await patch();
-    const news = page.el('p-get-news');
-    expect(news.classList.contains('warn')).toBe(true);
-    expect(news.classList.contains('primary')).toBe(false);
-    expect(news.previousElementSibling?.id).toBe('p-refresh');
-    expect(news.closest('.form')).toBe(page.el('p-refresh').closest('.form'));
+    page.el('p-refresh').click();
+    await page.settle();
+    // Pendant un travail, son étape reste ouverte.
+    page.all('#tab-patch .p-head')[3].click();
+    expect(page.steps()).toEqual(['1 ouverte', '2', '3', '4']);
+    await page.finish(OK('rafraîchissement depuis le jeu (Steam)'));
+    expect(page.steps()).toEqual(['✓', '2 ouverte', '3', '4']);
+
+    page.el('p-dry').click();
+    await page.settle();
+    await page.finish(OK('dry-run de la promotion'));
+    // La revue reste visible à côté de « Appliquer », seul bouton bleu.
+    expect(page.steps()).toEqual(['✓', '✓ ouverte', '3 ouverte', '4']);
+    expect(page.el('p-dry').classList.contains('primary')).toBe(false);
+    expect(page.text(page.el('p-dry'))).toBe('Vérifier à nouveau');
+
+    page.el('p-apply').click();
+    await page.settle();
+    await page.finish(OK('promotion de l’extraction'));
+    expect(page.steps()).toEqual(['✓', '✓', '✓', '4 ouverte']);
+
+    page.el('p-commit').click();
+    await page.settle();
+    page.served.state = idle({ git: { branch: 'main', ahead: 1, behind: 0, dirty: 0 } });
+    await page.finish(OK('commit des données'));
+    expect(page.steps()).toEqual(['✓', '✓', '✓', '✓']);
+    expect(page.el('p-done').hidden).toBe(false);
+
+    // Un échec n'est pas fait : son étape reste ouverte.
+    const failed = await patch();
+    failed.el('p-refresh').click();
+    await failed.settle();
+    await failed.finish(KO('rafraîchissement depuis le jeu (Steam)'));
+    expect(failed.steps()).toEqual(['1 ouverte', '2', '3', '4']);
   });
 
   it('l’état du poste : sans client Steam, source Android, reprise, dépôt', async () => {
     const none = await patch({
       state: { steam: false, client: null, source: 'android', site: '1.11.404' },
     });
-    expect(none.states()[0]).toBe('pas de client Steam · site 1.11.404');
+    expect(none.states()[0]).toBe('jeu absent de ce poste, site 1.11.404');
     expect(none.el('p-refresh-state').title).toContain('Android reste possible');
     expect(none.disabled()[0]).toBe(false);
-    expect(none.all('input[name="p-source"]').map((r) => (r as HTMLInputElement).checked)).toEqual([
-      false,
-      true,
-    ]);
+    expect(none.source()).toBe('android');
 
     // À jour : pas de « un patch attend ».
     const same = await patch({ state: { client: '1.11.404', site: '1.11.404' } });
-    expect(same.states()[0]).toBe('client 1.11.404 · site 1.11.404');
+    expect(same.states()[0]).toBe('jeu 1.11.404, site 1.11.404');
     expect(same.el('p-refresh-state').className).toBe('p-state');
 
     // Une reprise attend : dite pour la source choisie, et elle seule.
@@ -321,22 +330,18 @@ describe('Patch — la page, sur le vrai markup', () => {
     });
     expect(resume.el('p-resume').hidden).toBe(false);
     expect(resume.text(resume.el('p-resume'))).toMatch(
-      /^une reprise attend \(checkpoint du \d\d\/\d\d.{1,3}\d\d:\d\d\) : « Lancer » reprend/,
+      /^Le \d\d\/\d\d.{1,3}\d\d:\d\d, la lecture s’est arrêtée en route : « Lancer » la reprend/,
     );
-    const android = resume.all('input[name="p-source"]')[1] as HTMLInputElement;
-    android.checked = true;
-    resume.fire(android, 'change');
+    resume.all('#p-source button')[1].click();
     expect(resume.el('p-resume').hidden).toBe(true);
 
     // Rien de modifié : rien à committer ; des commits attendent : dit.
     const clean = await patch({
       state: { git: { branch: 'main', ahead: 2, behind: 0, dirty: 0 } },
     });
-    expect(clean.states()[3]).toBe(
-      'aucun fichier modifié · 2 commits à pousser — « Pousser », dans l’en-tête',
-    );
+    expect(clean.states()[3]).toBe('aucun fichier modifié, 2 commits à pousser');
     expect(clean.disabled()).toEqual([false, false, true, true, false]);
-    expect(clean.el('p-commit').title).toBe('Aucun fichier modifié : rien à committer');
+    expect(clean.el('p-commit').title).toBe('Aucun fichier modifié : rien à enregistrer');
     expect(clean.el('push').disabled).toBe(false);
     expect(clean.text(clean.el('push-count'))).toBe('2');
 
@@ -410,14 +415,14 @@ describe('Patch — la page, sur le vrai markup', () => {
     expect(page.confirm).not.toHaveBeenCalled();
   });
 
-  it('« Promouvoir » : éteint avant un dry-run réussi, allumé après, éteint après un échec', async () => {
+  it('« Appliquer » : éteint avant un dry-run réussi, allumé après, éteint après un échec', async () => {
     const page = await patch();
     expect(page.el('p-apply').disabled).toBe(true);
 
     page.el('p-dry').click();
     await page.settle();
     expect(page.calls.at(-1)).toEqual({ path: '/api/patch/promote', body: { apply: false } });
-    expect(page.states()[1]).toBe('dry-run en cours…');
+    expect(page.states()[1]).toBe('en cours…');
     // La sortie brute est à l'écran dès le lancement, dépliée, et la revue reçoit SA copie.
     expect(page.el('p-raw').hidden).toBe(false);
     expect((page.el('p-raw') as unknown as HTMLDetailsElement).open).toBe(true);
@@ -430,17 +435,17 @@ describe('Patch — la page, sur le vrai markup', () => {
       '$ pnpm datagen:promote\n~ characters.json : 2 modifiées (2000095, 2000101)\n(dry-run — rien n’a été écrit ; relance avec --apply pour valider)\n';
     expect(page.el('p-review').textContent).toBe(review);
     expect(page.console()).toBe(review);
-    expect(page.states()[1]).toMatch(/^dry-run réussi à \d\d:\d\d$/);
-    expect(page.states()[2]).toBe('prêt : la revue est au-dessus');
+    expect(page.states()[1]).toMatch(/^vérifié à \d\d:\d\d$/);
+    expect(page.states()[2]).toBe('');
     expect(page.disabled()).toEqual([false, false, false, false, false]);
 
-    // Un dry-run en échec : la revue repart de zéro, « Promouvoir » s'éteint.
+    // Un dry-run en échec : la revue repart de zéro, « Appliquer » s'éteint.
     page.el('p-dry').click();
     await page.settle();
     expect(page.el('p-review').textContent).toBe('');
     await page.finish(KO('dry-run de la promotion'), ['✗ data/extracted absent']);
     expect(page.el('p-review').textContent).toBe('✗ data/extracted absent\n');
-    expect(page.states()[1]).toMatch(/^dry-run en échec à \d\d:\d\d$/);
+    expect(page.states()[1]).toMatch(/^échec à \d\d:\d\d$/);
     expect(page.el('p-review-state').className).toBe('p-state ko');
     expect(page.disabled()).toEqual([false, false, true, false, false]);
     // L'échec : la fin de la sortie et le verdict, au journal déplié.
@@ -463,7 +468,7 @@ describe('Patch — la page, sur le vrai markup', () => {
     await page.finish(OK('promotion de l’extraction'), ['✓ 1 fichier(s) promu(s)']);
     // La revue du dry-run reste lisible ; une autre promotion demande un autre dry-run.
     expect(page.el('p-review').textContent).toBe('~ items.json : 1 ajoutée\n');
-    expect(page.states()[2]).toMatch(/^promue à \d\d:\d\d — reste à committer$/);
+    expect(page.states()[2]).toMatch(/^appliqué à \d\d:\d\d$/);
     expect(page.el('p-apply').disabled).toBe(true);
     expect(page.calls.map((c) => c.path)).toEqual([
       '/api/patch/promote',
@@ -551,10 +556,10 @@ describe('Patch — la page, sur le vrai markup', () => {
       [
         'monsters.json',
         '+0 · ~3 · −0',
-        'dont 3 hors périmètre du site — aucune action dans Extraction',
+        'dont 3 hors du site, rien à faire dans Extraction',
         'extractor/monster',
       ],
-      ['skills.json', 'retenu, non promu', 'réf(s) de perso non intégré : 2400015', null],
+      ['skills.json', 'laissé de côté', 'réf(s) de perso non intégré : 2400015', null],
       ['unlock-content.json', 'nouveau fichier', '', null],
     ]);
     // Le retenu en ambre, lui seul ; les clés ajoutées se lisent au survol des comptes.
@@ -570,17 +575,13 @@ describe('Patch — la page, sur le vrai markup', () => {
     // Sous les lignes : les identiques en un compte, les écartés et les orphelins en ambre, la fin.
     expect(page.all('#p-rev > .p-note').map((n) => [page.text(n), n.className])).toEqual([
       ['61 fichiers identiques.', 'p-note'],
-      [
-        'Persos non intégrés, jamais promus — l’intégration se fait par entité, dans Extraction : 2400015',
-        'p-note warn',
-      ],
-      ['Validés sans équivalent extrait, à trancher : old-table.json', 'p-note warn'],
-      ['Dry-run : rien n’a été écrit.', 'p-note'],
+      ['Héros à intégrer un par un, dans Extraction : 2400015', 'p-note warn'],
+      ['Sur le site mais plus dans le jeu, à trancher : old-table.json', 'p-note warn'],
     ]);
     // La sortie brute reste, repliée ; un clic la rouvre (le `details` du navigateur).
     expect(raw(page).hidden).toBe(false);
     expect(raw(page).open).toBe(false);
-    expect(page.text(raw(page).querySelector('summary'))).toBe('Sortie brute du dry-run');
+    expect(page.text(raw(page).querySelector('summary'))).toBe('Sortie complète');
     expect(page.el('p-review').textContent).toBe('$ pnpm datagen:promote\n  monsters.json  ~3\n');
 
     // « voir » ouvre Extraction sur la cible du fichier.
@@ -601,8 +602,7 @@ describe('Patch — la page, sur le vrai markup', () => {
     await dry(reviewed({ ok: true, identical: 65, files: [], stripped: [], orphans: [] }));
     expect(page.all('#p-rev .p-file')).toHaveLength(0);
     expect(page.all('#p-rev > .p-note').map((n) => page.text(n))).toEqual([
-      'Rien à promouvoir : la proposition est identique au validé (65 fichiers identiques).',
-      'Dry-run : rien n’a été écrit.',
+      'Rien à appliquer : 65 fichiers identiques.',
     ]);
     expect(raw(page).open).toBe(false);
 
@@ -621,10 +621,10 @@ describe('Patch — la page, sur le vrai markup', () => {
     expect(page.all('#p-rev [data-go]')[0].getAttribute('data-go')).toBe('extractor/a"b');
     expect(page.all('#p-rev > .p-note').map((n) => page.text(n))[0]).toBe('1 fichier identique.');
 
-    // Sortie non reconnue : dit, et la sortie brute reste dépliée — « Promouvoir » s'allume comme avant.
+    // Sortie non reconnue : dit, et la sortie brute reste dépliée — « Appliquer » s'allume comme avant.
     await dry(reviewed({ ok: false, identical: 0, files: [], stripped: [], orphans: [] }));
     expect(page.all('#p-rev > *').map((n) => [page.text(n), n.className])).toEqual([
-      ['Sortie du dry-run non reconnue : la lire ci-dessous.', 'p-note warn'],
+      ['Sortie non reconnue : la lire ci-dessous.', 'p-note warn'],
     ]);
     expect(raw(page).open).toBe(true);
     expect(page.el('p-apply').disabled).toBe(false);
@@ -641,7 +641,7 @@ describe('Patch — la page, sur le vrai markup', () => {
     expect(raw(page).open).toBe(true);
   });
 
-  it('« Promouvoir » annonce ce qu’il écrira, d’après la revue — tant qu’elle vaut', async () => {
+  it('« Appliquer » annonce ce qu’il écrira, d’après la revue — tant qu’elle vaut', async () => {
     const page = await patch();
     const plan = () => page.el('p-apply-plan');
     const dry = async (review: unknown) => {
@@ -655,13 +655,11 @@ describe('Patch — la page, sur le vrai markup', () => {
     await dry(REVIEW);
     // Le retenu ne part pas : quatre fichiers écrits, dans l'ordre de la revue.
     const said =
-      'écrira 4 fichiers : characters.json (~2), monster-skills.json (+2), monsters.json (~3), unlock-content.json (nouveau) — 1 retenu, non promu';
+      'Écrira 4 fichiers : characters.json (~2), monster-skills.json (+2), monsters.json (~3), unlock-content.json (nouveau), 1 laissé de côté';
     expect(plan().hidden).toBe(false);
     expect(page.text(plan())).toBe(said);
     expect(page.el('p-apply').title).toBe(said);
     expect(page.el('p-apply').disabled).toBe(false);
-    // À côté du bouton, dans sa rangée.
-    expect(plan().previousElementSibling?.id).toBe('p-apply');
 
     // Au-delà de quatre, le texte abrège ; le `title` les dit tous.
     const many = {
@@ -674,18 +672,18 @@ describe('Patch — la page, sur le vrai markup', () => {
     };
     await dry(many);
     expect(page.text(plan())).toBe(
-      'écrira 8 fichiers : a.json (~1), b.json (~1), c.json (~1), d.json (~1), … et 4 autres',
+      'Écrira 8 fichiers : a.json (~1), b.json (~1), c.json (~1), d.json (~1), … et 4 autres',
     );
     expect(page.el('p-apply').title).toBe(
-      'écrira 8 fichiers : a.json (~1), b.json (~1), c.json (~1), d.json (~1), e.json (~1), f.json (~1), g.json (+1 ~2 −3), h.json (reformatage seul)',
+      'Écrira 8 fichiers : a.json (~1), b.json (~1), c.json (~1), d.json (~1), e.json (~1), f.json (~1), g.json (+1 ~2 −3), h.json (reformatage seul)',
     );
 
     // Rien à écrire : dit — identique, ou tout retenu.
     await dry({ ...REVIEW, files: [] });
-    expect(page.text(plan())).toBe('n’écrira rien : la proposition est identique au validé');
+    expect(page.text(plan())).toBe('N’écrira rien : tout est déjà à jour.');
     await dry({ ...REVIEW, files: [REVIEW.files[3], { ...REVIEW.files[3], file: 'x.json' }] });
-    expect(page.text(plan())).toBe('n’écrira rien — 2 retenus, non promus');
-    expect(page.el('p-apply').title).toBe('n’écrira rien — 2 retenus, non promus');
+    expect(page.text(plan())).toBe('N’écrira rien, 2 laissés de côté.');
+    expect(page.el('p-apply').title).toBe('N’écrira rien, 2 laissés de côté.');
 
     // La proposition va changer : la revue ne vaut plus, l'annonce se tait — la revue reste lisible.
     await dry(REVIEW);
@@ -722,7 +720,7 @@ describe('Patch — la page, sur le vrai markup', () => {
     await page.settle();
     await page.finish(OK('rafraîchissement depuis le jeu (Steam)'));
     expect(page.el('p-apply').disabled).toBe(true);
-    expect(page.states()[1]).toBe('dry-run à refaire : la proposition a pu changer');
+    expect(page.states()[1]).toBe('');
 
     page.el('p-dry').click();
     await page.settle();
@@ -731,10 +729,10 @@ describe('Patch — la page, sur le vrai markup', () => {
     await page.settle();
     await page.finish(KO('promotion de l’extraction'));
     expect(page.el('p-apply').disabled).toBe(true);
-    expect(page.states()[1]).toBe('dry-run à refaire : la proposition a pu changer');
+    expect(page.states()[1]).toBe('à refaire, les données ont pu changer');
   });
 
-  it('« Committer » : le message et le bump partent, « Pousser » suit le compte rendu', async () => {
+  it('« Enregistrer » : le message et le bump partent, « Pousser » suit le compte rendu', async () => {
     const page = await patch();
     const message = page.el('p-message');
     // Sans message, pas de commit.
@@ -763,21 +761,15 @@ describe('Patch — la page, sur le vrai markup', () => {
       ['$ pnpm commit --msg "chore(data): patch 1.11.404" --bump minor --yes --no-push'],
     );
     expect(page.el('journal').dataset.state).toBe('ok');
-    expect(page.states()[3]).toBe(
-      'aucun fichier modifié · 1 commit à pousser — « Pousser », dans l’en-tête',
-    );
+    expect(page.states()[3]).toBe('aucun fichier modifié, 1 commit à pousser');
     expect(page.text(page.el('push-count'))).toBe('1');
     expect(page.el('push').disabled).toBe(false);
     expect(page.disabled()).toEqual([false, false, true, true, false]);
   });
 
-  it('« Get news » : `pnpm getNews` seul, sous le verrou, « Pousser » suit son commit', async () => {
+  it('« Récupérer seulement les notes » : `pnpm getNews` seul, sous le verrou, « Pousser » suit son commit', async () => {
     const page = await patch();
-    expect(page.text(page.el('p-get-news'))).toBe('Get news');
     expect(page.el('p-get-news').classList.contains('primary')).toBe(false);
-    expect(page.text(page.el('p-get-news').parentElement)).toContain(
-      'notes de patch seules (pnpm getNews)',
-    );
 
     page.el('p-get-news').click();
     await page.settle();
@@ -804,7 +796,7 @@ describe('Patch — la page, sur le vrai markup', () => {
     // L'issue du serveur reste, la ligne pour l'onglet Discord la suit.
     expect(page.el('log').textContent).toContain('notes de patch (getNews) : terminé.');
     expect(page.text(page.el('journal-last'))).toBe(
-      'notes de patch à jour : onglet Discord, « recharger la liste »',
+      'notes de patch à jour : visibles dans Discord',
     );
     expect(page.text(page.el('push-count'))).toBe('2');
     expect(page.el('push').disabled).toBe(false);
@@ -865,7 +857,7 @@ describe('Patch — la page, sur le vrai markup', () => {
     expect(page.text(page.el('log'))).toBe('dry-run de la promotion : arrêté.');
     expect(page.el('p-stop').hidden).toBe(true);
     expect(page.el('p-apply').disabled).toBe(true);
-    expect(page.states()[1]).toMatch(/^dry-run en échec/);
+    expect(page.states()[1]).toMatch(/^échec/);
 
     // Un refus d'arrêt se lit dans la console, lui aussi.
     const refused = await patch({ stop: { ok: false, error: 'Aucun travail en cours.' } });
@@ -920,9 +912,7 @@ describe('Patch — la page, sur le vrai markup', () => {
     expect(page.el('p-console').childNodes).toHaveLength(5000);
     expect(page.console().startsWith('  4/5003 copié(s)…\n')).toBe(true);
     expect(page.console().endsWith('  5003/5003 copié(s)…\n')).toBe(true);
-    expect(page.text(page.el('p-console-state'))).toBe(
-      '5003 lignes — les 5000 dernières affichées',
-    );
+    expect(page.text(page.el('p-console-state'))).toBe('5003 lignes, les 5000 dernières affichées');
     page.el('p-copy').click();
     await page.settle();
     expect(page.writeText).toHaveBeenCalledExactlyOnceWith(steps.join('\n'));
@@ -934,7 +924,7 @@ describe('Patch — la page, sur le vrai markup', () => {
       state: { job: 'commit des données', git: { branch: 'main', ahead: 2, behind: 0, dirty: 3 } },
     });
     expect(page.text(page.el('p-console-state'))).toBe(
-      'un travail tourne : commit des données — lancé avant, sa sortie n’est pas ici',
+      'un travail tourne, lancé avant : commit des données',
     );
     expect(page.console()).toBe('');
     expect(page.disabled()).toEqual([true, true, true, true, true]);

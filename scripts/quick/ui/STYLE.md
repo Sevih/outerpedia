@@ -779,100 +779,52 @@ garde rien ; et pour le versionnage : `.ex-order`,
 
 ## Accueil — croquis
 
-### Tableau de bord (1200 px, fait — B36)
-
-Ce qui demande une action, lu ailleurs : il montre et renvoie, il ne fait
-rien. Croquis du rendu :
+### Tableau de bord (refait le 31/12)
 
 ```
-.head  Tableau de bord — Ce qui demande une action. Rien ne se fait d'ici…        « au 2026-10-08 (UTC) » [Actualiser]
-.h-grid — des .card sur deux colonnes au-dessus de 900 px, une en dessous ; chaque carte a sa hauteur
-  .card « À faire »    card-head : titre · badge du compte (ko s'il y a du rouge, sinon warn) … « extraction, tags, assets »
-     une ligne par item de l'inbox, dans SON ordre :  ● Character  1 new … [Ouvrir] (va à la section que l'item adresse, `tab`)
-       ● = `.dot` de la teinte de l'item (danger, warn, muted) ; les tags morts d'un seul perso : « fiche du perso ↗ » (nouvel onglet) à la place du bouton ; un item que rien ne situe : pas de geste, son détail nomme les provenances
-     .empty « Rien à faire. »
-  .card « Dépôt »      card-head : titre · la branche en chasse fixe
-     ● 7 commits à pousser  « Pousser », dans l'en-tête      (accent ; « rien à pousser » en vert ; « pas d'amont » atténué)
-     ● 3 commits de retard sur origin  `git pull --rebase` d'abord, au terminal      (warn, seulement s'il y en a)
-     ● 54135782  le sujet du dernier commit · il y a 31 minutes
-     ● 10 fichiers modifiés  ou non suivis — un enregistrement ne committe que ses fichiers      (warn ; « aucun fichier modifié » en vert)
-  .card « Jeu »
-     ● site 1.11.404 · client 1.11.404  à jour      (ok ; warn « un patch attend : onglet Patch » quand le client est en avance — un bouton quand la section existe ; atténué sans client, ou client en retard)
-     ● proposition d'extraction en attente  data/extracted/ : à revoir, puis promouvoir      (warn, seulement s'il y en a une)
-  .card « Publication » — deux têtes dans la même carte
-     card-head : « Bannières » · badges « 2 actives » · « 1 à venir » … [Ouvrir Bannières]
-       ● vignette 24 px · nom … badge ok « 12 j restants » (« dernier jour » à zéro) ; à venir : ● accent … badge upcoming « dans 5 j »
-       ● 2 à insérer · 1 à aligner  d'après la table du jeu      (warn)
-       « Aucune bannière active ni à venir. » ; sans table du jeu, le message du serveur dessous, atténué
-     card-head : « Codes promo » · badge « 8 actifs » … [Ouvrir Codes promo]
-       ● OPLIVE09 (chasse fixe) … badge warn « expire dans 3 j » (« dernier jour » à zéro)
-       « Aucun code n'expire sous 7 jours. »
-un bloc que le serveur n'a pas pu lire : « Illisible : <raison> » en rouge DANS sa carte, les autres servis
+.h-cols, deux colonnes (une sous 1000 px)
+  À faire … [Actualiser]    ce qui demande un geste, et rien d'autre
+     ● 2 enregistrements à mettre en ligne [Pousser] (celui de l'en-tête) · ● 3 commits à récupérer
+     ● Un patch du jeu attend [Ouvrir] · ● 4 fichiers du jeu à appliquer [Ouvrir] (Patch)
+     ● Héros  1 à intégrer, 2 à revoir [Ouvrir] (Extraction, sur la famille) · ● 2 tags inconnus du site · ● 40 images du jeu manquantes
+     ● 2 bannières à ajouter, 1 à aligner sur le jeu [Ouvrir] · un contrôle qui n'a pas pu se faire, avec sa raison
+     « Rien à faire. » — dit seulement quand la comparaison avec le jeu est revenue (« Comparaison avec le jeu… » avant)
+  Fiches à compléter        .row-btn : le champ · sa barre · « 83 à faire », le plus long d'abord ; sans le nom court ni les tags, facultatifs
+     un clic : Fiches héros, sa liste réduite à ceux-là (`#character/manque/<champ>`)
+  .card Jeu                 ● Le site est à jour avec le jeu … 1.11.904 (ambre : « Un patch attend » ; gris : pas de jeu sur ce poste, ou en retard)
+  .card En ligne en ce moment   les bannières (« encore 12 jours », « dans 5 jours »), puis « 5 codes promo actifs / le prochain se termine le … »
+     des faits : aucune couleur, aucun badge. Un code qui se termine n'est PAS une chose à faire (sevih, 31/12)
+  .card Dernières notes officielles   les quatre dernières ; un clic ouvre Discord
 ```
 
-Tout vient de `GET /api/dashboard` (`dashboardState` : cinq blocs
-indépendants, chacun `null` avec sa raison dans `errors` quand sa lecture a
-levé). La page le relit à chaque venue à l'écran (`open`), au clic sur
-« Actualiser », et sur `quick:saved` si elle est montrée — jamais en boucle :
-l'inbox de l'admin coûte deux secondes. Le compte de la carte « Dépôt » est
-celui de l'en-tête, qu'elle remet à jour (`gitBar`). Les échéances se
-comptent au jour UTC du serveur (`today`). Propres à l'onglet, dans
-`tabs/dashboard.css` : `.h-row` (une ligne : pastille, `.h-label`,
-`.h-detail`, ce qui la ferme poussé à droite), `.h-row.tint` (le libellé
-prend la teinte de la pastille), les teintes `.dot.warn`, `.dot.danger`,
-`.dot.info`, et `.h-note` (une phrase à la place des lignes).
+`GET /api/dashboard` : des blocs indépendants, `null` avec sa raison dans `errors` pour
+celui qui n'a pas pu se lire — dite à sa place. Relu à chaque venue, sur « Actualiser »
+et après un enregistrement. `/api/dashboard/proposal` (quelques secondes) et
+`/api/character/coverage` arrivent à part : rien ne les attend.
 
-### Patch (`wide`, fait — C10)
-
-La chaîne des données à chaque patch du jeu : quatre gestes, chacun une
-commande du dépôt lancée par le serveur (`patch.ts`), un seul travail à la
-fois, et un cinquième à part, « Get news » (`pnpm getNews`). Croquis du rendu :
+### Patch (`wide` ; refait le 31/12)
 
 ```
-.head  Patch — La chaîne des données à chaque patch du jeu, étape par étape…
-quatre .card empilées, dans l'ordre du flux ; chacune : card-head = « n · titre » · ce que fait le geste (.lbl) … son ÉTAT poussé à droite (.p-state : atténué, ok, warn, ko), puis .p-body = le geste
-  .card « 1 · Rafraîchir depuis le jeu »      … « client 1.11.404 · site 1.11.402 — un patch attend » (warn ; sans écart, atténué ; « pas de client Steam · site … », `title` : l'Android reste possible)
-     .form : Source [Steam | Android] (.p-seg, deux radios ; défaut = `DATAGEN_SOURCE`, sinon Steam) [☐ forcer] [☐ sans pull] [☑ collecter les images] [☑ notes de patch] [Lancer] [Get news] (.btn.warn, ambre) · « notes de patch seules (pnpm getNews) — committe posts.json / buff-events.json s’ils changent » (.lbl)
-     .p-note.warn « une reprise attend (checkpoint du 08/10 14:30) : « Lancer » reprend où la chaîne a cassé, « forcer » repart de zéro. » — seulement s'il y en a un pour la source choisie
-  .card « 2 · Revue de la promotion »         … « pas encore de dry-run » · « dry-run en cours… » · « dry-run réussi à 14:32 » (ok) · « dry-run en échec à 14:32 » (ko) · « dry-run à refaire : la proposition a pu changer » (warn)
-     [Dry-run]
-     .p-rev (absente avant un dry-run réussi ; A38) : la REVUE, lue de la sortie par le serveur (`promoteReview` de `patch.ts`)
-        ul.p-files (cadre, une ligne par fichier DIFFÉRENT) : li.p-file = `monsters.json` (.mono.p-name, 26ch) · « +0 · ~3 · −0 » (.p-counts, chasse fixe ; `title` : la ligne de promote.ts, où sont les clés ajoutées et retirées ; en mots, `.said` : « nouveau fichier », « retenu, non promu ») · ce que la ligne dit de plus (.p-why, atténué : « 17 retenue(s), jamais supprimées », « reformatage seul », et pour monsters.json « dont 3 hors périmètre du site — aucune action dans Extraction ») … [voir] (.btn.ghost.sm, data-go « extractor/<cible> », poussé à droite — seulement quand Extraction a une cible pour ce fichier : rien pour encounters.json, damage/* ; monster-skills.json a la sienne depuis A40, en lecture)
-           li.p-file.warn : un fichier RETENU, non promu — ses mots et sa raison en ambre (« réf(s) de perso non intégré : 2400015 »)
-        p.p-note « 61 fichiers identiques. » (rien de différent : « Rien à promouvoir : la proposition est identique au validé (65 fichiers identiques). »)
-        p.p-note.warn « Persos non intégrés, jamais promus — l'intégration se fait par entité, dans Extraction : 2400015 » · p.p-note.warn « Validés sans équivalent extrait, à trancher : old-table.json » — chacune seulement s'il y en a
-        p.p-note « Dry-run : rien n'a été écrit. »
-        sortie non reconnue (le bilan manque, ou n'annonce pas autant de fichiers qu'il en est lu) : une seule p.p-note.warn « Sortie du dry-run non reconnue : la lire ci-dessous. », la sortie brute dépliée
-     details.p-raw (absent avant le premier dry-run) « Sortie brute du dry-run » : pre.p-out (32 vh au plus), la sortie du DERNIER dry-run, qui reste après la fin — dépliée tant qu'il court et quand il n'a pas rendu de revue (échec, sortie non reconnue), REPLIÉE dès que la revue est au-dessus, un clic la rouvre
-  .card « 3 · Promouvoir »                    … « après un dry-run réussi » · « prêt : la revue est au-dessus » · « promue à 14:40 — reste à committer » (ok)
-     [Promouvoir (--apply)]  « écrira 4 fichiers : game-version.json (~1), monster-skills.json (+2), monsters.json (~3), wallpapers.json (~2) » (.p-plan, à côté du bouton, et son `title`)  Les persos pas encore intégrés (Données › Extraction) ne partent pas, même ici (la garde de promote.ts).
-     l'annonce est bâtie de la revue (A38) : les fichiers nouveaux et modifiés, leurs comptes non nuls (« (+1 ~2 −3) », « (nouveau) », « (reformatage seul) ») ; quatre nommés, puis « , … et 4 autres » — le `title` les dit tous ; « — 1 retenu, non promu » ; « n'écrira rien : la proposition est identique au validé ». Absente sans revue qui vaille (aucune, à refaire, promue, sortie non reconnue)
-     éteint tant qu'un dry-run n'a pas réussi DANS CETTE PAGE ; pas de boîte de confirmation (le dry-run est la revue, la promotion se défait par git) ; un rafraîchissement lancé, une promotion faite ou ratée : la revue est à refaire (elle reste lisible, l'annonce se tait)
-  .card « 4 · Committer les données »         … « 11 fichiers modifiés · 2 commits à pousser — « Pousser », dans l'en-tête » (warn s'il y a des fichiers ; « aucun fichier modifié » ; « dépôt illisible : … » en ko)
-     .form : [Message 42ch, prérempli « chore(data): patch du 08/10 », borné à 200] [Version ▾ patch · minor · major] [Committer (pnpm commit)]
-     .p-note « Le commit lance format, lint, typecheck et tests : compter dix minutes. Il embarque tout ce qui est modifié dans le dépôt (git add -A)… »
-     éteint sans message ou sans fichier modifié (`title` : rien à committer)
-.card « Console »  card-head : titre · son état (.lbl) … [Arrêter] (danger, pendant un travail seulement) [Copier] [Effacer]
-   état : « au repos » · « en cours : dry-run de la promotion » · « 412 lignes » · « un travail tourne : commit des données — lancé avant, sa sortie n'est pas ici »
-   pre.p-out#p-console (chasse fixe 12 px, fond de la page, 40 vh) : toute la sortie, ligne à ligne ; elle défile avec la sortie tant qu'on n'est pas remonté ; au-delà de 5 000 lignes seule la fin reste affichée, « Copier » rend tout
+.p-cols : les étapes | la console (dessous sous 1100 px)
+  .p-step ×4 : .p-no (le numéro, ✓ une fois faite) · .p-head (le titre, un bouton, et son état) · .p-body
+     UNE étape ouverte : la suite de la dernière faite. Un clic sur un titre ouvre la sienne ; un travail qui court garde la sienne ouverte
+  1 Rafraîchir depuis le jeu   « un patch attend, 1.11.405 (site 1.11.404) » · .seg [Steam | Android] · [☑ images] [☑ notes de patch]
+     ▸ Options rares : relire même si rien n'a changé, garder les fichiers téléchargés, accepter un jeu incomplet · [Lancer]
+     une lecture arrêtée en route : dite en ambre, « Lancer » la reprend
+  2 Vérifier      [Vérifier] ; puis « vérifié à 14:32 » et la revue : une ligne par fichier (.p-file : nom, « +0 · ~3 · −0 », ce qu'il y a à savoir, [voir])
+     les héros à intégrer et les restes d'anciennes données en ambre ; ▸ Sortie complète (dépliée quand la revue n'a pas pu se lire)
+  3 Appliquer     « Écrira 4 fichiers : … » · [Appliquer] ; la revue reste ouverte au-dessus, « Vérifier à nouveau » n'est plus bleu
+  4 Enregistrer le patch       [Message] [Version ▾] [Enregistrer] ; fait et des commits en attente : « Patch enregistré. Il reste à pousser. »
+  [Récupérer seulement les notes de patch]
+  Console   son état · [Arrêter] (pendant un travail) [Effacer] [Copier] · la sortie, ligne à ligne ; 5 000 lignes affichées au plus, « Copier » rend tout
 ```
 
-Pendant un travail : les cinq boutons et « Pousser » sont éteints (le 409
-du serveur reste la vraie garde), celui du geste est `busy`, le journal de
-l'en-tête montre la ligne en cours puis l'issue — une ligne quand ça passe,
-les quinze dernières lignes de la sortie et le verdict quand ça casse.
-« Arrêter » envoie SIGTERM au travail et à ce qu'il a lancé ; sa réponse
-s'écrit dans la console (« — arrêt demandé : … »), le geste se clôt seul en
-« arrêté ». L'état vient de `GET /api/patch/state` : relu à chaque venue à
-l'écran et après chaque geste, et toutes les trois secondes tant qu'un
-travail lancé AVANT (page rechargée, « Pousser » en cours) tient le verrou —
-sa sortie, elle, n'est pas rejouée. Recharger la page pendant un geste lancé
-d'ici demande confirmation (`dirty`). Propres à l'onglet, dans
-`tabs/patch.css` : `.p-state`, `.p-body`, `.p-note`, `.p-seg` (le segmenté de
-Discord, recopié faute de composant commun), `.p-out` (une sortie de
-commande), `.p-rev` / `.p-files` / `.p-file` (la revue du dry-run, une ligne
-par fichier ; étroit, la ligne se replie), `.p-raw` (sa sortie brute,
-repliable), `.p-plan` (l'annonce de « Promouvoir »).
+Chaque étape lance UNE commande du serveur (`patch.ts`), une à la fois : pendant ce
+temps les boutons et « Pousser » s'éteignent, le 409 du serveur reste la garde. Ce qui
+est fait n'est retenu que dans la page : rechargée, elle repart de l'étape 1. Un
+rafraîchissement efface la vérification ; une application la demande à nouveau. Un
+travail lancé avant (page rechargée) : l'état est relu toutes les trois secondes jusqu'à
+sa fin, sa sortie n'est pas rejouée.
 
 ## Publication — croquis
 

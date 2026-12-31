@@ -219,7 +219,6 @@ import {
   BANNER_LOOKBACK_DAYS,
   CHARACTER_COVERAGE_DISK,
   CHARACTER_SHEET_DEPS,
-  COUPON_EXPIRY_DAYS,
   ITEMS_DISK,
   NO_GAME_DATA,
   OFF_SITE_STATUS,
@@ -4148,7 +4147,7 @@ describe('dashboardState — l’accueil de quick, toutes lectures injectées', 
       },
       game: { site: '1.11.404', version: '1.11.404', client: 'same' },
       banners: { active: [], upcoming: [], missing: 0, drift: 0 },
-      coupons: { total: 0, active: 0, within: COUPON_EXPIRY_DAYS, expiring: [] },
+      coupons: { total: 0, active: 0, next: null },
       errors: {},
     });
   });
@@ -4374,7 +4373,7 @@ describe('dashboardState — l’accueil de quick, toutes lectures injectées', 
     expect(errors).toEqual({});
   });
 
-  it(`codes promo : les actifs, et ceux qui expirent sous ${COUPON_EXPIRY_DAYS} jours, au jour près`, async () => {
+  it('codes promo : combien sont actifs, et quand le prochain se termine', async () => {
     const coupon = (code: string, start: string, end: string): PromoCode => ({
       code,
       start,
@@ -4386,29 +4385,18 @@ describe('dashboardState — l’accueil de quick, toutes lectures injectées', 
         coupons: async () => ({
           list: [
             coupon('FAR', '2026-09-01', '2026-12-31'),
-            // Sept jours : dedans. Huit : dehors.
             coupon('SEVEN', '2026-10-01', '2026-10-15'),
             coupon('EIGHT', '2026-10-01', '2026-10-16'),
             coupon('SOON', '2026-10-01', '2026-10-11'),
             coupon('LASTDAY', '2026-10-01', TODAY),
-            // Fini hier, et pas encore commencé : ni actifs ni à échéance.
+            // Fini hier, et pas encore commencé : pas comptés.
             coupon('GONE', '2026-09-01', '2026-10-07'),
             coupon('NEXT', '2026-10-09', '2026-10-12'),
           ],
         }),
       }),
     );
-    expect(COUPON_EXPIRY_DAYS).toBe(7);
-    expect(coupons).toEqual({
-      total: 7,
-      active: 5,
-      within: 7,
-      expiring: [
-        { code: 'LASTDAY', daysLeft: 0 },
-        { code: 'SOON', daysLeft: 3 },
-        { code: 'SEVEN', daysLeft: 7 },
-      ],
-    });
+    expect(coupons).toEqual({ total: 7, active: 5, next: TODAY });
   });
 
   it('codes promo : R2 injoignable — l’instantané local est compté, et la raison jointe', async () => {
@@ -4423,8 +4411,7 @@ describe('dashboardState — l’accueil de quick, toutes lectures injectées', 
     expect(coupons).toEqual({
       total: 1,
       active: 1,
-      within: 7,
-      expiring: [],
+      next: '2026-10-31',
       error: 'R2 unreadable: timeout',
     });
     expect(errors).toEqual({});
