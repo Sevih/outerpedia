@@ -7,6 +7,7 @@ import {
   fromVersionDraft,
   guideSpec,
   toContentDraft,
+  type RawContent,
 } from './guide-draft';
 import { loadGuideDraft } from './guide-store';
 import { listGuides } from '@/lib/data/guides';
@@ -107,7 +108,11 @@ describe('vidéos des guides', () => {
       if (spec.contentFile) {
         const before = read(g.category, g.slug, 'content.json');
         if (before !== undefined)
-          compare(before, fromContentDraft(spec, draft), `${g.category}/${g.slug}/content.json`);
+          compare(
+            before,
+            fromContentDraft(spec, draft, before as RawContent),
+            `${g.category}/${g.slug}/content.json`,
+          );
       } else if (spec.raid) {
         // Guild raid : quatre fichiers par version, son aller-retour à l'octet
         // près dans `guild-raid-draft.test.ts`.
