@@ -17,10 +17,11 @@ describe('gitBar — le bouton « Pousser » de l’en-tête', () => {
    */
   async function bar() {
     const { document } = openWindow();
-    document.body.innerHTML = /<header class="top">[\s\S]*?<\/header>/.exec(shell())?.[0] ?? '';
+    // Le menu latéral et l'en-tête : tout ce qui précède le journal.
+    document.body.innerHTML = /<body>([\s\S]*?)<aside class="journal"/.exec(shell())?.[1] ?? '';
     vi.stubGlobal('document', document);
     const lib = (await import(/* @vite-ignore */ resolve(UI, 'lib.js'))) as {
-      gitBar: (git: GitState) => void;
+      gitBar: (git: GitState & { bench?: boolean }) => void;
     };
     const button = document.getElementById('push') as unknown as HTMLButtonElement;
     const count = document.getElementById('push-count') as unknown as HTMLElement;
@@ -29,11 +30,9 @@ describe('gitBar — le bouton « Pousser » de l’en-tête', () => {
 
   it('est éteint tant que l’état de git n’est pas arrivé', async () => {
     const { button, count } = await bar();
-    expect(button.className).toBe('btn primary sm');
+    expect(button.className).toBe('btn primary');
     expect(button.disabled).toBe(true);
     expect(count.textContent).toBe('0');
-    // Avant `#env` : pastilles, « Pousser », le poste, « Quitter ».
-    expect(shell().indexOf('id="push"')).toBeLessThan(shell().indexOf('id="env"'));
   });
 
   it('pose le compte des commits en attente et s’allume', async () => {
@@ -61,6 +60,17 @@ describe('gitBar — le bouton « Pousser » de l’en-tête', () => {
     expect(count.classList.contains('warn')).toBe(true);
     expect(button.disabled).toBe(false);
     expect(button.title).toBe('3 commits sur origin que tu n’as pas : `git pull --rebase` d’abord');
+  });
+
+  it('le pied du menu dit le retard et le quick de banc, sans ouvrir le menu du poste', async () => {
+    const { gitBar } = await bar();
+    const say = () => document.getElementById('host-say')?.textContent;
+    gitBar({ branch: 'main', ahead: 1, behind: 3 });
+    expect(say()).toBe('3 commits de retard sur origin');
+    expect(document.getElementById('host-git')?.textContent).toBe('main, 1 à pousser, 3 de retard');
+    expect(document.getElementById('host-menu')?.hidden).toBe(true);
+    gitBar({ branch: 'essai', ahead: 1, behind: 3, bench: true });
+    expect(say()).toBe('Quick de banc');
   });
 
   it('dit « pas d’amont » quand la branche ne suit rien', async () => {
@@ -773,10 +783,10 @@ describe('« Relancer quick » — le bouton de l’en-tête', () => {
     };
   }
 
-  it('est dans l’en-tête, à côté de « Quitter »', () => {
-    const header = /<header class="top">[\s\S]*?<\/header>/.exec(shell())?.[0] ?? '';
-    expect(header).toContain('id="restart"');
-    expect(header.indexOf('id="restart"')).toBeLessThan(header.indexOf('id="quit"'));
+  it('est dans le menu du poste, à côté de « Quitter »', () => {
+    const menu = /id="host-menu"[\s\S]*?<\/div>/.exec(shell())?.[0] ?? '';
+    expect(menu).toContain('id="restart"');
+    expect(menu.indexOf('id="restart"')).toBeLessThan(menu.indexOf('id="quit"'));
   });
 
   it('demande d’abord ; refusé, rien ne part', async () => {

@@ -1,7 +1,7 @@
 /**
  * quick/ui/lib — ce que les sections de la page ont en commun : les helpers
  * (`$`, `esc`, `log`, `post`), l'état de `/api/state`, le bouton « Pousser » de
- * l'en-tête (`gitBar`), le menu à deux niveaux (`GROUPS`), ses pastilles
+ * l'en-tête (`gitBar`), le menu latéral (`menu.mjs`), ses pastilles
  * (`/api/badges`) et le registre des sections avec la bascule.
  *
  * UNE SECTION = UN ONGLET, dans ses fichiers : `tabs/<nom>.html` (son markup,
@@ -10,74 +10,21 @@
  * connaissent pas : chacune s'inscrit ici (`sections.register`) et dit ce que la
  * page doit savoir d'elle — comment se charger, quoi faire quand elle vient à
  * l'écran, si elle a du travail en attente, si on peut la quitter. Ajouter une
- * section : une entrée dans `GROUPS`, ses trois fichiers, son marqueur et ses
+ * section : une entrée dans `menu.mjs`, ses trois fichiers, son marqueur et ses
  * deux lignes dans `index.html`.
  *
  * Servi tel quel par `GET /ui/…` (`no-store`) : du JavaScript nu, sans build —
  * éditer et rafraîchir suffit.
  */
 
-export const $ = (id) => document.getElementById(id);
+import { heroTile } from './hero-tile.mjs';
+import { installLangs } from './langs.mjs';
+import { GROUPS, screenOf } from './menu.mjs';
+import { installPalette } from './palette.mjs';
 
-/**
- * Le menu. Un GROUPE = un onglet de l'en-tête ; ses SECTIONS = la rangée du
- * dessous. Le premier groupe est l'accueil : sa première section est celle
- * que la page ouvre. `wide` : la section prend toute la largeur de la fenêtre
- * (le `<main>` est sinon centré à 1200 px). `soon` : le groupe est annoncé mais
- * vide — quick doit absorber à terme tout l'admin, et la place se voit dès
- * maintenant (plus aucun groupe ne l'est depuis le 11/10 : Guides a sa section).
- */
-export const GROUPS = [
-  {
-    id: 'home',
-    label: 'Accueil',
-    sections: [
-      { id: 'dashboard', label: 'Tableau de bord' },
-      { id: 'patch', label: 'Patch', wide: true },
-    ],
-  },
-  {
-    id: 'publication',
-    label: 'Publication',
-    sections: [
-      { id: 'coupons', label: 'Codes promo' },
-      { id: 'banners', label: 'Bannières' },
-      { id: 'events', label: 'Événements', wide: true },
-      { id: 'changelog', label: 'Journal du site' },
-      { id: 'monthly-report', label: 'Rapport mensuel' },
-      { id: 'comics', label: '4-comics' },
-      { id: 'discord', label: 'Discord', wide: true },
-    ],
-  },
-  {
-    id: 'data',
-    label: 'Données',
-    sections: [
-      { id: 'ranks', label: 'Rangs', wide: true },
-      { id: 'gamedata', label: 'Tables du jeu', wide: true },
-      { id: 'extractor', label: 'Extraction', wide: true },
-    ],
-  },
-  {
-    id: 'editors',
-    label: 'Éditeurs',
-    sections: [
-      { id: 'character', label: 'Fiche perso', wide: true },
-      { id: 'effects', label: 'Effets', wide: true },
-      { id: 'monsters', label: 'Monstres', wide: true },
-      { id: 'items', label: 'Items', wide: true },
-    ],
-  },
-  { id: 'guides', label: 'Guides', sections: [{ id: 'guides', label: 'Guides', wide: true }] },
-  {
-    id: 'tools',
-    label: 'Outils',
-    sections: [
-      { id: 'names', label: 'Noms' },
-      { id: 'web-vitals', label: 'Web Vitals' },
-    ],
-  },
-];
+export { GROUPS };
+
+export const $ = (id) => document.getElementById(id);
 
 /**
  * `/api/state`, demandé une fois au démarrage (`sections.start`) : codes promo,
@@ -102,6 +49,27 @@ const service = (id, ok, yes, no) => {
 };
 
 const plural = (n) => `${n} commit${n > 1 ? 's' : ''}`;
+
+/** Ce qui manque à ce poste (`loadState`), dit au pied du menu ; `null` : pas encore lu. */
+let missing = null;
+
+/** Le pied du menu : ce qui cloche se lit sans ouvrir le menu du poste. */
+function sayHost() {
+  const late = lastGit?.ahead !== null && lastGit?.behind > 0;
+  const say = lastGit?.bench
+    ? 'Quick de banc'
+    : late
+      ? `${plural(lastGit.behind)} de retard sur origin`
+      : missing === null
+        ? 'Lecture…'
+        : missing.length
+          ? `${missing.join(', ')} : absent`
+          : 'Services connectés';
+  $('host-say').textContent = say;
+  $('host-say').title = say;
+  $('host-dot').className =
+    `dot ${late || missing?.length ? 'warn' : missing === null ? '' : 'ok'}`;
+}
 
 /** Le dernier état de git posé : « Pousser » y revient si sa réponse se perd. */
 let lastGit = null;
@@ -139,6 +107,10 @@ export const gitBar = (git) => {
         : git.ahead
           ? `${plural(git.ahead)} à pousser sur ${git.branch} — lance la CI`
           : 'Rien à pousser';
+  $('host-git').textContent = `${git.branch ?? ''}${
+    none ? '' : `, ${git.ahead} à pousser, ${git.behind} de retard`
+  }`;
+  sayHost();
 };
 
 /** Le dernier `x-quick-machine` posé, tel que reçu. */
@@ -246,7 +218,13 @@ async function loadState() {
     'Jeton du bot présent',
     "Pas de jeton : l'onglet Discord est en lecture",
   );
-  $('env').textContent = `:${state.port}`;
+  $('env').textContent = `port ${state.port}`;
+  missing = [
+    ['R2', state.hasR2],
+    ['YouTube', state.hasYoutubeKey],
+    ['Discord', state.hasDiscord],
+  ].flatMap(([name, ok]) => (ok ? [] : [name]));
+  sayHost();
   loaded();
 }
 
@@ -673,29 +651,91 @@ const registry = new Map();
 /** La bascule de `start`, pour `sections.go`. */
 let goTo = null;
 
-/** Le groupe d'une section, par son id. */
-const groupOf = (tab) => GROUPS.find((g) => g.sections.some((s) => s.id === tab));
-
-/** Les deux rangées du menu, d'après `GROUPS`. */
+/** Le menu latéral, d'après `GROUPS` : un titre par groupe, un bouton par écran. */
 function buildMenu() {
-  $('groups').innerHTML = GROUPS.map((g) =>
-    g.soon
-      ? `<button class="gtab soon" disabled title="Pas encore dans quick">${g.label} <span class="badge soon">à venir</span></button>`
-      : `<button class="gtab" data-group="${g.id}" aria-selected="false">${g.label}</button>`,
-  ).join('');
-  $('tabs').innerHTML = GROUPS.flatMap((g) =>
-    g.sections.map(
-      (s) =>
-        `<button class="tab" data-tab="${s.id}" data-group="${g.id}" aria-selected="false" hidden>${s.label}</button>`,
-    ),
+  $('tabs').innerHTML = GROUPS.map(
+    (g) =>
+      `<h3 data-group-title="${g.id}">${g.label}</h3>${g.sections
+        .map(
+          (s) =>
+            `<button class="tab" type="button" data-tab="${s.id}" data-group="${g.id}">${s.label}</button>`,
+        )
+        .join('')}`,
   ).join('');
 }
+
+/** L'en-tête d'un écran : son titre, sa phrase, et l'aide, refermée à chaque venue. */
+function pageHead(tab) {
+  const screen = screenOf(tab);
+  $('page-title').textContent = screen?.label ?? '';
+  $('page-sub').textContent = screen?.sub ?? '';
+  $('page-help').innerHTML =
+    `<ul>${(screen?.help ?? []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>`;
+  showHelp(false);
+}
+const showHelp = (on) => {
+  $('page-help').hidden = !on;
+  $('help').setAttribute('aria-expanded', String(on));
+};
+
+/** Le menu du poste (services, dépôt, relancer, quitter), et sur téléphone le menu entier. */
+const showHost = (on) => {
+  $('host-menu').hidden = !on;
+  $('host').setAttribute('aria-expanded', String(on));
+};
+const showNav = (on) => {
+  document.body.classList.toggle('nav-on', on);
+  $('nav-open').setAttribute('aria-expanded', String(on));
+};
+
+/**
+ * Ctrl S : le bouton « Enregistrer » de l'écran montré. Une fenêtre ouverte (un picker) a la
+ * main : rien ne part derrière elle.
+ */
+function saveKey() {
+  const modals = [...document.querySelectorAll('dialog[open], [aria-modal="true"]')];
+  if (modals.some((m) => !m.closest('[hidden]'))) return;
+  const bars = [...document.querySelectorAll('main > section:not([hidden]) .savebar')];
+  const btn = bars
+    .filter((b) => !b.closest('[hidden]'))
+    .map((b) => b.querySelector('.btn.primary'))
+    .find((b) => b && !b.disabled);
+  btn?.click();
+}
+
+/** Les listes de « Aller à… ». */
+const paletteSources = () => [
+  Promise.resolve(
+    GROUPS.flatMap((g) => g.sections.map((s) => ({ to: s.id, label: s.label, kind: 'écran' }))),
+  ),
+  Promise.all([readHeroRoster(), getJson('/api/names/state').catch(() => null)]).then(
+    ([map, names]) => {
+      const alias = new Map((names?.rows ?? []).map((h) => [h.id, h.aliases ?? []]));
+      return [...map.values()].map((c) => ({
+        to: `character/${c.id}`,
+        label: c.name,
+        kind: 'héros',
+        words: alias.get(c.id),
+        icon: heroTile(state, c, 28),
+      }));
+    },
+  ),
+  getJson('/api/guides').then((r) =>
+    r.categories.flatMap((c) =>
+      c.guides
+        .filter((g) => g.editable)
+        .map((g) => ({
+          to: `guides/${c.slug}/${g.slug}`,
+          label: g.title,
+          kind: `guide, ${c.label}`,
+        })),
+    ),
+  ),
+];
 
 // ------------------------------------------------------ pastilles du menu
 /** La classe de `.badge` d'une teinte de l'inbox ; une teinte inconnue est neutre. */
 const BADGE_TONES = { danger: 'ko', warn: 'warn', muted: 'off' };
-/** La pire d'abord : la pastille d'un groupe prend la pire de ses sections. */
-const TONE_ORDER = ['danger', 'warn', 'muted'];
 /**
  * Après une écriture, la relecture attend : dans les deux secondes qui la
  * suivent (`ENGINE_STAMP_TTL_MS`, `admin-inbox.ts`), le diff de l'inbox peut
@@ -704,7 +744,7 @@ const TONE_ORDER = ['danger', 'warn', 'muted'];
 const BADGES_AFTER_WRITE_MS = 3000;
 let badgeSeq = 0;
 let badgeTimer;
-/** `#groups` tel que `start` l'a rempli : les pastilles ne se lisent que pour lui. */
+/** `#tabs` tel que `start` l'a rempli : les pastilles ne se lisent que pour lui. */
 let menu = null;
 
 /** Le libellé d'un onglet du menu, et sa pastille quand il y a à faire. */
@@ -714,30 +754,18 @@ const menuLabel = (label, badge, title) =>
     : label;
 
 /**
- * Pose les pastilles de `/api/badges` (`sections` : `{ <id> : { count, tone } }`)
- * sur les deux rangées : chaque section qui a à faire porte son compte, son
- * groupe la somme des siens et leur pire teinte. Une section absente perd la
- * sienne — le menu redit tout à chaque lecture.
+ * Pose les pastilles de `/api/badges` (`sections` : `{ <id> : { count, tone } }`) :
+ * chaque écran qui a à faire porte son compte. Un écran absent perd la sienne — le
+ * menu redit tout à chaque lecture.
  */
 function paintBadges(sections, at) {
   const when = at
     ? ` — relu à ${new Date(at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`
     : '';
   const title = `À faire, d’après le Tableau de bord${when}`;
-  for (const g of GROUPS) {
-    const own = g.sections.map((s) => sections[s.id]).filter(Boolean);
-    const sum = own.length
-      ? {
-          count: own.reduce((n, b) => n + b.count, 0),
-          tone: TONE_ORDER.find((t) => own.some((b) => b.tone === t)),
-        }
-      : null;
-    const gtab = document.querySelector(`#groups [data-group="${g.id}"]`);
-    if (gtab) gtab.innerHTML = menuLabel(g.label, sum, title);
-    for (const s of g.sections) {
-      const tab = document.querySelector(`#tabs [data-tab="${s.id}"]`);
-      if (tab) tab.innerHTML = menuLabel(s.label, sections[s.id], title);
-    }
+  for (const s of GROUPS.flatMap((g) => g.sections)) {
+    const tab = document.querySelector(`#tabs [data-tab="${s.id}"]`);
+    if (tab) tab.innerHTML = menuLabel(s.label, sections[s.id], title);
   }
 }
 
@@ -754,7 +782,7 @@ async function loadBadges() {
   try {
     // Un minuteur qui survit à sa page (les tests en ouvrent une par cas,
     // dans le même processus) n'a plus rien à relire.
-    if ($('groups') !== menu) return;
+    if ($('tabs') !== menu) return;
     const res = await fetch('/api/badges');
     if (!res.ok) return;
     const data = await res.json();
@@ -850,7 +878,7 @@ export const sections = {
   },
 
   /**
-   * Ouvre la section `tab`, groupe compris, comme un clic sur son onglet (la
+   * Ouvre la section `tab`, comme un clic dans le menu (la
    * section quittée peut refuser : `canLeave`). Sans effet avant `start`.
    * Un CHEMIN (`extractor/character`) ouvre la section de son premier segment
    * et lui laisse le chemin entier dans l'adresse avant son `open()` : une
@@ -865,22 +893,22 @@ export const sections = {
   start() {
     watchMachine();
     buildMenu();
-    const groups = [...document.querySelectorAll('#groups button[data-group]')];
     const tabs = [...document.querySelectorAll('#tabs button[data-tab]')];
     const panels = [...document.querySelectorAll('main > section')];
     let current = null;
 
     const show = (tab) => {
-      const group = groupOf(tab);
-      const wide = Boolean(group?.sections.find((s) => s.id === tab)?.wide);
-      for (const b of groups)
-        b.setAttribute('aria-selected', String(b.dataset.group === group?.id));
+      const screen = screenOf(tab);
       for (const b of tabs) {
-        b.hidden = b.dataset.group !== group?.id;
-        b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+        if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page');
+        else b.removeAttribute('aria-current');
       }
       for (const s of panels) s.hidden = s.id !== `tab-${tab}`;
-      document.querySelector('main').classList.toggle('wide', wide);
+      const main = document.querySelector('main');
+      main.classList.toggle('wide', Boolean(screen?.wide));
+      main.classList.toggle('split', Boolean(screen?.split));
+      main.scrollTop = 0;
+      pageHead(tab);
       current = tab;
     };
     const go = (path) => {
@@ -897,16 +925,17 @@ export const sections = {
       if (tab === 'dashboard') loadBadges();
     };
     goTo = go;
-    for (const b of tabs) b.onclick = () => go(b.dataset.tab);
-    // Un groupe ouvre sa première section.
-    for (const b of groups)
-      b.onclick = () => go(GROUPS.find((g) => g.id === b.dataset.group).sections[0].id);
+    for (const b of tabs)
+      b.onclick = () => {
+        showNav(false);
+        go(b.dataset.tab);
+      };
 
-    // `#ranks` ouvre « Rangs », groupe compris. Hash absent ou inconnu : la
+    // `#ranks` ouvre « Rangs ». Hash absent ou inconnu : la
     // page reste sur la section que son HTML laisse visible, la première.
     const wanted = location.hash.slice(1);
     const open = panels.find((s) => !s.hidden)?.id.slice(4);
-    show(groupOf(wanted) ? wanted : open);
+    show(screenOf(wanted) ? wanted : open);
 
     // Du travail en attente ne survit pas à un rechargement de la page.
     window.onbeforeunload = (e) => {
@@ -914,6 +943,33 @@ export const sections = {
     };
 
     journalWire();
+    installLangs();
+    $('help').onclick = () => showHelp($('page-help').hidden);
+    $('host').onclick = () => showHost($('host-menu').hidden);
+    $('nav-open').onclick = () => showNav(true);
+    $('scrim').onclick = () => showNav(false);
+    const palette = installPalette({ sources: paletteSources, go, esc });
+    $('find').onclick = () => {
+      showNav(false);
+      palette();
+    };
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest?.('.side-foot')) showHost(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!$('host-menu').hidden) $('host').focus();
+        showHost(false);
+        showNav(false);
+        return;
+      }
+      if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
+      if (e.key === 's') saveKey();
+      // L'éditeur Discord garde son Ctrl K (un lien).
+      else if (e.key === 'k' && !e.defaultPrevented) palette();
+      else return;
+      e.preventDefault();
+    });
 
     // « Pousser » : le journal suit, et `post` repose le bouton d'après l'état
     // rendu. Réponse perdue : il revient à ce qu'il montrait.
@@ -953,7 +1009,7 @@ export const sections = {
     // Les pastilles du menu : lues au chargement, puis quand le dépôt a pu
     // changer — `post()` les relance lui-même après un commit, « Patch »
     // l'annonce à la fin d'un geste qui écrit (`quick:changed` sur `document`).
-    menu = $('groups');
+    menu = $('tabs');
     loadBadges();
     document.addEventListener('quick:changed', badgesSoon);
 

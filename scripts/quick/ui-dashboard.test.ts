@@ -254,12 +254,11 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
 
   it('le groupe Accueil en tête : il ouvre la page, et le tableau de bord se lit', async () => {
     const page = await dashboard();
-    expect(page.all('#groups button').map((b) => page.text(b).split(' ')[0])).toEqual([
+    expect(page.all('#tabs h3').map((h) => page.text(h))).toEqual([
       'Accueil',
+      'Contenu',
       'Publication',
       'Données',
-      'Éditeurs',
-      'Guides',
       'Outils',
     ]);
     expect(
@@ -275,9 +274,10 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
         .filter((s) => !s.hidden)
         .map((s) => s.id),
     ).toEqual(['tab-dashboard']);
-    expect(page.all('#groups [data-group="home"]')[0].getAttribute('aria-selected')).toBe('true');
-    expect(page.all('#tabs [data-tab="dashboard"]')[0].getAttribute('aria-selected')).toBe('true');
-    expect(page.all('#tabs [data-tab="coupons"]')[0].hidden).toBe(true);
+    expect(page.all('#tabs [data-tab="dashboard"]')[0].getAttribute('aria-current')).toBe('page');
+    // Tous les écrans sont au menu, un seul est l'écran courant.
+    expect(page.all('#tabs button')).toHaveLength(19);
+    expect(page.all('#tabs [aria-current]')).toHaveLength(1);
     // Pas `wide` : la section reste dans les 1200 px.
     expect(page.all('main')[0].classList.contains('wide')).toBe(false);
     expect(page.served.reads).toBe(1);
@@ -530,14 +530,11 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
     button('Ouvrir Bannières').click();
     expect(page.el('tab-banners').hidden).toBe(false);
     expect(page.el('tab-dashboard').hidden).toBe(true);
-    expect(page.all('#groups [data-group="publication"]')[0].getAttribute('aria-selected')).toBe(
-      'true',
-    );
     await page.settle();
     expect(page.served.reads).toBe(1);
 
-    // Le groupe Accueil ramène au tableau de bord, qui se relit.
-    page.all('#groups [data-group="home"]')[0].click();
+    // Le menu ramène au tableau de bord, qui se relit.
+    page.all('#tabs [data-tab="dashboard"]')[0].click();
     await page.settle();
     expect(page.el('tab-dashboard').hidden).toBe(false);
     expect(page.served.reads).toBe(2);
@@ -564,8 +561,7 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
     ).click();
     expect(page.el('tab-patch').hidden).toBe(false);
     expect(page.el('tab-dashboard').hidden).toBe(true);
-    expect(page.all('#groups [data-group="home"]')[0].getAttribute('aria-selected')).toBe('true');
-    expect(page.all('#tabs [data-tab="patch"]')[0].getAttribute('aria-selected')).toBe('true');
+    expect(page.all('#tabs [data-tab="patch"]')[0].getAttribute('aria-current')).toBe('page');
     expect(page.all('main')[0].classList.contains('wide')).toBe(true);
   });
 
@@ -574,7 +570,7 @@ describe('Tableau de bord — la page, sur le vrai markup', () => {
     expect(page.el('tab-coupons').hidden).toBe(false);
     expect(page.el('tab-dashboard').hidden).toBe(true);
     expect(page.served.reads).toBe(0);
-    page.all('#groups [data-group="home"]')[0].click();
+    page.all('#tabs [data-tab="dashboard"]')[0].click();
     await page.settle();
     expect(page.served.reads).toBe(1);
     expect(page.rows('h-inbox')).toHaveLength(3);

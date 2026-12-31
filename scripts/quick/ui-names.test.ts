@@ -198,17 +198,14 @@ describe('Noms — la page, sur le vrai markup', () => {
     };
   }
 
-  it('le groupe Outils n’est plus « à venir » : il ouvre Noms, la section est servie', async () => {
+  it('la section est servie, dans Outils', async () => {
     const { all, el } = await names();
-    const group = all('#groups button').find((b) => b.textContent?.includes('Outils'));
-    expect(group?.dataset.group).toBe('tools');
-    expect(group?.classList.contains('soon')).toBe(false);
-    // Plus aucun groupe « à venir » depuis le 11/10 : Guides a sa section.
-    expect(all('#groups .gtab.soon')).toEqual([]);
+    const tab = all('#tabs [data-tab="names"]')[0];
+    expect([tab.dataset.group, tab.textContent]).toEqual(['tools', 'Noms courts']);
     expect(el('tab-names').hidden).toBe(true);
-    group?.click();
+    tab.click();
     expect(el('tab-names').hidden).toBe(false);
-    expect(all('#tabs [data-tab="names"]')[0].getAttribute('aria-selected')).toBe('true');
+    expect(all('#tabs [data-tab="names"]')[0].getAttribute('aria-current')).toBe('page');
     // Pas `wide` : la section reste dans les 1200 px.
     expect(all('main')[0].classList.contains('wide')).toBe(false);
   });

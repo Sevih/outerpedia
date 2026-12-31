@@ -336,13 +336,14 @@ describe('Monstres — la page, sur le vrai markup', () => {
 
   const HASH = `#monsters/${BOSS}`;
 
-  it('servie dans Éditeurs, après Effets, en pleine largeur — et rien n’est demandé avant d’y venir', async () => {
+  it('servie dans Contenu, après Effets, en pleine largeur — et rien n’est demandé avant d’y venir', async () => {
     const page = await monsters();
     expect(page.calls).toEqual([]);
     expect(
-      page.all('#tabs [data-group="editors"]').map((b) => [b.dataset.tab, b.textContent]),
+      page.all('#tabs [data-group="content"]').map((b) => [b.dataset.tab, b.textContent]),
     ).toEqual([
-      ['character', 'Fiche perso'],
+      ['character', 'Fiches héros'],
+      ['guides', 'Guides'],
       ['effects', 'Effets'],
       ['monsters', 'Monstres'],
       ['items', 'Items'],
@@ -350,7 +351,7 @@ describe('Monstres — la page, sur le vrai markup', () => {
     await page.come();
     expect(page.el('tab-monsters').hidden).toBe(false);
     expect(page.all('main')[0].classList.contains('wide')).toBe(true);
-    expect(page.all('#tab-monsters h2')[0].textContent).toBe('Monstres');
+    expect(page.el('page-title').textContent).toBe('Monstres');
     // Le roster est lu à la première venue, une fois : y revenir ne le redemande pas.
     expect(page.calls).toEqual([{ path: '/api/monsters/roster' }]);
     page.all('#tabs [data-tab="effects"]')[0].click();

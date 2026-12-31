@@ -4,22 +4,25 @@
    sont dans `STYLE.md`. */
 
 /* ---------------------------------------------------------------- jetons
-   Recopiés du `:root` de `src/app/globals.css`, SOUS LES MÊMES NOMS : quick
-   ressemble à l'admin du site. Une couleur qui change là-bas change ici. */
+   Les noms sont ceux du `:root` de `src/app/globals.css` ; les fonds et les filets sont
+   propres à quick (un outil de saisie : des filets discrets, des champs bien cernés). */
 :root {
+  color-scheme: dark;
   --surface-base: #0b1120;
   --surface-raised: #131c2e;
   --surface-overlay: #1e293b;
   --surface-sunken: #070b14;
+  --surface-hover: #19243a;
   --content-strong: #ffffff;
-  --content: #ffffff;
-  --content-muted: #cbd5e1;
-  --content-subtle: #cbd5e1;
-  --line-subtle: #42566e;
-  --line: #526075;
-  --line-strong: #64748b;
+  --content: #e2e8f0;
+  --content-muted: #a9b8cc;
+  --content-subtle: #a9b8cc;
+  --line-subtle: #26344a;
+  --line: #4a5a72;
+  --line-strong: #6b7d97;
   --ring: #38bdf8;
   --accent: #38bdf8;
+  --accent-bg: #12304a;
   --accent-fg: #0b1120;
   --success: #4ade80;
   --warn: #fbbf24;
@@ -41,7 +44,7 @@
   --role-support: #0284c7;
   --role-sustain: #059669;
   /* Propres à quick : le texte des placeholders, la police à chasse fixe. */
-  --placeholder: #7f8ea3;
+  --placeholder: #8a99ae;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -53,7 +56,7 @@ body {
   background: var(--surface-base);
   color: var(--content);
   font:
-    14px/1.5 system-ui,
+    15px/1.5 system-ui,
     -apple-system,
     'Segoe UI',
     sans-serif;
@@ -66,29 +69,53 @@ a:hover {
 }
 
 /* ---------------------------------------------------------------- coquille
-   L'en-tête : le logo, les GROUPES, les pastilles des services, le poste et
-   « Quitter ». Dessous, plus sombre, les SECTIONS du groupe actif. */
-header.top {
+   Le menu à gauche, sur toute la hauteur ; à droite l'en-tête de l'écran, son aide, le
+   journal, puis `main`, seul à défiler. */
+body {
+  display: grid;
+  grid-template: auto auto auto minmax(0, 1fr) / 224px minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  scrollbar-color: #3a4a62 transparent;
+}
+[hidden] {
+  display: none !important;
+}
+.side {
+  grid-row: 1 / -1;
   display: flex;
-  align-items: stretch;
-  gap: 14px;
-  min-height: 52px;
-  padding: 0 24px;
-  background: var(--surface-raised);
-  border-bottom: 1px solid var(--line-subtle);
-  flex-wrap: wrap;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--surface-sunken);
+  border-right: 1px solid var(--line-subtle);
+}
+header.top,
+.page-help,
+.journal,
+main {
+  grid-column: 2;
+}
+header.top {
+  grid-row: 1;
+}
+.page-help {
+  grid-row: 2;
+}
+.journal {
+  grid-row: 3;
+}
+main {
+  grid-row: 4;
 }
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-right: 6px;
-  color: inherit;
+  padding: 14px 14px 10px;
+  color: var(--content-strong);
   text-decoration: none;
   white-space: nowrap;
-}
-.brand strong {
-  font-size: 15px;
 }
 /* Une couleur par poste, d'après son rang dans `QUICK_MACHINES` ; hors de la
    table, le logo est gris. */
@@ -113,151 +140,602 @@ header.top {
   align-items: center;
   justify-content: center;
 }
-nav.groups {
-  display: flex;
-  gap: 2px;
-  align-self: stretch;
+.ic {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.gtab,
+kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--line-subtle);
+  border-radius: 5px;
+  color: var(--content-muted);
+  font: 12px var(--mono);
+}
+.find {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  margin: 0 12px 8px;
+  padding: 0 10px;
+  border: 1px solid var(--line-subtle);
+  border-radius: 8px;
+  background: var(--surface-base);
+  color: var(--content-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.find:hover {
+  border-color: var(--line);
+  color: var(--content);
+}
+.find kbd {
+  margin-left: auto;
+}
+nav.tabs {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 8px 12px;
+}
+nav.tabs h3 {
+  margin: 0;
+  padding: 10px 8px 4px;
+  color: var(--content-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+nav.tabs .tab {
+  justify-content: space-between;
+  width: 100%;
+  height: 31px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--content);
+  text-align: left;
+}
+nav.tabs .tab:hover {
+  background: var(--surface-hover);
+}
+nav.tabs .tab[aria-current] {
+  background: var(--accent-bg);
+  color: var(--content-strong);
+  font-weight: 600;
+}
+@media (max-height: 920px) {
+  nav.tabs .tab {
+    height: 27px;
+  }
+  nav.tabs h3 {
+    padding-top: 7px;
+  }
+}
+/* L'onglet d'une rangée (sous-onglets d'une fiche, d'un guide). */
 .tab {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 0 12px;
+  gap: 7px;
+  height: 38px;
+  padding: 0 13px;
   background: none;
   border: 0;
   border-bottom: 2px solid transparent;
   color: var(--content-muted);
   font: inherit;
-  font-size: 13.5px;
   white-space: nowrap;
   cursor: pointer;
 }
-.gtab {
-  height: 52px;
+.tab:hover {
+  color: var(--content-strong);
+}
+.tab[aria-selected='true'] {
+  color: var(--content-strong);
+  border-bottom-color: var(--accent);
   font-weight: 600;
 }
-.gtab:hover,
-.tab:hover {
-  color: var(--content);
+.tab[hidden] {
+  display: none;
 }
-.gtab[aria-selected='true'],
-.tab[aria-selected='true'] {
-  color: var(--content);
-  border-bottom-color: var(--accent);
-}
-.gtab.soon {
-  opacity: 0.55;
-  font-weight: 500;
-  cursor: default;
-}
-.status {
-  margin-left: auto;
+.side-foot {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
-}
-.env {
+  padding: 8px 12px;
+  border-top: 1px solid var(--line-subtle);
   color: var(--content-muted);
-  font-size: 12px;
-  margin: 0 6px;
+  font-size: 13.5px;
+}
+#host-say {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* « Pousser » : le compte des commits en attente, lisible sur le fond accent
-   du bouton ; ambre quand la branche est en retard sur son amont. */
-#push {
-  margin-left: 4px;
+.host-menu {
+  position: absolute;
+  z-index: 50;
+  right: 8px;
+  bottom: calc(100% + 6px);
+  left: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background: var(--surface-overlay);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 12px 34px rgb(0 0 0 / 0.65);
 }
+.host-menu .lbl,
+.host-menu .btn {
+  width: 100%;
+}
+header.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 11px 20px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+h1 {
+  margin: 0;
+  color: var(--content-strong);
+  font-size: 21px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.page-sub {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--content-muted);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.page-help {
+  padding: 12px 20px;
+  background: var(--surface-raised);
+  border-bottom: 1px solid var(--line-subtle);
+}
+.page-help ul {
+  max-width: 75ch;
+  margin: 0;
+  padding-left: 18px;
+}
+/* « Pousser » : le compte des commits en attente ; ambre quand la branche est en retard. */
 #push .badge {
-  height: 18px;
-  padding: 0 7px;
   background: color-mix(in srgb, var(--accent-fg) 20%, transparent);
-  color: var(--accent-fg);
+  color: inherit;
 }
 #push .badge.warn {
   background: var(--accent-fg);
   color: var(--warn);
 }
-nav.tabs {
-  display: flex;
-  gap: 4px;
-  padding: 0 24px;
-  background: var(--surface-sunken);
-  border-bottom: 1px solid var(--line-subtle);
-  overflow-x: auto;
+#push:disabled:not(.busy) {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--content-muted);
 }
-.tab {
-  height: 40px;
-  padding: 0 14px;
-  font-weight: 500;
-}
-.tab[hidden] {
+#nav-open,
+.scrim {
   display: none;
 }
-/* Une fenêtre de portable : l'en-tête se replie sur deux lignes, les
-   pastilles passent sans leur libellé. */
-@media (max-width: 1180px) {
-  .env {
-    display: none;
-  }
-}
-@media (max-width: 1060px) {
-  .status .pill {
-    padding: 0 6px;
-    gap: 0;
-    font-size: 0;
-  }
-  .status .pill .dot {
-    width: 9px;
-    height: 9px;
-  }
-}
 
-/* Le contenu : centré à 1200 px, ou toute la largeur avec `wide` (Rangs,
-   Gear reco, Discord). */
+/* Le contenu : au plus 1240 px, ou toute la largeur avec `wide`. `split` : une liste et une
+   fiche côte à côte, chacune son défilement. */
 main {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 24px;
-}
-main.wide {
-  max-width: none;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  --pad: 20px;
+  padding: var(--pad);
 }
 main > section {
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
   gap: 18px;
+  width: 100%;
+  max-width: 1240px;
 }
-main > section[hidden] {
-  display: none;
+main.wide > section {
+  max-width: none;
 }
-/* Le titre de l'onglet et sa phrase d'explication. */
-.head {
+main.split {
+  padding: 0;
+  overflow: hidden;
+}
+main.split > section {
+  flex: 1 1 0;
+  min-height: 0;
+  gap: 0;
+}
+.split-cols {
+  flex: 1 1 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / 320px minmax(0, 1fr);
+  min-height: 0;
+}
+.split-list {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  min-width: 0;
+  min-height: 0;
+  background: #0d1526;
+  border-right: 1px solid var(--line-subtle);
+}
+.split-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+.split-rows {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 6px;
+}
+.split-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 18px 22px 40px;
+}
+.split-sheet > * {
+  max-width: 1180px;
+}
+/* « Liste » : sur téléphone, de la fiche à la liste. */
+.split-back {
+  display: none;
+}
+/* Une ligne de liste : une image, un nom et sa précision, ce qui la qualifie à droite. */
+.row-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--content);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.row-btn:hover {
+  background: var(--surface-hover);
+}
+.row-btn[aria-current] {
+  background: var(--accent-bg);
+  color: var(--content-strong);
+}
+.row-txt {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+.row-txt > * {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row-txt > .lbl {
+  font-size: 13.5px;
+}
+.row-group {
+  position: sticky;
+  z-index: 1;
+  top: -6px;
+  padding: 12px 8px 4px;
+  background: #0d1526;
+  color: var(--content-muted);
+  font-size: 13.5px;
 }
 h2 {
   margin: 0;
-  font-size: 18px;
-  font-weight: 600;
+  color: var(--content-strong);
+  font-size: 16px;
+  font-weight: 650;
 }
 p.hint {
   margin: 0;
+  max-width: 75ch;
   color: var(--content-muted);
-  font-size: 13px;
+  font-size: 13.5px;
 }
 p.hint:empty {
   display: none;
 }
-.head p.hint {
-  font-size: 13px;
+
+/* ---------------------------------------------------------------- segmenté, traductions
+   `.seg` : un choix parmi quelques-uns, `aria-pressed`. */
+.seg {
+  display: inline-flex;
+  flex: none;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.seg button {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 11px;
+  border: 0;
+  background: none;
+  color: var(--content);
+  font: inherit;
+  cursor: pointer;
+}
+.seg button:hover {
+  background: var(--surface-overlay);
+}
+.seg button[aria-pressed='true'] {
+  background: var(--accent-bg);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--content-strong);
+  font-weight: 600;
+}
+.seg button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.lang-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+/* Un texte localisé (`.txt`) : le rendu au-dessus de son champ, l'anglais seul ; la langue
+   ouverte (`body[data-tr]`, `langs.mjs`) se pose à côté, rendu et champ alignés. */
+.txt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px 14px;
+}
+.txt > .tr {
+  display: none;
+}
+.txt-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 28px;
+  color: var(--content-muted);
+  font-size: 13.5px;
+}
+.txt-head label {
+  font-size: inherit;
+}
+.txt textarea,
+.txt input {
+  width: 100%;
+}
+.txt textarea {
+  field-sizing: content;
+  min-height: 62px;
+  max-height: min(420px, 50vh);
+}
+.txt textarea[data-block] {
+  min-height: 120px;
+}
+body[data-tr='fr'] .txt > .tr[data-lang='fr'],
+body[data-tr='es'] .txt > .tr[data-lang='es'],
+body[data-tr='jp'] .txt > .tr[data-lang='jp'],
+body[data-tr='kr'] .txt > .tr[data-lang='kr'],
+body[data-tr='zh'] .txt > .tr[data-lang='zh'] {
+  display: grid;
+}
+.txt > .en,
+.txt > .tr {
+  align-content: end;
+  grid-template-rows: 1fr;
+  gap: 6px;
+}
+.txt > .en {
+  display: grid;
+}
+@media (min-width: 1101px) {
+  body[data-tr] .txt {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Le rendu d'un texte ; vide (rien à montrer de plus que le champ), il s'efface. */
+.render {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-sunken);
+  overflow-wrap: anywhere;
+}
+.render:empty {
+  display: none;
+}
+.render.busy {
+  opacity: 0.6;
+}
+.render ol {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-left: 24px;
+}
+.render li::marker {
+  color: var(--content-muted);
+}
+
+/* ---------------------------------------------------------------- « Aller à… » */
+.palette {
+  width: min(640px, calc(100vw - 32px));
+  margin: 10vh auto auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-raised);
+  color: var(--content);
+  box-shadow: 0 24px 70px rgb(0 0 0 / 0.8);
+}
+.palette::backdrop {
+  background: rgb(4 8 18 / 0.72);
+}
+.palette input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line-subtle);
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  font-size: 16px;
+}
+#palette-list {
+  max-height: 52vh;
+  overflow: auto;
+  padding: 6px;
+}
+.palette-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.palette-row .lbl {
+  margin-left: auto;
+}
+.palette-row:hover {
+  background: var(--surface-hover);
+}
+.palette-row[aria-selected='true'] {
+  background: var(--accent-bg);
+  color: var(--content-strong);
+}
+
+/* ---------------------------------------------------------------- petits écrans */
+@media (max-width: 1100px) {
+  .split-cols {
+    grid-template-columns: 270px minmax(0, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  body {
+    grid-template-columns: 0 minmax(0, 1fr);
+  }
+  .side {
+    position: fixed;
+    z-index: 55;
+    inset: 0 auto 0 0;
+    width: 260px;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition:
+      transform 0.2s,
+      visibility 0.2s;
+  }
+  .nav-on .side {
+    visibility: visible;
+    transform: none;
+  }
+  .nav-on .scrim {
+    position: fixed;
+    z-index: 54;
+    inset: 0;
+    display: block;
+    background: rgb(4 8 18 / 0.72);
+  }
+  nav.tabs .tab {
+    height: 42px;
+  }
+  #nav-open {
+    display: inline-flex;
+  }
+  header.top {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  h1 {
+    flex: 1;
+    min-width: 0;
+    font-size: 18px;
+  }
+  .page-sub {
+    display: none;
+  }
+  main {
+    --pad: 14px;
+  }
+  /* 16 px : en dessous, Safari zoome sur le champ. */
+  input:not([type='checkbox'], [type='radio']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  /* Une seule colonne à la fois : la liste, ou la fiche ouverte (`.open`). */
+  .split-cols {
+    display: block;
+  }
+  .split-list,
+  .split-sheet {
+    height: 100%;
+  }
+  .split-list {
+    border: 0;
+  }
+  .split-sheet {
+    padding: 14px;
+  }
+  .split-cols:not(.open) .split-sheet,
+  .split-cols.open .split-list {
+    display: none;
+  }
+  .split-back {
+    display: inline-flex;
+    align-self: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 .lbl {
   color: var(--content-muted);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .mono {
   font-family: var(--mono);
@@ -332,7 +810,7 @@ p.hint:empty {
 }
 label {
   display: block;
-  font-size: 12px;
+  font-size: 13.5px;
   color: var(--content-muted);
 }
 input,
@@ -355,7 +833,6 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 .btn:focus-visible,
-.gtab:focus-visible,
 .tab:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 1px;
@@ -565,6 +1042,18 @@ textarea {
   opacity: 0.55;
   cursor: not-allowed;
 }
+.btn.quiet {
+  color: var(--content-muted);
+}
+.btn.quiet:hover {
+  background: var(--surface-overlay);
+  color: var(--content-strong);
+}
+.btn.sq {
+  flex: none;
+  width: 34px;
+  padding: 0;
+}
 /* `busy` : l'opération est partie, le bouton montre le sablier du journal. */
 .btn.busy {
   cursor: progress;
@@ -591,16 +1080,14 @@ table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 13px;
+  font-size: 14px;
 }
 th {
   text-align: left;
   color: var(--content-muted);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 10px 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--line-subtle);
   white-space: nowrap;
 }
@@ -646,12 +1133,10 @@ td.dim {
 .badge {
   display: inline-flex;
   align-items: center;
-  height: 20px;
+  height: 22px;
   padding: 0 8px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  border-radius: 6px;
+  font-size: 13px;
   white-space: nowrap;
   background: color-mix(in srgb, var(--content-muted) 12%, transparent);
   color: var(--content-muted);
@@ -787,24 +1272,33 @@ td.dim {
 }
 
 /* ---------------------------------------------------------------- savebar
-   La barre d'enregistrement de Rangs, Gear reco, Noms et Bannières : le compte
-   de changements, Annuler, Enregistrer ; collante en haut de l'onglet. */
+   La barre d'enregistrement : au pied de l'écran, où que la section la pose, et seulement
+   quand elle a quelque chose à dire — de quoi enregistrer, un refus, un avis. */
 .savebar {
   position: sticky;
-  top: 0;
-  z-index: 2;
+  z-index: 20;
+  /* La marge de `main` retranchée : le collant s'y arrêterait. */
+  bottom: calc(-1 * var(--pad));
+  order: 99;
   display: flex;
-  gap: 10px;
   align-items: center;
+  gap: 12px;
   flex-wrap: wrap;
-  padding: 10px 16px;
+  margin: auto calc(-1 * var(--pad)) calc(-1 * var(--pad));
+  padding: 10px var(--pad);
   background: var(--surface-overlay);
-  border: 1px solid var(--line-subtle);
-  border-radius: 10px;
+  border-top: 1px solid var(--warn);
   color: var(--content-muted);
-  font-size: 12.5px;
+  font-size: 13.5px;
 }
-.savebar span {
+.savebar:not(:has(.btn.primary:enabled, .badge:not(:empty), .stale-note, .undo-note)) {
+  display: none;
+}
+main.split .savebar {
+  bottom: 0;
+  margin: 0;
+}
+.savebar > span:first-child {
   margin-right: auto;
 }
 /* Le disque a changé sous la saisie (`staleNote`, lib.js) : une ligne à elle. */
@@ -826,9 +1320,8 @@ td.dim {
 }
 
 /* ---------------------------------------------------------------- journal
-   Une bande dans le flux, entre les sections et le contenu, absente au repos
-   (`hidden`). Son contenu suit `main` : 1200 px centrés, toute la largeur sous
-   un onglet `wide`. `data-state` : `run` et `ok` = une ligne (la pastille, la
+   Une bande dans le flux, entre l'en-tête et le contenu, absente au repos
+   (`hidden`). `data-state` : `run` et `ok` = une ligne (la pastille, la
    dernière étape) ; `ko` = tout le journal déplié et « Copier ». Déplié, la
    ligne laisse sa place au titre : la dernière étape est dans `#log`. */
 .journal {
@@ -840,12 +1333,7 @@ td.dim {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   column-gap: 12px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-.journal:has(+ main.wide) .journal-in {
-  max-width: none;
+  padding: 0 20px;
 }
 .journal-bar {
   display: flex;

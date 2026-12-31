@@ -281,13 +281,14 @@ describe('Items — la page, sur le vrai markup', () => {
     };
   }
 
-  it('servie dans Éditeurs, après Monstres, en pleine largeur — et rien n’est demandé avant d’y venir', async () => {
+  it('servie dans Contenu, après Monstres, en pleine largeur — et rien n’est demandé avant d’y venir', async () => {
     const page = await items({ hash: '' });
     expect(page.calls).toEqual([]);
     expect(
-      page.all('#tabs [data-group="editors"]').map((b) => [b.dataset.tab, b.textContent]),
+      page.all('#tabs [data-group="content"]').map((b) => [b.dataset.tab, b.textContent]),
     ).toEqual([
-      ['character', 'Fiche perso'],
+      ['character', 'Fiches héros'],
+      ['guides', 'Guides'],
       ['effects', 'Effets'],
       ['monsters', 'Monstres'],
       ['items', 'Items'],

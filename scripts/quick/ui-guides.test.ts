@@ -933,13 +933,12 @@ describe('Guides — la page, sur le vrai markup', () => {
 
   const JC = '#guides/joint-challenge/annihilator';
 
-  it('servie dans le groupe Guides, qui n’est plus « à venir », en pleine largeur — la vue d’ensemble lue à la venue', async () => {
+  it('servie dans Contenu, en pleine largeur — la vue d’ensemble lue à la venue', async () => {
     const page = await guides();
     expect(page.calls).toEqual([]);
-    const group = page.all('#groups button').find((b) => b.textContent?.includes('Guides'));
-    expect(group?.dataset.group).toBe('guides');
-    expect(group?.classList.contains('soon')).toBe(false);
-    group?.click();
+    const tab = page.all('#tabs [data-tab="guides"]')[0];
+    expect(tab.dataset.group).toBe('content');
+    tab.click();
     await page.settle();
     expect(page.el('tab-guides').hidden).toBe(false);
     expect(page.all('main')[0].classList.contains('wide')).toBe(true);

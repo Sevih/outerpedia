@@ -311,18 +311,13 @@ describe('Effets — la page, sur le vrai markup', () => {
     };
   }
 
-  it('le groupe Éditeurs n’est plus « à venir » : Effets y est, en pleine largeur', async () => {
+  it('servi dans Contenu, en pleine largeur', async () => {
     const { all, el } = await effects();
-    const group = all('#groups button').find((b) => b.textContent?.includes('Éditeurs'));
-    expect(group?.dataset.group).toBe('editors');
-    expect(group?.classList.contains('soon')).toBe(false);
-    expect(el('tab-effects').hidden).toBe(true);
-    // Le groupe s'ouvre sur sa première section, « Fiche perso » ; Effets suit.
-    group?.click();
+    expect(all('#tabs [data-tab="effects"]')[0].dataset.group).toBe('content');
     expect(el('tab-effects').hidden).toBe(true);
     all('#tabs [data-tab="effects"]')[0].click();
     expect(el('tab-effects').hidden).toBe(false);
-    expect(all('#tabs [data-tab="effects"]')[0].getAttribute('aria-selected')).toBe('true');
+    expect(all('#tabs [data-tab="effects"]')[0].getAttribute('aria-current')).toBe('page');
     expect(all('#tabs [data-tab="effects"]')[0].textContent).toBe('Effets');
     expect(all('main')[0].classList.contains('wide')).toBe(true);
     // Pas de menu latéral : une recherche, des filtres, le catalogue, la fiche.

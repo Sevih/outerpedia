@@ -819,7 +819,7 @@ describe('Extraction — la page, sur le vrai markup', () => {
   it('le groupe Données a sa troisième section, en pleine largeur, et la vue d’ensemble s’y lit', async () => {
     const page = await extractor({ hash: '#extractor' });
     expect(page.all('#tabs [data-tab="extractor"]')[0].textContent).toBe('Extraction');
-    expect(page.all('#tabs [data-tab="extractor"]')[0].getAttribute('aria-selected')).toBe('true');
+    expect(page.all('#tabs [data-tab="extractor"]')[0].getAttribute('aria-current')).toBe('page');
     expect(page.all('main')[0].classList.contains('wide')).toBe(true);
     expect(page.el('tab-extractor').hidden).toBe(false);
     expect(page.el('ex-overview').hidden).toBe(false);

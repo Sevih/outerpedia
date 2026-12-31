@@ -12,41 +12,49 @@
 
 ## Les jetons
 
-Recopiés du `:root` de `src/app/globals.css`, **sous les mêmes noms** — une
-couleur qui change sur le site se recopie ici, sans traduction :
+Les noms sont ceux du `:root` de `src/app/globals.css`. Les couleurs du jeu
+(élément, classe, rareté, rôle, buff, debuff) s'y recopient telles quelles ;
+les fonds, le texte et les filets sont à quick depuis la refonte du 31/12/2026
+(maquette validée par sevih) : filets discrets, champs bien cernés.
 
-| Jeton                                                                     | Valeur                            | Rôle                                                      |
-| ------------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------------- |
-| `--surface-base`                                                          | `#0b1120`                         | le fond de la page, des champs                            |
-| `--surface-raised`                                                        | `#131c2e`                         | l'en-tête, les cartes                                     |
-| `--surface-overlay`                                                       | `#1e293b`                         | la savebar, la bande du journal, les chips, un survol     |
-| `--surface-sunken`                                                        | `#070b14`                         | la rangée des sections                                    |
-| `--content` / `--content-strong`                                          | `#ffffff`                         | le texte                                                  |
-| `--content-muted` / `--content-subtle`                                    | `#cbd5e1`                         | libellés, explications, en-têtes de table (4,5:1 partout) |
-| `--line-subtle`                                                           | `#42566e`                         | bords de carte, filets de table, séparateurs              |
-| `--line`                                                                  | `#526075`                         | bords de champ et de bouton fantôme                       |
-| `--line-strong`                                                           | `#64748b`                         | pastille éteinte                                          |
-| `--accent` / `--accent-fg` / `--ring`                                     | `#38bdf8` / `#0b1120` / `#38bdf8` | l'action principale, l'onglet actif, le focus             |
-| `--success`, `--warn`, `--danger`                                         | `#4ade80`, `#fbbf24`, `#f87171`   | les états                                                 |
-| `--fire` … `--dark-elem`, `--klass`, `--rarity-*`, `--item-*`, `--role-*` | cf. `globals.css`                 | couleurs d'élément, de classe, de rareté, de rôle         |
+| Jeton                                                                     | Valeur                            | Rôle                                              |
+| ------------------------------------------------------------------------- | --------------------------------- | ------------------------------------------------- |
+| `--surface-base`                                                          | `#0b1120`                         | le fond de la page, des champs                    |
+| `--surface-raised`                                                        | `#131c2e`                         | les cartes, l’aide                                |
+| `--surface-overlay`                                                       | `#1e293b`                         | la savebar, le journal, les menus flottants       |
+| `--surface-sunken`                                                        | `#070b14`                         | le menu, le rendu d’un texte                      |
+| `--content` / `--content-strong`                                          | `#e2e8f0` / `#ffffff`             | le texte, les titres                              |
+| `--content-muted` / `--content-subtle`                                    | `#a9b8cc`                         | libellés, précisions                              |
+| `--line-subtle`                                                           | `#26344a`                         | bords de carte, filets                            |
+| `--line`                                                                  | `#4a5a72`                         | bords de champ et de bouton fantôme               |
+| `--line-strong`                                                           | `#6b7d97`                         | pastille éteinte                                  |
+| `--surface-hover`                                                         | `#19243a`                         | le survol d'une ligne                             |
+| `--accent-bg`                                                             | `#12304a`                         | l'écran, la ligne, le choix courants              |
+| `--accent` / `--accent-fg` / `--ring`                                     | `#38bdf8` / `#0b1120` / `#38bdf8` | l'action principale, l'onglet actif, le focus     |
+| `--success`, `--warn`, `--danger`                                         | `#4ade80`, `#fbbf24`, `#f87171`   | les états                                         |
+| `--fire` … `--dark-elem`, `--klass`, `--rarity-*`, `--item-*`, `--role-*` | cf. `globals.css`                 | couleurs d'élément, de classe, de rareté, de rôle |
 
-Propres à quick : `--placeholder` (`#7f8ea3`, le texte des placeholders) et
-`--mono` (la pile `ui-monospace`). Police : `system-ui`, 14 px / 1,5. Rayons :
-10 px une carte, 8 px un champ ou un bouton, 999 px un badge, une chip, une
+Propres à quick : `--placeholder` (`#8a99ae`, le texte des placeholders) et
+`--mono` (la pile `ui-monospace`). Police : `system-ui`, 15 px / 1,5. Rayons :
+10 px une carte, 8 px un champ ou un bouton, 6 px un badge, 999 px une chip, une
 pastille.
 
 ## La coquille
 
-- **En-tête** (`header.top`, 52 px, `surface-raised`) : le poste qui sert
-  (`#machine`, voir plus bas), les
-  **groupes** en onglets (`.gtab`, filet accent sous l'actif ; « Accueil » en
-  tête — sa première section, le tableau de bord, est celle que la page
-  ouvre ; `.gtab.soon` grisé avec son badge « à venir » pour un groupe
-  annoncé mais vide — plus aucun depuis le 11/10 : Éditeurs a quatre
-  sections, Fiche perso, Effets, Monstres et Items, Guides la sienne, Guides,
-  et Outils la sienne, Noms), puis à droite les
-  pastilles des services (`.pill` + `.dot`, `title` = pourquoi), « Pousser »,
-  le port (`#env`), « Relancer », « Quitter ».
+- **Menu** (`.side`, 224 px, toute la hauteur) : le poste qui sert (`#machine`),
+  « Aller à… » (`#find`), les écrans par groupe (`nav#tabs`, l'écran ouvert en
+  `aria-current="page"`), et au pied l'état du poste (`#host-say` : retard sur
+  origin, services absents, quick de banc) avec son menu (`#host-menu` : R2,
+  YouTube, Discord, git, port, « Relancer », « Quitter »).
+- **En-tête** (`header.top`) : le titre et la phrase de l'écran, « Aide » qui
+  déplie son mode d'emploi (`#page-help`, replié à chaque venue), « Pousser ».
+  Titre, phrase et aide viennent de `menu.mjs` : une section n'a ni `h2` ni
+  explication à elle, et rien de permanent n'explique un écran.
+- **« Aller à… »** (`palette.mjs`, Ctrl K) : écrans, héros (alias compris),
+  guides, au clavier. **Ctrl S** clique le bouton allumé de la `.savebar` de
+  l'écran montré ; rien si une fenêtre est ouverte.
+- **Téléphone** (800 px et moins) : le menu s'ouvre par `#nav-open` par-dessus la
+  page (`body.nav-on`), les champs passent à 16 px (Safari zoome en dessous).
 - **Le poste qui sert** (`a.brand#machine`) : l'initiale dans le logo et le nom,
   dans la couleur du poste (`data-rank` : 0 `--accent`, 1 `--klass` ; hors de la
   table `QUICK_MACHINES`, nom d'hôte brut et logo gris), repris dans le titre de
@@ -56,26 +64,24 @@ pastille.
   d'où qu'il vienne. Un envoi d'une page servie par l'autre poste est refusé par
   le serveur (409, `movedRefusal`) avant toute écriture : le journal dit les deux
   postes et de recharger, la saisie reste.
-- **« Relancer »** (`#restart`, `.btn.ghost.sm`, lot B72) : relance quick, qui
+- **« Relancer »** (`#restart`, `.btn.ghost`, lot B72) : relance quick, qui
   relit ses données au démarrage (après une intégration ou une promotion).
   Confirmation d'abord (`confirm`, qui prévient d'un travail non enregistré),
   puis `busy` et « redémarrage… » au journal ; la page relit `GET /api/ping`
   jusqu'à un autre PID et se recharge seule. Refusée pendant un geste (le
   journal dit lequel) ; sans retour en 45 s, le journal renvoie à la sortie du
   serveur (`relaunch` de `lib.js`, `restart.ts`).
-- **« Pousser »** (`#push`, un `.btn.primary.sm` et son `.badge` `#push-count`) :
+- **« Pousser »** (`#push`, un `.btn.primary` et son `.badge` `#push-count`) :
   le seul geste qui pousse — un enregistrement ne fait que committer. Le badge
   compte les commits en attente (`gitBar(git)` de `lib.js`, d'après
   `/api/state` puis la réponse de chaque `post()`) ; à zéro le bouton est
   `disabled` (`title` « Rien à pousser »), en retard sur l'amont le badge
   passe en ambre (`.warn`, `title` = le `git pull --rebase` à faire), sans
   amont il dit « pas d'amont ». Pendant le push : `busy`, et le journal suit.
-- **Sections** (`nav.tabs`, 40 px, `surface-sunken`) : les sections du groupe
-  actif (`.tab`, filet accent sous l'active). Un groupe s'ouvre sur sa
-  première section. Le hash (`#ranks`) sélectionne le groupe ET la section.
+- Le hash (`#ranks`) dit l'écran.
 - **Pastilles du menu** (lot A39) : une section où il y a à faire porte son
-  compte dans un `.badge`, après son libellé, et son groupe la somme des
-  siens — sans avoir à ouvrir l'accueil. La teinte est la pire de ce qu'elle
+  compte dans un `.badge`, à droite de son libellé — sans avoir à ouvrir
+  l'accueil. La teinte est la pire de ce qu'elle
   compte : `.ko` (un écart ou un retrait, un tag mort), `.warn` (du nouveau),
   `.off` (des retouches mineures seules). Le `title` dit d'où vient le compte
   et l'heure de la lecture. Tout vient de `GET /api/badges`
@@ -99,8 +105,8 @@ pastille.
   « Pousser » (le compte descend) et le dry-run de « Patch » (rien n'est
   écrit) ne relisent donc pas (A50). Jamais en boucle. Une lecture qui échoue
   laisse le menu tel quel, sans un mot au journal.
-- Les deux rangées sont posées par `lib.js` d'après son tableau `GROUPS` :
-  **ajouter une section** = une entrée `{ id, label, wide? }` dans le bon
+- Le menu est posé par `lib.js` d'après `GROUPS` (`menu.mjs`) :
+  **ajouter une section** = une entrée `{ id, label, sub, help, wide?, split? }` dans le bon
   groupe, ses trois fichiers `tabs/<id>.{html,css,js}`, son marqueur
   `<!-- @tab id -->`, son `<link>` et son `import` dans `index.html`. Seule
   la première section du premier groupe est sans `hidden` dans son HTML.
@@ -127,15 +133,14 @@ pastille.
   `onStep`, chaque ligne du flux est remise à la section au lieu d'être
   empilée au journal, qui ne montre alors que la ligne en cours puis le
   résultat — la console de « Patch » s'en sert.
-- **`<main>`** : 1200 px centrés, 24 px de marge.
-  `wide: true` dans l'entrée de `GROUPS` lui donne toute la largeur
-  (`main.wide`) : Patch, Rangs, Tables du jeu, Extraction, Fiche perso, Effets, Monstres, Items, Guides, Événements, Discord. Une section
-  est une colonne à 18 px d'écart : `.head` (le `h2` et sa `p.hint`), puis des
-  `.card`.
+- **`<main>`** : seul à défiler, 20 px de marge, contenu de 1240 px au plus
+  aligné à gauche ; `wide: true` lui donne toute la largeur ; `split: true` le
+  coupe en une liste et une fiche (`.split-cols` > `.split-list` +
+  `.split-sheet`), chacune son défilement — sur téléphone une seule à la fois,
+  la fiche quand `.split-cols` porte `.open`.
 - **Journal** (`aside.journal`, `surface-overlay`) : une bande DANS LE FLUX,
-  entre `nav.tabs` et `<main>`, pleine largeur, son contenu (`.journal-in`)
-  aligné sur `<main>` — 1200 px centrés, toute la largeur sous un onglet
-  `wide`. Rien de fixé, et au repos il n'occupe rien (`hidden`).
+  entre l'en-tête (et l'aide) et `<main>`. Rien de fixé, et au repos il
+  n'occupe rien (`hidden`).
   `log(lines, ok, doing)` garde sa signature et pose seul l'état
   (`data-state`) :
   - `run` (`ok` indéfini) : UNE ligne de 40 px — la pastille qui bat et l'étape
@@ -161,10 +166,6 @@ pastille.
 ```html
 <main>
   <section id="tab-coupons">
-    <div class="head">
-      <h2>Codes promo</h2>
-      <p class="hint">Ce que fait l'onglet.</p>
-    </div>
     <div class="card pad">…</div>
   </section>
 </main>
@@ -291,7 +292,9 @@ survol d'un fichier). `.empty` : l'état vide d'une carte, en pointillés —
 ### `.savebar`
 
 La barre d'enregistrement de Rangs, Noms, Fiche perso (la sienne, et celle des builds de son sous-onglet Gear reco), Effets, Monstres, Items, Bannières, Événements et Journal du site : le compte de changements
-(le `span`, poussé à gauche), « Annuler », « Enregistrer ». Collante en haut.
+(le `span`, poussé à gauche), « Annuler », « Enregistrer » (Ctrl S). Au pied de l'écran où
+que la section la pose, et cachée tant qu'elle n'a rien à dire : ni bouton allumé, ni badge,
+ni avis.
 
 ```html
 <div class="savebar">
@@ -424,9 +427,44 @@ réponse arrivée après un changement de perso ou de version. À l'écriture, l
 plateforme est gardée telle que rendue, et une quatrième est refusée
 (`isVideoPlatform`).
 
+### Un texte localisé (`.txt`, `langs.mjs`)
+
+Le rendu est AU-DESSUS du champ, et l'anglais seul se montre. `langBar(langues)`
+pose « Voir les traductions » une fois par écran ; la langue ouverte
+(`body[data-tr]`, la même partout) se met à côté, une à la fois. Les champs des
+cinq langues restent dans la page : la saisie n'y perd rien. « à retraduire » et
+« Traduire » vivent dans `.txt-head`, donc près de l'anglais.
+
+```html
+<div class="txt">
+  <div class="en">
+    <div class="render">…</div>
+    <div class="txt-head"><label for="a">Anglais</label></div>
+    <textarea id="a" data-inline></textarea>
+  </div>
+  <div class="tr" data-lang="fr">…</div>
+</div>
+```
+
+### La barre des tags (`tag-bar.mjs`)
+
+Sous tout champ `data-inline` qui a le focus (au-dessus si la place manque) : un
+bouton par type, une recherche, et chaque proposition telle que le site la rend
+(icône, couleur, nom ; `POST /api/guides/preview`, gardé pour la page). Taper
+« { » puis un nom dans le champ cherche dans tous les types à la fois, un héros
+suivi de ses skills ; ↑ ↓, Entrée ou Tab, Échap.
+
+### `.seg`, `.row-btn`
+
+`.seg` : un choix parmi quelques-uns, des boutons en `aria-pressed`. `.row-btn` :
+une ligne de `.split-list` (image, `.row-txt`, badge), l'ouverte en
+`aria-current`.
+
 ## Les règles
 
-- **Largeur maîtrisée** : 1200 px par défaut ; `wide` quand le contenu est une
+- **Rien de permanent n'explique** : le mode d'emploi est derrière « Aide »
+  (`menu.mjs`), une précision dans un `title`.
+- **Largeur maîtrisée** : 1240 px par défaut ; `wide` quand le contenu est une
   table large ou deux colonnes (Rangs, Fiche perso, Discord).
 - **Un champ a la largeur de ce qu'il contient**, par classe ; jamais
   `flex: 1` sur un champ court. Un bouton suit son champ.

@@ -1,21 +1,4 @@
 <section id="tab-events" hidden>
-  <div class="head">
-    <h2>Événements</h2>
-    <p class="hint">
-      Les événements communautaires du site (<code>/event</code>, <code>/event/&lt;slug&gt;</code>)
-      : la liste dans l'ordre du fichier, un événement ouvert en trois onglets — Méta, Jalons,
-      Blocs. Le statut (à venir, en cours, terminé) se déduit des dates, en UTC, à l'heure du
-      serveur ; un événement à venir est un TEASER (sa famille et sa date, rien d'autre) tant que «
-      dévoiler avant le début » n'est pas coché ; un brouillon n'est jamais publié. L'anglais se
-      saisit et porte la structure (le nombre de puces, de jalons, de vidéos) ; « Traduire » ne
-      génère que les traductions manquantes ou périmées, à relire. Rien ne s'écrit à la saisie : «
-      Enregistrer » envoie la liste entière, la publie sur R2 — en ligne en ≤ 10 min, SANS
-      déploiement — puis committe. Les images ne se téléversent pas d'ici : le chemin R2 se tape
-      (<code>/images/events/…</code>), la source va à la main dans
-      <code>data/editorial/events/</code> et part avec <code>pnpm commit</code>.
-    </p>
-  </div>
-
   <!-- La savebar, commune à la liste et à l'événement ouvert : la liste entière part. -->
   <div class="savebar" id="ev-bar" role="toolbar" aria-label="Enregistrement">
     <span id="ev-count"></span>

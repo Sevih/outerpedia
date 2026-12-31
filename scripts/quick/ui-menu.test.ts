@@ -173,8 +173,6 @@ describe('Pastilles du menu — la page, sur le vrai markup', () => {
       settle,
       /** L'enregistrement d'une section : le `post()` de `lib.js`, tel quel. */
       post: (path: string) => lib.post(path, {}),
-      /** La rangée des groupes : `[libellé]`, ou `[libellé, compte, classe]`. */
-      groups: () => all('#groups button').map(tabOf),
       /** Les sections d'un groupe, de même. */
       tabs: (group: string) => all(`#tabs [data-group="${group}"]`).map(tabOf),
       /** Les sections qui portent une pastille, par leur id. */
@@ -185,24 +183,16 @@ describe('Pastilles du menu — la page, sur le vrai markup', () => {
     };
   }
 
-  it('au chargement : une pastille par section qui a à faire, et sur son groupe la somme', async () => {
+  it('au chargement : une pastille par section qui a à faire', async () => {
     const page = await menu();
     expect(page.served.reads).toBe(1);
     expect(page.tabs('data')).toEqual([['Rangs'], ['Tables du jeu'], ['Extraction', '17', 'ko']]);
-    expect(page.tabs('editors')).toEqual([
-      ['Fiche perso', '2', 'warn'],
+    expect(page.tabs('content')).toEqual([
+      ['Fiches héros', '2', 'warn'],
+      ['Guides'],
       ['Effets', '1', 'off'],
       ['Monstres'],
       ['Items'],
-    ]);
-    // Le groupe : la somme de ses sections, et la pire de leurs teintes.
-    expect(page.groups()).toEqual([
-      ['Accueil'],
-      ['Publication'],
-      ['Données', '17', 'ko'],
-      ['Éditeurs', '3', 'warn'],
-      ['Guides'],
-      ['Outils'],
     ]);
     // La pastille dit d'où vient son compte, et de quand.
     expect(page.all('#tabs [data-tab="extractor"] .badge')[0].title).toMatch(
@@ -215,30 +205,55 @@ describe('Pastilles du menu — la page, sur le vrai markup', () => {
 
   it('le menu reste le menu : la sélection et les clics tiennent sous les pastilles', async () => {
     const page = await menu();
-    expect(page.all('#groups [data-group="home"]')[0].getAttribute('aria-selected')).toBe('true');
-    expect(page.all('#tabs [data-tab="dashboard"]')[0].getAttribute('aria-selected')).toBe('true');
+    expect(page.all('#tabs [data-tab="dashboard"]')[0].getAttribute('aria-current')).toBe('page');
     // Un clic sur la pastille est un clic sur son onglet.
-    (page.all('#groups [data-group="editors"] .badge')[0] as HTMLElement).click();
+    (page.all('#tabs [data-tab="character"] .badge')[0] as HTMLElement).click();
     expect(page.el('tab-character').hidden).toBe(false);
-    expect(page.all('#tabs [data-tab="character"]')[0].getAttribute('aria-selected')).toBe('true');
+    expect(page.all('#tabs [data-tab="character"]')[0].getAttribute('aria-current')).toBe('page');
     (page.all('#tabs [data-tab="effects"] .badge')[0] as HTMLElement).click();
     expect(page.el('tab-effects').hidden).toBe(false);
-    expect(page.all('#tabs [data-tab="character"]')[0].hidden).toBe(false);
-    expect(page.all('#tabs [data-tab="extractor"]')[0].hidden).toBe(true);
+    expect(page.all('#tabs [aria-current]').map((b) => b.dataset.tab)).toEqual(['effects']);
+  });
+
+  it('l’en-tête suit l’écran, son aide est repliée ; Ctrl S n’enregistre que ce qui attend', async () => {
+    const page = await menu();
+    expect(page.el('page-title').textContent).toBe('Tableau de bord');
+    page.el('help').click();
+    expect(page.el('page-help').hidden).toBe(false);
+    expect(page.all('#page-help li').length).toBeGreaterThan(0);
+    page.all('#tabs [data-tab="names"]')[0].click();
+    expect(page.el('page-title').textContent).toBe('Noms courts');
+    expect(page.el('page-help').hidden).toBe(true);
+
+    const save = page.all('#tab-names .savebar .btn.primary')[0] as HTMLButtonElement;
+    const other = page.all('#tab-ranks .savebar .btn.primary')[0] as HTMLButtonElement;
+    const saved = vi.fn();
+    save.addEventListener('click', saved);
+    other.addEventListener('click', saved);
+    const press = () => {
+      const e = new window.KeyboardEvent('keydown', {
+        key: 's',
+        ctrlKey: true,
+        bubbles: true,
+        cancelable: true,
+      });
+      document.body.dispatchEvent(e);
+      return e.defaultPrevented;
+    };
+    save.disabled = true;
+    other.disabled = false;
+    // Rien à enregistrer ici : ni l'écran caché, ni la fenêtre « Enregistrer sous » du navigateur.
+    expect(press()).toBe(true);
+    expect(saved).not.toHaveBeenCalled();
+    save.disabled = false;
+    press();
+    expect(saved).toHaveBeenCalledTimes(1);
   });
 
   it('rien à faire : aucune pastille, les libellés seuls', async () => {
     const page = await menu({ sections: {} });
     expect(page.served.reads).toBe(1);
-    expect(page.all('#groups .badge, #tabs .badge')).toEqual([]);
-    expect(page.all('#groups button').map((b) => b.textContent)).toEqual([
-      'Accueil',
-      'Publication',
-      'Données',
-      'Éditeurs',
-      'Guides',
-      'Outils',
-    ]);
+    expect(page.all('#tabs .badge')).toEqual([]);
     expect(page.all('#tabs [data-group="data"]').map((b) => b.textContent)).toEqual([
       'Rangs',
       'Tables du jeu',
@@ -249,24 +264,16 @@ describe('Pastilles du menu — la page, sur le vrai markup', () => {
   it('venir au tableau de bord relit ; une section traitée perd sa pastille', async () => {
     const page = await menu();
     page.all('#tabs [data-tab="patch"]')[0].click();
-    page.all('#groups [data-group="data"]')[0].click();
+    page.all('#tabs [data-tab="ranks"]')[0].click();
     await page.settle();
     // Ni Patch ni Rangs ne relisent.
     expect(page.served.reads).toBe(1);
 
     page.served.sections = { character: { count: 2, tone: 'danger' } };
-    page.all('#groups [data-group="home"]')[0].click();
+    page.all('#tabs [data-tab="dashboard"]')[0].click();
     await page.settle();
     expect(page.served.reads).toBe(2);
     expect(page.badged()).toEqual(['character']);
-    expect(page.groups()).toEqual([
-      ['Accueil'],
-      ['Publication'],
-      ['Données'],
-      ['Éditeurs', '2', 'ko'],
-      ['Guides'],
-      ['Outils'],
-    ]);
     // Déjà dessus : un clic de plus n'est pas une venue.
     page.all('#tabs [data-tab="dashboard"]')[0].click();
     await page.settle();
@@ -285,7 +292,7 @@ describe('Pastilles du menu — la page, sur le vrai markup', () => {
     // Le diff de l'inbox peut encore être celui d'avant : la relecture attend.
     await vi.advanceTimersByTimeAsync(2900);
     expect(page.served.reads).toBe(1);
-    expect(page.badged()).toEqual(['extractor', 'character', 'effects']);
+    expect(page.badged()).toEqual(['character', 'effects', 'extractor']);
     await vi.advanceTimersByTimeAsync(100);
     await page.settle();
     expect(page.served.reads).toBe(2);
@@ -351,7 +358,7 @@ describe('Pastilles du menu — la page, sur le vrai markup', () => {
     expect(page.el('push-count').textContent).toBe('0');
     await vi.advanceTimersByTimeAsync(60_000);
     expect(page.served.reads).toBe(1);
-    expect(page.badged()).toEqual(['extractor', 'character', 'effects']);
+    expect(page.badged()).toEqual(['character', 'effects', 'extractor']);
 
     const refused = await menu({
       pushed: {
@@ -451,7 +458,7 @@ describe('Pastilles du menu — la page, sur le vrai markup', () => {
     page.all('#tabs [data-tab="dashboard"]')[0].click();
     await page.settle();
     expect(page.served.reads).toBe(2);
-    expect(page.badged()).toEqual(['extractor', 'character', 'effects']);
+    expect(page.badged()).toEqual(['character', 'effects', 'extractor']);
     expect(page.el('journal').hidden).toBe(true);
 
     // Dès le chargement : un menu sans pastille, et la page s'ouvre quand même.

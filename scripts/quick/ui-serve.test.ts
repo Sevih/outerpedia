@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { READ_ONLY_POSTS, openTab, tabsOf as menuTabs } from './shot.mjs';
+import { screenOf } from './ui/menu.mjs';
 import { UI_TYPES, assemblePage, resolveUiFile, tabsOf } from './ui-serve';
 import { UI, readTab, shell } from './ui-page';
 
@@ -84,8 +85,12 @@ describe('assemblePage — la coquille et ses onglets', () => {
       expect(existsSync(resolve(UI, 'tabs', `${tab}.css`)), `${tab}.css`).toBe(true);
       expect(page).toContain(`<link rel="stylesheet" href="/ui/tabs/${tab}.css" />`);
       expect(page).toContain(`import '/ui/tabs/${tab}.js';`);
-      // Le menu : `lib.js` pose les deux rangées d'après son tableau `GROUPS`.
-      expect(readFileSync(resolve(UI, 'lib.js'), 'utf8')).toContain(`{ id: '${tab}', label: '`);
+      // Le menu : `lib.js` le pose d'après `GROUPS` (`menu.mjs`).
+      expect(screenOf(tab), tab).toMatchObject({
+        id: tab,
+        label: expect.stringMatching(/./),
+        sub: expect.stringMatching(/./),
+      });
       expect(readFileSync(resolve(UI, 'tabs', `${tab}.js`), 'utf8')).toContain(
         `sections.register('${tab}', {`,
       );
@@ -127,8 +132,8 @@ describe('assemblePage — la coquille et ses onglets', () => {
 
   it('Gear reco n’est plus une section : ni menu, ni marqueur, ni feuille, ni import — la fiche le charge', () => {
     const tab = (file: string): string => readFileSync(resolve(UI, 'tabs', file), 'utf8');
-    expect(shell()).not.toMatch(/gear/i);
-    expect(readFileSync(resolve(UI, 'lib.js'), 'utf8')).not.toContain("id: 'gear'");
+    expect(shell()).not.toMatch(/gear\.(?:css|js)|@tab gear/i);
+    expect(screenOf('gear')).toBeUndefined();
     expect(tab('gear.js')).not.toContain('sections.register');
     // Le module et sa feuille viennent avec la « Fiche perso », son hôte dans son markup.
     expect(tab('character.js')).toContain("from './gear.js';");

@@ -272,7 +272,6 @@ describe('Tables du jeu — la page, sur le vrai markup', () => {
 
     await page.come();
     expect(page.el('tab-gamedata').hidden).toBe(false);
-    expect(page.all('#groups [data-group="data"]')[0].getAttribute('aria-selected')).toBe('true');
     expect(page.all('main')[0].classList.contains('wide')).toBe(true);
     expect(page.reads).toEqual(['/api/gamedata/tables']);
     expect(page.text(page.el('t-total'))).toBe('4 tables · 2 lues par 2 fichiers');

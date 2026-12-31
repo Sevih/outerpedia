@@ -456,8 +456,9 @@ describe('Journal du site — la page, sur le vrai markup', () => {
     expect(page.el('tab-changelog').hidden).toBe(false);
     expect(page.el('tab-banners').hidden).toBe(true);
     expect(page.all('main')[0].classList.contains('wide')).toBe(false);
-    // Le rappel de l'intro : le site lit le fichier au build.
-    expect(page.all('#tab-changelog .hint')[0].textContent).toMatch(/au build.*« Pousser »/s);
+    // Le titre et la phrase de l'écran sont dans l'en-tête, son mode d'emploi derrière « Aide ».
+    expect(page.el('page-title').textContent).toBe('Journal du site');
+    expect(page.el('page-help').hidden).toBe(true);
     // Aucun id de la section ne double celui d'un autre onglet (`c-` est aux codes promo).
     const ids = page.all('[id]').map((n) => n.id);
     expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);

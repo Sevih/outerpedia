@@ -1,80 +1,75 @@
 /* La barre des tags inline (tag-bar.mjs) : posée sous le champ marqué
    `data-inline` qui a le focus, au-dessus du reste de la page. */
 .tag-bar {
-  position: absolute;
-  z-index: 40;
+  position: fixed;
+  z-index: 58;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 6px;
+  gap: 8px;
+  padding: 8px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface-raised);
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
-  font-size: 12px;
+  border-radius: 10px;
+  background: var(--surface-overlay);
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.7);
 }
 .tag-bar[hidden] {
   display: none;
 }
-.tag-bar-tokens,
-.tag-bar-slots {
+.tag-bar-tokens {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: 4px;
 }
-.tag-bar-tk,
-.tag-bar-slot {
-  padding: 1px 6px;
-  border: 1px solid var(--line-subtle);
-  border-radius: 4px;
-  background: none;
-  color: var(--content-muted);
+.tag-bar-tk {
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: var(--surface-raised);
+  color: var(--content);
   font: inherit;
-  font-size: 11px;
+  font-size: 14px;
   cursor: pointer;
 }
-.tag-bar-tk:hover,
-.tag-bar-slot:hover {
-  color: var(--content);
+.tag-bar-tk:hover {
+  border-color: var(--line);
 }
-.tag-bar-tk.on,
-.tag-bar-slot.on {
+.tag-bar-tk[data-tk='B'] {
+  color: var(--buff);
+}
+.tag-bar-tk[data-tk='D'] {
+  color: var(--debuff);
+}
+.tag-bar-tk.on {
   border-color: var(--accent);
-  color: var(--accent);
+  background: var(--accent-bg);
 }
-.tag-bar-pop {
+.tag-bar-find {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .tag-bar-q {
-  width: 100%;
-  padding: 3px 8px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--surface-base);
-  color: var(--content);
-  font: inherit;
-}
-.tag-bar-q:focus {
-  border-color: var(--accent);
-  outline: none;
+  flex: 1 1 200px;
+  min-width: 0;
 }
 .tag-bar-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  max-height: 220px;
+  max-height: min(270px, 38vh);
   overflow-y: auto;
+}
+.tag-bar-list > p {
+  margin: 0;
+  padding: 8px;
 }
 .tag-bar-opt {
   display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 3px 8px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 34px;
+  padding: 4px 8px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 7px;
   background: none;
   color: var(--content);
   font: inherit;
@@ -85,23 +80,26 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
-.tag-bar-opt:not(:disabled):hover,
-.tag-bar-opt:focus-visible {
-  background: var(--surface-overlay);
+.tag-bar-opt:not(:disabled):hover {
+  background: var(--surface-hover);
 }
-.tag-bar-opt > span:first-child {
-  display: flex;
-  flex-direction: column;
+.tag-bar-opt.on {
+  background: var(--accent-bg);
+}
+.tag-bar-face {
+  flex: none;
+  max-width: 70%;
+}
+/* L'aperçu d'une ref (le stage et son titre d'un {U/…}), à côté de son nom. */
+.tag-bar-hint {
   min-width: 0;
-}
-.tag-bar-opt > span:first-child > span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* L'aperçu d'une ref (le stage et son titre d'un {U/…}), sous son libellé. */
-.tag-bar-hint {
-  font-size: 11px;
+.tag-bar-kind {
+  flex: none;
+  margin-left: auto;
 }
 .tag-bar-err {
   color: var(--danger);

@@ -41,46 +41,99 @@
     <link rel="stylesheet" href="/ui/tabs/web-vitals.css" />
   </head>
   <body>
-    <!-- Menu à deux niveaux : les GROUPES dans l'en-tête, les SECTIONS du groupe
-         actif dessous. Les deux rangées sont posées par `lib.js` d'après son
-         tableau `GROUPS` ; l'onglet ouvert est celui du hash, sinon la section
-         que ce HTML laisse visible (la première). -->
-    <header class="top">
+    <!-- Le menu latéral : le poste, « Aller à… », les écrans par groupe (posés par `lib.js`
+         d'après `menu.mjs`), et au pied le menu du poste. L'écran ouvert est celui du hash,
+         sinon la section que ce HTML laisse visible (la première). -->
+    <div class="side" id="side">
       <!-- Le poste qui SERT : `sawMachine` (`lib.js`) y pose le nom que dit le serveur. -->
       <a class="brand" id="machine" href="#" title="quick : poste inconnu">
         <span class="logo" aria-hidden="true">q</span>
         <strong id="machine-name">quick</strong>
       </a>
-      <nav class="groups" id="groups" aria-label="Groupes"></nav>
-      <div class="status">
-        <!-- Pastilles des services : `lib.js` les colore d'après `/api/state`. -->
-        <span class="pill" id="svc-r2" title="R2 : état inconnu"><i class="dot"></i>R2</span>
-        <span class="pill" id="svc-youtube" title="YouTube : état inconnu"
-          ><i class="dot"></i>YouTube</span
-        >
-        <span class="pill" id="svc-discord" title="Discord : état inconnu"
-          ><i class="dot"></i>Discord</span
-        >
-        <!-- Le seul geste qui pousse : `gitBar` (`lib.js`) y pose le compte des
-             commits en attente, d'après `/api/state` puis chaque enregistrement. -->
-        <button class="btn primary sm" id="push" title="git : état inconnu" disabled>
-          Pousser <span class="badge" id="push-count">0</span>
-        </button>
-        <span class="env" id="env" title="Le port de quick"></span>
-        <!-- Relance le serveur (il relit les données au démarrage) : `relaunch` (`lib.js`). -->
+      <button class="find" id="find" type="button">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-4-4" />
+        </svg>
+        <span>Aller à…</span><kbd>Ctrl K</kbd>
+      </button>
+      <nav class="tabs" id="tabs" aria-label="Écrans"></nav>
+      <div class="side-foot">
+        <i class="dot" id="host-dot"></i>
+        <span id="host-say">Lecture…</span>
         <button
-          class="btn ghost sm"
-          id="restart"
-          title="Relancer quick : le serveur redémarre et relit les données (après une intégration ou une promotion)"
+          class="btn ghost sq"
+          id="host"
+          type="button"
+          aria-expanded="false"
+          aria-controls="host-menu"
+          aria-label="Menu du poste"
+          title="Services, dépôt, relancer, quitter"
         >
-          Relancer
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="5" cy="12" r="1" />
+            <circle cx="12" cy="12" r="1" />
+            <circle cx="19" cy="12" r="1" />
+          </svg>
         </button>
-        <button class="btn ghost sm" id="quit" title="Arrête le serveur local">Quitter</button>
+        <div class="host-menu" id="host-menu" hidden>
+          <!-- Pastilles des services : `lib.js` les colore d'après `/api/state`. -->
+          <span class="pill" id="svc-r2" title="R2 : état inconnu"><i class="dot"></i>R2</span>
+          <span class="pill" id="svc-youtube" title="YouTube : état inconnu"
+            ><i class="dot"></i>YouTube</span
+          >
+          <span class="pill" id="svc-discord" title="Discord : état inconnu"
+            ><i class="dot"></i>Discord</span
+          >
+          <span class="lbl" id="host-git"></span>
+          <span class="lbl" id="env" title="Le port de quick"></span>
+          <!-- Relance le serveur (il relit les données au démarrage) : `relaunch` (`lib.js`). -->
+          <button
+            class="btn ghost"
+            id="restart"
+            title="Le serveur redémarre et relit les données (après une intégration ou une promotion)"
+          >
+            Relancer quick
+          </button>
+          <button class="btn ghost" id="quit" title="Arrête le serveur local">Quitter quick</button>
+        </div>
       </div>
-    </header>
-    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+    </div>
+    <div class="scrim" id="scrim"></div>
 
-    <!-- Le journal : une bande dans le flux, entre les sections et le contenu,
+    <header class="top">
+      <button
+        class="btn ghost sq"
+        id="nav-open"
+        type="button"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="side"
+      >
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <h1 id="page-title"></h1>
+      <span class="page-sub" id="page-sub"></span>
+      <button
+        class="btn quiet"
+        id="help"
+        type="button"
+        aria-expanded="false"
+        aria-controls="page-help"
+      >
+        Aide
+      </button>
+      <!-- Le seul geste qui pousse : `gitBar` (`lib.js`) y pose le compte des
+           commits en attente, d'après `/api/state` puis chaque enregistrement. -->
+      <button class="btn primary" id="push" title="git : état inconnu" disabled>
+        Pousser <span class="badge" id="push-count">0</span>
+      </button>
+    </header>
+    <div class="page-help" id="page-help" hidden></div>
+
+    <!-- Le journal : une bande dans le flux, entre l'en-tête et le contenu,
          absente au repos. `log()` (`lib.js`) pose son état : UNE ligne tant
          que l'opération court et quand elle passe (un clic la déplie), tout le
          journal (`#log`) et « Copier » quand elle échoue. -->
@@ -125,7 +178,8 @@
     <!-- Chaque section s'inscrit auprès de `lib.js` en se chargeant ; l'ordre des
          imports est celui du menu. -->
     <script type="module">
-      import { esc, getJson, sections } from '/ui/lib.js';
+      import { esc, getJson, sections, state } from '/ui/lib.js';
+      import { noteHtml } from '/ui/gear-view.mjs';
       import { installTagBar } from '/ui/tag-bar.mjs';
       import '/ui/tabs/dashboard.js';
       import '/ui/tabs/patch.js';
@@ -148,7 +202,22 @@
       import '/ui/tabs/web-vitals.js';
 
       sections.start();
-      installTagBar({ getJson, esc });
+      installTagBar({
+        getJson,
+        esc,
+        // Les propositions telles que le site rendra leurs tags : une lecture, sans journal.
+        render: async (texts) => {
+          const res = await fetch('/api/guides/preview', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ texts, lang: 'en' }),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return (await res.json()).segments.map((segs) =>
+            noteHtml({ imgBase: state.imgBase, esc }, segs),
+          );
+        },
+      });
     </script>
   </body>
 </html>

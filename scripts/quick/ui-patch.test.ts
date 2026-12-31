@@ -203,8 +203,7 @@ describe('Patch — la page, sur le vrai markup', () => {
         .filter((s) => !s.hidden)
         .map((s) => s.id),
     ).toEqual(['tab-patch']);
-    expect(page.all('#groups [data-group="home"]')[0].getAttribute('aria-selected')).toBe('true');
-    expect(page.all('#tabs [data-tab="patch"]')[0].getAttribute('aria-selected')).toBe('true');
+    expect(page.all('#tabs [data-tab="patch"]')[0].getAttribute('aria-current')).toBe('page');
     expect(page.all('main')[0].classList.contains('wide')).toBe(true);
     // Elle lit son état en venant à l'écran, et ne poste rien.
     expect(page.served.reads).toBe(1);
@@ -213,7 +212,7 @@ describe('Patch — la page, sur le vrai markup', () => {
     // Ouverte ailleurs, elle ne lit rien avant qu'on y vienne.
     const elsewhere = await patch({ hash: '#coupons' });
     expect(elsewhere.served.reads).toBe(0);
-    elsewhere.all('#groups [data-group="home"]')[0].click();
+    elsewhere.all('#tabs [data-tab="dashboard"]')[0].click();
     expect(elsewhere.el('tab-dashboard').hidden).toBe(false);
     elsewhere.all('#tabs [data-tab="patch"]')[0].click();
     await elsewhere.settle();

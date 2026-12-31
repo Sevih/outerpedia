@@ -231,12 +231,9 @@ describe('Bannières — la page, sur le vrai markup', () => {
       ['comics', '4-comics'],
       ['discord', 'Discord'],
     ]);
-    // `#banners` ouvre la section et son groupe.
+    // `#banners` ouvre la section.
     expect(page.el('tab-banners').hidden).toBe(false);
     expect(page.el('tab-coupons').hidden).toBe(true);
-    expect(page.all('#groups [data-group="publication"]')[0].getAttribute('aria-selected')).toBe(
-      'true',
-    );
     expect(page.all('main')[0].classList.contains('wide')).toBe(false);
   });
 

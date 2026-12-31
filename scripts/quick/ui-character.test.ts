@@ -883,12 +883,13 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     };
   }
 
-  it('servie dans Éditeurs, EN PREMIER : le groupe s’ouvre sur elle, en pleine largeur', async () => {
+  it('servie dans Contenu, en premier, en pleine largeur', async () => {
     const page = await character();
     expect(
-      page.all('#tabs [data-group="editors"]').map((b) => [b.dataset.tab, b.textContent]),
+      page.all('#tabs [data-group="content"]').map((b) => [b.dataset.tab, b.textContent]),
     ).toEqual([
-      ['character', 'Fiche perso'],
+      ['character', 'Fiches héros'],
+      ['guides', 'Guides'],
       ['effects', 'Effets'],
       ['monsters', 'Monstres'],
       ['items', 'Items'],
@@ -897,10 +898,10 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     // Sur un autre onglet, le picker ne s'ouvre pas : il couvrirait sa page.
     expect(page.el('hp-modal')).toBeNull();
 
-    page.all('#groups [data-group="editors"]')[0].click();
+    page.all('#tabs [data-tab="character"]')[0].click();
     expect(page.el('tab-character').hidden).toBe(false);
     expect(page.all('main')[0].classList.contains('wide')).toBe(true);
-    expect(page.all('#tab-character h2')[0].textContent).toBe('Fiche perso');
+    expect(page.el('page-title').textContent).toBe('Fiches héros');
   });
 
   it('sans perso : le récap de la curation, le picker FERMÉ — il ne s’ouvre qu’à son bouton', async () => {
@@ -1241,7 +1242,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
   it('`#character/2000055/fiche` ouvre l’onglet sur la fiche, sans picker', async () => {
     const page = await character({ hash: `#character/${AER}/fiche` });
     expect(page.el('tab-character').hidden).toBe(false);
-    expect(page.all('#tabs [data-tab="character"]')[0].getAttribute('aria-selected')).toBe('true');
+    expect(page.all('#tabs [data-tab="character"]')[0].getAttribute('aria-current')).toBe('page');
     expect(page.all('#c-who strong')[0].textContent).toBe('Aer');
     expect(page.el('hp-modal')).toBeNull();
     expect(page.window.location.hash).toBe(`#character/${AER}/fiche`);
@@ -3889,7 +3890,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
   it('les anciens liens : `#gear/<id>…` vaut `#character/<id>/gear…`, mêmes effets', async () => {
     const page = await geared(`#gear/${AER}/build/2/picker/weapons`);
     expect(page.el('tab-character').hidden).toBe(false);
-    expect(page.all('#tabs [data-tab="character"]')[0].getAttribute('aria-selected')).toBe('true');
+    expect(page.all('#tabs [data-tab="character"]')[0].getAttribute('aria-current')).toBe('page');
     expect(page.window.location.hash).toBe(`#character/${AER}/gear`);
     expect(page.subs()[5].slice(0, 2)).toEqual(['Gear reco', 'true']);
     expect(page.builds().map((b) => b[1])).toEqual(['false', 'true']);
