@@ -550,6 +550,7 @@ describe('passifs du boss dont le jeu ne garde qu’un (`CBuff`)', () => {
     return {
       def: r.targetStats.def,
       dmgRed: r.targetStats.dmgRed,
+      res: r.targetStats.res,
       critRate: r.combatStats.critical_rate,
       unresolvedFx: r.unresolvedFx,
       damage: r.slots
@@ -718,6 +719,20 @@ describe('passifs du boss dont le jeu ne garde qu’un (`CBuff`)', () => {
       if (damage) expect(both.damage).toEqual(damage);
     },
   );
+
+  // Le break retire déjà 100 % de RES (`BID_BREAK_3`) : la chip « RES réduite »
+  // ne la retire pas une deuxième fois, et « RES augmentée » la ramène à sa base.
+  it('en break, la RES −100 % du boss et la chip ne comptent qu’une fois', () => {
+    const ti = '76000102:724044001';
+    const base = run({ ti }).res;
+    expect(base).toBe(430);
+    // 391 de RES, +10 % propre à ce boss : 391 × (1 + 10 % − 100 %).
+    expect(run({ ti, bk: 1 }).res).toBe(39);
+    expect(run({ ti, bk: 1, d: ['t_res_down'] }).res).toBe(39);
+    const both = run({ ti, bk: 1, d: ['t_res', 't_res_down'] });
+    expect(both.replaced).toEqual([['BID_BREAK_3', 't_res_down']]);
+    expect(both.res).toBe(base);
+  });
 
   it('Skyward Tower: Hard 35F : la DEF +99999 permanente refuse la chip', () => {
     const ti = '40102035:5203502';
