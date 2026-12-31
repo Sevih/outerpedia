@@ -1,7 +1,7 @@
-// Onglet « Items » : le catalogue d'items du site (gemmes, matériaux, présents,
-// boîtes, monnaies, costumes, créations — pas l'équipement) et l'entrée curée
-// de chacun — nom, description, icône, masquage, note — ou la création d'un
-// item que les tables du jeu ne nomment pas.
+// Écran « Items » : la liste des items du site à gauche (gemmes, matériaux, présents,
+// boîtes, monnaies, costumes, créations — pas l'équipement), la fiche de celui qu'on ouvre
+// à droite — nom, description, masquage, et sous « Autres réglages » l'icône et la note —,
+// ou la création d'un item que les tables du jeu ne nomment pas.
 import {
   $,
   canDiscard,
@@ -15,7 +15,10 @@ import {
   state,
   stateLoaded,
 } from '../lib.js';
+import { gameBlur, gameField, gameInput } from '../game-text.mjs';
 import { itemTile } from '../gear-view.mjs';
+import { langBar } from '../langs.mjs';
+import { grow } from '../text-field.mjs';
 
 let it = {
   items: [],
@@ -42,11 +45,10 @@ let refused = new Map(); // items écartés au dernier enregistrement : id → p
 // La réponse de la recherche : id → le champ qui a répondu. `null` : saisie
 // vide, tout le catalogue reste. La règle est au serveur (celle d'Effets).
 let matches = null;
-let type = ''; // le type du groupe segmenté ; '' : tous
 let limit = 0; // le nombre de lignes dessinées (cf. `PAGE`)
 let drawnBase = state.imgBase; // la base du dernier dessin (cf. `init`)
 
-/** Le catalogue se dessine par pages : 1 208 lignes d'un coup figeraient la frappe. */
+/** La liste se dessine par pages : 1 200 lignes d'un coup figeraient la frappe. */
 const PAGE = 100;
 /** Le délai de la recherche d'Effets : elle part après la dernière frappe. */
 const SEARCH_DELAY = 200;
@@ -54,6 +56,18 @@ const SEARCH_DELAY = 200;
 const NEW_ID = /^[^\s%/]+$/;
 
 const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
+/** Les types du serveur, au pluriel du menu ; un type inconnu garde son nom. */
+const TYPES = {
+  gem: 'Gemmes',
+  material: 'Matériaux',
+  present: 'Présents',
+  box: 'Boîtes',
+  goods: 'Monnaies',
+  costume: 'Costumes',
+  custom: 'Créés par nous',
+};
+const typeName = (t) => TYPES[t] ?? t;
+const env = () => ({ imgBase: state.imgBase, esc });
 
 // ------------------------------------------------------ la tuile
 /**
@@ -63,7 +77,7 @@ const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
  */
 const tile = (icon, row, size) =>
   itemTile(
-    { imgBase: state.imgBase, esc },
+    env(),
     { icon, grade: row.grade, star: row.star, dir: it.sprite.replace(/^images\//, '') },
     size,
   );
@@ -125,6 +139,15 @@ function curatedOf(f) {
   return c;
 }
 
+/**
+ * Le texte du jeu d'un champ, là où la page le sait : le catalogue servi porte DÉJÀ ce que
+ * nous avons écrit, une langue à nous y cache donc celle du jeu.
+ */
+const gameOf = (row, field) =>
+  Object.fromEntries(
+    Object.entries(row.base?.[field] ?? {}).filter(([l]) => !row.curated?.[field]?.[l]),
+  );
+
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 function changed(id) {
@@ -137,69 +160,88 @@ function changed(id) {
 const pending = () => [...edits.keys()].filter(changed);
 
 // ------------------------------------------------------ le catalogue
+/** Le filtre : sa valeur, son libellé, ce qui passe. */
 const FILTERS = [
-  ['i-nodesc', (row) => !row.hasDesc],
-  ['i-noicon', (row) => !row.icon],
-  ['i-curated', (row) => row.overridden],
-  ['i-hidden', (row) => row.hidden],
+  ['nodesc', 'Sans description', (row) => !row.hasDesc],
+  ['noicon', 'Sans icône', (row) => !row.icon],
+  ['curated', 'Modifiés par nous', (row) => row.overridden],
+  ['hidden', 'Masqués', (row) => row.hidden],
 ];
+const SPRITES = 'sprites';
 
-/** « sprites à intégrer » : le catalogue laisse la place aux sprites que rien ne porte. */
-const spriteMode = () => $('i-unused').checked;
-
-const filtering = () => Boolean(matches) || Boolean(type) || FILTERS.some(([id]) => $(id).checked);
+/** « Images à rattacher » : la liste laisse la place aux images que rien ne porte. */
+const spriteMode = () => $('i-filter').value === SPRITES;
 
 /** L'item passe la recherche et les filtres. */
 function passes(row) {
+  const type = $('i-type').value;
   if (type && row.type !== type) return false;
-  if (FILTERS.some(([id, is]) => $(id).checked && !is(row))) return false;
+  const filter = FILTERS.find(([id]) => id === $('i-filter').value);
+  if (filter && !filter[2](row)) return false;
   return !matches || Boolean(matches[row.id]);
 }
 
-/** Pourquoi la ligne sort : le champ qui a répondu à la recherche. */
-const why = (m) => (m.field === 'id' ? `id ${m.value}` : 'nom en');
+/** Les deux menus, avec leurs comptes ; le choix en cours reste. */
+function drawFilters() {
+  const pick = (id, options) => {
+    const now = $(id).value;
+    $(id).innerHTML = options
+      .map(
+        ([value, label]) =>
+          `<option value="${esc(value)}"${value === now ? ' selected' : ''}>${esc(label)}</option>`,
+      )
+      .join('');
+  };
+  pick('i-type', [['', 'Tous les types'], ...it.types.map((t) => [t, typeName(t)])]);
+  pick('i-filter', [
+    ['', 'Tous les items'],
+    ...FILTERS.map(([id, label, is]) => [id, `${label} (${it.items.filter(is).length})`]),
+    [
+      SPRITES,
+      it.hasSprites
+        ? `Images à rattacher (${it.counts.unused ?? 0})`
+        : 'Images à rattacher (images du jeu absentes sur ce poste)',
+    ],
+  ]);
+}
 
 /** Le point d'une ligne : rouge = refusée au dernier enregistrement, accent = modifiée. */
 const dot = (id) =>
   refused.has(id)
-    ? `<i class="pt ko" role="img" aria-label="refusé" title="${esc(refused.get(id))}"></i>`
+    ? `<i class="dot ko" role="img" aria-label="refusé" title="${esc(refused.get(id))}"></i>`
     : changed(id)
-      ? '<i class="pt edit" role="img" aria-label="modifié" title="Modifié, pas encore enregistré"></i>'
+      ? '<i class="dot edit" role="img" aria-label="modifié" title="Modifié, pas encore enregistré"></i>'
       : '';
 
 const stars = (n) => (n > 0 ? '★'.repeat(n) : '');
 
-/** Une ligne du catalogue. */
+/** Une ligne : l'image, le nom, le type, ce qui la distingue. */
 function rowHtml(row) {
   const draft = drafts.has(row.id);
-  const m = matches ? matches[row.id] : null;
-  const marks =
-    (row.overridden
-      ? '<span class="i-cur" role="img" aria-label="curé" title="Porte une entrée curée">✎</span>'
-      : '') +
-    (draft ? '<span class="badge edit">nouveau</span>' : '') +
-    (row.hidden ? '<span class="badge off">masqué</span>' : '');
-  const meta = [`<span class="mono">${esc(row.id)}</span>`, esc(row.type), esc(row.grade)].join(
-    ' · ',
-  );
-  const desc = draft
-    ? ''
-    : row.hasDesc
-      ? '<span class="i-desc ok" title="A une description anglaise">desc ✓</span>'
-      : '<span class="i-desc no" title="Pas de description anglaise">desc —</span>';
-  return `<button type="button" class="i-row" data-id="${esc(row.id)}" aria-current="${row.id === current}">${tile(row.icon, row, 32)}<span class="i-main"><span class="i-line"><span class="i-name${row.name ? '' : ' none'}">${esc(row.name || 'sans nom')}</span>${marks}</span><span class="i-meta">${meta}</span>${m ? `<span class="i-why">${esc(why(m))}</span>` : ''}</span>${desc}<span class="i-pt">${dot(row.id)}</span></button>`;
+  const sub = [
+    matches?.[row.id]?.field === 'id' ? row.id : '',
+    row.grade === 'normal' ? typeName(row.type) : `${typeName(row.type)}, ${row.grade}`,
+  ].filter(Boolean);
+  const badge = draft
+    ? '<span class="badge edit">nouveau</span>'
+    : row.hidden
+      ? '<span class="badge off">masqué</span>'
+      : !row.hasDesc
+        ? '<span class="badge warn">sans texte</span>'
+        : row.overridden
+          ? '<span class="badge off" title="Notre texte ou nos réglages remplacent ceux du jeu">modifié</span>'
+          : '';
+  return `<button type="button" class="row-btn" data-id="${esc(row.id)}"${row.id === current ? ' aria-current="true"' : ''}>${tile(row.icon, row, 36)}<span class="row-txt"><span>${esc(row.name || row.id)}</span><span class="lbl">${esc(sub.join(' · '))}</span></span>${badge}<span data-dot>${dot(row.id)}</span></button>`;
 }
 
-/** Un sprite que rien ne porte : un clic ouvre la fiche vierge de sa création. */
+/** Une image que rien ne porte : un clic ouvre la fiche vierge de sa création. */
 const spriteHtml = (sprite) =>
-  `<button type="button" class="i-row" data-sprite="${esc(sprite)}">${tile(sprite, { grade: 'normal', star: 0 }, 32)}<span class="i-main"><span class="i-line"><span class="i-name mono">${esc(sprite)}</span></span><span class="i-meta">sprite à intégrer — un clic ouvre sa création</span></span></button>`;
+  `<button type="button" class="row-btn" data-sprite="${esc(sprite)}" title="Créer un item avec cette image">${tile(sprite, { grade: 'normal', star: 0 }, 36)}<span class="row-txt"><span class="mono">${esc(sprite)}</span></span></button>`;
 
 const rowButton = (id) =>
-  [...$('i-rows').querySelectorAll('.i-row')].find((b) => b.dataset.id === id);
+  [...$('i-rows').querySelectorAll('.row-btn')].find((b) => b.dataset.id === id);
 
-const sep = (text) => `<div class="i-sep">${esc(text)}</div>`;
-
-/** Les lignes que le catalogue montrerait, l'item ouvert compris (cf. `renderList`). */
+/** Les lignes que la liste montrerait, l'item ouvert compris : enregistré, il sortirait d'un filtre sous le curseur. */
 const shownRows = () => it.items.filter((row) => passes(row) || row.id === current);
 
 function renderList() {
@@ -207,58 +249,22 @@ function renderList() {
   const focused = list.contains(document.activeElement) ? document.activeElement.dataset.id : null;
   const sprites = spriteMode();
   drawnBase = state.imgBase;
-  // Les filtres lisent une ligne du catalogue : un sprite n'en a pas.
-  for (const [id] of FILTERS) $(id).disabled = sprites;
-  for (const b of $('i-types').querySelectorAll('button')) {
-    b.disabled = sprites;
-    b.setAttribute('aria-pressed', String(b.dataset.type === type));
-  }
-
-  let html = drafts.size
-    ? sep(`Nouveaux, pas encore enregistrés (${drafts.size})`) +
-      [...drafts.values()].map(rowHtml).join('')
-    : '';
-  let total;
-  let drawn;
-  const c = it.counts;
-  if (sprites) {
-    const rows = it.unused.filter((s) => !drafts.has(s) && (!matches || matches[s]));
-    total = rows.length;
-    drawn = Math.min(total, limit);
-    if (drafts.size && drawn) html += sep('Sprites à intégrer');
-    html += rows.slice(0, drawn).map(spriteHtml).join('');
-    $('i-total').textContent = !it.hasSprites
-      ? 'Images du jeu absentes sur ce poste : aucun sprite à proposer.'
-      : matches
-        ? `${total} sur ${plural(c.unused ?? 0, 'sprite')} à intégrer`
-        : `${plural(c.unused ?? 0, 'sprite')} à intégrer — extraits du jeu, portés par aucun item`;
-    $('i-empty').textContent = it.hasSprites
-      ? 'Aucun sprite à intégrer.'
-      : 'Images du jeu absentes sur ce poste.';
-  } else {
-    // L'item ouvert garde sa ligne : enregistré, il sortirait d'un filtre sous
-    // le curseur.
-    const rows = shownRows();
-    total = rows.length;
-    drawn = Math.min(total, limit);
-    if (drafts.size && drawn) html += sep('Catalogue');
-    html += rows.slice(0, drawn).map(rowHtml).join('');
-    const all = (c.items ?? 0) + (c.currencies ?? 0);
-    $('i-total').textContent = filtering()
-      ? `${it.items.filter(passes).length} sur ${plural(all, 'entrée')}`
-      : `${plural(c.items ?? 0, 'item')} + ${plural(c.currencies ?? 0, 'monnaie')} · ${c.noDesc ?? 0} sans description · ${
-          it.hasSprites
-            ? `${plural(c.unused ?? 0, 'sprite')} à intégrer`
-            : 'sprites : images du jeu absentes sur ce poste'
-        } · ${plural(c.curated ?? 0, 'curé')}`;
-    $('i-empty').textContent = 'Aucun item ne correspond.';
-  }
-  list.innerHTML = html;
+  // Une image n'a pas de type : le menu ne la trierait pas.
+  $('i-type').disabled = sprites;
+  const rows = sprites
+    ? it.unused.filter((s) => !drafts.has(s) && (!matches || matches[s]))
+    : shownRows();
+  const left = rows.length - limit;
+  list.innerHTML =
+    [...drafts.values()].map(rowHtml).join('') +
+      rows
+        .slice(0, limit)
+        .map(sprites ? spriteHtml : rowHtml)
+        .join('') +
+      (left > 0
+        ? `<button class="btn ghost" type="button" id="i-more">Afficher ${Math.min(PAGE, left)} de plus (${left} restent)</button>`
+        : '') || `<p class="empty">Aucun${sprites ? 'e image' : ' item'} ne correspond.</p>`;
   if (focused) rowButton(focused)?.focus();
-  $('i-empty').hidden = total > 0 || drafts.size > 0;
-  $('i-foot').hidden = total <= drawn;
-  $('i-shown').textContent = `${drawn} lignes montrées sur ${total}`;
-  $('i-more').textContent = `Afficher plus (${Math.min(PAGE, total - drawn)})`;
 }
 
 /** Un filtre ou la recherche a bougé : le catalogue repart de sa première page. */
@@ -271,11 +277,9 @@ function refreshBar() {
   const n = pending().length;
   const no = refused.size;
   $('i-count').innerHTML =
-    (n
-      ? `<span class="badge edit">${plural(n, 'item')} modifié${n > 1 ? 's' : ''}</span>`
-      : '<span>aucune modification</span>') +
+    (n ? `<span class="badge edit">${plural(n, 'item')} modifié${n > 1 ? 's' : ''}</span>` : '') +
     (no ? `<span class="badge ko">${no} refus</span>` : '') +
-    (it.canBake
+    (it.canBake || !n
       ? ''
       : '<span class="badge warn">enregistrement impossible sur ce poste (tables du jeu absentes)</span>');
   // Sans tables du jeu le serveur refuse tout le lot : inutile de l'envoyer.
@@ -287,65 +291,55 @@ function refreshBar() {
 
 // ------------------------------------------------------ la fiche
 function sheetBadges(row) {
-  const f = workOf(row);
   return (
     (drafts.has(row.id) ? '<span class="badge edit">nouveau</span>' : '') +
-    (row.overridden ? '<span class="badge off">curé</span>' : '') +
-    (f.hidden ? '<span class="badge off">masqué</span>' : '') +
     (refused.has(row.id) ? '<span class="badge ko">refusé</span>' : '') +
-    (changed(row.id) ? '<span class="badge edit">modifié</span>' : '')
+    (changed(row.id) ? '<span class="badge edit">à enregistrer</span>' : '')
   );
 }
 
 const iconOf = (row, f) => f.icon.trim() || row.base?.icon || '';
 const titleOf = (row, f) => (f.name.en ?? '').trim() || row.base?.name.en || row.id;
 
-/** « clé… » d'un champ texte : la saisie de la clé du jeu et son bouton. */
-const keyHtml = (field, example) =>
-  `<span class="i-key"><input class="mono" data-key="${field}" placeholder="clé du jeu (ex. ${example})" aria-label="Clé de texte du jeu — ${field === 'name' ? 'nom' : 'description'}" autocomplete="off" /><button type="button" class="btn ghost sm" data-pull="${field}" title="Cherche cette clé dans les textes du jeu et pose ses six langues">clé…</button></span>`;
+/** La clé d'un texte du jeu, qui remplit le nom ou la description dans toutes les langues. */
+const keyHtml = (field, label, example) =>
+  `<div class="field"><label for="i-key-${field}">${label}</label><span class="i-key"><input id="i-key-${field}" class="mono w-search" data-key="${field}" placeholder="${example}" autocomplete="off" /><button type="button" class="btn ghost" data-pull="${field}" title="Cherche cette clé dans les textes du jeu et remplit le champ dans toutes les langues">Prendre</button></span></div>`;
 
 function renderSheet() {
   const row = rowOf(current);
   if (!row) {
-    $('i-sheet').innerHTML = '<div class="empty">Choisir un item dans le catalogue.</div>';
+    $('i-sheet').innerHTML = '<div class="empty">Choisir un item dans la liste.</div>';
     return;
   }
   const f = workOf(row);
   const base = row.base;
-  const creation = !base;
-  const langField = (kind, l) =>
-    kind === 'name'
-      ? `<label class="i-lang"><span>${esc(l)}</span><input data-f="name" data-lang="${esc(l)}" value="${esc(f.name[l] ?? '')}" placeholder="${esc(base?.name[l] ?? '')}" aria-label="Nom — ${esc(l)}" autocomplete="off" /></label>`
-      : `<label class="i-lang"><span>${esc(l)}</span><textarea data-f="desc" data-lang="${esc(l)}" placeholder="${esc(base?.desc?.[l] ?? '')}" aria-label="Description — ${esc(l)}">${esc(f.desc[l] ?? '')}</textarea></label>`;
-  const meta = [`<span class="mono">${esc(row.id)}</span>`, esc(row.type), esc(row.grade)];
-  if (stars(row.star)) meta.push(stars(row.star));
+  const open = $('i-sheet').querySelector('.more')?.open || !base;
+  const text = (field) =>
+    gameField({
+      env: env(),
+      langs: it.langs,
+      field,
+      own: f[field],
+      base: gameOf(row, field),
+      game: Boolean(base) && row.kind !== 'custom',
+    });
   $('i-sheet').innerHTML =
-    `<div class="i-who"><span id="i-preview">${tile(iconOf(row, f), row, 56)}</span><div class="i-id"><strong id="i-title">${esc(titleOf(row, f))}</strong><span class="i-meta">${meta.join(' · ')}</span><span class="i-badges" id="i-badges">${sheetBadges(row)}</span></div></div>
+    `<div class="sheet-head"><span id="i-preview">${tile(iconOf(row, f), row, 56)}</span><div class="sheet-id"><h2 id="i-title">${esc(titleOf(row, f))}</h2><div class="sheet-sub"><span>${esc(typeName(row.type))}, ${esc(row.grade)}</span>${row.star > 0 ? `<span>${stars(row.star)}</span>` : ''}<span class="mono">${esc(row.id)}</span></div></div><div class="sheet-tools"><span id="i-badges">${sheetBadges(row)}</span>${langBar(it.langs.slice(1))}</div></div>
     <p class="i-err" id="i-err"${refused.has(row.id) ? '' : ' hidden'}>${esc(refused.get(row.id) ?? '')}</p>
-    ${
-      creation
-        ? '<p class="hint">Création : cet id est absent du catalogue. Au moins un nom anglais — par « clé… » ou à la main —, puis « Enregistrer ».</p>'
-        : row.kind === 'custom'
-          ? '<p class="hint">Une création du wiki : elle n’existe que par son entrée curée. La vider puis « Enregistrer » la retire du catalogue.</p>'
-          : ''
-    }
-    <div class="i-block">
-      <div class="i-bhead"><h3>Nom</h3>${keyHtml('name', 'SYS_STAMINA')}</div>
-      <p class="hint">${creation ? 'L’anglais est requis.' : 'Vide = le nom du catalogue, en gris dans le champ.'}</p>
-      <div class="i-langs">${it.langs.map((l) => langField('name', l)).join('')}</div>
-    </div>
-    <div class="i-block">
-      <div class="i-bhead"><h3>Description</h3>${keyHtml('desc', 'SYS_DISC_TICKET_STAMINA')}</div>
-      <p class="hint">${creation ? 'Par langue ; facultative.' : 'Vide = la description du catalogue.'}</p>
-      <div class="i-langs">${it.langs.map((l) => langField('desc', l)).join('')}</div>
-    </div>
-    <div class="form">
-      <div class="field"><label for="i-icon">Icône (sprite items)</label><input id="i-icon" data-f="icon" class="w-search mono" list="i-sprites" value="${esc(f.icon)}" placeholder="${esc(base?.icon || 'TI_Item_…')}" autocomplete="off" /></div>
-      <span class="i-icon-pv" id="i-icon-pv">${tile(iconOf(row, f), row, 34)}</span>
-      <label class="check"><input type="checkbox" data-f="hidden"${f.hidden ? ' checked' : ''} /> Masquer du site (bruit, interne)</label>
-    </div>
-    <div class="field i-wide"><label for="i-note">Note interne</label><textarea id="i-note" data-f="note">${esc(f.note)}</textarea></div>
-    <div class="actions"><button type="button" class="btn ghost" id="i-clear">Vider</button><span class="lbl">${creation ? 'Rend la fiche vierge de la création.' : 'Remet la fiche à la base : « Enregistrer » retire alors l’entrée curée.'}</span></div>`;
+    ${text('name')}
+    ${text('desc')}
+    <label class="check"><input type="checkbox" data-f="hidden"${f.hidden ? ' checked' : ''} /> Masquer sur le site</label>
+    <details class="more"${open ? ' open' : ''}><summary>Autres réglages</summary>
+      <div class="form">${keyHtml('name', 'Nom, d’après une clé du jeu', 'SYS_STAMINA')}${keyHtml('desc', 'Description, d’après une clé du jeu', 'SYS_DISC_TICKET_STAMINA')}</div>
+      <div class="field"><label for="i-icon">Icône</label><input id="i-icon" data-f="icon" class="w-search mono" list="i-sprites" value="${esc(f.icon)}" placeholder="${esc(base?.icon || 'TI_Item_…')}" autocomplete="off" /></div>
+      <div class="field i-wide"><label for="i-note">Note interne</label><textarea id="i-note" data-f="note">${esc(f.note)}</textarea></div>
+      <button type="button" class="btn ghost sm" id="i-clear" title="${
+        row.kind === 'custom'
+          ? 'Vide la fiche : « Enregistrer » retire alors cet item, qui n’existe que chez nous'
+          : 'Retire tout ce que nous avons changé'
+      }">${row.kind === 'custom' ? 'Vider la fiche' : 'Tout remettre comme dans le jeu'}</button>
+    </details>`;
+  for (const area of $('i-sheet').querySelectorAll('.txt textarea')) grow(area);
 }
 
 // ------------------------------------------------------ la saisie
@@ -355,18 +349,17 @@ function afterEdit() {
   const row = rowOf(id);
   if (!changed(id)) edits.delete(id);
   refused.delete(id);
-  const pt = rowButton(id)?.querySelector('.i-pt');
+  const pt = rowButton(id)?.querySelector('[data-dot]');
   if (pt) pt.innerHTML = dot(id);
   $('i-badges').innerHTML = sheetBadges(row);
   $('i-err').hidden = true;
   refreshBar();
 }
 
-/** Le titre et les deux tuiles de la fiche, d'après la saisie. */
+/** Le titre et la tuile de la fiche, d'après la saisie. */
 function repaint(row, f) {
   $('i-title').textContent = titleOf(row, f);
   $('i-preview').innerHTML = tile(iconOf(row, f), row, 56);
-  $('i-icon-pv').innerHTML = tile(iconOf(row, f), row, 34);
 }
 
 $('i-sheet').oninput = (e) => {
@@ -375,17 +368,18 @@ $('i-sheet').oninput = (e) => {
   const row = rowOf(current);
   if (!field || !row) return;
   const f = touch(current);
-  if (field === 'name' || field === 'desc') f[field][el.dataset.lang] = el.value;
+  if (field === 'name' || field === 'desc') gameInput(env(), el, f[field], gameOf(row, field));
   else if (field === 'hidden') f.hidden = el.checked;
   else f[field] = el.value;
+  if (el.tagName === 'TEXTAREA') grow(el);
   // Une frappe ne redessine pas la fiche (le champ garde le curseur) : seuls
-  // le titre et les tuiles suivent.
+  // le titre et la tuile suivent.
   if (field === 'name' || field === 'icon') repaint(row, f);
   afterEdit();
 };
 
 /**
- * « clé… » : demande au serveur le texte du jeu sous la clé saisie et pose ses
+ * « Prendre » : demande au serveur le texte du jeu sous la clé saisie et pose ses
  * six langues dans le champ (nom ou description) — une langue que la clé ne
  * porte pas est vidée, comme dans l'admin.
  */
@@ -418,10 +412,8 @@ async function pull(field) {
   if (id !== current) return;
   const f = touch(id);
   f[field] = Object.fromEntries(it.langs.map((l) => [l, got.text[l] ?? '']));
-  for (const el of $('i-sheet').querySelectorAll(`[data-f="${field}"]`))
-    el.value = f[field][el.dataset.lang] ?? '';
-  repaint(row, f);
   afterEdit();
+  renderSheet();
   log(
     [`${key} : ${field === 'name' ? 'nom posé' : 'description posée'} dans les langues du jeu.`],
     true,
@@ -439,10 +431,21 @@ function clearSheet() {
   afterEdit();
 }
 
+$('i-sheet').addEventListener('change', (e) => {
+  const { f, lang } = e.target.dataset;
+  if (lang) gameBlur(e.target, gameOf(rowOf(current), f));
+});
+
 $('i-sheet').onclick = (e) => {
   const b = e.target.closest('button');
   if (!b) return;
-  if (b.dataset.pull) pull(b.dataset.pull);
+  const field = 'gameBack' in b.dataset && b.closest('[data-game]').dataset.game;
+  if (field) {
+    touch(current)[field] = {};
+    afterEdit();
+    renderSheet();
+    $('i-sheet').querySelector(`[data-f="${field}"]`)?.focus();
+  } else if (b.dataset.pull) pull(b.dataset.pull);
   else if (b.id === 'i-clear') clearSheet();
 };
 
@@ -467,18 +470,22 @@ function select(id) {
   renderList();
   rowButton(id)?.scrollIntoView({ block: 'nearest' });
   renderSheet();
+  $('i-split').classList.add('open');
 }
+$('i-back').onclick = () => {
+  $('i-split').classList.remove('open');
+  rowButton(current)?.focus();
+};
 
 $('i-rows').onclick = (e) => {
-  const b = e.target.closest('.i-row');
+  if (e.target.closest('#i-more')) {
+    limit += PAGE;
+    return renderList();
+  }
+  const b = e.target.closest('.row-btn');
   if (!b) return;
   if (b.dataset.sprite) create(b.dataset.sprite);
   else select(b.dataset.id);
-};
-
-$('i-more').onclick = () => {
-  limit += PAGE;
-  renderList();
 };
 
 // ------------------------------------------------------ la recherche
@@ -512,16 +519,16 @@ $('i-q').oninput = () => {
   else searchTimer = setTimeout(runSearch, SEARCH_DELAY);
 };
 
-for (const id of ['i-unused', ...FILTERS.map(([f]) => f)]) $(id).oninput = refilter;
+$('i-type').onchange = $('i-filter').onchange = refilter;
 
-$('i-types').onclick = (e) => {
-  const b = e.target.closest('button');
-  if (!b || b.disabled) return;
-  type = b.dataset.type;
-  refilter();
-};
+// ------------------------------------------------------ « ＋ »
+function showNew(on) {
+  $('i-new-box').hidden = !on;
+  $('i-add').setAttribute('aria-expanded', String(on));
+  (on ? $('i-new-id') : $('i-add')).focus();
+}
+$('i-add').onclick = () => showNew($('i-new-box').hidden);
 
-// ------------------------------------------------------ « ＋ item »
 /**
  * Ouvre la fiche vierge d'un item créé sous cet id. Un id qui existe déjà ne
  * se crée pas, sa fiche s'ouvre ; un id nouveau se prend TEL QUEL (ni blanc,
@@ -563,23 +570,21 @@ function create(raw) {
 }
 
 $('i-new').onclick = () => {
-  if (create($('i-new-id').value)) $('i-new-id').value = '';
+  if (!create($('i-new-id').value)) return;
+  $('i-new-id').value = '';
+  $('i-new-box').hidden = true;
+  $('i-add').setAttribute('aria-expanded', 'false');
 };
 $('i-new-id').onkeydown = (e) => {
   if (e.key === 'Enter' && !e.isComposing) {
     e.preventDefault();
     $('i-new').click();
-  }
+  } else if (e.key === 'Escape') showNew(false);
 };
 
 // ------------------------------------------------------ l'état
 function renderItems() {
-  $('i-types').innerHTML = [['', 'tous'], ...it.types.map((t) => [t, t])]
-    .map(
-      ([value, label]) => `<button type="button" data-type="${esc(value)}">${esc(label)}</button>`,
-    )
-    .join('');
-  if (type && !it.types.includes(type)) type = '';
+  drawFilters();
   renderList();
   renderSheet();
   refreshBar();
@@ -602,6 +607,7 @@ $('i-reset').onclick = () => {
   drafts.clear();
   refused.clear();
   if (current && !rowOf(current)) current = null;
+  if (!current) $('i-split').classList.remove('open');
   renderItems();
 };
 
@@ -661,25 +667,34 @@ function itemsLeave() {
 let reading = null;
 let wanted = null; // l'id de `#items/<id>`, ouvert une fois l'état lu
 
+/** Ouvre l'item que l'adresse demande, une fois la liste là. */
+function openWanted() {
+  if (!wanted) return;
+  // L'adresse porte l'id encodé ; écrit à la main, il peut l'être tel quel.
+  let id = wanted;
+  try {
+    if (rowOf(decodeURIComponent(wanted))) id = decodeURIComponent(wanted);
+  } catch {
+    /* un `%` nu : l'id est pris tel quel */
+  }
+  wanted = null;
+  select(id);
+}
+
 function openItems() {
+  // `#items/<id>` : un lien, « Aller à… ».
+  wanted = /^#items\/(.+)$/.exec(location.hash)?.[1] ?? wanted;
   if (reading) return reading;
-  if (byId.size && (edits.size || drafts.size)) return Promise.resolve();
+  if (byId.size && (edits.size || drafts.size)) return Promise.resolve(openWanted());
   reading = loadItems()
     .then(() => {
       renderItems();
-      if (wanted) {
-        // L'adresse porte l'id encodé ; écrit à la main, il peut l'être tel quel.
-        let id = wanted;
-        try {
-          if (rowOf(decodeURIComponent(wanted))) id = decodeURIComponent(wanted);
-        } catch {
-          /* un `%` nu : l'id est pris tel quel */
-        }
-        wanted = null;
-        select(id);
-      }
+      openWanted();
     })
-    .catch((e) => log([`Items illisibles : ${e}`], false))
+    .catch((e) => {
+      if (!byId.size) $('i-rows').innerHTML = '<p class="empty">Items illisibles.</p>';
+      log([`Items illisibles : ${e}`], false);
+    })
     .finally(() => (reading = null));
   return reading;
 }

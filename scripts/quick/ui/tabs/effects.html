@@ -1,61 +1,65 @@
 <section id="tab-effects" hidden>
+  <div class="split-cols" id="x-split">
+    <!-- La liste : la recherche (toutes les langues, l'id, les clés), la nature, un filtre. -->
+    <div class="split-list">
+      <div class="split-head">
+        <div class="split-find">
+          <input
+            id="x-q"
+            type="search"
+            placeholder="Nom, dans toute langue"
+            title="Un nom dans n’importe quelle langue, un id ou une clé BT_…"
+            aria-label="Chercher un effet"
+            autocomplete="off"
+          />
+          <button
+            class="btn ghost sq"
+            id="x-add"
+            type="button"
+            title="Nouvel effet"
+            aria-label="Nouvel effet"
+            aria-expanded="false"
+            aria-controls="x-new-box"
+          >
+            ＋
+          </button>
+        </div>
+        <div class="split-find" id="x-new-box" hidden>
+          <input
+            id="x-new-id"
+            class="mono"
+            placeholder="ID (ex. UNCOUNTERABLE)"
+            aria-label="ID du nouvel effet"
+            autocomplete="off"
+          />
+          <button class="btn ghost" id="x-new" type="button">Créer</button>
+        </div>
+        <div class="seg" id="x-nature" role="group" aria-label="Nature">
+          <button type="button" data-nature="" aria-pressed="true">Tous</button>
+          <button type="button" data-nature="buff" aria-pressed="false">
+            <span class="text-buff">Buffs</span>
+          </button>
+          <button type="button" data-nature="debuff" aria-pressed="false">
+            <span class="text-debuff">Debuffs</span>
+          </button>
+        </div>
+        <select id="x-filter" aria-label="Filtre">
+          <option value="">Tous les effets</option>
+        </select>
+      </div>
+      <div class="split-rows" id="x-rows"><p class="empty">Chargement…</p></div>
+    </div>
+
+    <div class="split-sheet">
+      <button class="btn ghost split-back" type="button" id="x-back">← Liste</button>
+      <div class="x-sheet" id="x-sheet"></div>
+    </div>
+  </div>
+
   <div class="savebar" role="toolbar" aria-label="Enregistrement">
     <span id="x-count"></span>
     <button class="btn ghost" id="x-reset" disabled>Annuler</button>
     <button class="btn primary" id="x-save" disabled>Enregistrer</button>
-  </div>
-
-  <div class="card pad" aria-label="Recherche et filtres">
-    <div class="form">
-      <div class="field">
-        <label for="x-q">Chercher</label>
-        <input
-          id="x-q"
-          type="search"
-          class="w-url"
-          placeholder="Nom (en, fr), id, clé BT_… — ou 日本語, 한국어, 中文"
-          autocomplete="off"
-        />
-      </div>
-      <div class="field">
-        <label for="x-nature">Nature</label>
-        <select id="x-nature">
-          <option value="">Buffs et debuffs</option>
-          <option value="buff">Buffs</option>
-          <option value="debuff">Debuffs</option>
-        </select>
-      </div>
-      <label class="check"><input type="checkbox" id="x-nodesc" /> sans description</label>
-      <label class="check"><input type="checkbox" id="x-curated" /> curés seulement</label>
-      <label class="check"><input type="checkbox" id="x-hidden" /> masqués</label>
-      <div class="field x-new">
-        <label for="x-new-id">Nouvel effet</label>
-        <input
-          id="x-new-id"
-          class="w-text mono"
-          placeholder="ID (ex. UNCOUNTERABLE)"
-          autocomplete="off"
-        />
-      </div>
-      <button class="btn ghost" id="x-new" title="Ouvre la fiche vierge d'un effet créé">
-        ＋ effet
-      </button>
-    </div>
-    <p class="lbl x-total" id="x-total"></p>
-  </div>
-
-  <div class="x-cols">
-    <div class="card x-list" aria-label="Catalogue">
-      <div class="x-heads" id="x-heads" aria-hidden="true">
-        <span class="x-h buff">Buff</span><span class="x-h debuff">Debuff</span>
-      </div>
-      <div class="x-rows" id="x-rows"></div>
-      <div class="empty" id="x-empty" hidden></div>
-    </div>
-
-    <div class="card x-sheet" id="x-sheet" aria-live="off">
-      <div class="empty">Choisir un effet dans le catalogue.</div>
-    </div>
   </div>
   <datalist id="x-icons"></datalist>
 </section>

@@ -286,19 +286,35 @@ describe('Monstres — la page, sur le vrai markup', () => {
         all('#tabs [data-tab="monsters"]')[0].click();
         await settle();
       },
-      /** Les lignes du picker : nom, où, badges. */
+      /** Les lignes de la liste : nom, où, badge ; et les titres de groupe. */
       rows: () =>
-        all('#hp-results .hp-tile').map((t) => [
-          t.querySelector('.m-pname')?.textContent,
-          t.querySelector('.m-pwhere')?.textContent,
-          [...t.querySelectorAll('.badge')].map((b) => b.textContent).join(' · '),
+        all('#m-rows .row-btn').map((t) => [
+          t.querySelector('.row-txt > :first-child')?.textContent,
+          t.querySelector('.row-txt .lbl')?.textContent,
+          t.querySelector('.badge')?.textContent ?? '',
         ]),
-      tile: (id: string) => all('#hp-results .hp-tile').find((t) => t.dataset.id === id)!,
+      ids: () => all('#m-rows .row-btn').map((t) => t.dataset.id),
+      parts: () => all('#m-rows .row-group').map((t) => t.textContent),
+      tile: (id: string) => all('#m-rows .row-btn').find((t) => t.dataset.id === id)!,
       search: (q: string) => {
-        el('hp-q').value = q;
-        fire(el('hp-q'), 'input');
+        el('m-q').value = q;
+        fire(el('m-q'), 'input');
       },
+      /** Un des menus de la liste (`m-mode`, `m-type`), ou celui des stages. */
+      pick: async (id: string, value: string) => {
+        el(id).value = value;
+        fire(el(id), 'change');
+        await settle();
+      },
+      options: (id: string) => [...el(id).querySelectorAll('option')].map((o) => o.textContent),
       choose: async (id: string) => {
+        all('#m-rows .row-btn')
+          .find((t) => t.dataset.id === id)!
+          .click();
+        await settle();
+      },
+      /** Un effet choisi dans le picker partagé. */
+      chooseFx: async (id: string) => {
         all('#hp-results .hp-tile')
           .find((t) => t.dataset.id === id)!
           .click();
@@ -351,6 +367,7 @@ describe('Monstres — la page, sur le vrai markup', () => {
     await page.come();
     expect(page.el('tab-monsters').hidden).toBe(false);
     expect(page.all('main')[0].classList.contains('wide')).toBe(true);
+    expect(page.all('main')[0].classList.contains('split')).toBe(true);
     expect(page.el('page-title').textContent).toBe('Monstres');
     // Le roster est lu à la première venue, une fois : y revenir ne le redemande pas.
     expect(page.calls).toEqual([{ path: '/api/monsters/roster' }]);
@@ -359,29 +376,25 @@ describe('Monstres — la page, sur le vrai markup', () => {
     expect(page.calls).toEqual([{ path: '/api/monsters/roster' }]);
   });
 
-  it('sans monstre : « Aucun monstre choisi. », et le picker OUVERT d’office sur les monstres des GUIDES', async () => {
+  it('sans monstre : la liste, ceux des guides d’abord, puis ceux du site ; aucune fenêtre ne s’ouvre', async () => {
     const page = await monsters({ hash: '#monsters' });
-    expect(page.el('m-who').textContent).toBe('Aucun monstre choisi.');
-    expect(page.el('m-pick-label').textContent).toBe('Choisir un monstre');
-    expect(page.el('m-pick').disabled).toBe(false);
+    expect(page.el('m-who').textContent).toBe('Choisir un monstre dans la liste.');
     expect(page.el('m-bar').hidden).toBe(true);
     expect(page.el('m-panel').innerHTML).toBe('');
+    expect(page.el('hp-modal')).toBeNull();
 
-    expect(page.el('hp-modal').hidden).toBe(false);
-    expect(page.el('hp-title').textContent).toBe('Choisir un monstre');
-    expect(page.el('hp-tally').textContent).toBe('3 des guides · 4 avec le site');
-    expect(page.el('hp-q').placeholder).toBe('Chercher un monstre (nom ou id)…');
-    expect(page.el('hp-results').className).toBe('hp-tiles rows');
-    // Une ligne : le nom, où on l'affronte — TOUS ses modes de jeu, sous les
-    // titres du serveur, puis ses zones ; son id sinon —, son type, « N guides ».
+    expect(page.parts()).toEqual(['Dans un guide', 'Autres monstres du site']);
+    // Le nom, où on l'affronte (tous ses modes, sous les titres du serveur), son stage ;
+    // sans mode, son type.
     expect(page.rows()).toEqual([
-      ['Annihilator', 'Joint Challenge · Defeat the Annihilator Very Hard', 'area boss · 2 guides'],
+      ['Annihilator', 'Joint Challenge · Defeat the Annihilator Very Hard', ''],
       [
         'Annihilator',
         'Story, Joint Challenge · S3 · Ep1 · Stage 10, Defeat the Annihilator Hard',
-        'boss · 1 guide',
+        '',
       ],
-      ['Giant God Soldier', ADD, 'named · 1 guide'],
+      ['Giant God Soldier', 'Named', ''],
+      ['Goblin Scout', 'Skyward Tower · 5F', ''],
     ]);
     // L'icône du serveur : relative, sous la base des images ; absolue, telle quelle.
     expect(page.tile(BOSS).querySelector('.m-pico')?.getAttribute('src')).toBe(
@@ -390,103 +403,77 @@ describe('Monstres — la page, sur le vrai markup', () => {
     expect(page.tile(TWIN).querySelector('.m-pico')?.getAttribute('src')).toBe(
       'https://cdn.test/annihilator.webp',
     );
-    // Le `title` : le nom, l'id, et les titres de ses guides.
-    expect(page.tile(BOSS).title).toBe(
-      `Annihilator — ${BOSS}\nAnnihilator Guide\nS3 Hard : Annihilator`,
-    );
   });
 
-  it('le picker : « Site » élargit, les pastilles de type filtrent, la recherche prend le début d’un mot du nom ou de l’id', async () => {
-    const page = await monsters({ hash: '#monsters' });
-    const ids = () => page.all('#hp-results .hp-tile').map((t) => t.dataset.id);
-    const seg = () => page.all('#hp-filters .hp-seg button');
-    expect(seg().map((b) => [b.textContent, b.getAttribute('aria-pressed')])).toEqual([
-      ['Guides', 'true'],
-      ['Site', 'false'],
+  it('les stages d’un même boss : une ligne, et un menu dans la fiche', async () => {
+    const stage = (id: string, zone: string) => ({ ...ROSTER[0], id, zones: [zone] });
+    const page = await monsters({
+      hash: '#monsters',
+      roster: [...ROSTER, stage('4318063', 'Stage 2'), stage('4318064', 'Stage 2')],
+    });
+    expect(page.rows()[0]).toEqual(['Annihilator', 'Joint Challenge', '3 stages']);
+    await page.choose(BOSS);
+    expect(page.options('m-stage')).toEqual([
+      'Defeat the Annihilator Very Hard',
+      'Stage 2 (4318063)',
+      'Stage 2 (4318064)',
     ]);
-    seg()[1].click();
-    expect(ids()).toEqual([BOSS, TWIN, ADD, MOB]);
-    expect(page.rows()[3]).toEqual(['Goblin Scout', 'Skyward Tower · 5F', 'monster']);
+    await page.pick('m-stage', '4318064');
+    expect(page.calls.at(-1)).toEqual({ path: '/api/monsters/state?id=4318064' });
+    // Cherché par son id, un stage ouvre le bon.
+    page.search('4318063');
+    expect(page.ids()).toEqual(['4318063']);
+  });
 
-    // Les types que le roster porte, les boss d'abord ; aucune enfoncée = tous.
-    const pills = () => page.all('#hp-filters [aria-label="Type"] .hp-tog');
-    expect(pills().map((b) => b.textContent)).toEqual(['boss', 'area boss', 'named', 'monster']);
-    pills()[0].click();
-    expect(ids()).toEqual([TWIN]);
-    pills()[3].click();
-    expect(ids()).toEqual([TWIN, MOB]);
-    pills()[0].click();
-    pills()[3].click();
+  it('la liste : le type et la recherche, par le début d’un mot du nom ou de l’id', async () => {
+    const page = await monsters({ hash: '#monsters' });
+    // Les types que le roster porte, les boss d'abord.
+    expect(page.options('m-type')).toEqual([
+      'Tous les types',
+      'Boss',
+      'Area boss',
+      'Named',
+      'Monstre',
+    ]);
+    await page.pick('m-type', 'boss');
+    expect(page.ids()).toEqual([TWIN]);
+    await page.pick('m-type', 'monster');
+    expect(page.ids()).toEqual([MOB]);
+    expect(page.parts()).toEqual(['Autres monstres du site']);
+    await page.pick('m-type', '');
 
     // Par le DÉBUT d'un mot, dans n'importe quel ordre — jamais par le milieu.
     page.search('sold gi');
-    expect(ids()).toEqual([ADD]);
+    expect(page.ids()).toEqual([ADD]);
     page.search('nihil');
-    expect(ids()).toEqual([]);
-    expect(page.el('hp-none').textContent).toBe('Aucun monstre ne correspond.');
+    expect(page.ids()).toEqual([]);
+    expect(page.el('m-rows').textContent).toBe('Aucun monstre ne correspond.');
     page.search('  ANNI ');
-    expect(ids()).toEqual([BOSS, TWIN]);
-    // Par le début de l'id ; « Guides » referme le périmètre sur la même saisie.
+    expect(page.ids()).toEqual([BOSS, TWIN]);
     page.search('4004');
-    expect(ids()).toEqual([MOB]);
-    seg()[0].click();
-    expect(ids()).toEqual([]);
+    expect(page.ids()).toEqual([MOB]);
   });
 
-  it('le picker : les pastilles de mode de jeu AVANT celles de type, dans l’ordre du serveur, chacune avec son compte dans le périmètre', async () => {
+  it('le menu des modes : ceux du serveur qui ont un monstre, puis « Sans mode »', async () => {
     const page = await monsters({ hash: '#monsters' });
-    const ids = () => page.all('#hp-results .hp-tile').map((t) => t.dataset.id);
-    const seg = () => page.all('#hp-filters .hp-seg button');
-    const pills = (group: string) => page.all(`#hp-filters [aria-label="${group}"] .hp-tog`);
-    expect(page.all('#hp-filters [data-pills]').map((g) => g.getAttribute('aria-label'))).toEqual([
-      'Mode',
-      'Type',
+    expect(page.options('m-mode')).toEqual([
+      'Tous les modes',
+      'Story',
+      'Skyward Tower',
+      'Joint Challenge',
+      'Sans mode',
     ]);
-    // Les modes que le roster porte (aucun monstre en Origin Story : pas de
-    // pastille), puis « sans mode » ; le compte est celui des GUIDES, le
-    // périmètre d'office — la tour n'y a personne.
-    const modes = () => pills('Mode').map((b) => b.textContent);
-    expect(modes()).toEqual(['Story 1', 'Skyward Tower 0', 'Joint Challenge 2', 'sans mode 1']);
-    expect(pills('Mode').map((b) => b.getAttribute('aria-pressed'))).toEqual(
-      Array(4).fill('false'),
-    );
-    expect(pills('Type').map((b) => b.textContent)).toEqual([
-      'boss',
-      'area boss',
-      'named',
-      'monster',
-    ]);
-
-    // Un mode : ses monstres, celui qui en a deux compris.
-    pills('Mode')[2].click();
-    expect(ids()).toEqual([BOSS, TWIN]);
-    // ET le type : le mode se combine aux pastilles de type.
-    pills('Type')[0].click();
-    expect(ids()).toEqual([TWIN]);
-    pills('Type')[0].click();
-    // Deux modes : l'un OU l'autre.
-    pills('Mode')[3].click();
-    expect(ids()).toEqual([BOSS, TWIN, ADD]);
-    pills('Mode')[2].click();
-    // « sans mode » seul : l'add que rien ne range.
-    expect(ids()).toEqual([ADD]);
-    pills('Mode')[3].click();
-    pills('Mode')[0].click();
-    expect(ids()).toEqual([TWIN]);
-    pills('Mode')[0].click();
-
-    // « Site » élargit : les comptes suivent, et la tour a son monstre.
-    seg()[1].click();
-    expect(modes()).toEqual(['Story 1', 'Skyward Tower 1', 'Joint Challenge 2', 'sans mode 1']);
-    pills('Mode')[1].click();
-    expect(ids()).toEqual([MOB]);
-    // Refermé sur les guides, le mode reste enfoncé : plus personne.
-    seg()[0].click();
-    expect(modes()).toEqual(['Story 1', 'Skyward Tower 0', 'Joint Challenge 2', 'sans mode 1']);
-    expect(ids()).toEqual([]);
+    // Un mode : ses monstres, celui qui en a deux compris ; il se combine au type.
+    await page.pick('m-mode', 'joint-challenge');
+    expect(page.ids()).toEqual([BOSS, TWIN]);
+    await page.pick('m-type', 'boss');
+    expect(page.ids()).toEqual([TWIN]);
+    await page.pick('m-type', '');
+    await page.pick('m-mode', '*aucun');
+    expect(page.ids()).toEqual([ADD]);
   });
 
-  it('le picker : « Autres » pour un mode qu’aucun groupe ne range, juste avant « sans mode », qui ne garde que les monstres sans spawn', async () => {
+  it('« Autres modes » pour un mode qu’aucun groupe ne range, juste avant « Sans mode », qui ne garde que les monstres sans spawn', async () => {
     // Un skirmish du Monad Gate : aucune clé de mode, mais `otherModes`.
     const SKIRM = {
       id: '4090001',
@@ -500,136 +487,89 @@ describe('Monstres — la page, sur le vrai markup', () => {
       guides: [FROST],
     };
     const page = await monsters({ hash: '#monsters', roster: [...ROSTER, SKIRM] });
-    const ids = () => page.all('#hp-results .hp-tile').map((t) => t.dataset.id);
-    const pills = () => page.all('#hp-filters [aria-label="Mode"] .hp-tog');
-    expect(pills().map((b) => b.textContent)).toEqual([
-      'Story 1',
-      'Skyward Tower 0',
-      'Joint Challenge 2',
-      'Autres 1',
-      'sans mode 1',
-    ]);
-    // « Autres » : le skirmish seul.
-    pills()[3].click();
-    expect(ids()).toEqual([SKIRM.id]);
-    pills()[3].click();
-    // « sans mode » : l’add sans spawn seul, sans le skirmish.
-    pills()[4].click();
-    expect(ids()).toEqual([ADD]);
+    expect(page.options('m-mode').slice(-2)).toEqual(['Autres modes', 'Sans mode']);
+    await page.pick('m-mode', '*autres');
+    expect(page.ids()).toEqual([SKIRM.id]);
+    // « Sans mode » : l’add sans spawn seul, sans le skirmish.
+    await page.pick('m-mode', '*aucun');
+    expect(page.ids()).toEqual([ADD]);
   });
 
-  it('`#monsters/mode/<clé>` : le picker s’ouvre sur ce mode de jeu, lui seul enfoncé ; une clé inconnue ne filtre rien', async () => {
+  it('`#monsters/mode/<clé>` : la liste s’ouvre sur ce mode de jeu ; une clé inconnue ne filtre rien', async () => {
     const page = await monsters({ hash: '#monsters/mode/joint-challenge' });
-    const ids = () => page.all('#hp-results .hp-tile').map((t) => t.dataset.id);
-    const pressed = () =>
-      page
-        .all('#hp-filters [aria-label="Mode"] .hp-tog')
-        .filter((b) => b.getAttribute('aria-pressed') === 'true')
-        .map((b) => b.textContent);
     expect(page.el('tab-monsters').hidden).toBe(false);
-    expect(page.el('hp-modal').hidden).toBe(false);
-    expect(pressed()).toEqual(['Joint Challenge 2']);
-    expect(ids()).toEqual([BOSS, TWIN]);
+    expect(page.el('m-mode').value).toBe('joint-challenge');
+    expect(page.ids()).toEqual([BOSS, TWIN]);
     // Aucun état de monstre n'est demandé : le hash ne nomme personne.
     expect(page.calls).toEqual([{ path: '/api/monsters/roster' }]);
-    // Le mode n'est pris qu'à cette ouverture : le choix d'un monstre écrit SON adresse.
     await page.choose(TWIN);
     expect(page.window.location.hash).toBe(`#monsters/${TWIN}`);
 
     const other = await monsters({ hash: '#monsters/mode/nope' });
-    expect(other.el('hp-modal').hidden).toBe(false);
-    expect(
-      other
-        .all('#hp-filters [aria-label="Mode"] .hp-tog')
-        .map((b) => b.getAttribute('aria-pressed')),
-    ).toEqual(Array(4).fill('false'));
-    expect(other.rows()).toHaveLength(3);
+    expect(other.el('m-mode').value).toBe('');
+    expect(other.rows()).toHaveLength(4);
   });
 
-  it('un quick lancé avant les modes de jeu : pas de pastille de mode, la ligne garde « mode · stage » du serveur', async () => {
+  it('un quick lancé avant les modes de jeu : pas de mode à choisir, la ligne garde « mode · stage » du serveur', async () => {
     const page = await monsters({ hash: '#monsters/mode/joint-challenge', legacy: true });
-    expect(page.all('#hp-filters [data-pills]').map((g) => g.getAttribute('aria-label'))).toEqual([
-      'Type',
-    ]);
-    expect(page.rows()).toEqual([
-      ['Annihilator', 'Joint Challenge · Defeat the Annihilator Very Hard', 'area boss · 2 guides'],
-      [
-        'Annihilator',
-        'Story Hard, Joint Challenge · S3 · Ep1 · Stage 10, Defeat the Annihilator Hard',
-        'boss · 1 guide',
-      ],
-      ['Giant God Soldier', ADD, 'named · 1 guide'],
+    expect(page.options('m-mode')).toEqual(['Tous les modes']);
+    expect(page.rows()[0]).toEqual([
+      'Annihilator',
+      'Joint Challenge · Defeat the Annihilator Very Hard',
+      '',
     ]);
   });
 
-  it('sans tables du jeu : le picker dit que la liste du site manque, les monstres des guides sont là', async () => {
+  it('sans tables du jeu : la liste dit que les monstres du site manquent', async () => {
     const page = await monsters({ hash: '#monsters', siteError: 'pas de tables' });
-    expect(page.el('hp-tally').textContent).toBe('3 des guides · site illisible');
-    expect(page.rows()).toHaveLength(3);
+    expect(page.el('m-rows').querySelector('.hint')?.textContent).toContain('tables du jeu');
   });
 
   it('un monstre choisi : son en-tête, ses guides en liens, et l’adresse qui le dit', async () => {
     const page = await monsters({ hash: '#monsters' });
     await page.choose(BOSS);
-    expect(page.el('hp-modal').hidden).toBe(true);
     expect(page.window.location.hash).toBe(HASH);
     expect(page.calls.map((c) => c.path)).toEqual([
       '/api/monsters/roster',
       `/api/monsters/state?id=${BOSS}`,
     ]);
+    expect(page.tile(BOSS).getAttribute('aria-current')).toBe('true');
+    // Sur téléphone, la fiche prend la place de la liste ; « ← Liste » y revient.
+    expect(page.el('m-split').classList.contains('open')).toBe(true);
+    page.el('m-back').click();
+    expect(page.el('m-split').classList.contains('open')).toBe(false);
 
     const who = page.el('m-who');
-    expect(who.querySelector('strong')?.textContent).toBe('Annihilator');
+    expect(who.querySelector('h2')?.textContent).toBe('Annihilator');
     expect(who.querySelector('.m-face')?.getAttribute('src')).toBe(
       'https://img.test/images/ui/boss/MT_4014002.webp',
     );
-    // Type, id, puis ses modes de jeu sous leurs titres, puis ses zones.
-    expect([...who.querySelectorAll('.m-traits > span')].map((s) => s.textContent)).toEqual([
-      'area boss',
-      BOSS,
+    expect([...who.querySelectorAll('.sheet-sub > span')].map((s) => s.textContent)).toEqual([
       'Joint Challenge',
       'Defeat the Annihilator Very Hard',
+      'Area boss',
+      BOSS,
     ]);
     expect(
-      [...who.querySelectorAll('.m-link')].map((a) => [a.textContent, a.getAttribute('href')]),
+      [...who.querySelectorAll('.m-guides a')].map((a) => [a.textContent, a.getAttribute('href')]),
     ).toEqual([
       ['Annihilator Guide', 'https://outerpedia.local/en/guides/joint-challenge/annihilator'],
       ['S3 Hard : Annihilator', 'https://outerpedia.local/en/guides/adventure/S3-1-10'],
     ]);
-    // Ce que l'onglet ne porte pas, et où le trouver : la fiche d'extraction du monstre.
-    expect(who.textContent).toContain('Stats, intégration et versions : extraction');
+    // Ses stats et ses versions : la fiche d'extraction du monstre.
     expect(who.querySelector('[data-go]')?.getAttribute('data-go')).toBe(
       `extractor/monster/${BOSS}`,
     );
-    expect(page.el('m-pick-label').textContent).toBe('Changer de monstre');
-    expect(page.el('m-bar').hidden).toBe(false);
-    expect(page.count()).toBe('aucune modification');
+    expect(page.count()).toBe('');
     expect(page.el('m-save').disabled).toBe(true);
   });
 
-  it('l’en-tête : les modes de jeu sous leurs titres (`place` du serveur), puis les zones ; sans mode ni zone, ni l’un ni l’autre', async () => {
-    const traits = (page: Awaited<ReturnType<typeof monsters>>) =>
-      [...page.el('m-who').querySelectorAll('.m-traits > span')].map((s) => s.textContent);
-    expect(traits(await monsters({ hash: `#monsters/${TWIN}` }))).toEqual([
-      'boss',
-      TWIN,
-      'Story · Joint Challenge',
-      'S3 · Ep1 · Stage 10, Defeat the Annihilator Hard',
-    ]);
-    // Un add sans spawn : son type et son id.
-    expect(traits(await monsters({ hash: `#monsters/${ADD}` }))).toEqual(['named', ADD]);
-    // Un quick lancé avant les modes de jeu : sa chaîne « mode · stage », telle quelle.
-    expect(traits(await monsters({ hash: `#monsters/${MOB}`, legacy: true }))).toEqual([
-      'monster',
-      MOB,
-      'Skyward Tower · 5F',
-    ]);
-  });
-
-  it('un monstre du site, sans guide : le badge « aucun guide », et un kit vide le dit', async () => {
+  it('un monstre du site, sans guide : l’en-tête le dit, et un kit vide le dit', async () => {
     const page = await monsters({ hash: `#monsters/${MOB}` });
-    expect(page.el('m-who').querySelector('.m-guides')?.textContent).toBe('aucun guide');
-    expect(page.el('m-who').querySelector('.m-link')).toBeNull();
+    expect(page.el('m-who').querySelector('.m-guides')?.textContent).toBe(
+      'Aucun guide ne l’utilise',
+    );
+    expect(page.el('m-who').querySelector('.m-guides a')).toBeNull();
     expect(page.el('m-panel').textContent).toBe('Aucune carte de skill.');
   });
 
@@ -717,7 +657,7 @@ describe('Monstres — la page, sur le vrai markup', () => {
 
     back.click();
     expect(page.chips('113652')[0]).toEqual(['Stunned', '', '', '—', '✕']);
-    expect(page.count()).toBe('aucune modification');
+    expect(page.count()).toBe('');
     expect(page.el('m-save').disabled).toBe(true);
   });
 
@@ -741,7 +681,7 @@ describe('Monstres — la page, sur le vrai markup', () => {
       /^width:28px;height:28px;--x-src:url\('https:\/\/img\.test\/images\/ui\/effect\//,
     );
 
-    page.tile('7').click();
+    await page.chooseFx('7');
     expect(page.el('hp-modal').hidden).toBe(true);
     expect(page.chips('113651')).toEqual([
       ['Barrier', '', '', '—', '✕'],
@@ -755,7 +695,7 @@ describe('Monstres — la page, sur le vrai markup', () => {
 
     page.chip('113651', '7').querySelector('button')!.click();
     expect(page.chips('113651')).toEqual([['Barrier', '', '', '—', '✕']]);
-    expect(page.count()).toBe('aucune modification');
+    expect(page.count()).toBe('');
   });
 
   it('le menu d’une chip la DÉPLACE : elle quitte sa carte pour la cible, « déplacée » ; « par défaut » la rend', async () => {
@@ -782,7 +722,7 @@ describe('Monstres — la page, sur le vrai markup', () => {
     page.move('113652', 'buff_502', '');
     expect(page.chips('113651')).toEqual([['Barrier', '', '', '—', '✕']]);
     expect(page.chips('113652')).toHaveLength(2);
-    expect(page.count()).toBe('aucune modification');
+    expect(page.count()).toBe('');
     expect(page.badges('113652')).toEqual([]);
   });
 
@@ -796,7 +736,7 @@ describe('Monstres — la page, sur le vrai markup', () => {
       },
     });
     // Rien n'est « modifié » : c'est l'état du disque.
-    expect(page.count()).toBe('aucune modification');
+    expect(page.count()).toBe('');
     expect(page.all('#m-panel .m-chip.dirty')).toEqual([]);
     // Un effet ajouté par le disque : son badge ; hors du catalogue, sa ref pour nom.
     expect(page.chips('113651')).toEqual([
@@ -837,7 +777,7 @@ describe('Monstres — la page, sur le vrai markup', () => {
     page.move('113651', 'buff_502', '113656');
     page.chip('113652', 'buff_503').querySelector('button')!.click();
     (page.card('113651').querySelector('[data-act="add-chip"]') as HTMLElement).click();
-    page.tile('1').click();
+    await page.chooseFx('1');
     expect(page.count()).toBe('3 changements');
 
     await page.save();
@@ -860,7 +800,7 @@ describe('Monstres — la page, sur le vrai markup', () => {
       chipHide: { '113652': ['ref-heritee', 'buff_503'] },
       chipAdd: { '113651': ['1'] },
     });
-    expect(page.count()).toBe('aucune modification');
+    expect(page.count()).toBe('');
     expect(page.all('#m-panel .m-chip.dirty')).toEqual([]);
     expect(page.chips('113656')).toEqual([['Barrier', '', 'déplacée', '113656', '✕']]);
     expect(page.chips('113652')[0]).toEqual(['Stunned', 'off', '', '', 'rétablir']);
@@ -898,7 +838,7 @@ describe('Monstres — la page, sur le vrai markup', () => {
     page.chip('113652', 'buff_503').querySelector('button')!.click();
     expect(page.card('113652').className).toBe('card m-card');
     expect(page.card('113652').querySelector('.m-err')?.textContent).toBe('');
-    expect(page.count()).toBe('aucune modification');
+    expect(page.count()).toBe('');
   });
 
   it('`stale` : le disque avait changé — la page le montre, la saisie est abandonnée, le refus dit dessous', async () => {
@@ -951,22 +891,22 @@ describe('Monstres — la page, sur le vrai markup', () => {
     );
     expect(page.el('tab-monsters').hidden).toBe(false);
 
-    // Changer de monstre : refusé, le picker reste ouvert.
-    page.el('m-pick').click();
+    // Changer de monstre : refusé, celui en cours reste.
     page.confirm.mockReturnValueOnce(false);
     await page.choose(TWIN);
     expect(page.confirm).toHaveBeenLastCalledWith(
       'Abandonner 2 changements non enregistrés sur Annihilator ?',
     );
-    expect(page.el('hp-modal').hidden).toBe(false);
     expect(page.count()).toBe('2 changements');
-    // Le monstre en cours porte l'anneau du choix, et le rechoisir ne demande rien.
     expect(page.tile(BOSS).getAttribute('aria-current')).toBe('true');
-    page.el('hp-close').click();
+    // Le rechoisir ne demande rien.
+    const before = page.confirm.mock.calls.length;
+    await page.choose(BOSS);
+    expect(page.confirm.mock.calls.length).toBe(before);
 
     page.el('m-reset').click();
     await page.settle();
-    expect(page.count()).toBe('aucune modification');
+    expect(page.count()).toBe('');
     expect(page.chips('113651')).toEqual([['Barrier', '', '', '—', '✕']]);
     // Plus rien en attente : on quitte sans question, et y revenir relit le kit.
     const asked = page.confirm.mock.calls.length;
@@ -979,11 +919,11 @@ describe('Monstres — la page, sur le vrai markup', () => {
     expect(page.window.location.hash).toBe(HASH);
   });
 
-  it('un monstre inconnu dans l’adresse : le journal le dit, et le picker s’ouvre', async () => {
+  it('un monstre inconnu dans l’adresse : le journal le dit, et la liste reste là', async () => {
     const page = await monsters({ hash: '#monsters/nope' });
     expect(page.el('journal').dataset.state).toBe('ko');
     expect(page.el('log').textContent).toContain('monstre inconnu : nope');
-    expect(page.el('m-who').textContent).toBe('Aucun monstre choisi.');
-    expect(page.el('hp-modal').hidden).toBe(false);
+    expect(page.el('m-who').textContent).toBe('Choisir un monstre dans la liste.');
+    expect(page.rows()).toHaveLength(4);
   });
 });

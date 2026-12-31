@@ -1,6 +1,7 @@
-// Onglet « Effets » : le catalogue des effets (paires buff ↔ debuff, orphelins)
-// et l'entrée curée de chacun — nom, description, icône, nature, famille, clés,
-// masquage, note — ou la création d'un effet sans texte en jeu.
+// Écran « Effets » : la liste des effets du glossaire à gauche (buff en bleu, debuff en
+// rouge), la fiche de celui qu'on ouvre à droite — son nom et sa description, le masquage,
+// et sous « Autres réglages » l'icône, la nature, la famille, les clés des tags, la note —,
+// ou la création d'un effet que le jeu ne nomme pas.
 import {
   $,
   canDiscard,
@@ -14,7 +15,10 @@ import {
   state,
   stateLoaded,
 } from '../lib.js';
+import { gameBlur, gameField, gameInput } from '../game-text.mjs';
 import { effectTile } from '../gear-view.mjs';
+import { langBar } from '../langs.mjs';
+import { grow } from '../text-field.mjs';
 
 let fx = {
   catalog: { pairs: [], orphanBuffs: [], orphanDebuffs: [] },
@@ -38,6 +42,7 @@ let refused = new Map(); // effets écartés au dernier enregistrement : id → 
 // La réponse de la recherche : id → le champ qui a répondu. `null` : saisie
 // vide, tout le catalogue reste. La règle est au serveur (`effect-search`).
 let matches = null;
+let nature = ''; // `buff`, `debuff`, ou les deux
 let drawnBase = state.imgBase; // la base du dernier dessin (cf. `init`)
 
 /** Le délai de la recherche des tables du jeu : elle part après la dernière frappe. */
@@ -47,9 +52,9 @@ const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
 const sideOf = (isDebuff) => (isDebuff ? 'debuff' : 'buff');
 
 // ------------------------------------------------------ l'icône
-/** La tuile d'un effet, celle du site (`effectTile` de `gear-view.mjs`) : 28 px dans le catalogue, 48 sur la fiche. */
-const tile = (icon, isDebuff, big) =>
-  effectTile({ imgBase: state.imgBase, esc }, icon, isDebuff, big ? 48 : 28);
+/** La tuile d'un effet, celle du site (`effectTile` de `gear-view.mjs`) : 32 px dans la liste, 48 sur la fiche. */
+const env = () => ({ imgBase: state.imgBase, esc });
+const tile = (icon, isDebuff, big) => effectTile(env(), icon, isDebuff, big ? 48 : 32);
 
 // ------------------------------------------------------ le modèle
 const rowOf = (id) => byId.get(id) ?? drafts.get(id);
@@ -135,21 +140,30 @@ const allRows = () => {
   return [...pairs.flatMap((p) => [p.buff, p.debuff]), ...orphanBuffs, ...orphanDebuffs];
 };
 
+/** Le filtre : sa valeur, son libellé, le compte du serveur, ce qui passe. */
 const FILTERS = [
-  ['x-nodesc', (row) => row.noDesc],
-  ['x-curated', (row) => row.overridden],
-  ['x-hidden', (row) => row.hidden],
+  ['nodesc', 'Sans description', 'noDesc', (row) => row.noDesc],
+  ['curated', 'Modifiés par nous', 'curated', (row) => row.overridden],
+  ['hidden', 'Masqués', 'hidden', (row) => row.hidden],
 ];
-
-const filtering = () =>
-  Boolean(matches) || Boolean($('x-nature').value) || FILTERS.some(([id]) => $(id).checked);
 
 /** L'effet passe la recherche et les filtres. */
 function passes(row) {
-  const nature = $('x-nature').value;
   if (nature && sideOf(row.isDebuff) !== nature) return false;
-  if (FILTERS.some(([id, is]) => $(id).checked && !is(row))) return false;
+  const filter = FILTERS.find(([id]) => id === $('x-filter').value);
+  if (filter && !filter[3](row)) return false;
   return !matches || Boolean(matches[row.id]);
+}
+
+/** Le filtre, avec ses comptes ; le choix en cours reste. */
+function drawFilter() {
+  const now = $('x-filter').value;
+  $('x-filter').innerHTML =
+    '<option value="">Tous les effets</option>' +
+    FILTERS.map(
+      ([id, label, count]) =>
+        `<option value="${id}"${id === now ? ' selected' : ''}>${label} (${fx.counts[count] ?? 0})</option>`,
+    ).join('');
 }
 
 /** Pourquoi la ligne sort : le champ qui a répondu à la recherche. */
@@ -158,115 +172,57 @@ function why(m) {
   if (m.field === 'key') return `clé ${m.value}`;
   const lang = m.field.slice('name.'.length);
   // Le nom anglais est celui de la ligne : inutile de le redire.
-  return lang === 'en' ? 'nom en' : `nom ${lang} · ${m.value}`;
+  return lang === 'en' ? '' : `${lang} : ${m.value}`;
 }
 
 /** Le point d'une ligne : rouge = refusée au dernier enregistrement, accent = modifiée. */
 const dot = (id) =>
   refused.has(id)
-    ? `<i class="pt ko" role="img" aria-label="refusé" title="${esc(refused.get(id))}"></i>`
+    ? `<i class="dot ko" role="img" aria-label="refusé" title="${esc(refused.get(id))}"></i>`
     : changed(id)
-      ? '<i class="pt edit" role="img" aria-label="modifié" title="Modifié, pas encore enregistré"></i>'
+      ? '<i class="dot edit" role="img" aria-label="modifié" title="Modifié, pas encore enregistré"></i>'
       : '';
 
-/**
- * Une ligne du catalogue. `lit` faux : l'effet ne passe pas lui-même, il n'est
- * là que comme MIROIR de celui qui passe — atténué, sans raison.
- */
-function rowHtml(row, lit) {
+/** Une ligne : l'icône, le nom dans la couleur de sa nature, une précision, ce qui la distingue. */
+function rowHtml(row) {
   const draft = drafts.has(row.id);
-  const side = sideOf(row.isDebuff);
-  const m = lit && matches ? matches[row.id] : null;
-  const badges = [
-    `<span class="badge x-nat ${side}">${side}</span>`,
-    row.irremovable
-      ? '<span class="badge off" title="Variante irremovable : un effet à part de sa version normale">irremovable</span>'
-      : '',
-    draft ? '<span class="badge edit">nouveau</span>' : '',
-    row.hidden ? '<span class="badge off">masqué</span>' : '',
-    row.noDesc && !draft ? '<span class="badge warn">sans description</span>' : '',
-    !row.icon && !draft ? '<span class="badge ko">sans icône</span>' : '',
-  ].join('');
-  const meta = [
-    `<span class="mono">${esc(row.id)}</span>`,
-    esc(fx.origins[row.origin] ?? row.origin),
-    row.overridden && row.origin !== 'curated' ? 'curé' : '',
-    row.family ? esc(row.family) : '',
-  ]
-    .filter(Boolean)
-    .join(' · ');
-  return `<button type="button" class="x-row${lit ? '' : ' x-dim'}" data-id="${esc(row.id)}" aria-current="${row.id === current}">${tile(row.icon, row.isDebuff)}<span class="x-main"><span class="x-line"><span class="x-name${row.name ? '' : ' none'}">${esc(row.name || 'sans nom')}</span>${badges}</span><span class="x-meta">${meta}</span>${m ? `<span class="x-why">${esc(why(m))}</span>` : ''}</span><span class="x-pt">${dot(row.id)}</span></button>`;
+  const m = matches?.[row.id];
+  const sub = [m ? why(m) : '', row.irremovable ? 'non retirable' : ''].filter(Boolean).join(', ');
+  const badge = draft
+    ? '<span class="badge edit">nouveau</span>'
+    : row.hidden
+      ? '<span class="badge off">masqué</span>'
+      : !row.icon
+        ? '<span class="badge ko">sans icône</span>'
+        : row.noDesc
+          ? '<span class="badge warn">sans texte</span>'
+          : row.overridden
+            ? '<span class="badge off" title="Notre texte ou nos réglages remplacent ceux du jeu">modifié</span>'
+            : '';
+  return `<button type="button" class="row-btn" data-id="${esc(row.id)}"${row.id === current ? ' aria-current="true"' : ''}>${tile(row.icon, row.isDebuff)}<span class="row-txt"><span class="text-${sideOf(row.isDebuff)}">${esc(row.name || row.id)}</span>${sub ? `<span class="lbl">${esc(sub)}</span>` : ''}</span>${badge}<span data-dot>${dot(row.id)}</span></button>`;
 }
 
 const rowButton = (id) =>
-  [...$('x-rows').querySelectorAll('.x-row')].find((b) => b.dataset.id === id);
-
-const sep = (text) => `<div class="x-sep">${esc(text)}</div>`;
-const VOID = '<span class="x-void"></span>';
+  [...$('x-rows').querySelectorAll('.row-btn')].find((b) => b.dataset.id === id);
 
 function renderList() {
   const list = $('x-rows');
   const focused = list.contains(document.activeElement) ? document.activeElement.dataset.id : null;
-  const nature = $('x-nature').value;
   // L'effet ouvert garde sa ligne : enregistré, il sortirait d'un filtre sous
   // le curseur.
-  const shown = (row) => passes(row) || row.id === current;
-  const { pairs, orphanBuffs, orphanDebuffs } = fx.catalog;
-  const lit = allRows().filter(passes).length;
+  const rows = allRows().filter((row) => passes(row) || row.id === current);
   drawnBase = state.imgBase;
-
-  let html = drafts.size
-    ? sep(`Nouveaux, pas encore enregistrés (${drafts.size})`) +
-      [...drafts.values()].map((row) => `<div class="x-pair">${rowHtml(row, true)}</div>`).join('')
-    : '';
-  let rows = 0;
-  if (nature) {
-    // Une nature choisie : une seule colonne, les effets en paire puis les autres.
-    const side = (row) => sideOf(row.isDebuff) === nature && shown(row);
-    const paired = pairs.map((p) => p[nature]).filter(side);
-    const alone = (nature === 'buff' ? orphanBuffs : orphanDebuffs).filter(side);
-    const line = (row) => `<div class="x-pair">${rowHtml(row, true)}</div>`;
-    html += paired.map(line).join('');
-    if (alone.length) html += sep(`Sans miroir (${alone.length})`) + alone.map(line).join('');
-    rows = paired.length + alone.length;
-  } else {
-    // Une paire reste entière dès qu'un de ses deux membres passe : on cherche
-    // un effet, on veut voir son miroir.
-    for (const p of pairs) {
-      const b = shown(p.buff);
-      const d = shown(p.debuff);
-      if (!b && !d) continue;
-      html += `<div class="x-pair">${rowHtml(p.buff, b)}${rowHtml(p.debuff, d)}</div>`;
-      rows += 1;
-    }
-    const ob = orphanBuffs.filter(shown);
-    const od = orphanDebuffs.filter(shown);
-    const n = Math.max(ob.length, od.length);
-    if (n) html += sep(`Sans miroir (${ob.length + od.length})`);
-    for (let i = 0; i < n; i++)
-      html += `<div class="x-pair">${ob[i] ? rowHtml(ob[i], true) : VOID}${od[i] ? rowHtml(od[i], true) : VOID}</div>`;
-    rows += n;
-  }
-  list.innerHTML = html;
-  list.classList.toggle('one', Boolean(nature));
-  $('x-heads').hidden = Boolean(nature) || !rows;
+  list.innerHTML =
+    [...drafts.values(), ...rows].map(rowHtml).join('') ||
+    '<p class="empty">Aucun effet ne correspond.</p>';
   if (focused) rowButton(focused)?.focus();
-
-  const c = fx.counts;
-  $('x-total').textContent = filtering()
-    ? `${lit} sur ${plural(c.total ?? 0, 'effet')}`
-    : `${plural(c.total ?? 0, 'effet')} — ${plural(c.statuses ?? 0, 'statut')}, ${plural(c.mechanics ?? 0, 'mécanique')}, ${plural(c.creations ?? 0, 'création')} · ${plural(c.curated ?? 0, 'curé')} · ${c.noDesc ?? 0} sans description · ${plural(c.hidden ?? 0, 'masqué')}`;
-  $('x-empty').hidden = rows > 0 || drafts.size > 0;
-  $('x-empty').textContent = 'Aucun effet ne correspond.';
 }
 
 function refreshBar() {
   const n = pending().length;
   const no = refused.size;
   $('x-count').innerHTML =
-    (n
-      ? `<span class="badge edit">${plural(n, 'effet')} modifié${n > 1 ? 's' : ''}</span>`
-      : '<span>aucune modification</span>') +
+    (n ? `<span class="badge edit">${plural(n, 'effet')} modifié${n > 1 ? 's' : ''}</span>` : '') +
     (no ? `<span class="badge ko">${no} refus</span>` : '');
   $('x-save').disabled = !n;
   // « Annuler » retire aussi une création laissée vierge.
@@ -274,27 +230,25 @@ function refreshBar() {
 }
 
 // ------------------------------------------------------ la fiche
-/** Le texte du jeu, lisible : balises retirées, `\n` littéraux en sauts de ligne. */
-const plain = (s) => (s ?? '').replace(/<\/?[^>]+>/g, '').replace(/\\n/g, '\n');
-
-const ICON_SOURCE = {
-  none: '<span class="x-ko">sans icône</span>',
-  wiki: '<span class="x-warn">icône du wiki</span>',
-  game: '<span class="x-ok">icône du jeu</span>',
+const ICONS = {
+  none: '<span class="badge ko">sans icône</span>',
+  wiki: '<span title="Le jeu n’en a pas : elle est choisie ici">icône du wiki</span>',
 };
 
 function sheetBadges(row) {
-  const f = workOf(row);
-  const side = sideOf(debuffOf(row, f));
   return (
-    `<span class="badge x-nat ${side}">${side}</span>` +
-    (row.irremovable ? '<span class="badge off">irremovable</span>' : '') +
     (drafts.has(row.id) ? '<span class="badge edit">nouveau</span>' : '') +
     (refused.has(row.id)
       ? `<span class="badge ko" title="${esc(refused.get(row.id))}">refusé</span>`
       : '') +
-    (changed(row.id) ? '<span class="badge edit">modifié</span>' : '')
+    (changed(row.id) ? '<span class="badge edit">à enregistrer</span>' : '')
   );
+}
+
+/** L'effet du même nom dans l'autre sens (Increased / Reduced Speed), s'il existe. */
+function mirrorOf(id) {
+  const p = fx.catalog.pairs.find((x) => x.buff.id === id || x.debuff.id === id);
+  return p && (p.buff.id === id ? p.debuff : p.buff);
 }
 
 /** Les familles du côté EFFECTIF ; un tag d'un autre côté reste proposé, pour ne pas l'effacer. */
@@ -302,7 +256,7 @@ function tagOptions(row, f) {
   const side = sideOf(debuffOf(row, f));
   const known = fx.families[side] ?? [];
   return (
-    '<option value="">par défaut (taxonomie)</option>' +
+    '<option value="">d’après le jeu</option>' +
     known
       .map(
         (o) =>
@@ -319,58 +273,53 @@ const preview = (row, f) =>
   tile(f.icon.trim() || row.extracted?.icon || '', debuffOf(row, f), true);
 const titleOf = (row, f) => (f.name.en ?? '').trim() || row.extracted?.name.en || row.id;
 
+/** Le sous-titre : la nature, l'autre sens, d'où il vient, son id. */
+function subHtml(row, f) {
+  const mirror = mirrorOf(row.id);
+  return [
+    `<span>${debuffOf(row, f) ? 'Debuff' : 'Buff'}${row.irremovable ? ', non retirable' : ''}</span>`,
+    `<span>${esc(fx.origins[row.origin] ?? row.origin)}</span>`,
+    `<span class="mono">${esc(row.id)}</span>`,
+    ICONS[!row.icon ? 'none' : row.iconEditorial ? 'wiki' : 'game'] ?? '',
+    mirror
+      ? `<button class="btn ghost sm" type="button" data-open="${esc(mirror.id)}" title="L’effet dans l’autre sens">${esc(mirror.name)}</button>`
+      : '',
+  ].join('');
+}
+
 function renderSheet() {
   const row = rowOf(current);
   if (!row) {
-    $('x-sheet').innerHTML = '<div class="empty">Choisir un effet dans le catalogue.</div>';
+    $('x-sheet').innerHTML = '<div class="empty">Choisir un effet dans la liste.</div>';
     return;
   }
   const f = workOf(row);
   const ext = row.extracted;
-  const creation = !ext;
-  const icon = !row.icon ? 'none' : row.iconEditorial ? 'wiki' : 'game';
-  const langField = (kind, l) =>
-    kind === 'name'
-      ? `<label class="x-lang"><span>${esc(l)}</span><input data-f="name" data-lang="${esc(l)}" value="${esc(f.name[l] ?? '')}" placeholder="${esc(ext?.name[l] ?? '')}" aria-label="Nom — ${esc(l)}" autocomplete="off" /></label>`
-      : `<label class="x-lang"><span>${esc(l)}</span><textarea data-f="desc" data-lang="${esc(l)}" placeholder="${esc(ext?.desc[l] ?? '')}" aria-label="Description — ${esc(l)}">${esc(f.desc[l] ?? '')}</textarea></label>`;
+  const open = $('x-sheet').querySelector('.more')?.open || !ext;
+  const text = (field) =>
+    gameField({ env: env(), langs: fx.langs, field, own: f[field], base: ext?.[field] });
+  const side = sideOf(debuffOf(row, f));
   $('x-sheet').innerHTML =
-    `<div class="x-who"><span id="x-preview">${preview(row, f)}</span><div class="x-id"><strong id="x-title">${esc(titleOf(row, f))}</strong><span class="x-meta"><span class="mono">${esc(row.id)}</span> · ${esc(fx.origins[row.origin] ?? row.origin)} · ${ICON_SOURCE[icon]}</span><span class="x-badges" id="x-badges">${sheetBadges(row)}</span></div></div>
-    ${
-      creation
-        ? '<p class="hint">Aucune donnée extraite pour cet id : l\'effet est porté en entier par son entrée curée — une mécanique réelle du jeu, sans texte dans les tables (Uncounterable, Elemental Advantage…). Son nom, sa description, son icône et ses clés le définissent.</p>'
-        : `<div class="x-ext"><div class="lbl">Ce que le jeu fournit</div>${
-            ext.desc.en
-              ? `<p class="x-desc">${esc(plain(ext.desc.en))}</p>`
-              : '<p class="x-desc none">Pas de description dans les tables.</p>'
-          }${
-            row.keys.length
-              ? `<div class="chips">${row.keys.map((k) => `<span class="chip x-key">${esc(k)}</span>`).join('')}</div>`
-              : ''
-          }${ext.tooltips.length ? `<p class="x-meta">Tooltips fusionnés : <span class="mono">${esc(ext.tooltips.join(', '))}</span></p>` : ''}</div>`
-    }
-    <div class="x-block">
-      <h3>Nom</h3>
-      <p class="hint">${creation ? 'L’anglais est requis.' : 'Vide = le nom extrait, en gris dans le champ.'}</p>
-      <div class="x-langs">${fx.langs.map((l) => langField('name', l)).join('')}</div>
-    </div>
-    <div class="x-block">
-      <h3>Description</h3>
-      <p class="hint">${creation ? 'Par langue ; sans valeur, l’anglais sert.' : 'Rare : vide = la description extraite.'}</p>
-      <div class="x-langs">${fx.langs.map((l) => langField('desc', l)).join('')}</div>
-    </div>
-    <div class="form">
-      <div class="field"><label for="x-icon">Icône (sprite ui/effect)</label><input id="x-icon" data-f="icon" class="w-search mono" list="x-icons" value="${esc(f.icon)}" placeholder="${esc(ext?.icon || 'IG_Buff_AttackUp')}" autocomplete="off" /></div>
-      <div class="field"><label for="x-isdebuff">Nature</label><select id="x-isdebuff" data-f="isDebuff">
-        <option value=""${f.isDebuff === '' ? ' selected' : ''}>${creation ? 'buff (par défaut)' : `celle de l’extrait (${sideOf(ext.isDebuff)})`}</option>
-        <option value="false"${f.isDebuff === 'false' ? ' selected' : ''}>buff</option>
-        <option value="true"${f.isDebuff === 'true' ? ' selected' : ''}>debuff</option>
-      </select></div>
-      <div class="field"><label for="x-tag" id="x-tag-label">Famille éditoriale (${sideOf(debuffOf(row, f))})</label><select id="x-tag" data-f="tag">${tagOptions(row, f)}</select></div>
-    </div>
-    <div class="field x-wide"><label for="x-keys">Clés éditoriales ({B/…} et {D/…}) — virgule ou retour à la ligne</label><textarea id="x-keys" data-f="keys" class="mono" placeholder="BT_SEAL_COUNTER, UNCOUNTERABLE">${esc(f.keys)}</textarea></div>
-    <label class="check"><input type="checkbox" data-f="hidden"${f.hidden ? ' checked' : ''} /> Masquer du site (bruit, interne)</label>
-    <div class="field x-wide"><label for="x-note">Note interne</label><textarea id="x-note" data-f="note">${esc(f.note)}</textarea></div>
-    <p class="hint">${creation ? 'Une création garde au moins son nom anglais.' : 'Tout vider puis « Enregistrer » retire l’entrée curée : l’extrait fait foi.'}</p>`;
+    `<div class="sheet-head"><span id="x-preview">${preview(row, f)}</span><div class="sheet-id"><h2 id="x-title" class="text-${side}">${esc(titleOf(row, f))}</h2><div class="sheet-sub" id="x-sub">${subHtml(row, f)}</div></div><div class="sheet-tools"><span id="x-badges">${sheetBadges(row)}</span>${langBar(fx.langs.slice(1))}</div></div>
+    ${text('name')}
+    ${text('desc')}
+    <label class="check"><input type="checkbox" data-f="hidden"${f.hidden ? ' checked' : ''} /> Masquer sur le site</label>
+    <details class="more"${open ? ' open' : ''}><summary>Autres réglages</summary>
+      <div class="form">
+        <div class="field"><label for="x-icon">Icône</label><input id="x-icon" data-f="icon" class="w-search mono" list="x-icons" value="${esc(f.icon)}" placeholder="${esc(ext?.icon || 'IG_Buff_AttackUp')}" autocomplete="off" /></div>
+        <div class="field"><label for="x-isdebuff">Nature</label><select id="x-isdebuff" data-f="isDebuff">
+          <option value=""${f.isDebuff === '' ? ' selected' : ''}>${ext ? `celle du jeu (${sideOf(ext.isDebuff)})` : 'buff'}</option>
+          <option value="false"${f.isDebuff === 'false' ? ' selected' : ''}>buff</option>
+          <option value="true"${f.isDebuff === 'true' ? ' selected' : ''}>debuff</option>
+        </select></div>
+        <div class="field"><label for="x-tag">Famille</label><select id="x-tag" data-f="tag">${tagOptions(row, f)}</select></div>
+      </div>
+      <div class="field x-wide"><label for="x-keys">Clés à nous pour les tags {B/…} et {D/…}, une par ligne</label><textarea id="x-keys" data-f="keys" class="mono" placeholder="BT_SEAL_COUNTER">${esc(f.keys)}</textarea></div>
+      ${row.keys.length ? `<div class="field"><span class="lbl">Clés reconnues</span><div class="x-keys">${row.keys.map((k) => `<span class="badge mono">${esc(k)}</span>`).join('')}</div></div>` : ''}
+      ${(ext?.tooltips.length ?? 0) > 1 ? `<p class="hint">Réunit les textes du jeu <span class="mono">${esc(ext.tooltips.join(', '))}</span>.</p>` : ''}
+      <div class="field x-wide"><label for="x-note">Note interne</label><textarea id="x-note" data-f="note">${esc(f.note)}</textarea></div>
+    </details>`;
+  for (const area of $('x-sheet').querySelectorAll('.txt textarea')) grow(area);
 }
 
 // ------------------------------------------------------ la saisie
@@ -380,7 +329,7 @@ function afterEdit() {
   const row = rowOf(id);
   if (!changed(id)) edits.delete(id);
   refused.delete(id);
-  const pt = rowButton(id)?.querySelector('.x-pt');
+  const pt = rowButton(id)?.querySelector('[data-dot]');
   if (pt) pt.innerHTML = dot(id);
   $('x-badges').innerHTML = sheetBadges(row);
   refreshBar();
@@ -392,19 +341,36 @@ $('x-sheet').oninput = (e) => {
   const row = rowOf(current);
   if (!field || !row) return;
   const f = touch(current);
-  if (field === 'name' || field === 'desc') f[field][el.dataset.lang] = el.value;
+  if (field === 'name' || field === 'desc') gameInput(env(), el, f[field], row.extracted?.[field]);
   else if (field === 'hidden') f.hidden = el.checked;
   else f[field] = el.value;
+  if (el.tagName === 'TEXTAREA') grow(el);
   // Une frappe ne redessine pas la fiche (le champ garde le curseur) : seuls
   // le titre, la tuile et les familles du côté effectif suivent.
   if (field === 'name') $('x-title').textContent = titleOf(row, f);
   if (field === 'icon' || field === 'isDebuff') $('x-preview').innerHTML = preview(row, f);
   if (field === 'isDebuff') {
+    $('x-title').className = `text-${sideOf(debuffOf(row, f))}`;
+    $('x-sub').innerHTML = subHtml(row, f);
     $('x-tag').innerHTML = tagOptions(row, f);
-    $('x-tag-label').textContent = `Famille éditoriale (${sideOf(debuffOf(row, f))})`;
   }
   afterEdit();
 };
+
+$('x-sheet').onclick = (e) => {
+  const to = e.target.closest('[data-open]')?.dataset.open;
+  if (to) return select(to);
+  const field = e.target.closest('[data-game-back]')?.closest('[data-game]').dataset.game;
+  if (!field) return;
+  touch(current)[field] = {};
+  afterEdit();
+  renderSheet();
+  $('x-sheet').querySelector(`[data-f="${field}"]`)?.focus();
+};
+$('x-sheet').addEventListener('change', (e) => {
+  const { f, lang } = e.target.dataset;
+  if (lang) gameBlur(e.target, rowOf(current)?.extracted?.[f]);
+});
 
 // ------------------------------------------------------ la sélection
 function select(id) {
@@ -416,11 +382,16 @@ function select(id) {
   // Ouvert par l'adresse, il peut être loin dans le catalogue.
   rowButton(id)?.scrollIntoView({ block: 'nearest' });
   renderSheet();
+  $('x-split').classList.add('open');
 }
 
 $('x-rows').onclick = (e) => {
-  const b = e.target.closest('.x-row');
+  const b = e.target.closest('.row-btn');
   if (b) select(b.dataset.id);
+};
+$('x-back').onclick = () => {
+  $('x-split').classList.remove('open');
+  rowButton(current)?.focus();
 };
 
 // ------------------------------------------------------ la recherche
@@ -454,9 +425,23 @@ $('x-q').oninput = () => {
   else searchTimer = setTimeout(runSearch, SEARCH_DELAY);
 };
 
-for (const id of ['x-nature', ...FILTERS.map(([f]) => f)]) $(id).oninput = renderList;
+$('x-filter').onchange = renderList;
+$('x-nature').onclick = (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  nature = b.dataset.nature;
+  for (const x of $('x-nature').children) x.setAttribute('aria-pressed', String(x === b));
+  renderList();
+};
 
-// ------------------------------------------------------ « ＋ effet »
+// ------------------------------------------------------ « ＋ »
+function showNew(on) {
+  $('x-new-box').hidden = !on;
+  $('x-add').setAttribute('aria-expanded', String(on));
+  (on ? $('x-new-id') : $('x-add')).focus();
+}
+$('x-add').onclick = () => showNew($('x-new-box').hidden);
+
 /**
  * Ouvre la fiche vierge d'un effet créé. L'id est forgé par le serveur (la
  * règle de l'admin) ; un id qui existe déjà ne se crée pas, sa fiche s'ouvre.
@@ -503,6 +488,7 @@ async function newEffect() {
     });
   }
   $('x-new-id').value = '';
+  showNew(false);
   refreshBar();
   select(id);
   $('x-sheet').querySelector('[data-f="name"][data-lang="en"]')?.focus();
@@ -513,11 +499,12 @@ $('x-new-id').onkeydown = (e) => {
   if (e.key === 'Enter' && !e.isComposing) {
     e.preventDefault();
     newEffect();
-  }
+  } else if (e.key === 'Escape') showNew(false);
 };
 
 // ------------------------------------------------------ l'état
 function renderEffects() {
+  drawFilter();
   renderList();
   renderSheet();
   refreshBar();
@@ -539,6 +526,7 @@ $('x-reset').onclick = () => {
   drafts.clear();
   refused.clear();
   if (current && !rowOf(current)) current = null;
+  if (!current) $('x-split').classList.remove('open');
   renderEffects();
 };
 
@@ -608,7 +596,15 @@ sections.register('effects', {
         renderEffects();
         if (open) select(decodeURIComponent(open));
       })
-      .catch((e) => log([`Effets illisibles : ${e}`], false));
+      .catch((e) => {
+        $('x-rows').innerHTML = '<p class="empty">Effets illisibles.</p>';
+        log([`Effets illisibles : ${e}`], false);
+      });
+  },
+  // `#effects/<id>` alors que la page est déjà là : « Aller à… ».
+  open: () => {
+    const id = decodeURIComponent(/^#effects\/(.+)$/.exec(location.hash)?.[1] ?? '');
+    if (id && id !== current) select(id);
   },
   // Des effets en attente ne survivent pas à un rechargement de la page.
   dirty: () => pending().length,

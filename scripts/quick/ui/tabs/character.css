@@ -119,12 +119,6 @@
 #tab-character .c-tabs .tab:focus-visible {
   outline-offset: -2px;
 }
-#tab-character .c-tabs .dot.edit {
-  background: var(--accent);
-}
-#tab-character .c-tabs .dot.warn {
-  background: var(--warn);
-}
 #tab-character #c-panel:empty {
   display: none;
 }

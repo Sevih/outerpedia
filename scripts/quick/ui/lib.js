@@ -17,6 +17,7 @@
  * éditer et rafraîchir suffit.
  */
 
+import { effectTile } from './gear-view.mjs';
 import { heroTile } from './hero-tile.mjs';
 import { installLangs } from './langs.mjs';
 import { GROUPS, screenOf } from './menu.mjs';
@@ -730,6 +731,23 @@ const paletteSources = () => [
           kind: `guide, ${c.label}`,
         })),
     ),
+  ),
+  getJson('/api/effects/state').then(({ catalog: c }) =>
+    [...c.pairs.flatMap((p) => [p.buff, p.debuff]), ...c.orphanBuffs, ...c.orphanDebuffs].map(
+      (e) => ({
+        to: `effects/${encodeURIComponent(e.id)}`,
+        label: e.name || e.id,
+        kind: `${e.isDebuff ? 'debuff' : 'buff'}${e.irremovable ? ' non retirable' : ''}`,
+        icon: effectTile({ imgBase: state.imgBase, esc }, e.icon, e.isDebuff, 28),
+      }),
+    ),
+  ),
+  getJson('/api/items/state').then((r) =>
+    r.items.map((i) => ({
+      to: `items/${encodeURIComponent(i.id)}`,
+      label: i.name || i.id,
+      kind: 'item',
+    })),
   ),
 ];
 

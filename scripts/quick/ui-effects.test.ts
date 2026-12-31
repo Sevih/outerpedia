@@ -246,10 +246,6 @@ describe('Effets — la page, sur le vrai markup', () => {
       input.value = value;
       fire(input, 'input');
     };
-    const cell = (b: Element | null): string =>
-      b?.classList.contains('x-row')
-        ? `${b.classList.contains('x-dim') ? '~' : ''}${(b as HTMLElement).dataset.id}`
-        : '';
     return {
       el,
       all,
@@ -259,27 +255,23 @@ describe('Effets — la page, sur le vrai markup', () => {
       settle,
       type,
       fire,
-      /** Le catalogue tel qu'il se lit : une rangée par ligne, `~` devant un miroir atténué. */
-      grid: () =>
-        all('#x-rows > *').map((line) =>
-          line.classList.contains('x-sep')
-            ? line.textContent
-            : [...line.children].map((b) => cell(b)).join(' | '),
-        ),
-      /** Une ligne : son nom, ses badges, sa seconde ligne, sa raison, son point. */
+      /** La liste telle qu'elle se lit : un id par ligne. */
+      grid: () => all('#x-rows .row-btn').map((b) => b.dataset.id),
+      /** Une ligne : son nom et sa couleur, sa précision, son badge, son point, sa tuile. */
       line: (id: string) => {
-        const b = all('#x-rows .x-row').find((r) => r.dataset.id === id);
+        const b = all('#x-rows .row-btn').find((r) => r.dataset.id === id);
+        const name = b?.querySelector('.row-txt > :first-child');
         return {
-          name: b?.querySelector('.x-name')?.textContent,
-          badges: [...(b?.querySelectorAll('.badge') ?? [])].map((x) => x.textContent),
-          meta: b?.querySelector('.x-meta')?.textContent,
-          why: b?.querySelector('.x-why')?.textContent ?? '',
-          dot: b?.querySelector('.pt')?.className ?? '',
+          name: name?.textContent,
+          tone: name?.className,
+          sub: b?.querySelector('.row-txt .lbl')?.textContent ?? '',
+          badge: b?.querySelector('.badge')?.textContent ?? '',
+          dot: b?.querySelector('.dot')?.className ?? '',
           icon: b?.querySelector('.pv-fx')?.className,
         };
       },
       open: (id: string) =>
-        all('#x-rows .x-row')
+        all('#x-rows .row-btn')
           .find((b) => b.dataset.id === id)
           ?.click(),
       /** Cherche, et attend la réponse (200 ms après la dernière frappe). */
@@ -290,14 +282,15 @@ describe('Effets — la page, sur le vrai markup', () => {
         vi.useRealTimers();
         await settle();
       },
-      check: (id: string, on = true) => {
-        el(id).checked = on;
-        fire(el(id), 'input');
-      },
       pick: (id: string, value: string) => {
         el(id).value = value;
         fire(el(id), 'input');
+        fire(el(id), 'change');
       },
+      nature: (value: string) =>
+        all('#x-nature button')
+          .find((b) => b.dataset.nature === value)
+          ?.click(),
       /** Un champ de la fiche, par son `data-f` (et sa langue). */
       field: (f: string, lang?: string) =>
         all(
@@ -320,61 +313,54 @@ describe('Effets — la page, sur le vrai markup', () => {
     expect(all('#tabs [data-tab="effects"]')[0].getAttribute('aria-current')).toBe('page');
     expect(all('#tabs [data-tab="effects"]')[0].textContent).toBe('Effets');
     expect(all('main')[0].classList.contains('wide')).toBe(true);
-    // Pas de menu latéral : une recherche, des filtres, le catalogue, la fiche.
-    expect(all('#tab-effects aside, #tab-effects nav')).toEqual([]);
+    expect(all('main')[0].classList.contains('split')).toBe(true);
   });
 
-  it('le catalogue : les paires côte à côte, puis les effets sans miroir', async () => {
+  it('la liste : une paire se suit, buff puis debuff, puis les effets seuls ; la couleur du nom dit la nature', async () => {
     const page = await effects();
-    expect(page.grid()).toEqual(['15 | 26', 'Sans miroir (3)', 'UNCOUNTERABLE | 1', ' | 900']);
-    expect(page.el('x-heads').hidden).toBe(false);
-    expect(page.el('x-total').textContent).toBe(
-      '5 effets — 3 statuts, 1 mécanique, 1 création · 2 curés · 1 sans description · 1 masqué',
-    );
+    expect(page.grid()).toEqual(['15', '26', 'UNCOUNTERABLE', '1', '900']);
     expect(page.line('15')).toEqual({
       name: 'Increased Speed',
-      badges: ['buff'],
-      meta: '15 · statut',
-      why: '',
+      tone: 'text-buff',
+      sub: '',
+      badge: '',
       dot: '',
       icon: 'pv-fx buff',
     });
-    // Une création curée : son origine, sa famille ; pas de « curé » en double.
-    expect(page.line('UNCOUNTERABLE').meta).toBe('UNCOUNTERABLE · création · Utility');
-    // Un effet extrait qui porte une entrée curée le dit.
-    expect(page.line('1')).toMatchObject({
-      badges: ['debuff', 'masqué'],
-      meta: '1 · statut · curé',
-      icon: 'pv-fx debuff',
-    });
-    expect(page.line('900')).toMatchObject({
-      badges: ['debuff', 'sans description', 'sans icône'],
-      meta: '900 · mécanique',
-      icon: 'pv-fx none',
-    });
-    expect(page.all('#x-rows .badge.warn').map((b) => b.textContent)).toEqual(['sans description']);
+    expect(page.line('26')).toMatchObject({ tone: 'text-debuff', icon: 'pv-fx debuff' });
+    // Un seul badge par ligne, et seulement pour ce qui sort de l'ordinaire.
+    expect(page.line('UNCOUNTERABLE').badge).toBe('modifié');
+    expect(page.line('1').badge).toBe('masqué');
+    expect(page.line('900')).toMatchObject({ badge: 'sans icône', icon: 'pv-fx none' });
+    // Le menu porte les comptes du serveur.
+    expect(page.options(page.el('x-filter'))).toEqual([
+      'Tous les effets',
+      'Sans description (1)',
+      'Modifiés par nous (2)',
+      'Masqués (1)',
+    ]);
   });
 
   it('la tuile : l’icône en masque teinté, sous la base des images ; « Interruption » garde ses couleurs', async () => {
     const page = await effects({
       edit: (c) => (c.pairs[0].debuff.icon = 'IG_Buff_Stat_Speed_Interruption_D'),
     });
-    const tinted = page.all('#x-rows .x-row[data-id="15"] .pv-fx')[0];
+    const tinted = page.all('#x-rows .row-btn[data-id="15"] .pv-fx')[0];
     expect(tinted.getAttribute('style')).toBe(
-      "width:28px;height:28px;--x-src:url('https://img.test/images/ui/effect/IG_15.webp')",
+      "width:32px;height:32px;--x-src:url('https://img.test/images/ui/effect/IG_15.webp')",
     );
     expect(tinted.querySelectorAll('i')).toHaveLength(3);
     expect(tinted.getAttribute('aria-hidden')).toBe('true');
-    const native = page.all('#x-rows .x-row[data-id="26"] .pv-fx')[0];
+    const native = page.all('#x-rows .row-btn[data-id="26"] .pv-fx')[0];
     expect(native.className).toBe('pv-fx');
-    expect(native.getAttribute('style')).toBe('width:28px;height:28px');
+    expect(native.getAttribute('style')).toBe('width:32px;height:32px');
     expect(native.querySelectorAll('i')).toHaveLength(0);
     expect(native.querySelector('img')?.getAttribute('src')).toBe(
       'https://img.test/images/ui/effect/IG_Buff_Stat_Speed_Interruption_D.webp',
     );
   });
 
-  it('la recherche part 200 ms après la dernière frappe, et chaque ligne dit POURQUOI elle sort', async () => {
+  it('la recherche part 200 ms après la dernière frappe, et la ligne dit ce qui a répondu quand ce n’est pas son nom', async () => {
     const page = await effects();
     vi.useFakeTimers();
     page.type(page.el('x-q'), 'sp');
@@ -387,105 +373,105 @@ describe('Effets — la page, sur le vrai markup', () => {
     expect(page.calls.filter((c) => c.path.includes('/search'))).toEqual([
       { path: '/api/effects/search?q=spe' },
     ]);
-    expect(page.grid()).toEqual(['15 | 26']);
-    expect(page.line('15').why).toBe('nom en');
-    expect(page.line('26').why).toBe('nom en');
-    expect(page.el('x-total').textContent).toBe('2 sur 5 effets');
+    expect(page.grid()).toEqual(['15', '26']);
+    // Le nom anglais est celui de la ligne : rien à redire.
+    expect(page.line('15').sub).toBe('');
 
-    // Par la clé : la raison la nomme.
+    // Par la clé : la ligne la nomme.
     await page.search('BT_SP');
-    expect(page.grid()).toEqual(['15 | 26']);
-    expect(page.line('15').why).toBe('clé BT_STAT|ST_SPEED');
+    expect(page.grid()).toEqual(['15', '26']);
+    expect(page.line('15').sub).toBe('clé BT_STAT|ST_SPEED');
 
-    // Par une autre langue que celle de la ligne : la raison montre le nom trouvé.
+    // Par une autre langue : le nom trouvé.
     await page.search('スピ');
-    expect(page.line('15').why).toBe('nom jp · スピードUP');
-    // La paire reste entière : le miroir qui ne répond pas est atténué, sans raison.
-    expect(page.grid()).toEqual(['15 | ~26']);
-    expect(page.line('26').why).toBe('');
+    expect(page.grid()).toEqual(['15']);
+    expect(page.line('15').sub).toBe('jp : スピードUP');
     await page.search('accrue');
-    expect(page.line('15').why).toBe('nom fr · Vitesse accrue');
-
-    await page.search('seal');
-    expect(page.grid()).toEqual(['Sans miroir (1)', 'UNCOUNTERABLE | ']);
-    expect(page.line('UNCOUNTERABLE').why).toBe('clé BT_SEAL_COUNTER');
+    expect(page.line('15').sub).toBe('fr : Vitesse accrue');
     await page.search('900');
-    expect(page.line('900').why).toBe('id 900');
+    expect(page.line('900').sub).toBe('id 900');
   });
 
   it('« tes » ne sort plus Increased Speed : la liste le dit, plutôt que de rester blanche', async () => {
     const page = await effects();
     await page.search('tes');
     expect(page.grid()).toEqual([]);
-    expect(page.el('x-empty').hidden).toBe(false);
-    expect(page.el('x-empty').textContent).toBe('Aucun effet ne correspond.');
-    expect(page.el('x-heads').hidden).toBe(true);
-    expect(page.el('x-total').textContent).toBe('0 sur 5 effets');
+    expect(page.el('x-rows').textContent).toBe('Aucun effet ne correspond.');
 
     // Champ vidé : tout revient aussitôt, sans attendre ni demander.
     const asked = page.calls.length;
     page.type(page.el('x-q'), '');
-    expect(page.grid()).toHaveLength(4);
+    expect(page.grid()).toHaveLength(5);
     expect(page.calls).toHaveLength(asked);
   });
 
-  it('les filtres : une nature = une colonne ; sans description, curés seulement, masqués', async () => {
+  it('les filtres : la nature en trois boutons, le reste dans un menu ; l’effet ouvert garde sa ligne', async () => {
     const page = await effects();
-    page.pick('x-nature', 'debuff');
-    expect(page.grid()).toEqual(['26', 'Sans miroir (2)', '1', '900']);
-    expect(page.el('x-rows').classList.contains('one')).toBe(true);
-    expect(page.el('x-heads').hidden).toBe(true);
-    expect(page.el('x-total').textContent).toBe('3 sur 5 effets');
-    page.pick('x-nature', 'buff');
-    expect(page.grid()).toEqual(['15', 'Sans miroir (1)', 'UNCOUNTERABLE']);
-    page.pick('x-nature', '');
-    expect(page.el('x-rows').classList.contains('one')).toBe(false);
-
-    page.check('x-nodesc');
-    expect(page.grid()).toEqual(['Sans miroir (1)', ' | 900']);
-    page.check('x-nodesc', false);
-    page.check('x-curated');
-    expect(page.grid()).toEqual(['Sans miroir (2)', 'UNCOUNTERABLE | 1']);
-    page.check('x-hidden');
-    expect(page.grid()).toEqual(['Sans miroir (1)', ' | 1']);
-    page.check('x-curated', false);
-    page.check('x-hidden', false);
+    page.nature('debuff');
+    expect(page.grid()).toEqual(['26', '1', '900']);
+    expect(page.all('#x-nature [aria-pressed="true"]').map((b) => b.textContent?.trim())).toEqual([
+      'Debuffs',
+    ]);
+    page.nature('buff');
+    expect(page.grid()).toEqual(['15', 'UNCOUNTERABLE']);
+    page.nature('');
+    page.pick('x-filter', 'nodesc');
+    expect(page.grid()).toEqual(['900']);
+    page.pick('x-filter', 'curated');
+    expect(page.grid()).toEqual(['UNCOUNTERABLE', '1']);
+    page.pick('x-filter', 'hidden');
+    expect(page.grid()).toEqual(['1']);
+    page.open('1');
+    page.pick('x-filter', 'nodesc');
+    expect(page.grid()).toEqual(['1', '900']);
+    page.pick('x-filter', '');
 
     // Les filtres se combinent avec la recherche.
     await page.search('spe');
-    page.pick('x-nature', 'debuff');
-    expect(page.grid()).toEqual(['26']);
+    page.nature('debuff');
+    expect(page.grid()).toEqual(['26', '1']);
   });
 
-  it('la fiche d’un effet extrait : ce que le jeu fournit, et l’extrait en placeholder', async () => {
+  it('la fiche : le texte du jeu DANS les champs, l’anglais d’abord ; le reste replié', async () => {
     const page = await effects();
-    expect(page.el('x-sheet').textContent?.trim()).toBe('Choisir un effet dans le catalogue.');
+    expect(page.el('x-sheet').textContent?.trim()).toBe('Choisir un effet dans la liste.');
     page.open('15');
     expect(location.hash).toBe('#effects/15');
-    expect(page.all('#x-rows .x-row[aria-current="true"]').map((b) => b.dataset.id)).toEqual([
+    // Sur téléphone, la fiche prend la place de la liste ; « ← Liste » y revient.
+    expect(page.el('x-split').classList.contains('open')).toBe(true);
+    page.el('x-back').click();
+    expect(page.el('x-split').classList.contains('open')).toBe(false);
+    expect(page.all('#x-rows .row-btn[aria-current="true"]').map((b) => b.dataset.id)).toEqual([
       '15',
     ]);
     expect(page.el('x-title').textContent).toBe('Increased Speed');
-    expect(page.all('#x-sheet .x-who .x-meta')[0].textContent).toBe('15 · statut · icône du jeu');
-    // Balises retirées, `\n` littéraux rendus en sauts de ligne.
-    expect(page.all('#x-sheet .x-desc')[0].textContent).toBe('Increases Speed.\nStacks.');
-    expect(page.all('#x-sheet .x-key').map((c) => c.textContent)).toEqual([
+    expect(page.el('x-title').className).toBe('text-buff');
+    expect([...page.el('x-sub').children].map((s) => s.textContent)).toEqual([
+      'Buff',
+      'statut',
+      '15',
+      'Reduced Speed',
+    ]);
+
+    // Six langues, le texte du jeu dedans ; ses sauts de ligne en vrais.
+    expect(page.all('#x-sheet [data-f="name"]')).toHaveLength(6);
+    expect(page.field('name', 'en').value).toBe('Increased Speed');
+    expect(page.field('name', 'fr').value).toBe('Vitesse accrue');
+    expect(page.field('name', 'kr').value).toBe('');
+    expect(page.field('desc', 'en').value).toBe('Increases <color=#fff>Speed</color>.\nStacks.');
+    // Le rendu au-dessus, puisqu'il dit plus que le champ.
+    const render = page.all('#x-sheet [data-game="desc"] .en .render')[0];
+    expect(render.className).toBe('render');
+    expect(render.innerHTML).toBe('Increases <span style="color:#fff">Speed</span>.<br>Stacks.');
+    expect(page.all('#x-sheet [data-game-back]').map((b) => b.hidden)).toEqual([true, true]);
+
+    expect((page.all('#x-sheet .more')[0] as HTMLDetailsElement).open).toBe(false);
+    expect(page.all('#x-sheet .x-keys .badge').map((c) => c.textContent)).toEqual([
       'BT_STAT|ST_SPEED',
       'INCREASED_SPEED',
     ]);
-    expect(page.all('#x-sheet .x-ext .x-meta')[0].textContent).toBe(
-      'Tooltips fusionnés : 15, 2015',
-    );
-
-    // Six langues pour le nom, six pour la description, vides : l'extrait est en gris.
-    expect(page.all('#x-sheet [data-f="name"]')).toHaveLength(6);
-    expect(page.all('#x-sheet [data-f="desc"]')).toHaveLength(6);
-    expect(page.field('name', 'en').value).toBe('');
-    expect(page.field('name', 'en').placeholder).toBe('Increased Speed');
-    expect(page.field('name', 'fr').placeholder).toBe('Vitesse accrue');
-    expect(page.field('name', 'kr').placeholder).toBe('');
-    expect(page.field('desc', 'en').placeholder).toBe(
-      'Increases <color=#fff>Speed</color>.\\nStacks.',
+    expect(page.all('#x-sheet .more .hint')[0].textContent).toBe(
+      'Réunit les textes du jeu 15, 2015.',
     );
     expect(page.field('icon').placeholder).toBe('IG_15');
     expect(page.field('icon').getAttribute('list')).toBe('x-icons');
@@ -493,18 +479,41 @@ describe('Effets — la page, sur le vrai markup', () => {
       'IG_15',
       'IG_Buff_Seal_Counter',
     ]);
-    expect(page.options(page.field('isDebuff'))).toEqual([
-      'celle de l’extrait (buff)',
-      'buff',
-      'debuff',
-    ]);
-    expect(page.options(page.field('tag'))).toEqual([
-      'par défaut (taxonomie)',
-      'Stat Boosts',
-      'Utility',
-    ]);
+    expect(page.options(page.field('isDebuff'))).toEqual(['celle du jeu (buff)', 'buff', 'debuff']);
+    expect(page.options(page.field('tag'))).toEqual(['d’après le jeu', 'Stat Boosts', 'Utility']);
     expect(page.field('hidden').checked).toBe(false);
-    expect(page.el('x-sheet').textContent).toContain('retire l’entrée curée');
+
+    // L'effet dans l'autre sens est à un clic.
+    page.all('#x-sub [data-open]')[0].click();
+    expect(page.el('x-title').textContent).toBe('Reduced Speed');
+  });
+
+  it('un texte à nous : seul l’écart au jeu est gardé ; vidé ou remis, le champ reprend le texte du jeu', async () => {
+    const page = await effects({ saved: () => ({ ok: true, log: ['fait'], saved: ['15'] }) });
+    page.open('15');
+    const back = () => page.all('#x-sheet [data-game="desc"] [data-game-back]')[0];
+    page.type(page.field('desc', 'en'), 'Faster.\nStacks.');
+    expect(back().hidden).toBe(false);
+    page.all('#x-sheet [data-game="desc"] .en .render');
+    page.type(page.field('name', 'fr'), 'Vitesse ++');
+    page.type(page.field('name', 'fr'), 'Vitesse accrue');
+    page.el('x-save').click();
+    await page.settle();
+    // Le saut de ligne repart comme le jeu l'écrit ; le nom revenu au jeu ne part pas.
+    expect(page.calls.find((c) => c.path === '/api/effects')?.body).toEqual({
+      changes: [{ id: '15', curated: { desc: { en: 'Faster.\\nStacks.' } }, was: {} }],
+    });
+
+    const other = await effects();
+    other.open('15');
+    other.type(other.field('name', 'en'), 'Haste');
+    other.type(other.field('name', 'en'), '');
+    other.fire(other.field('name', 'en'), 'change');
+    expect(other.field('name', 'en').value).toBe('Increased Speed');
+    other.type(other.field('name', 'en'), 'Haste');
+    other.all('#x-sheet [data-game="name"] [data-game-back]')[0].click();
+    expect(other.field('name', 'en').value).toBe('Increased Speed');
+    expect(other.el('x-save').disabled).toBe(true);
   });
 
   it('la fiche d’une création : son entrée curée dans les champs, l’anglais requis', async () => {
@@ -512,56 +521,56 @@ describe('Effets — la page, sur le vrai markup', () => {
     // `#effects/<id>` : l'onglet ouvert sur la fiche, sans clic.
     expect(page.el('tab-effects').hidden).toBe(false);
     expect(page.el('x-title').textContent).toBe('Uncounterable');
-    expect(page.all('#x-sheet .x-who .x-meta')[0].textContent).toBe(
-      'UNCOUNTERABLE · création · icône du wiki',
-    );
-    expect(page.all('#x-sheet .x-ext')).toEqual([]);
-    expect(page.el('x-sheet').textContent).toContain('Aucune donnée extraite pour cet id');
+    expect([...page.el('x-sub').children].map((s) => s.textContent)).toEqual([
+      'Buff',
+      'création',
+      'UNCOUNTERABLE',
+      'icône du wiki',
+    ]);
+    // Rien du jeu à remettre ; ses réglages sont dépliés, ils la définissent.
+    expect(page.all('#x-sheet [data-game-back]')).toEqual([]);
+    expect((page.all('#x-sheet .more')[0] as HTMLDetailsElement).open).toBe(true);
     expect(page.field('name', 'en').value).toBe('Uncounterable');
     expect(page.field('name', 'fr').value).toBe('Incontrable');
     expect(page.field('icon').value).toBe('IG_Buff_Seal_Counter');
     expect(page.field('keys').value).toBe('BT_SEAL_COUNTER');
     expect(page.field('note').value).toBe('création');
     expect(page.picked(page.field('tag'))).toBe('utility');
-    expect(page.options(page.field('isDebuff'))[0]).toBe('buff (par défaut)');
-    expect(page.el('x-sheet').textContent).toContain(
-      'Une création garde au moins son nom anglais.',
-    );
+    expect(page.options(page.field('isDebuff'))[0]).toBe('buff');
 
     // Un id inconnu dans l'adresse : l'onglet s'ouvre, sans fiche.
     const ghost = await effects({ hash: '#effects/ghost' });
     expect(ghost.el('tab-effects').hidden).toBe(false);
-    expect(ghost.el('x-sheet').textContent?.trim()).toBe('Choisir un effet dans le catalogue.');
+    expect(ghost.el('x-sheet').textContent?.trim()).toBe('Choisir un effet dans la liste.');
   });
 
   it('la saisie : le point, le badge, la savebar ; la nature choisie change les familles proposées', async () => {
     const page = await effects();
     page.open('15');
-    expect(page.el('x-count').textContent).toBe('aucune modification');
+    expect(page.el('x-count').textContent).toBe('');
     expect(page.el('x-save').disabled).toBe(true);
 
     page.type(page.field('name', 'en'), 'Haste');
     expect(page.el('x-title').textContent).toBe('Haste');
-    expect(page.line('15').dot).toBe('pt edit');
-    expect(page.el('x-badges').textContent).toBe('buff' + 'modifié');
+    expect(page.line('15').dot).toBe('dot edit');
+    expect(page.el('x-badges').textContent).toBe('à enregistrer');
     expect(page.el('x-count').textContent).toBe('1 effet modifié');
     expect(page.el('x-save').disabled).toBe(false);
 
     // Debuff : les familles de ce côté, la tuile repeinte, le badge de la fiche.
     page.pick('x-isdebuff', 'true');
     expect(page.options(page.field('tag'))).toEqual([
-      'par défaut (taxonomie)',
+      'd’après le jeu',
       'Control Effects (CC)',
       'Utility Debuffs',
     ]);
-    expect(page.el('x-tag-label').textContent).toBe('Famille éditoriale (debuff)');
+    expect(page.el('x-title').className).toBe('text-debuff');
     expect(page.all('#x-preview .pv-fx')[0].className).toBe('pv-fx debuff');
-    expect(page.el('x-badges').textContent).toBe('debuff' + 'modifié');
     // Une famille de l'AUTRE côté reste proposée : elle ne s'efface pas en douce.
     page.pick('x-tag', 'cc');
     page.pick('x-isdebuff', 'false');
     expect(page.options(page.field('tag'))).toEqual([
-      'par défaut (taxonomie)',
+      'd’après le jeu',
       'Stat Boosts',
       'Utility',
       'cc (autre côté)',
@@ -580,7 +589,7 @@ describe('Effets — la page, sur le vrai markup', () => {
     page.pick('x-isdebuff', '');
     page.pick('x-tag', '');
     expect(page.line('15').dot).toBe('');
-    expect(page.el('x-count').textContent).toBe('aucune modification');
+    expect(page.el('x-count').textContent).toBe('');
     expect(page.el('x-save').disabled).toBe(true);
   });
 
@@ -663,14 +672,14 @@ describe('Effets — la page, sur le vrai markup', () => {
     // Enregistré : plus en attente, la ligne suit le disque.
     expect(page.line('15')).toMatchObject({ name: 'Haste', dot: '' });
     // Refusé : la saisie RESTE (rien à retaper), marquée d'un point rouge.
-    expect(page.line('26').dot).toBe('pt ko');
+    expect(page.line('26').dot).toBe('dot ko');
     page.open('26');
     expect(page.field('note').value).toBe('à revoir');
     expect(page.all('#x-badges .badge.ko').map((b) => [b.textContent, b.title])).toEqual([
       ['refusé', 'Reduced Speed (26) : schéma'],
     ]);
     // Refusé parce que le disque avait changé : la fiche montre le disque.
-    expect(page.line('1').dot).toBe('pt ko');
+    expect(page.line('1').dot).toBe('dot ko');
     page.open('1');
     expect(page.field('hidden').checked).toBe(true);
     expect(page.el('x-count').textContent).toBe('1 effet modifié' + '2 refus');
@@ -690,25 +699,24 @@ describe('Effets — la page, sur le vrai markup', () => {
     const page = await effects({
       saved: () => ({ ok: true, log: ['fait'], saved: ['FIXED_DAMAGE'], refused: [] }),
     });
+    page.el('x-add').click();
+    expect(page.el('x-new-box').hidden).toBe(false);
     page.type(page.el('x-new-id'), ' fixed damage ');
     page.el('x-new').click();
     await page.settle();
     expect(page.calls.at(-1)).toEqual({ path: '/api/effects/id?raw=%20fixed%20damage%20' });
-    expect(page.grid().slice(0, 2)).toEqual([
-      'Nouveaux, pas encore enregistrés (1)',
-      'FIXED_DAMAGE',
-    ]);
+    expect(page.grid()[0]).toBe('FIXED_DAMAGE');
     expect(page.line('FIXED_DAMAGE')).toMatchObject({
-      name: 'sans nom',
-      badges: ['buff', 'nouveau'],
-      meta: 'FIXED_DAMAGE · création',
+      name: 'FIXED_DAMAGE',
+      badge: 'nouveau',
     });
     expect(page.el('x-new-id').value).toBe('');
+    expect(page.el('x-new-box').hidden).toBe(true);
     expect(location.hash).toBe('#effects/FIXED_DAMAGE');
     expect(page.el('x-title').textContent).toBe('FIXED_DAMAGE');
-    expect(page.el('x-badges').textContent).toBe('buff' + 'nouveau');
+    expect(page.el('x-badges').textContent).toBe('nouveau');
     // Vierge, elle ne compte pas : rien à enregistrer, mais « Annuler » la retire.
-    expect(page.el('x-count').textContent).toBe('aucune modification');
+    expect(page.el('x-count').textContent).toBe('');
     expect(page.el('x-save').disabled).toBe(true);
     expect(page.el('x-reset').disabled).toBe(false);
 
@@ -740,14 +748,9 @@ describe('Effets — la page, sur le vrai markup', () => {
         },
       ],
     });
-    expect(page.grid()).toEqual([
-      '15 | 26',
-      'Sans miroir (4)',
-      'FIXED_DAMAGE | 1',
-      'UNCOUNTERABLE | 900',
-    ]);
-    expect(page.line('FIXED_DAMAGE').badges).toEqual(['buff']);
-    expect(page.el('x-count').textContent).toBe('aucune modification');
+    expect(page.grid()).toEqual(['15', '26', 'FIXED_DAMAGE', 'UNCOUNTERABLE', '1', '900']);
+    expect(page.line('FIXED_DAMAGE').badge).toBe('modifié');
+    expect(page.el('x-count').textContent).toBe('');
   });
 
   it('« ＋ effet » sur un id qui existe : sa fiche s’ouvre, rien n’est créé ; Entrée vaut le bouton', async () => {
@@ -755,7 +758,7 @@ describe('Effets — la page, sur le vrai markup', () => {
     page.type(page.el('x-new-id'), 'uncounterable');
     page.fire(page.el('x-new-id'), 'keydown', 'Enter');
     await page.settle();
-    expect(page.grid()).toHaveLength(4);
+    expect(page.grid()).toHaveLength(5);
     expect(page.el('x-title').textContent).toBe('Uncounterable');
     expect(page.el('journal-last').textContent).toBe(
       'UNCOUNTERABLE existe déjà : sa fiche est ouverte.',
@@ -776,7 +779,7 @@ describe('Effets — la page, sur le vrai markup', () => {
     page.type(page.el('x-new-id'), 'draft');
     page.el('x-new').click();
     await page.settle();
-    expect(page.grid()[0]).toBe('Nouveaux, pas encore enregistrés (1)');
+    expect(page.grid()[0]).toBe('DRAFT');
 
     page.confirm.mockReturnValueOnce(false);
     page.all('#tabs [data-tab="coupons"]')[0].click();
@@ -791,12 +794,12 @@ describe('Effets — la page, sur le vrai markup', () => {
     expect(page.el('x-reset').disabled).toBe(false); // refusé : la saisie reste
     page.el('x-reset').click();
     page.confirm.mockClear();
-    expect(page.grid()).toHaveLength(4);
-    expect(page.el('x-count').textContent).toBe('aucune modification');
+    expect(page.grid()).toHaveLength(5);
+    expect(page.el('x-count').textContent).toBe('');
     // La fiche montrée était celle de la création retirée.
-    expect(page.el('x-sheet').textContent?.trim()).toBe('Choisir un effet dans le catalogue.');
+    expect(page.el('x-sheet').textContent?.trim()).toBe('Choisir un effet dans la liste.');
     page.open('15');
-    expect(page.field('name', 'en').value).toBe('');
+    expect(page.field('name', 'en').value).toBe('Increased Speed');
     page.all('#tabs [data-tab="coupons"]')[0].click();
     expect(page.confirm).not.toHaveBeenCalled();
     expect(page.el('tab-effects').hidden).toBe(true);

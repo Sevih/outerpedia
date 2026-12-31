@@ -1,79 +1,39 @@
-/* Onglet « Monstres » : le monstre choisi, la savebar, les cartes de skills de
-   son kit et leurs chips d'effets, et les lignes de son picker. Le reste —
-   carte, `.savebar`, `.btn`, `.badge`, `.chip` — vient de `quick.css` ; le
-   picker, de `hero-picker.css`. Les cartes et les chips sont celles du
-   sous-onglet Skills de la « Fiche perso », recopiées sous `m-` faute de
-   composant commun. */
-
-/* ---------------------------------------------------------------- le monstre */
-#tab-monsters .m-char {
-  flex-direction: row;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 14px 20px;
-}
-#tab-monsters .m-who {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-width: 0;
-}
+/* Écran « Monstres » : la liste et la fiche (`.split-cols`, `quick.css`), les cartes de
+   skills du kit et leurs chips d'effets. Les chips sont celles des Skills de « Fiches
+   héros », recopiées sous `m-` faute de composant commun. */
+#tab-monsters .m-pico,
 #tab-monsters .m-face {
-  width: 56px;
-  height: 56px;
-  flex: 0 0 56px;
-  border-radius: 12px;
-  border: 1px solid var(--line-subtle);
+  flex: none;
+  border-radius: 8px;
   background: var(--surface-overlay);
   object-fit: cover;
 }
-#tab-monsters .m-id {
+#tab-monsters .m-who {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  min-width: 0;
+  gap: 14px;
 }
-#tab-monsters .m-id strong {
-  font-size: 16px;
-}
-#tab-monsters .m-traits {
-  display: flex;
+#tab-monsters .m-stage {
+  flex-direction: row;
   align-items: center;
-  gap: 6px 12px;
-  flex-wrap: wrap;
-  color: var(--content-muted);
-  font-size: 13px;
+  gap: 8px;
 }
-#tab-monsters .m-mono {
-  font-family: var(--mono);
-  font-size: 12px;
+#tab-monsters .m-stage select {
+  max-width: 260px;
 }
 #tab-monsters .m-guides {
-  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px 8px;
+  flex-wrap: wrap;
 }
-#tab-monsters .m-link,
-#tab-monsters .m-goto {
-  color: var(--accent);
-}
-#tab-monsters #m-pick {
-  margin-left: auto;
-}
-
-/* ---------------------------------------------------------------- savebar */
-#tab-monsters .savebar[hidden] {
-  display: none;
+#tab-monsters .m-guides a {
+  text-decoration: none;
 }
 #tab-monsters #m-count {
   display: flex;
   align-items: center;
   gap: 10px;
-  flex: 1 1 200px;
-  min-width: 0;
-}
-/* `.savebar span` pousse à gauche : ici les badges se suivent. */
-#tab-monsters #m-count span {
-  margin-right: 0;
 }
 #tab-monsters #m-panel:empty {
   display: none;
@@ -148,6 +108,7 @@
    bouton. Masquée : pointillés, atténuée, le nom barré, « rétablir » au lieu
    de ✕. Bord accent : son état n'est pas celui du disque. */
 #tab-monsters .m-chip {
+  max-width: 100%;
   gap: 6px;
   padding-left: 4px;
 }
@@ -177,8 +138,10 @@
 /* Le menu d'une chip, « sur la carte… » : le `select` de la charte, à la
    hauteur de la chip. Bord accent : la carte choisie n'est pas celle du disque. */
 #tab-monsters .m-move {
+  flex: 0 1 auto;
   width: auto;
-  max-width: 150px;
+  min-width: 44px;
+  max-width: 130px;
   height: 22px;
   padding: 0 22px 0 8px;
   border-radius: 999px;
@@ -190,53 +153,4 @@
 #tab-monsters .m-move.dirty {
   border-color: var(--accent);
   color: var(--content);
-}
-
-/* ---------------------------------------------------------------- le picker
-   Une ligne du picker partagé (`rows`) : l'icône, le nom et, dessous, où on
-   affronte le monstre ; à droite son type et « N guides ». Le panneau s'élargit
-   et ne porte que deux colonnes : c'est le stage, en fin de ligne, qui distingue
-   les variantes d'un même boss. */
-.hp-modal .hp-panel:has(.m-pk) {
-  width: 1040px;
-}
-.hp-modal .hp-tiles.rows:has(.m-pk) {
-  grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
-}
-.hp-modal .m-pk {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: 1 1 auto;
-  min-width: 0;
-}
-.hp-modal .m-pico {
-  width: 36px;
-  height: 36px;
-  flex: none;
-  border-radius: 8px;
-  background: var(--surface-overlay);
-  object-fit: cover;
-}
-.hp-modal .m-pn {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-width: 0;
-}
-.hp-modal .m-pname,
-.hp-modal .m-pwhere {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.hp-modal .m-pname {
-  color: var(--content);
-}
-.hp-modal .m-pwhere {
-  color: var(--content-muted);
-  font-size: 11.5px;
-}
-.hp-modal .m-pk .badge {
-  flex: none;
 }

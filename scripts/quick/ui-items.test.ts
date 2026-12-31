@@ -217,7 +217,7 @@ describe('Items — la page, sur le vrai markup', () => {
       fire(input, 'input');
     };
     const lineOf = (id: string) =>
-      all('#i-rows .i-row').find((r) => (r.dataset.id ?? r.dataset.sprite) === id);
+      all('#i-rows .row-btn').find((r) => (r.dataset.id ?? r.dataset.sprite) === id);
     return {
       el,
       all,
@@ -227,24 +227,17 @@ describe('Items — la page, sur le vrai markup', () => {
       settle,
       type,
       fire,
-      /** Le catalogue tel qu'il se lit : un id par ligne, le titre d'un séparateur. */
+      /** La liste telle qu'elle se lit : un id par ligne. */
       grid: () =>
-        all('#i-rows > *').map((line) =>
-          line.classList.contains('i-sep')
-            ? (line.textContent ?? '')
-            : (line.dataset.id ?? `sprite ${line.dataset.sprite}`),
-        ),
-      /** Une ligne : son nom, ses marques, sa seconde ligne, sa raison, « desc », son point, sa tuile. */
+        all('#i-rows .row-btn').map((line) => line.dataset.id ?? `sprite ${line.dataset.sprite}`),
+      /** Une ligne : son nom, sa précision, son badge, son point, sa tuile. */
       line: (id: string) => {
         const b = lineOf(id);
         return {
-          name: b?.querySelector('.i-name')?.textContent,
-          curated: Boolean(b?.querySelector('.i-cur')),
-          badges: [...(b?.querySelectorAll('.badge') ?? [])].map((x) => x.textContent),
-          meta: b?.querySelector('.i-meta')?.textContent,
-          why: b?.querySelector('.i-why')?.textContent ?? '',
-          desc: b?.querySelector('.i-desc')?.textContent ?? '',
-          dot: b?.querySelector('.pt')?.className ?? '',
+          name: b?.querySelector('.row-txt > :first-child')?.textContent,
+          sub: b?.querySelector('.row-txt .lbl')?.textContent ?? '',
+          badge: b?.querySelector('.badge')?.textContent ?? '',
+          dot: b?.querySelector('.dot')?.className ?? '',
           tile: b?.querySelector('.gv-tile')?.outerHTML ?? '',
         };
       },
@@ -257,12 +250,11 @@ describe('Items — la page, sur le vrai markup', () => {
         vi.useRealTimers();
         await settle();
       },
-      check: (id: string, on = true) => {
-        el(id).checked = on;
-        fire(el(id), 'input');
+      pick: (id: string, value: string) => {
+        el(id).value = value;
+        fire(el(id), 'change');
       },
-      /** Le bouton d'un type du groupe segmenté. */
-      seg: (value: string) => all('#i-types button').find((b) => b.dataset.type === value),
+      options: (id: string) => [...el(id).querySelectorAll('option')].map((o) => o.textContent),
       /** Un champ de la fiche, par son `data-f` (et sa langue). */
       field: (f: string, lang?: string) =>
         all(
@@ -299,9 +291,8 @@ describe('Items — la page, sur le vrai markup', () => {
     expect(page.el('tab-items').hidden).toBe(false);
     expect(page.all('main')[0].classList.contains('wide')).toBe(true);
     expect(page.calls).toEqual([{ path: '/api/items/state' }]);
-    // Pas de menu latéral : une recherche, des filtres, le catalogue, la fiche.
-    expect(page.all('#tab-items aside, #tab-items nav')).toEqual([]);
-    expect(page.el('i-sheet').textContent?.trim()).toBe('Choisir un item dans le catalogue.');
+    expect(page.all('main')[0].classList.contains('split')).toBe(true);
+    expect(page.el('i-sheet').textContent?.trim()).toBe('Choisir un item dans la liste.');
     // Y revenir sans rien en attente relit le disque ; avec une saisie, non.
     page.all('#tabs [data-tab="effects"]')[0].click();
     page.all('#tabs [data-tab="items"]')[0].click();
@@ -316,48 +307,37 @@ describe('Items — la page, sur le vrai markup', () => {
     expect(page.field('note').value).toBe('x');
   });
 
-  it('le catalogue en lignes : la tuile d’item, le nom, ✎, « masqué », id · type · grade, « desc ✓ / — »', async () => {
+  it('la liste : la tuile, le nom, le type au pluriel du menu, et un badge pour ce qui sort de l’ordinaire', async () => {
     const page = await items();
     expect(page.grid()).toEqual(['15001', '20001', 'SYS_ASSET_GOLD', 'COSTUME_1', 'Hero%20Piece']);
-    expect(page.el('i-total').textContent).toBe(
-      '4 items + 1 monnaie · 1 sans description · 2 sprites à intégrer · 3 curés',
-    );
     expect(page.line('15001')).toMatchObject({
       name: 'Stage 1 Attack Gem',
-      curated: false,
-      badges: [],
-      meta: '15001 · gem · rare',
-      why: '',
-      desc: 'desc ✓',
+      sub: 'Gemmes, rare',
+      badge: '',
       dot: '',
     });
     // La tuile de `gear-view.mjs` : cadre de rareté, icône sous `images/items`, étoiles.
     const tile = page.line('15001').tile;
-    expect(tile).toContain('style="width:32px;height:32px"');
+    expect(tile).toContain('style="width:36px;height:36px"');
     expect(tile).toContain('src="https://img.test/images/ui/bg/TI_Slot_Rare.webp"');
     expect(tile).toContain('class="gv-icon" src="https://img.test/images/items/TI_15001.webp"');
     expect(tile.split('CM_icon_star_y').length - 1).toBe(1);
     // Sans icône : la place vide de la tuile.
-    expect(page.line('20001')).toMatchObject({ desc: 'desc —' });
+    expect(page.line('20001')).toMatchObject({ sub: 'Matériaux', badge: 'sans texte' });
     expect(page.line('20001').tile).toContain('gv-tile none');
-    expect(page.line('SYS_ASSET_GOLD')).toMatchObject({ curated: true, badges: [] });
-    expect(page.line('COSTUME_1')).toMatchObject({ curated: true, badges: ['masqué'] });
-    expect(page.el('i-foot').hidden).toBe(true);
-    expect(page.el('i-empty').hidden).toBe(true);
+    expect(page.line('SYS_ASSET_GOLD').badge).toBe('modifié');
+    expect(page.line('COSTUME_1').badge).toBe('masqué');
+    expect(page.el('i-more')).toBeNull();
   });
 
-  it('sans images du jeu sur le poste, la ligne des comptes le dit', async () => {
+  it('sans images du jeu sur le poste, le menu le dit', async () => {
     const page = await items({ sprites: [], hasSprites: false });
-    expect(page.el('i-total').textContent).toBe(
-      '4 items + 1 monnaie · 1 sans description · sprites : images du jeu absentes sur ce poste · 3 curés',
+    expect(page.options('i-filter').at(-1)).toBe(
+      'Images à rattacher (images du jeu absentes sur ce poste)',
     );
-    page.check('i-unused');
+    page.pick('i-filter', 'sprites');
     expect(page.grid()).toEqual([]);
-    expect(page.el('i-total').textContent).toBe(
-      'Images du jeu absentes sur ce poste : aucun sprite à proposer.',
-    );
-    expect(page.el('i-empty').hidden).toBe(false);
-    expect(page.el('i-empty').textContent).toBe('Images du jeu absentes sur ce poste.');
+    expect(page.el('i-rows').textContent).toBe('Aucune image ne correspond.');
   });
 
   it('la recherche part 200 ms après la dernière frappe ; `Hero` trouve `Hero%20Piece` par son nom, son id intact', async () => {
@@ -374,19 +354,16 @@ describe('Items — la page, sur le vrai markup', () => {
     expect(page.grid()).toEqual(['Hero%20Piece']);
     expect(page.line('Hero%20Piece')).toMatchObject({
       name: 'Hero Piece',
-      meta: 'Hero%20Piece · custom · normal',
-      why: 'nom en',
+      sub: 'Créés par nous',
     });
-    expect(page.el('i-total').textContent).toBe('1 sur 5 entrées');
 
-    // Par l'id : la raison le dit. Jamais par le milieu d'un mot.
+    // Par l'id : la ligne le dit. Jamais par le milieu d'un mot.
     await page.search('sys_asset');
     expect(page.grid()).toEqual(['SYS_ASSET_GOLD']);
-    expect(page.line('SYS_ASSET_GOLD').why).toBe('id SYS_ASSET_GOLD');
+    expect(page.line('SYS_ASSET_GOLD').sub).toBe('SYS_ASSET_GOLD · Monnaies');
     await page.search('ero');
     expect(page.grid()).toEqual([]);
-    expect(page.el('i-empty').hidden).toBe(false);
-    expect(page.el('i-empty').textContent).toBe('Aucun item ne correspond.');
+    expect(page.el('i-rows').textContent).toBe('Aucun item ne correspond.');
 
     // Champ vidé : tout revient aussitôt, sans demande.
     const asked = page.calls.length;
@@ -395,84 +372,81 @@ describe('Items — la page, sur le vrai markup', () => {
     expect(page.calls).toHaveLength(asked);
   });
 
-  it('les filtres : le type en groupe segmenté d’après les types présents, et les cases', async () => {
+  it('les filtres : les types présents dans un menu, le reste dans l’autre ; l’item ouvert garde sa ligne', async () => {
     const page = await items();
-    expect(
-      page.all('#i-types button').map((b) => [b.textContent, b.getAttribute('aria-pressed')]),
-    ).toEqual([
-      ['tous', 'true'],
-      ['costume', 'false'],
-      ['custom', 'false'],
-      ['gem', 'false'],
-      ['goods', 'false'],
-      ['material', 'false'],
+    expect(page.options('i-type')).toEqual([
+      'Tous les types',
+      'Costumes',
+      'Créés par nous',
+      'Gemmes',
+      'Monnaies',
+      'Matériaux',
     ]);
-    page.seg('goods')?.click();
+    expect(page.options('i-filter')).toEqual([
+      'Tous les items',
+      'Sans description (1)',
+      'Sans icône (1)',
+      'Modifiés par nous (3)',
+      'Masqués (1)',
+      'Images à rattacher (2)',
+    ]);
+    page.pick('i-type', 'goods');
     expect(page.grid()).toEqual(['SYS_ASSET_GOLD']);
-    expect(page.seg('goods')?.getAttribute('aria-pressed')).toBe('true');
-    expect(page.el('i-total').textContent).toBe('1 sur 5 entrées');
-    page.seg('')?.click();
+    page.pick('i-type', '');
     expect(page.grid()).toHaveLength(5);
 
-    page.check('i-nodesc');
+    page.pick('i-filter', 'nodesc');
     expect(page.grid()).toEqual(['20001']);
-    page.check('i-nodesc', false);
-    page.check('i-noicon');
+    page.pick('i-filter', 'noicon');
     expect(page.grid()).toEqual(['20001']);
-    page.check('i-noicon', false);
-    page.check('i-curated');
+    page.pick('i-filter', 'curated');
     expect(page.grid()).toEqual(['SYS_ASSET_GOLD', 'COSTUME_1', 'Hero%20Piece']);
-    page.check('i-hidden');
-    expect(page.grid()).toEqual(['COSTUME_1']);
-    // L'item ouvert garde sa ligne hors des filtres.
-    page.check('i-hidden', false);
     page.open('Hero%20Piece');
-    page.check('i-hidden');
+    page.pick('i-filter', 'hidden');
     expect(page.grid()).toEqual(['COSTUME_1', 'Hero%20Piece']);
   });
 
-  it('par pages de 100 : « Afficher plus », et un item ouvert par l’adresse fait venir sa page', async () => {
+  it('par pages de 100 : la suite sur demande, et un item ouvert par l’adresse fait venir sa page', async () => {
     const many = (rows: Row[]) => [
       ...rows,
       ...Array.from({ length: 245 }, (_, i) => row(String(30000 + i), `Chest ${i}`)),
     ];
     const page = await items({ edit: many });
     expect(page.grid()).toHaveLength(100);
-    expect(page.el('i-foot').hidden).toBe(false);
-    expect(page.el('i-shown').textContent).toBe('100 lignes montrées sur 250');
-    expect(page.el('i-more').textContent).toBe('Afficher plus (100)');
+    expect(page.el('i-more').textContent).toBe('Afficher 100 de plus (150 restent)');
     page.el('i-more').click();
     expect(page.grid()).toHaveLength(200);
-    expect(page.el('i-more').textContent).toBe('Afficher plus (50)');
     page.el('i-more').click();
     expect(page.grid()).toHaveLength(250);
-    expect(page.el('i-foot').hidden).toBe(true);
+    expect(page.el('i-more')).toBeNull();
     // Un filtre repart de la première page.
-    page.seg('material')?.click();
+    page.pick('i-type', 'material');
     expect(page.grid()).toHaveLength(100);
-    expect(page.el('i-shown').textContent).toBe('100 lignes montrées sur 246');
 
     const far = await items({ edit: many, hash: '#items/30240' });
     expect(far.el('i-title').textContent).toBe('Chest 240');
     expect(far.grid()).toHaveLength(250);
-    expect(far.all('#i-rows .i-row[aria-current="true"]').map((b) => b.dataset.id)).toEqual([
+    expect(far.all('#i-rows .row-btn[aria-current="true"]').map((b) => b.dataset.id)).toEqual([
       '30240',
     ]);
   });
 
-  it('la fiche : l’en-tête, le nom et la description en SIX langues, la base en placeholder', async () => {
+  it('la fiche : l’en-tête, le nom et la description en SIX langues, le texte du jeu dans les champs', async () => {
     const page = await items();
     page.open('15001');
     expect(location.hash).toBe('#items/15001');
     expect(page.el('i-title').textContent).toBe('Stage 1 Attack Gem');
-    expect(page.all('#i-sheet .i-who .i-meta')[0].textContent).toBe('15001 · gem · rare · ★');
+    expect(page.all('#i-sheet .sheet-sub > span').map((s) => s.textContent)).toEqual([
+      'Gemmes, rare',
+      '★',
+      '15001',
+    ]);
     expect(page.el('i-preview').innerHTML).toContain('style="width:56px;height:56px"');
     expect(page.el('i-preview').innerHTML).toContain('images/items/TI_15001.webp');
     expect(page.all('#i-sheet [data-f="name"]').map((i) => i.dataset.lang)).toEqual(LANGS);
     expect(page.all('#i-sheet textarea[data-f="desc"]').map((i) => i.dataset.lang)).toEqual(LANGS);
-    expect(page.field('name', 'en').value).toBe('');
-    expect(page.field('name', 'en').placeholder).toBe('Stage 1 Attack Gem');
-    expect(page.field('desc', 'en').placeholder).toBe('Stage 1 Attack Gem.');
+    expect(page.field('name', 'en').value).toBe('Stage 1 Attack Gem');
+    expect(page.field('desc', 'en').value).toBe('Stage 1 Attack Gem.');
     expect(page.field('icon').value).toBe('');
     expect(page.field('icon').placeholder).toBe('TI_15001');
     expect(page.field('icon').getAttribute('list')).toBe('i-sprites');
@@ -483,39 +457,35 @@ describe('Items — la page, sur le vrai markup', () => {
     expect(page.el('i-badges').textContent).toBe('');
     expect(page.el('i-err').hidden).toBe(true);
 
-    // Un item curé : son entrée dans les champs, la base du catalogue en gris.
+    // Un item curé : son entrée dans les champs, le texte du jeu pour le reste.
     page.open('Hero%20Piece');
     expect(location.hash).toBe('#items/Hero%2520Piece');
     expect(page.field('name', 'en').value).toBe('Hero Piece');
     expect(page.field('name', 'fr').value).toBe('Fragment de Héros');
     expect(page.field('name', 'jp').value).toBe('');
-    expect(page.field('desc', 'en').value).toBe('');
-    expect(page.field('desc', 'en').placeholder).toBe('A piece.');
+    expect(page.field('desc', 'en').value).toBe('A piece.');
     expect(page.field('icon').value).toBe('CM_Piece_Frame');
-    expect(page.el('i-badges').textContent).toBe('curé');
-    // Une création du wiki : la vider la retire du catalogue, la fiche le dit.
-    expect(page.all('#i-sheet > .hint').map((p) => p.textContent)).toEqual([
-      'Une création du wiki : elle n’existe que par son entrée curée. La vider puis « Enregistrer » la retire du catalogue.',
-    ]);
+    // Une création du wiki n'a pas de texte du jeu à remettre ; la vider la retire.
+    expect(page.all('#i-sheet [data-game-back]')).toEqual([]);
+    expect(page.el('i-clear').textContent).toBe('Vider la fiche');
     page.open('SYS_ASSET_GOLD');
     expect(page.field('note').value).toBe('icône du menu');
     expect(page.field('hidden').checked).toBe(false);
     page.open('COSTUME_1');
     expect(page.field('hidden').checked).toBe(true);
-    expect(page.el('i-badges').textContent).toBe('curé' + 'masqué');
   });
 
-  it('la saisie : le titre et les tuiles suivent, le point, les badges, la savebar', async () => {
+  it('la saisie : le titre et la tuile suivent, le point, les badges, la savebar', async () => {
     const page = await items();
     page.open('20001');
-    expect(page.el('i-count').textContent).toBe('aucune modification');
+    expect(page.el('i-count').textContent).toBe('');
     expect(page.el('i-save').disabled).toBe(true);
     expect(page.el('i-preview').innerHTML).toContain('gv-tile none');
 
     page.type(page.field('name', 'en'), 'Dust');
     expect(page.el('i-title').textContent).toBe('Dust');
-    expect(page.line('20001').dot).toBe('pt edit');
-    expect(page.el('i-badges').textContent).toBe('modifié');
+    expect(page.line('20001').dot).toBe('dot edit');
+    expect(page.el('i-badges').textContent).toBe('à enregistrer');
     expect(page.el('i-count').textContent).toBe('1 item modifié');
     expect(page.el('i-save').disabled).toBe(false);
     // La ligne du catalogue ne suit qu'après « Enregistrer ».
@@ -523,22 +493,20 @@ describe('Items — la page, sur le vrai markup', () => {
 
     page.type(page.field('icon'), ' TI_Dust ');
     expect(page.el('i-preview').innerHTML).toContain('images/items/TI_Dust.webp');
-    expect(page.el('i-icon-pv').innerHTML).toContain('images/items/TI_Dust.webp');
     page.field('hidden').checked = true;
     page.fire(page.field('hidden'), 'input');
-    expect(page.el('i-badges').textContent).toBe('masqué' + 'modifié');
 
     // Tout remis comme le disque : plus rien en attente.
     page.type(page.field('name', 'en'), '  ');
     page.type(page.field('icon'), '');
     page.field('hidden').checked = false;
     page.fire(page.field('hidden'), 'input');
-    expect(page.el('i-count').textContent).toBe('aucune modification');
+    expect(page.el('i-count').textContent).toBe('');
     expect(page.line('20001').dot).toBe('');
     expect(page.el('i-title').textContent).toBe('Mystery Dust');
   });
 
-  it('« clé… » : le texte du jeu sous la clé, posé dans les six langues du champ', async () => {
+  it('« Prendre » : le texte du jeu sous la clé, posé dans les six langues du champ', async () => {
     const page = await items();
     page.open('20001');
     page.type(page.key('desc').input, ' SYS_STAMINA ');
@@ -551,7 +519,7 @@ describe('Items — la page, sur le vrai markup', () => {
         .map((t) => (t as never as HTMLInputElement).value),
     ).toEqual(['Stamina', '活力', '행동력', '行动力', 'Endurance', '']);
     // Le nom, lui, n'a pas bougé.
-    expect(page.field('name', 'en').value).toBe('');
+    expect(page.field('name', 'en').value).toBe('Mystery Dust');
     expect(page.el('i-count').textContent).toBe('1 item modifié');
     expect(page.el('journal').dataset.state).toBe('ok');
     expect(page.el('journal-last').textContent).toBe(
@@ -580,7 +548,7 @@ describe('Items — la page, sur le vrai markup', () => {
     expect(page.calls).toHaveLength(asked);
   });
 
-  it('« Vider » remet la fiche à la base : l’entrée curée part vide, donc retirée', async () => {
+  it('« Tout remettre comme dans le jeu » : l’entrée curée part vide, donc retirée', async () => {
     const page = await items();
     page.open('SYS_ASSET_GOLD');
     page.el('i-clear').click();
@@ -588,7 +556,6 @@ describe('Items — la page, sur le vrai markup', () => {
     expect(page.field('icon').placeholder).toBe('CM_TopMenu_Gold');
     expect(page.field('note').value).toBe('');
     expect(page.el('i-count').textContent).toBe('1 item modifié');
-    expect(page.el('i-badges').textContent).toBe('curé' + 'modifié');
     page.calls.length = 0;
     await page.save();
     expect(page.calls[0]).toEqual({
@@ -611,7 +578,7 @@ describe('Items — la page, sur le vrai markup', () => {
     expect(other.el('i-count').textContent).toBe('1 item modifié');
     other.el('i-clear').click();
     expect(other.field('note').value).toBe('');
-    expect(other.el('i-count').textContent).toBe('aucune modification');
+    expect(other.el('i-count').textContent).toBe('');
   });
 
   it('« Enregistrer » : tout le lot en UN envoi, ce que le disque portait joint, puis l’état relu', async () => {
@@ -630,7 +597,6 @@ describe('Items — la page, sur le vrai markup', () => {
     });
     page.open('20001');
     page.type(page.field('name', 'en'), ' Dust ');
-    page.type(page.field('name', 'fr'), '  ');
     page.type(page.field('desc', 'en'), 'Fine dust.');
     page.open('15001');
     page.type(page.field('note'), 'à revoir');
@@ -670,21 +636,20 @@ describe('Items — la page, sur le vrai markup', () => {
     // Enregistré : plus en attente, la ligne suit le disque.
     expect(page.line('20001')).toMatchObject({
       name: 'Dust',
-      curated: true,
+      badge: 'modifié',
       dot: '',
-      desc: 'desc ✓',
     });
     // Refusé par le store : la saisie RESTE, un point rouge, la raison SUR la fiche.
-    expect(page.line('15001').dot).toBe('pt ko');
+    expect(page.line('15001').dot).toBe('dot ko');
     page.open('15001');
     expect(page.field('note').value).toBe('à revoir');
     expect(page.el('i-err').hidden).toBe(false);
     expect(page.el('i-err').textContent).toBe(
       'Stage 1 Attack Gem (15001) : itemCurated[15001].icon — attendu string',
     );
-    expect(page.el('i-badges').textContent).toBe('refusé' + 'modifié');
+    expect(page.el('i-badges').textContent).toBe('refusé' + 'à enregistrer');
     // Refusé parce que le disque avait changé : la fiche montre le disque, et pourquoi.
-    expect(page.line('COSTUME_1').dot).toBe('pt ko');
+    expect(page.line('COSTUME_1').dot).toBe('dot ko');
     page.open('COSTUME_1');
     expect(page.field('hidden').checked).toBe(true);
     expect(page.el('i-err').textContent).toBe(
@@ -695,40 +660,30 @@ describe('Items — la page, sur le vrai markup', () => {
     page.open('15001');
     page.type(page.field('note'), 'revu');
     expect(page.el('i-err').hidden).toBe(true);
-    expect(page.line('15001').dot).toBe('pt edit');
+    expect(page.line('15001').dot).toBe('dot edit');
   });
 
-  it('« sprites à intégrer » : la liste des sprites, et un clic ouvre la création, son icône posée', async () => {
+  it('« Images à rattacher » : la liste des images, et un clic ouvre la création, son icône posée', async () => {
     const page = await items({
       saved: () => ({ ok: true, log: ['fait'], saved: ['TI_Item_New'], refused: [] }),
     });
-    page.check('i-unused');
+    page.pick('i-filter', 'sprites');
     expect(page.grid()).toEqual(['sprite TI_Class_Mage', 'sprite TI_Item_New']);
-    expect(page.el('i-total').textContent).toBe(
-      '2 sprites à intégrer — extraits du jeu, portés par aucun item',
-    );
     expect(page.line('TI_Item_New').tile).toContain('images/items/TI_Item_New.webp');
-    // Les filtres lisent une ligne du catalogue : éteints tant que la case est cochée.
-    expect(
-      ['i-nodesc', 'i-noicon', 'i-curated', 'i-hidden'].map((id) => page.el(id).disabled),
-    ).toEqual([true, true, true, true]);
-    expect(
-      page.all('#i-types button').every((b) => (b as never as HTMLInputElement).disabled),
-    ).toBe(true);
+    // Une image n'a pas de type.
+    expect(page.el('i-type').disabled).toBe(true);
     await page.search('ti_item');
     expect(page.grid()).toEqual(['sprite TI_Item_New']);
-    expect(page.el('i-total').textContent).toBe('1 sur 2 sprites à intégrer');
 
     page.open('TI_Item_New');
     expect(location.hash).toBe('#items/TI_Item_New');
-    expect(page.grid()).toEqual(['Nouveaux, pas encore enregistrés (1)', 'TI_Item_New']);
-    expect(page.line('TI_Item_New')).toMatchObject({ name: 'sans nom', badges: ['nouveau'] });
+    expect(page.grid()).toEqual(['TI_Item_New']);
+    expect(page.line('TI_Item_New')).toMatchObject({ name: 'TI_Item_New', badge: 'nouveau' });
     expect(page.el('i-title').textContent).toBe('TI_Item_New');
     expect(page.field('icon').value).toBe('TI_Item_New');
     expect(page.el('i-preview').innerHTML).toContain('images/items/TI_Item_New.webp');
-    expect(page.all('#i-sheet > .hint')[0].textContent).toMatch(/^Création : cet id est absent/);
     // Vierge, elle ne compte pas : rien à enregistrer, mais « Annuler » la retire.
-    expect(page.el('i-count').textContent).toBe('aucune modification');
+    expect(page.el('i-count').textContent).toBe('');
     expect(page.el('i-save').disabled).toBe(true);
     expect(page.el('i-reset').disabled).toBe(false);
 
@@ -759,7 +714,7 @@ describe('Items — la page, sur le vrai markup', () => {
         },
       ],
     });
-    page.check('i-unused', false);
+    page.pick('i-filter', '');
     page.type(page.el('i-q'), '');
     expect(page.grid()).toEqual([
       '15001',
@@ -769,19 +724,17 @@ describe('Items — la page, sur le vrai markup', () => {
       'Hero%20Piece',
       'TI_Item_New',
     ]);
-    expect(page.line('TI_Item_New').badges).toEqual([]);
-    expect(page.el('i-count').textContent).toBe('aucune modification');
+    expect(page.line('TI_Item_New').badge).toBe('sans texte');
+    expect(page.el('i-count').textContent).toBe('');
   });
 
   it('« ＋ item » : l’id pris tel quel, Entrée vaut le bouton ; un id qui existe s’ouvre, un id mal formé est refusé', async () => {
     const page = await items();
+    page.el('i-add').click();
+    expect(page.el('i-new-box').hidden).toBe(false);
     page.type(page.el('i-new-id'), ' Wildcard_Pieces ');
     page.fire(page.el('i-new-id'), 'keydown', 'Enter');
-    expect(page.grid().slice(0, 3)).toEqual([
-      'Nouveaux, pas encore enregistrés (1)',
-      'Wildcard_Pieces',
-      'Catalogue',
-    ]);
+    expect(page.grid()[0]).toBe('Wildcard_Pieces');
     expect(page.el('i-new-id').value).toBe('');
     expect(page.el('i-title').textContent).toBe('Wildcard_Pieces');
     // Pas un sprite : l'icône reste à saisir.
@@ -791,7 +744,7 @@ describe('Items — la page, sur le vrai markup', () => {
     page.type(page.field('name', 'en'), 'Wildcard');
     page.el('i-clear').click();
     expect(page.field('name', 'en').value).toBe('');
-    expect(page.el('i-count').textContent).toBe('aucune modification');
+    expect(page.el('i-count').textContent).toBe('');
 
     // Un id qui existe : sa fiche s'ouvre, rien n'est créé.
     page.type(page.el('i-new-id'), 'Hero%20Piece');
@@ -817,7 +770,7 @@ describe('Items — la page, sur le vrai markup', () => {
     expect(page.el('journal-last').textContent).toBe(
       'Un id pour le nouvel item (ex. TI_Item_Stamina).',
     );
-    expect(page.grid()[0]).toBe('Nouveaux, pas encore enregistrés (1)');
+    expect(page.grid()[0]).toBe('Wildcard_Pieces');
     // Rien de tout cela n'a parlé au serveur.
     expect(page.calls).toEqual([{ path: '/api/items/state' }]);
   });
@@ -830,7 +783,7 @@ describe('Items — la page, sur le vrai markup', () => {
     page.type(page.field('name', 'en'), 'Dust');
     page.type(page.el('i-new-id'), 'draft');
     page.el('i-new').click();
-    expect(page.grid()[0]).toBe('Nouveaux, pas encore enregistrés (1)');
+    expect(page.grid()[0]).toBe('draft');
 
     page.confirm.mockReturnValueOnce(false);
     page.all('#tabs [data-tab="coupons"]')[0].click();
@@ -846,11 +799,11 @@ describe('Items — la page, sur le vrai markup', () => {
     page.el('i-reset').click();
     page.confirm.mockClear();
     expect(page.grid()).toHaveLength(5);
-    expect(page.el('i-count').textContent).toBe('aucune modification');
+    expect(page.el('i-count').textContent).toBe('');
     // La fiche montrée était celle de la création retirée.
-    expect(page.el('i-sheet').textContent?.trim()).toBe('Choisir un item dans le catalogue.');
+    expect(page.el('i-sheet').textContent?.trim()).toBe('Choisir un item dans la liste.');
     page.open('20001');
-    expect(page.field('name', 'en').value).toBe('');
+    expect(page.field('name', 'en').value).toBe('Mystery Dust');
     page.all('#tabs [data-tab="coupons"]')[0].click();
     expect(page.confirm).not.toHaveBeenCalled();
     expect(page.el('tab-items').hidden).toBe(true);
@@ -860,7 +813,7 @@ describe('Items — la page, sur le vrai markup', () => {
     const page = await items({ hash: '#items/Hero%2520Piece' });
     expect(page.el('tab-items').hidden).toBe(false);
     expect(page.el('i-title').textContent).toBe('Hero Piece');
-    expect(page.all('#i-rows .i-row[aria-current="true"]').map((b) => b.dataset.id)).toEqual([
+    expect(page.all('#i-rows .row-btn[aria-current="true"]').map((b) => b.dataset.id)).toEqual([
       'Hero%20Piece',
     ]);
     expect(location.hash).toBe('#items/Hero%2520Piece');
@@ -873,15 +826,12 @@ describe('Items — la page, sur le vrai markup', () => {
     const none = await items({ hash: '#items/nope' });
     expect(none.el('tab-items').hidden).toBe(false);
     expect(none.grid()).toHaveLength(5);
-    expect(none.el('i-sheet').textContent?.trim()).toBe('Choisir un item dans le catalogue.');
+    expect(none.el('i-sheet').textContent?.trim()).toBe('Choisir un item dans la liste.');
   });
 
-  it('sans tables du jeu : la savebar le dit, « Enregistrer » est éteint — l’état se lit quand même', async () => {
+  it('sans tables du jeu : la barre le dit dès la première saisie, « Enregistrer » est éteint — l’état se lit quand même', async () => {
     const page = await items({ canBake: false });
     expect(page.grid()).toHaveLength(5);
-    expect(page.el('i-count').textContent).toBe(
-      'aucune modification' + 'enregistrement impossible sur ce poste (tables du jeu absentes)',
-    );
     page.open('20001');
     page.type(page.field('note'), 'x');
     expect(page.el('i-count').textContent).toBe(
@@ -893,7 +843,7 @@ describe('Items — la page, sur le vrai markup', () => {
     page.calls.length = 0;
     await page.save();
     expect(page.calls).toEqual([]);
-    // « clé… » sur ce poste : introuvable, et pourquoi.
+    // « Prendre » sur ce poste : introuvable, et pourquoi.
     page.type(page.key('name').input, 'NOPE');
     page.key('name').button.click();
     await page.settle();

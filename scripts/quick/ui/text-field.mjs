@@ -21,6 +21,7 @@
  * @property {boolean} partial Il manque une langue.
  * @property {boolean} [busy]
  * @property {string} tally « 3 / 5 ».
+ * @property {string} [tools] D'autres boutons, après « Traduire ».
  * @property {string} [after] Sous le champ : les refus.
  */
 
@@ -37,7 +38,7 @@ export function textField(f) {
               f.stale || f.partial ? '' : ' hidden'
             }${f.busy ? ' disabled' : ''}>Traduire</button>`
           : ''
-      }<span class="lbl" data-tally title="Langues écrites">${esc(f.tally)}</span></div>
+      }${f.tools ?? ''}<span class="lbl" data-tally title="Langues écrites">${esc(f.tally)}</span></div>
       ${f.area(f.def)}</div>
     ${f.others
       .map(

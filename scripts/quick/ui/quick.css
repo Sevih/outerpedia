@@ -64,6 +64,9 @@ body {
 a {
   color: var(--accent);
 }
+a.btn {
+  text-decoration: none;
+}
 a:hover {
   color: #7dd3fc;
 }
@@ -401,6 +404,62 @@ main.split > section {
 }
 .split-sheet > * {
   max-width: 1180px;
+}
+/* Une recherche et le « ＋ » de la liste, sur une rangée ; dessous, l'id d'une création. */
+.split-find {
+  display: flex;
+  gap: 8px;
+}
+.split-find input {
+  flex: 1;
+  min-width: 0;
+}
+/* L'en-tête d'une fiche : l'image, le nom et ce qui le précise, les boutons à droite. */
+.sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+}
+.sheet-id {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sheet-id h2 {
+  font-size: 21px;
+  line-height: 1.3;
+}
+.sheet-sub {
+  display: flex;
+  align-items: center;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  color: var(--content-muted);
+  font-size: 13.5px;
+}
+.sheet-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+/* Ce qui sert rarement, replié sous son titre. */
+.more > summary {
+  width: fit-content;
+  padding: 4px 0;
+  color: var(--content-muted);
+  cursor: pointer;
+}
+.more > summary:hover {
+  color: var(--content-strong);
+}
+.more > summary:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.more > * + * {
+  margin-top: 14px;
 }
 /* « Liste » : sur téléphone, de la fiche à la liste. */
 .btn.split-back {
@@ -1224,6 +1283,12 @@ td.dim {
 }
 .dot.ko {
   background: var(--danger);
+}
+.dot.edit {
+  background: var(--accent);
+}
+.dot.warn {
+  background: var(--warn);
 }
 .dot.run {
   background: var(--accent);

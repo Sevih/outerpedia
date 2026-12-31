@@ -93,9 +93,6 @@
 #tab-guides .gd-tabs .tab:focus-visible {
   outline-offset: -2px;
 }
-#tab-guides .dot.edit {
-  background: var(--accent);
-}
 #tab-guides .gd-vbar {
   display: flex;
   align-items: center;

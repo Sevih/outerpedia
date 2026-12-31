@@ -446,6 +446,14 @@ cinq langues restent dans la page : la saisie n'y perd rien. « à retraduire »
 </div>
 ```
 
+### Un texte du jeu (`game-text.mjs`)
+
+Le nom et la description d'un effet, d'un item : le champ montre le texte AFFICHÉ, le
+nôtre ou celui du jeu, et seul l'écart au jeu est gardé. Vidé, ou « Remettre le texte du
+jeu » : plus rien à nous. Ses sauts de ligne, `\n` en toutes lettres dans les données,
+sont de vrais sauts dans le champ. Le rendu ne paraît que s'il dit plus que le champ
+(des couleurs).
+
 ### La barre des tags (`tag-bar.mjs`)
 
 Sous tout champ `data-inline` qui a le focus (au-dessus si la place manque) : un
@@ -453,6 +461,12 @@ bouton par type, une recherche, et chaque proposition telle que le site la rend
 (icône, couleur, nom ; `POST /api/guides/preview`, gardé pour la page). Taper
 « { » puis un nom dans le champ cherche dans tous les types à la fois, un héros
 suivi de ses skills ; ↑ ↓, Entrée ou Tab, Échap.
+
+### `.sheet-head`, `.split-find`, `.more`
+
+`.sheet-head` : l'en-tête d'une fiche, une image, `.sheet-id` (le nom en `h2`,
+`.sheet-sub` pour ce qui le précise), `.sheet-tools` à droite. `.split-find` : la
+recherche d'une liste et son « ＋ ». `.more` : un `details` pour ce qui sert rarement.
 
 ### `.seg`, `.row-btn`
 
@@ -1239,247 +1253,88 @@ la tuile d'item (`ui/gear-view.mjs`, pur et testé ; classes `.gv-*` de `tabs/ge
 .card.ko (un build refusé) : bord danger, badge « stat principale non permise », le message sous la pièce
 ```
 
-### Effets (`wide`, fait — B41)
+### Effets (`split` ; refait le 31/12)
 
-Le glossaire des effets : ce que le jeu fournit et l'entrée curée de chacun
-(`data/curated/effects.json`), l'éditeur « Effect » de l'admin sans son menu
-latéral. Croquis du rendu :
-
-```
-.head  Effets — Le glossaire des effets : ce que le jeu fournit… Rien ne s'écrit à la saisie… Lus au rendu…
-.savebar   2 effets modifiés · 1 refus   [Annuler] [Enregistrer]   (un lot : tous les effets modifiés, pas seulement celui à l'écran)
-.card.pad  .form sur UNE ligne : [Chercher 42ch « Nom (en, fr), id, clé BT_… — ou 日本語, 한국어, 中文 »] [Nature ▾ : Buffs et debuffs · Buffs · Debuffs] [☐ sans description] [☐ curés seulement] [☐ masqués]   …à droite [Nouvel effet 22ch, chasse fixe « ID (ex. UNCOUNTERABLE) »] [＋ effet]
-   dessous, le compte : « 212 effets — 188 statuts, 12 mécaniques, 12 créations · 42 curés · 8 sans description · 2 masqués » ; dès qu'un filtre ou une recherche joue : « 4 sur 212 effets »
-.x-cols — deux colonnes (le catalogue | la fiche, 560 px ; l'une sous l'autre sous 1000 px)
-  gauche .card.x-list : en-têtes BUFF (bleu) | DEBUFF (rouge), puis le catalogue, qui défile dans sa carte
-     PAS de menu latéral : le catalogue EST la liste. Une rangée (.x-pair) = une PAIRE miroir côte à côte (Increased Speed | Reduced Speed), dans l'ordre du serveur
-     puis .x-sep « Sans miroir (156) » et les orphelins, un buff et un debuff par rangée, la case vide quand une colonne est plus courte
-     une ligne (.x-row, un bouton) : tuile 28 px · nom EN (« sans nom » en rouge) · badges · point
-        dessous : id (chasse fixe) · origine (statut · mécanique · création) · « curé » (un effet extrait qui porte une entrée) · famille éditoriale
-        dessous, en italique atténué : POURQUOI la ligne répond à la recherche — « nom en », « nom fr · Vitesse accrue », « clé BT_STAT|ST_SPEED », « id 15 », « nom jp · スピードUP »
-        badges : nature (buff bleu, debuff rouge) · « irremovable » (off) · « masqué » (off) · « sans description » (warn) · « sans icône » (ko) · « nouveau » (edit, une création pas encore enregistrée)
-        point : accent = modifié, pas enregistré ; rouge = refusé au dernier enregistrement (`title` = le refus)
-     une paire reste ENTIÈRE dès qu'un de ses deux membres passe la recherche et les filtres : le miroir qui ne passe pas est atténué (45 %), sans raison
-     « Nature » choisie : UNE colonne (les en-têtes s'effacent) — les effets en paire de cette nature, puis « Sans miroir »
-     l'effet ouvert garde sa ligne hors des filtres ; en tête, .x-sep « Nouveaux, pas encore enregistrés (1) » et les créations de « ＋ effet »
-     .empty « Aucun effet ne correspond. »
-  droite .card.x-sheet (l'effet choisi, `#effects/<id>` ; avant, un .empty « Choisir un effet dans le catalogue. »)
-     tuile 48 px · nom (le nom anglais saisi, sinon l'extrait, sinon l'id) · id · origine · « icône du jeu » (ok) / « icône du wiki » (warn) / « sans icône » (ko) · badges (nature effective, « nouveau », « refusé », « modifié »)
-     un effet EXTRAIT : cadre « Ce que le jeu fournit » — la description anglaise (balises retirées), les clés de l'index en .chip.x-key (chasse fixe, lecture seule), « Tooltips fusionnés : … »
-     une CRÉATION : p.hint « Aucune donnée extraite pour cet id… »
-     Nom — six champs, deux par rangée (.x-langs), `placeholder` = le nom extrait ; « Vide = le nom extrait » (création : « L'anglais est requis. »)
-     Description — six textarea, `placeholder` = la description extraite, telle que le jeu l'écrit
-     .form  [Icône 30ch, chasse fixe, `list` = les icônes déjà portées par un effet] [Nature ▾ : celle de l'extrait (buff) · buff · debuff] [Famille éditoriale (buff) ▾ : par défaut (taxonomie) + les familles du côté EFFECTIF ; une famille de l'autre côté reste proposée, « cc (autre côté) »]
-     Clés éditoriales ({B/…} et {D/…}) — une textarea en chasse fixe, virgule ou retour à la ligne
-     [☐ Masquer du site (bruit, interne)]   Note interne (textarea)
-     p.hint « Tout vider puis « Enregistrer » retire l'entrée curée : l'extrait fait foi. » (création : « Une création garde au moins son nom anglais. »)
-```
-
-Tout ce qui se lit vient de `GET /api/effects/state` (`effectsState` : le
-catalogue rangé par `pairEffects` de l'admin, et par effet sa ligne, son
-extrait SANS la curation, son entrée curée du disque ; les comptes, les
-familles et leurs libellés par côté, les libellés d'origine, les langues, le
-dossier des icônes et celles déjà portées — la page n'en recopie aucun). La
-RECHERCHE est au serveur : `GET /api/effects/search?q=` (`effectsSearch`)
-joue la règle de `src/lib/admin/effect-search.ts` et rend, par effet qui
-répond, le champ qui a répondu — 200 ms après la dernière frappe, seule la
-dernière demande se dessine, un champ vidé rend tout aussitôt. Les filtres,
-eux, sont à la page (ils lisent la ligne). La tuile est celle du site
-(`EffectIconTile`), bâtie par `effectTile` de `gear-view.mjs` et réglée par
-`pv.css` (`.pv-fx`, 28 px dans le catalogue, 48 sur la fiche) : fond noir,
-l'icône en masque teinté de sa nature (`--buff-tint`, `--debuff-tint`), sauf
-les icônes « Interruption », qui gardent leurs couleurs.
-Une frappe ne redessine pas la fiche (le champ garde le curseur) : son titre,
-sa tuile, les familles du côté effectif, le point de sa ligne, ses badges et
-la savebar suivent ; la LIGNE du catalogue (nom, badges) ne suit qu'après
-« Enregistrer », quand l'état est relu. « ＋ effet » demande l'id au serveur
-(`GET /api/effects/id?raw=`, la règle de l'admin : capitales, blancs en `_`) :
-un id qui existe ouvre sa fiche, un id nouveau pose une fiche vierge — elle ne
-compte pas tant que rien n'y est saisi. « Enregistrer » envoie tous les effets
-modifiés à `POST /api/effects` (`saveEffects`), chacun avec l'entrée que la
-page avait chargée (`was`) et `create` pour une création ; un effet refusé
-GARDE sa saisie, marqué d'un point rouge — sauf si le disque avait changé
-(`stale`) : sa fiche montre alors le disque. « Annuler » rend le disque et
-retire les créations. Quitter l'onglet avec des effets en attente demande
-confirmation (`canLeave`). Propres à l'onglet, dans `tabs/effects.css` :
-`.x-cols`, `.x-list`, `.x-heads`, `.x-rows`, `.x-pair`, `.x-sep`, `.x-row`,
-`.x-dim`, `.x-why`, `.x-nat`, `.x-sheet`, `.x-ext`, `.x-key`,
-`.x-langs`.
-
-### Monstres (`wide`, fait — C12)
-
-Le câblage des chips d'effets sur les cartes de skills d'un monstre
-(`data/curated/monster-skills.json`), l'éditeur « Monster » de l'admin sans
-sa liste latérale : le picker montre d'abord les monstres que les guides
-désignent. Croquis du rendu :
+Les buffs et debuffs du glossaire : le texte du jeu, et ce que nous y changeons
+(`data/curated/effects.json`).
 
 ```
-.head  Monstres — Le câblage des chips d'effets sur les cartes de skills d'un monstre… Le picker montre d'abord les monstres que les guides désignent… Un skill est souvent partagé…
-.card.pad.m-char  l'en-tête du monstre : icône 56 px, nom ; dessous badge off du type · id (chasse fixe) · « mode · stage » de ses spawns (`place` : les titres de ses modes, deux au plus puis « +n » ; « Autres » pour un mode qu'aucun groupe ne range, le mot du select de l'Extraction)
-   « Guides : » ses guides en liens (le site de dev du poste, `/en/guides/<catégorie>/<slug>`, nouvel onglet) ; sans guide, badge off « aucun guide »
-   « Stats, intégration et versions : extraction » en .lbl — le lien (.m-goto, data-go) vers la fiche du monstre dans la section Extraction (F21)
-   à droite [Changer de monstre] (le picker) ; sans monstre : « Aucun monstre choisi. », [Choisir un monstre], et le picker OUVERT d'office à chaque venue sur l'onglet
-.savebar   2 changements · 1 refus   [Annuler] [Enregistrer]   (absente sans monstre)
-le picker (le picker partagé en `rows`, élargi à 1040 px, deux colonnes) : « Choisir un monstre » · badge « 543 des guides · 2451 avec le site »
-   la recherche « Chercher un monstre (nom ou id)… » : chaque mot de la saisie COMMENCE un mot du nom (la règle d'Effets), ou la saisie commence l'id
-   pastilles de MODE DE JEU (B47 — `pills`, groupe « Mode », `counted`) : les modes que le roster porte, dans l'ordre et sous les titres du damage calc du site, chacune avec son compte dans le périmètre courant, sur trois lignes dans le panneau
-      [Story 3] [Origin Story 132] [Skyward Tower 1] [Elemental Tower 0] [Special Request 166] [World Boss 36] [Guild Raid 103] [Weekly Conquest Mission 29] [Promotion Challenge 10] [Pursuit Operation 12] [Infiltration Operation 0] [Dimensional Singularity 15] [Joint Challenge 15] [Autres 0] [sans mode 25]
-      « Autres », avant-dernière : un monstre dont un spawn tombe dans un mode qu'aucun groupe ne range (`otherModes` du serveur ; le mot de l'en-tête — au 14/10, 204 monstres du site, tous du seul Monad Gate: Skirmish) ; « sans mode », en fin : un monstre sans aucun spawn (un add invoqué — 136 au 14/10) ; un mode où le roster n'a personne n'a pas de pastille, « Autres » et « sans mode » si aucun monstre du roster n'y tombe
-   dessous, pastilles de type (groupe « Type » : boss · area boss · season boss · named · monster — ceux que le roster porte) ; à droite le segmenté [Guides | Site], « Guides » d'office
-   une ligne (.m-pk) : icône 36 px · nom, et dessous en atténué « modes · stages » — TOUS ses modes de jeu, sous leurs titres (« Story, Origin Story »), puis ses deux premiers stages ; son id pour un add sans spawn — · badge off du type · badge edit « N guides » ; `title` = nom, id, titres de ses guides
-   les monstres des guides d'abord, par nom, puis ceux du site ; .empty « Aucun monstre ne correspond. »
-#m-panel — .m-cols, une .card.m-card par skill du kit, deux par rangée (une seule sous 1000 px), dans l'ordre du monstre
-  .card   card-head : icône du skill 36 px · nom (« (sans nom) » pour un skill technique) · id · type (chasse fixe) · badge off « partagé par N monstres » (`title` : jusqu'à cinq noms) · badge edit « modifié » · badge ko « refusé »
-     .m-desc   la description telle que le jeu l'écrit, en anglais (`gameText` de `gear-view.mjs`)
-     .m-chips  les chips d'effets, puis [＋ effet] (.btn.ghost.sm)
-        une chip du kit = la `.chip` de la charte : tuile de l'effet 22 px (.pv-fx de `pv.css`) · nom · [badge edit « déplacée »] · son MENU · ✕ (`title` = son buff et le skill qui le porte)
-        le menu (.m-move, un `select` à la hauteur de la chip) : « sur la carte… » puis les cartes du kit (« nom · type ») ; il pose la chip sur la carte choisie (`chipOwner`) — elle quitte sa carte et apparaît sur la cible, « déplacée » ; son menu propose alors « par défaut », qui la rend aux règles
-        ✕ la MASQUE sur cette carte (`chipHide`) : pointillés, atténuée, nom barré, sans menu, et [rétablir] à la place de ✕
-        un masquage resté sur une carte alors que la chip est montrée ailleurs : la chip y paraît masquée, [rétablir] seulement
-        un effet AJOUTÉ (`chipAdd`) : badge edit « ajoutée », son ✕ le retire ; [＋ effet] ouvre le picker d'effets de Skills (« Ajouter un effet — <skill> », [Tous | Buffs | Debuffs])
-        bord accent (.dirty) : la chip, ou son menu, n'est pas dans l'état que le disque porte
-     .m-err    le refus de la carte, en rouge
-  sous les cartes : le refus de l'envoi entier (`stale`, forme) ; .empty « Aucune carte de skill. »
-.card.ko (une carte refusée) : bord danger
-le hash : `#monsters/<id>` — la page l'écrit au choix du monstre : recharger y revient ; `#monsters/mode/<clé>` (`story`, `joint-challenge`… — B47, pour le banc) ouvre le picker sur ce mode de jeu, lui seul enfoncé ; une clé inconnue ne filtre rien
+.split-list  [Nom, dans toute langue] [＋]   (＋ déplie [ID] [Créer])
+   .seg #x-nature  [Tous | Buffs (bleu) | Debuffs (rouge)]
+   #x-filter  Tous les effets · Sans description (n) · Modifiés par nous (n) · Masqués (n)
+   #x-rows  .row-btn : tuile 32 px · nom en `.text-buff` / `.text-debuff` · une précision s'il y en a une · UN badge · point
+      la précision : ce qui a répondu à la recherche quand ce n'est pas le nom anglais (« fr : Vitesse accrue », « clé BT_… », « id 15 »), « non retirable »
+      le badge, le premier qui vaut : nouveau, masqué, sans icône, sans texte, modifié
+      une paire se suit (buff, debuff), puis les effets sans miroir ; l'effet ouvert garde sa ligne hors des filtres
+.split-sheet  .sheet-head : tuile 48 px · nom coloré · nature, origine, id, l'effet dans l'autre sens (un clic l'ouvre) · langues
+   Nom et Description : `gameField` (cf. « Un texte du jeu »)
+   [☐ Masquer sur le site]
+   ▸ Autres réglages : icône, nature, famille, clés à nous, clés reconnues, note interne (déplié pour une création)
+.savebar   2 effets modifiés · 1 refus   [Annuler] [Enregistrer]
 ```
 
-Le roster vient de `GET /api/monsters/roster` (`monstersRoster` : les monstres
-des guides avec leurs guides, puis ceux du site, `counts`, et `modeGroups` —
-les modes de jeu, cf. plus bas), lu à la
-PREMIÈRE venue sur l'onglet, pas au démarrage — le serveur le calcule une
-fois et le garde tant que ni les monstres, ni les donjons, ni les guides
-n'ont bougé ; sans tables du jeu sur le poste, la liste du site manque
-(`siteError`, le badge dit « site illisible ») et les monstres des guides
-restent. La fiche vient de `GET /api/monsters/state?id=`
-(`monsterSheetState`) : la ligne du monstre, `kit` — ses cartes et ses chips
-telles que l'admin les calcule (`monsterKitCards` de
-`src/lib/admin/monster-kit.ts`, sur le COMMITTÉ : quick édite ce que le site
-montre, sans tables du jeu), chaque chip avec sa place par défaut
-(`defaultCards`) —, `disk` — le curé restreint à ce kit (`chipOwner`,
-`chipHide`, `chipAdd`) —, le catalogue des effets, `shared` (les skills que
-d'autres monstres portent) et `guideBase`. La page ne recopie aucune règle :
-la place d'une chip est `chipOwner` du disque ou de la saisie, sinon
-`defaultCards`. Un geste redessine SA carte — et, pour un déplacement, la
-carte quittée et la carte cible —, le focus reste sur la chip ; la savebar
-compte chaque chip déplacée, masquée, rétablie, ajoutée ou retirée. Poser une
-chip sur une carte qui la masquait l'y rétablit (la règle de l'admin).
-« Enregistrer » envoie à `POST /api/monsters` (`saveMonsterKit`) les chips
-déplacées (`chipOwner` : buff → carte, `null` = par défaut), les deux listes
-ENTIÈRES des cartes modifiées (une ref héritée du fichier, que la carte ne
-montre pas, y reste) et `was`, le `disk` chargé. Le serveur refuse `stale`,
-sans rien écrire, si le disque porte autre chose pour ce kit ; contrôle
-l'envoi contre le kit qu'il recalcule (un buff déplacé est une chip du kit,
-sa cible une de ses cartes ; une ref masquée nouvelle est une chip de la
-carte, un effet ajouté nouveau est du catalogue), écrit par
-`applyKitCuration` — le store de l'admin, avec tous les skills du kit — et
-committe `chore(monsters): <nom> (<id>)`. Un refus est SITUÉ à sa carte :
-cerclée, son message dessous, sa saisie gardée — y retoucher le lève.
-« Annuler » relit le disque. Changer de monstre ou quitter l'onglet avec des
-changements en attente demande confirmation (`canLeave`). Une icône que le
-site n'a pas (un monstre hors de ses pages) laisse son cadre vide. Propres à
-l'onglet, dans `tabs/monsters.css` : `.m-char`, `.m-who`, `.m-face`, `.m-id`,
-`.m-traits`, `.m-mono`, `.m-guides`, `.m-link`, `.m-cols`, `.m-wide`,
-`.m-card`, `.m-body`, `.m-err`, `.m-skico`, `.m-skid`, `.m-desc`, `.m-chips`,
-`.m-chip`, `.m-chn`, `.m-move` — la tuile d'effet est celle de `pv.css`
-(`effectTile`, `.pv-fx` : 22 px sur une chip, 28 dans le picker d'effets), la
-feuille n'en garde rien ; pour le picker de monstres, sous `.hp-modal` : `.m-pk`, `.m-pico`,
-`.m-pn`, `.m-pname`, `.m-pwhere`, et l'élargissement du panneau
-(`:has(.m-pk)`).
+`GET /api/effects/state` (`effectsState`) donne tout : catalogue, extrait SANS la
+curation, entrée curée, comptes, familles, origines, langues. La recherche est au
+serveur (`GET /api/effects/search?q=`, 200 ms après la frappe). « Créer » demande
+l'id au serveur (`GET /api/effects/id?raw=`) ; un id connu ouvre sa fiche. Plusieurs
+effets se modifient avant UN envoi (`POST /api/effects`), chacun avec l'entrée vue au
+début de la saisie (`was`) ; un refusé garde sa saisie, sauf si le disque avait changé
+(`stale`) : la fiche montre alors le disque, et la barre rend la saisie à copier.
 
-Les modes de jeu (B47). Le picker filtre par mode « comme le damage calc » :
-`modeGroups` du serveur donne les groupes (`key`, `label`, `count` — les
-monstres du roster qui s'y affrontent), dans l'ordre et sous les titres de la
-liste de modes du damage calc du site, et chaque ligne du roster porte `modes`
-(les clés de ses groupes, par ses spawns) et `zones`. La liste est faite par
-`gameModeGroups` (`src/lib/admin/game-modes.ts`) : `encounters.json` par id de
-donjon, les donjons peuplés, ni retirés ni des skirmish du Monad Gate ; Story
-puis Origin Story en tête (les quatre modes story en deux familles), ensuite la
-première apparition ; les slugs d'un même titre en UN groupe (les trois tours,
-les deux Special Request, les deux boss de guild raid). La clé d'un groupe est
-stable et jamais localisée : `story`, `origin`, sinon le titre anglais en slug
-(`skyward-tower`). Le damage calc garde sa propre logique : les deux doivent
-rester alignés. Un quick lancé avant ce code ne sert ni `modes` ni
-`modeGroups` : pas de pastille de mode, la ligne garde la chaîne `place`.
+### Monstres (`split` ; refait le 31/12)
 
-### Items (`wide`, fait — B44)
-
-Le catalogue d'items du site (`data/generated/items.json` : gemmes, matériaux,
-présents, boîtes, monnaies, costumes, créations — pas l'équipement) et
-l'entrée curée de chacun (`data/curated/items.json`), l'éditeur « Item » de
-l'admin sur le modèle d'Effets. Croquis du rendu :
+Les effets affichés sur les skills d'un monstre (`data/curated/monster-skills.json`).
 
 ```
-.head  Items — Le catalogue d'items du site… et ce que le wiki y corrige… Rien ne s'écrit à la saisie… refait leur entrée du catalogue servi et committe les deux fichiers…
-.savebar   2 items modifiés · 1 refus   [Annuler] [Enregistrer]   (un lot : tous les items modifiés, pas seulement celui à l'écran)
-   sans tables du jeu sur le poste : badge warn « enregistrement impossible sur ce poste (tables du jeu absentes) », [Enregistrer] éteint (`title` = la raison du serveur) — tout se lit quand même
-.card.pad  .form, sur UNE ligne quand la fenêtre le permet : [Chercher 30ch « Nom (en) ou id »] Type [tous | box | costume | custom | gem | goods | material | present] (.i-seg, les types PRÉSENTS, servis par l'état) [☐ sans description] [☐ sans icône] [☐ curés seulement] [☐ masqués] [☐ sprites à intégrer]   …à droite .i-new : [Nouvel item 22ch, chasse fixe « ID (ex. TI_Item_Stamina) », `list` = les sprites à intégrer] [＋ item]
-   dessous, le compte : « 1149 items + 59 monnaies · 102 sans description · 496 sprites à intégrer · 23 curés » ; dès qu'un filtre ou la recherche joue : « 4 sur 1208 entrées »
-   sans images du jeu sur le poste : « … · sprites : images du jeu absentes sur ce poste · … »
-.i-cols — deux colonnes (le catalogue | la fiche, 560 px ; l'une sous l'autre sous 1000 px)
-  gauche .card.i-list : le catalogue en LIGNES, dans l'ordre du fichier, qui défile dans sa carte
-     une ligne (.i-row, un bouton) : tuile d'item 32 px (`itemTile` de `gear-view.mjs` — cadre de rareté du grade, icône sous `images/items`, étoiles ; « ? » en pointillés sans icône) · nom EN (« sans nom » en rouge) · ✎ accent si une entrée curée existe · badges « nouveau » (edit), « masqué » (off) … à droite « desc ✓ » (vert) / « desc — » (ambre) · point
-        dessous : id (chasse fixe) · type · grade
-        dessous, en italique atténué : POURQUOI la ligne répond à la recherche — « nom en », « id SYS_ASSET_GOLD »
-        point : accent = modifié, pas enregistré ; rouge = refusé au dernier enregistrement (`title` = le refus)
-     par pages de 100 : card-foot « 100 lignes montrées sur 1208 » … [Afficher plus (100)] ; un filtre ou la recherche repart de la première page, un item ouvert par l'adresse fait venir la sienne
-     l'item ouvert garde sa ligne hors des filtres ; en tête, .i-sep « Nouveaux, pas encore enregistrés (1) » et les créations de « ＋ item », puis .i-sep « Catalogue »
-     « sprites à intégrer » coché : le catalogue laisse la place aux sprites `TI_*` extraits que rien ne porte — tuile 32 px, nom en chasse fixe, « sprite à intégrer — un clic ouvre sa création » ; les autres filtres sont éteints, la recherche joue sur le nom du sprite ; compte « 496 sprites à intégrer — extraits du jeu, portés par aucun item »
-     .empty « Aucun item ne correspond. » · « Aucun sprite à intégrer. » · « Images du jeu absentes sur ce poste. »
-  droite .card.i-sheet (l'item choisi, `#items/<id>` ; avant, un .empty « Choisir un item dans le catalogue. »)
-     tuile 56 px · nom effectif (le nom anglais saisi, sinon la base, sinon l'id) · id (chasse fixe) · type · grade · ★★★ · badges (« nouveau », « curé », « masqué », « refusé », « modifié »)
-     p.i-err : le refus de l'item, en rouge, SUR sa fiche (`stale`, une erreur du store, un rebake qui a levé)
-     p.hint : une CRÉATION (« Création : cet id est absent du catalogue. Au moins un nom anglais… ») ; une création déjà au catalogue (« … La vider puis « Enregistrer » la retire du catalogue. »)
-     Nom  … à droite [clé du jeu (ex. SYS_STAMINA) 30ch, chasse fixe] [clé…] (.btn.ghost.sm ; Entrée dans le champ aussi)
-        six champs, deux par rangée (.i-langs : en · jp · kr · zh · fr · es), `placeholder` = la base ; « Vide = le nom du catalogue »
-     Description  … [clé du jeu (ex. SYS_DISC_TICKET_STAMINA)] [clé…]
-        six textarea, `placeholder` = la base
-     .form  [Icône (sprite items) 30ch, chasse fixe, `list` = les sprites à intégrer, `placeholder` = l'icône de base] · son aperçu, une tuile 34 px · [☐ Masquer du site (bruit, interne)]
-     Note interne (textarea)
-     [Vider] (.btn.ghost) « Remet la fiche à la base : « Enregistrer » retire alors l'entrée curée. »
+.split-list  [Nom du monstre]  le début d'un mot du nom, ou l'id
+   #m-mode  Tous les modes · les modes du damage calc qui ont un monstre · Autres modes · Sans mode
+   #m-type  Tous les types · Boss · Area boss · Season boss · Named · Monstre
+   #m-rows  « Dans un guide », puis « Autres monstres du site » ; par pages de 100
+      .row-btn : image 36 px · nom · ses modes (et son stage s'il est seul) · « 13 stages »
+      une ligne = les monstres de même nom aux mêmes modes ; un stage cherché par son id ouvre celui-là
+.split-sheet  .sheet-head : image 56 px · nom · modes, stage, type, id · [Stage ▾ quand il y en a plusieurs] · [Voir dans Extraction]
+   « Utilisé par » ses guides, en liens
+   .m-cols  une carte par skill, deux par rangée (une sous 1000 px)
+      icône · nom · id · type · « partagé par N monstres » (ce qu'on y règle vaut pour tous) · modifié · refusé
+      la description du jeu, puis les chips : tuile · nom coloré · menu « sur la carte… » · ✕ ; [＋ effet]
+      ✕ masque (pointillés, [rétablir]) ; le menu déplace (« déplacée », « par défaut » la rend) ; [＋ effet] ajoute (« ajoutée »)
+      bord accent : pas encore l'état du disque
+.savebar   2 changements · 1 refus   [Annuler] [Enregistrer]
 ```
 
-Tout ce qui se lit vient de `GET /api/items/state` (`itemsState` : le
-catalogue servi RELU DU DISQUE à chaque appel — l'import statique du site ne
-bougerait plus dans le processus de quick après un rebake —, sous l'overlay
-du curé, celui de l'admin : `listItemEntries` ; par item sa ligne, sa `base`
-— l'entrée du catalogue, le placeholder — et son entrée curée du disque ; les
-sprites à intégrer, les comptes, les types présents, les langues du jeu, le
-dossier des icônes, et `canBake`). Plus d'un mégaoctet : lu à la PREMIÈRE
-venue sur l'onglet, pas au démarrage, puis relu à chaque venue tant que rien
-n'est en attente. La RECHERCHE est au serveur : `GET /api/items/search?q=`
-(`itemsSearch`) joue la règle d'Effets (`effectMatches` : chaque mot de la
-saisie commence un mot du champ) sur le nom anglais effectif et l'id — 200 ms
-après la dernière frappe, seule la dernière demande se dessine. Les filtres
-sont à la page. « clé… » demande `GET /api/items/text?key=` (`resolveText` →
-`resolveGameText` de l'admin) et pose les six langues du champ — une langue
-que la clé ne porte pas est vidée ; une clé inconnue va au journal. Une frappe
-ne redessine pas la fiche : son titre, ses deux tuiles, le point de sa ligne,
-ses badges et la savebar suivent ; la LIGNE du catalogue ne suit qu'après
-« Enregistrer ». « ＋ item » prend l'id TEL QUEL (ni espace, ni `%`, ni `/` —
-la règle du serveur) : un id qui existe ouvre sa fiche, un id nouveau pose une
-fiche vierge qui ne compte pas tant que rien n'y est saisi ; née d'un sprite
-(`TI_…`), elle porte son icône DANS le champ. Un id existant n'est jamais
-décodé ni ré-encodé : `Hero%20Piece` est écrit ainsi dans les deux fichiers,
-et l'adresse l'encode à son tour (`#items/Hero%2520Piece`). « Enregistrer »
-envoie tous les items modifiés à `POST /api/items` (`saveItems`), chacun avec
-l'entrée que la page avait chargée (`was`) et `create` pour une création : le
-serveur refuse TOUT, avant d'écrire, sans tables du jeu ; sinon, par item, il
-compacte l'entrée comme l'éditeur de l'admin (langues vides retirées,
-`hidden` seulement s'il est vrai — l'entrée vide retire la clé), l'écrit par
-`upsertItemCurated` puis refait son entrée du catalogue
-(`bakeItemCatalogEntry`), et committe UNE fois `data/curated/items.json` et
-`data/generated/items.json`. Un item refusé GARDE sa saisie, point rouge, sa
-raison sur sa fiche — sauf si le disque avait changé (`stale`) : sa fiche
-montre alors le disque. « Annuler » rend le disque et retire les créations.
-Quitter l'onglet avec des items en attente demande confirmation (`canLeave`).
-Propres à l'onglet, dans `tabs/items.css` : `.i-new`, `.i-total`, `.i-seg`
-(le segmenté de Gear reco, recopié faute de composant commun), `.i-cols`,
-`.i-list`, `.i-rows`, `.i-sep`, `.i-row`, `.i-cur`, `.i-why`, `.i-desc`,
-`.i-sheet`, `.i-err`, `.i-bhead`, `.i-key`, `.i-langs`, `.i-icon-pv` — et la
-tuile d'item `.gv-*` de Gear reco, recopiée sous `#tab-items` (`gear.css` ne
-la règle que sous `#c-gear`) ; `itemTile` prend pour elle un `dir` (`items`),
-le dossier du sprite quand ce n'est pas `equipment`.
+La liste vient de `GET /api/monsters/roster`, lue à la première venue ; un monstre, de
+`GET /api/monsters/state?id=` (`kit`, `disk`, catalogue des effets, `shared`). La page
+ne recopie aucune règle : une chip va où dit `chipOwner`, sinon `defaultCards`.
+`POST /api/monsters` reçoit les chips déplacées, les deux listes ENTIÈRES des cartes
+modifiées et `was`, l'état chargé ; un refus est sur sa carte, sa saisie gardée.
+Changer de monstre ou d'écran avec des changements demande confirmation. Le hash :
+`#monsters/<id>`, `#monsters/mode/<clé>`. Les modes sont ceux de `gameModeGroups`
+(`src/lib/admin/game-modes.ts`), à garder alignés sur le damage calc.
+
+### Items (`split` ; refait le 31/12)
+
+Les items du site (`data/generated/items.json`, sans l'équipement) et ce que nous y
+changeons (`data/curated/items.json`). La même disposition qu'Effets.
+
+```
+.split-list  [Nom ou numéro] [＋]   (＋ déplie [ID] [Créer] ; l'id se prend tel quel, ni espace, ni %, ni /)
+   #i-type  Tous les types · Costumes · Créés par nous · Gemmes · …   (les types présents)
+   #i-filter  Tous les items · Sans description · Sans icône · Modifiés par nous · Masqués · Images à rattacher (n)
+      « Images à rattacher » : la liste montre les images du jeu que rien ne porte ; un clic crée l'item, son icône posée
+   #i-rows  .row-btn : tuile 36 px (`itemTile`) · nom · type, grade · UN badge (nouveau, masqué, sans texte, modifié) · point ; par pages de 100
+.split-sheet  .sheet-head : tuile 56 px · nom · type, grade, étoiles, id · langues
+   .i-err  le refus de l'item, sur sa fiche
+   Nom et Description : `gameField`
+   [☐ Masquer sur le site]
+   ▸ Autres réglages : remplir le nom ou la description d'après une clé du jeu [Prendre], icône, note interne, [Tout remettre comme dans le jeu]
+.savebar   2 items modifiés   (sans tables du jeu : « enregistrement impossible sur ce poste »)
+```
+
+`GET /api/items/state` pèse plus d'un mégaoctet : lu à la première venue, puis relu à
+chaque venue sans saisie en attente. Son catalogue porte DÉJÀ ce que nous avons écrit :
+une langue à nous y cache celle du jeu (`gameOf`), le champ remis reste donc vide
+jusqu'à l'enregistrement. `POST /api/items` refait l'entrée du catalogue servi ; même
+garde qu'Effets. L'id n'est jamais décodé : `Hero%20Piece` s'écrit ainsi.
 
 ## Guides — croquis
 

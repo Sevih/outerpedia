@@ -1,5 +1,5 @@
 /**
- * « Aller à… » (Ctrl K) : un écran, un héros ou un guide, par le début d'un mot de son
+ * « Aller à… » (Ctrl K) : un écran, un héros, un guide, un effet ou un item, par le début d'un mot de son
  * nom. Les listes se lisent à la première ouverture ; une liste illisible manque, le
  * reste marche.
  *
@@ -45,7 +45,7 @@ export function installPalette({ sources, go, esc }) {
   const box = document.createElement('dialog');
   box.className = 'palette';
   box.setAttribute('aria-label', 'Aller à');
-  box.innerHTML = `<input id="palette-q" type="text" placeholder="Un écran, un héros, un guide…" aria-label="Aller à" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-list" /><div id="palette-list" role="listbox"></div>`;
+  box.innerHTML = `<input id="palette-q" type="text" placeholder="Un écran, un héros, un guide, un effet…" aria-label="Aller à" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-list" /><div id="palette-list" role="listbox"></div>`;
   document.body.append(box);
   const input = /** @type {HTMLInputElement} */ (box.querySelector('input'));
   const list = /** @type {HTMLElement} */ (box.querySelector('#palette-list'));
