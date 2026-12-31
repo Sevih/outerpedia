@@ -37,7 +37,12 @@ import {
   calcDamageDOT,
   checkResistThreshold,
 } from './formula';
-import { buildDamageReport, type DamageData, type DamageReportResult } from './inputs';
+import {
+  buildCombatStats,
+  buildDamageReport,
+  type DamageData,
+  type DamageReportResult,
+} from './inputs';
 import { resolveGearGroups, resolveTalismanMainBuff, talismanMainBuffs } from './preset-gear';
 import { resolvePresetTarget } from './preset-target';
 import { enumerateBranches } from './report';
@@ -471,9 +476,6 @@ describe('propriétés du calcul complet', { timeout: TIMEOUT }, () => {
           // Sans le débuff de Pénétration, qui ferait repasser sous 100 %.
           const s = withoutChip(drawn, 'b', 'pen_down');
           const capped = report(withSheet(s, slug, 100));
-          // Écart ouvert « plafond du critique », en fin de fichier.
-          if (slug === 'critical_rate' && capped.attackerAmountStats.includes('ST_CRITICAL_RATE'))
-            return;
           const overReport = report(withSheet(s, slug, 100 + extra));
           const over = linesOf(overReport);
           for (const [key, damage] of linesOf(capped)) expect(over.get(key)).toBe(damage);
@@ -680,10 +682,50 @@ describe('cas chiffrés des écarts trouvés le 31/12/2026', () => {
     expect(damageOf(withChip(s, 'd', 't_def_down'), 'S3')).toBe(expected);
   });
 
-  // § 16 (`SetFinalValue`) : le taux critique final est borné à 1000 ‰. Le
-  // moteur ne le borne pas, et 2000067_2_6 en tire 50 % en dégâts.
-  it.fails('Regina 2000067, S1 : son bonus tiré du taux critique s’arrête à 100 %', () => {
-    const s = base('2000067', manual);
-    expect(damageOf(withSheet(s, 'critical_rate', 130), 'S1')).toBe(damageOf(s, 'S1'));
+  // § 16 (`SetFinalValue`) : le taux critique final est borné à 1000 ‰, et
+  // 2000067_2_6 en tire 50 % en dégâts. Tamara porte le total à 1590 ‰.
+  it('Regina 2000067, S1 : son bonus tiré du taux critique s’arrête à 100 %', () => {
+    const alone = base('2000067', manual);
+    const withTamara = base('2000067', {
+      ...manual,
+      al: [['2000060', 0, 'critical_rate', 10, 0, 0]],
+      ab: [['2000060_2_1', 1]],
+    });
+    for (const s of [alone, withTamara, withSheet(alone, 'critical_rate', 130)]) {
+      expect(report(s).combatStats.critical_rate).toBe(1000);
+      expect(damageOf(s, 'S1')).toBe(5230);
+      expect(damageOf(s, 'S1', 'critical')).toBe(9846);
+    }
+  });
+
+  // L'ordre de § 16 : le surplus d'un passif est perdu à la première borne,
+  // la baisse active se retire donc de 100 %.
+  it('taux critique : passifs, borne, actifs, borne finale', () => {
+    const crit = (value: number, more: Partial<ActiveBuff> = {}): ActiveBuff => ({
+      type: 'BT_STAT',
+      stat: 'ST_CRITICAL_RATE',
+      applyingType: 'OAT_ADD',
+      value,
+      ...more,
+    });
+    const final = (sheet: number, buffs: ActiveBuff[]) =>
+      buildCombatStats(
+        {
+          id: '2000067',
+          level: 100,
+          affinityLevel: 0,
+          codexLevel: 0,
+          sheet: { critical_rate: sheet },
+          skillLevels: {},
+        },
+        data.characters.characters['2000067'],
+        data.growth,
+        buffs,
+      ).critical_rate;
+    const passive = { passive: true } as const;
+    expect(final(900, [crit(400, passive), crit(-500)])).toBe(500);
+    expect(final(900, [crit(400), crit(-500)])).toBe(800);
+    expect(final(900, [crit(400), crit(-1000, { applyingType: 'OAT_RATE' })])).toBe(0);
+    expect(final(300, [crit(-600, passive), crit(200)])).toBe(200);
   });
 });

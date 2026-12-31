@@ -91,7 +91,7 @@
  *     AU CAST de l'enrage, cf. `rage`).
  */
 
-import { isDebuffType, STAT_ENHANCE_TYPES, type ActiveBuff } from './aggregate';
+import { isDebuffType, isPassiveCrit, STAT_ENHANCE_TYPES, type ActiveBuff } from './aggregate';
 import { getElementSuperiority } from './formula';
 import { Element, ElementSuperiority, TARGET_OWN_STATS, REPORT_SKILL_TYPES } from './types';
 import type { DamageBuffsData, DamageTargetsData } from './inputs';
@@ -605,6 +605,7 @@ function classifyRow(
         // Buff VISIBLE et polarité : ce que lit le renfort ENHANCE (§ 14.1).
         ...(row.tooltipId ? { tooltipId: row.tooltipId } : {}),
         ...(isDebuffType(row.buffDebuffType) ? { debuff: true } : {}),
+        ...(isPassiveCrit(row) ? { passive: true as const } : {}),
       },
       ...(condition !== undefined ? { condition } : {}),
       ...(row.conditionValue !== undefined ? { conditionValue: row.conditionValue } : {}),

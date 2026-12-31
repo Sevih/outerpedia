@@ -55,7 +55,13 @@
  * drapeau dépend des entrées collectées ici).
  */
 
-import { isDebuffType, LIMIT_FAMILIES, STAT_ENHANCE_TYPES, type ActiveBuff } from './aggregate';
+import {
+  isDebuffType,
+  isPassiveCrit,
+  LIMIT_FAMILIES,
+  STAT_ENHANCE_TYPES,
+  type ActiveBuff,
+} from './aggregate';
 import {
   CLASS_ENUM,
   elementConditionMet,
@@ -720,6 +726,7 @@ export function toActiveBuff(row: DataBuffLevel, buffId: string): ActiveBuff {
     // Buff VISIBLE et polarité : ce que lit le renfort ENHANCE (§ 14.1).
     ...(row.tooltipId ? { tooltipId: row.tooltipId } : {}),
     ...(isDebuffType(row.buffDebuffType) ? { debuff: true } : {}),
+    ...(isPassiveCrit(row) ? { passive: true as const } : {}),
     // Familles plafonnées par BuffID (§ 9.1, 164/165) : l'id fait la clé du
     // cumul, `LimitValue` le plafond (absent = 0).
     ...(LIMIT_FAMILIES.has(row.type)

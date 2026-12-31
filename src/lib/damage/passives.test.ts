@@ -259,7 +259,9 @@ describe('passives — Starving Devil (Chimera stage 12), donnée réelle', () =
 
   it('équipe joueuse : les débuffs traversent § 16.1 — crit forcé, crit dmg −850', () => {
     const r = buildDamageReport(attacker(FIRE), target(), data);
-    expect(r.combatStats.critical_rate).toBe(500 + lv('4076007_15_1')); // 500 + 1000
+    // 500 + 1000, borné à 1000 ‰ (§ 16, `SetFinalValue`).
+    expect(lv('4076007_15_1')).toBe(1000);
+    expect(r.combatStats.critical_rate).toBe(1000);
     expect(r.combatStats.critical_dmg).toBe(1500 + lv('4076007_15_2')); // 1500 − 850
     // +100 % de taux crit → P(crit) = 1, la branche normale reste émise à
     // P = 0 (normal/crit toujours émis — leurs dégâts ne dépendent pas de P).

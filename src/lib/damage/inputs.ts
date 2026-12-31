@@ -1226,7 +1226,14 @@ export function buildCombatStats(
    *  résolveurs kit/équipement/quirks (gear.ts) ; absent = 0 partout. */
   premiumRates?: Record<string, number>,
 ): Record<string, number> {
-  const channels = collectStatChannels(activeBuffs, owner ? { owner } : undefined);
+  const ctx = owner ? { owner } : undefined;
+  const channels = collectStatChannels(activeBuffs, ctx);
+  // Taux critique (§ 16, `SetFinalValue`) : les buffs passifs entrent dans la
+  // stat, bornée à 1000 ‰ ; les actifs s'appliquent après, puis elle est
+  // bornée de nouveau.
+  const critOf = (passive: boolean) =>
+    collectStatChannels(activeBuffs, ctx, (b) => (b.passive === true) === passive)
+      .ST_CRITICAL_RATE ?? { value: 0, rate: 0 };
   const modifier = modifierAfter100For(char, attacker.level, growth);
   const combat: Record<string, number> = {};
   // Toutes les stats SAISIES, plus celles qu'un buff vise SANS saisie (bug
@@ -1244,7 +1251,8 @@ export function buildCombatStats(
     if (!map) continue;
     const pair = map.base ? char.baseStats[map.base] : undefined;
     const archiveRate = archiveRateFor(slug, attacker.codexLevel, growth);
-    const channel = channels[map.st];
+    const isCrit = map.st === 'ST_CRITICAL_RATE';
+    const channel = isCrit ? critOf(true) : channels[map.st];
     combat[slug] = sheetToCombatStat({
       sheetValue,
       // La base ne sert qu'au terme Codex (§ 16.1) — 0 quand la stat n'en a pas.
@@ -1255,6 +1263,11 @@ export function buildCombatStats(
       buffValueRate: channel?.rate ?? 0,
       premiumRatePermille: premiumRates?.[map.st] ?? 0,
     });
+    if (isCrit) {
+      const cap = (v: number) => Math.min(Math.max(v, 0), 1000);
+      const active = critOf(false);
+      combat[slug] = cap(applyRate(cap(combat[slug]) + active.value, active.rate));
+    }
   }
   return combat;
 }

@@ -986,9 +986,10 @@ return restant
 11. ~~`GetCriticalStatBuffValues`~~ — **RÉSOLU** (26/08/2026, C#) : les buffs de crit
     PASSIFS/ON_SPAWN entrent dans `CalcFinalStat` puis cap 1000, les ACTIFS
     s'appliquent APRÈS le cap (`ApplyRate(core + add, rate)`), re-cap après le plat
-    PvP — § 16. Le moteur applique le cap 1000 sur la stat finale ; l'ordre
-    passif/actif n'est pas distingué (aucune mesure ne le contraint : un scénario
-    qui dépasserait 100 % de crit AVEC des buffs actifs le montrerait).
+    PvP — § 16. Le moteur suit cet ordre depuis le 31/12/2026
+    (`buildCombatStats`, `isPassiveCrit`) ; avant, il ne bornait pas la stat, et
+    Regina (`2000067_2_6`) tirait des dégâts d'un taux au-delà de 100 %. Aucun
+    relevé en jeu ne le contraint.
 12. **`CBattleManager.ProcessDamage` / `ProcessDamageSimulator`** : l'orchestration
     autour de `CalcDamage` (ordre shield → HP, WG, événements on-damage) n'est pas
     lue — les formules qu'elle appelle le sont toutes (C# disponible dans

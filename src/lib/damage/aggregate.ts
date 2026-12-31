@@ -48,6 +48,18 @@ export interface ActiveBuff {
   /** `IsDebuff` du templet (`BuffDebuffType` ≥ DEBUFF) — choisit l'ENHANCE
    *  qui le renforce : DEBUFF_ENHANCE pour un débuff, BUFF_ENHANCE sinon. */
   debuff?: boolean;
+  /** Buff de taux critique PASSIF (`isPassiveCrit`) : il entre dans la stat
+   *  AVANT sa borne à 1000 ‰, les autres après (§ 16). */
+  passive?: true;
+}
+
+/** `GetCriticalStatBuffValues(passifs)` (§ 16) : buff de taux critique créé en
+ *  `PASSIVE`, `PASSIVE2`, `ON_SPAWN` ou `ON_SPAWN2`. */
+export function isPassiveCrit(row: { stat?: string; createType?: string }): boolean {
+  return (
+    row.stat === 'ST_CRITICAL_RATE' &&
+    ['PASSIVE', 'PASSIVE2', 'ON_SPAWN', 'ON_SPAWN2'].includes(row.createType ?? '')
+  );
 }
 
 /** `CBuffTemplet.IsDebuff` : `BuffDebuffType` ≥ DEBUFF (DEBUFF, DEBUFF_IGNORE_IMMUNE,
@@ -114,14 +126,16 @@ export interface StatChannelContext {
 /** Buffs `BT_STAT` (+ familles « PV perdus » § 14 : BT 33 OWNER_LOST_HP_RATE,
  *  BT 34 `_HALF` — `InstanceValue = GetLostHPRateValue`) → canaux plat/taux
  *  PAR stat (`ST_*`). `buffs` = TOUS les buffs du porteur : ses ENHANCE
- *  renforcent ses BT_STAT visibles (§ 14.1, `applyStatEnhance`). */
+ *  renforcent ses BT_STAT visibles (§ 14.1, `applyStatEnhance`). `keep` : ne
+ *  sommer que ceux-là (les ENHANCE restent cherchés dans tous). */
 export function collectStatChannels(
   buffs: ActiveBuff[],
   ctx?: StatChannelContext,
+  keep?: (buff: ActiveBuff) => boolean,
 ): Record<string, StatChannel> {
   const channels: Record<string, StatChannel> = {};
   for (const b of applyStatEnhance(buffs, buffs)) {
-    if (!b.stat) continue;
+    if (!b.stat || (keep && !keep(b))) continue;
     let v: number;
     // BT_STAT_PREMIUM n'arrive ici QUE posé par un ALLIÉ (resolveAllyPassives) :
     // pas dans la fiche saisie du receveur, donc pas de défactorisation — le

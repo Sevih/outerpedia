@@ -15,6 +15,7 @@
  * Rien n'est en dur hors des ids : montants et conditions viennent de
  * buffs.json, classés par le collecteur commun (gear.ts).
  */
+import { isPassiveCrit } from './aggregate';
 import {
   makeCollector,
   pickBuffRow,
@@ -218,6 +219,7 @@ export function addInfusedTeamBonuses(
         stat: row.stat,
         applyingType: row.applyingType,
         value: row.value,
+        ...(isPassiveCrit(row) ? { passive: true as const } : {}),
       },
       active: true,
     });
