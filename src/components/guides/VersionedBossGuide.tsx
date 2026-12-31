@@ -14,7 +14,7 @@ import { hardestDifficultyLabel } from '@/lib/data/encounters';
 import { GuideVersions, type GuideVersionEntry } from '@/components/guides/GuideVersions';
 import { TacticalTips } from '@/components/guides/TacticalTips';
 import { RecommendedCharacters } from '@/components/guides/RecommendedCharacters';
-import { TeamSlots } from '@/components/guides/TeamSlots';
+import { TeamSections, type GuideTeams } from '@/components/guides/TeamSections';
 import { MultiVideoEmbed, type VideoItem } from '@/components/ui/MultiVideoEmbed';
 import { VideoJsonLd } from '@/components/seo/VideoJsonLd';
 
@@ -82,27 +82,11 @@ interface RecommendedSection {
 /** `versions/<clé>/recommended.json` */
 type VersionRecommended = RecommendedGroup[] | { sections: RecommendedSection[] };
 
-interface TeamSection {
-  title?: LText;
-  slots: string[][];
-  note?: LText;
-}
-/** `versions/<clé>/teams.json` */
-interface VersionTeams {
-  slots?: string[][];
-  note?: LText;
-  sections?: TeamSection[];
-}
-
 const tipsSections = (tips: VersionTips | undefined): TipsSection[] =>
   tips?.sections ?? (tips?.tactical ? [{ tips: tips.tactical }] : []);
 
 const recommendedSections = (reco: VersionRecommended | undefined): RecommendedSection[] =>
   reco === undefined ? [] : Array.isArray(reco) ? [{ groups: reco }] : reco.sections;
-
-const teamSections = (teams: VersionTeams | undefined): TeamSection[] =>
-  teams?.sections ??
-  (teams?.slots ? [{ slots: teams.slots, ...(teams.note ? { note: teams.note } : {}) }] : []);
 
 /**
  * RENDU PARTAGÉ d'un guide de boss VERSIONNÉ — un mode qui rejoue le même boss
@@ -178,7 +162,7 @@ export async function VersionedBossGuide({ lang, guide }: GuideContentProps) {
     const recommended = recommendedSections(
       readGuideVersionFile<VersionRecommended>(guide, v.key, 'recommended.json'),
     );
-    const teams = teamSections(readGuideVersionFile<VersionTeams>(guide, v.key, 'teams.json'));
+    const teams = readGuideVersionFile<GuideTeams>(guide, v.key, 'teams.json');
 
     return {
       ...heads[i],
@@ -233,23 +217,7 @@ export async function VersionedBossGuide({ lang, guide }: GuideContentProps) {
             />
           ))}
 
-          {teams.map((s, j) => (
-            <TeamSlots
-              key={j}
-              title={
-                s.title
-                  ? `${t('guides.team_selector')} — ${lRec(s.title, lang) || s.title.en}`
-                  : t('guides.team_selector')
-              }
-              lang={lang}
-              slots={s.slots}
-              note={s.note ? parseText(lRec(s.note, lang), ctx) : undefined}
-              labels={{
-                prev: t('guides.team.prev_option'),
-                next: t('guides.team.next_option'),
-              }}
-            />
-          ))}
+          <TeamSections teams={teams} lang={lang} />
 
           {cfg?.videos?.length ? (
             <section className="space-y-2">

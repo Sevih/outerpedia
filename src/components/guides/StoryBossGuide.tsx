@@ -12,6 +12,7 @@ import {
 import { BossEncounters } from '@/components/guides/BossEncounters';
 import { TacticalTips } from '@/components/guides/TacticalTips';
 import { RecommendedCharacters } from '@/components/guides/RecommendedCharacters';
+import { TeamSections, type GuideTeams } from '@/components/guides/TeamSections';
 import { GameText } from '@/components/ui/GameText';
 import { MultiVideoEmbed, type VideoItem } from '@/components/ui/MultiVideoEmbed';
 import { VideoJsonLd } from '@/components/seo/VideoJsonLd';
@@ -33,6 +34,8 @@ export interface StoryGuideContent {
   note?: LText | LText[];
   tips?: LText[];
   recommended?: { characters: string[]; reason?: LText }[];
+  /** Équipes en carrousel (Chaos Rift), comme les World Boss. */
+  teams?: GuideTeams;
   /** Vidéos de combat (Very Hard, Chaos Rift), le lecteur des autres guides de boss. */
   videos?: VideoItem[];
 }
@@ -152,6 +155,8 @@ export async function StoryBossGuide({ lang, guide }: GuideContentProps) {
           }))}
         />
       ) : null}
+
+      <TeamSections teams={content.teams} lang={lang} />
 
       {content.videos?.length ? (
         <section className="space-y-2">
