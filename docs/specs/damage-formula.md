@@ -1184,7 +1184,8 @@ même infobulle, c'est le même effet et il ne compte qu'une fois, sauf passif c
 compte. À valeurs différentes, un passif permanent, posé le premier, refuse la chip, et un
 passif plus long que les 3 tours d'un buff standard aussi : la DEF +99999 de Skyward
 Tower: Hard 35F ne prend pas le +50 % en plus. Un passif à groupe d'une autre infobulle
-s'ajoute (ordre inconnu). Vaut pour les chips de la cible.
+s'ajoute (ordre inconnu). Vaut pour les chips de la cible et pour celles du héros face aux
+buffs que le boss lui pose (`BuffDebuffType` NEUTRAL compte comme un buff).
 Aucun relevé en jeu ne porte sur ces cas.
 
 **« A le buff X »** (`CCharacterBattle.IsCheckHasBuff`) : la condition lit tous les buffs

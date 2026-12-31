@@ -1943,7 +1943,7 @@ export function buildDamageReport(
   tgtFx.unresolved.push(...tgtImmune.map((key) => `${key} — cible immunisée`));
   const buildAttackerBuffs = (): ActiveBuff[] => [
     ...trustBuffs(attacker.affinityLevel, char, data.buffs, target.mode),
-    ...atkFx.buffs,
+    ...atkFx.buffs.filter((b) => !chipRefusedBy.has(b)),
     ...passiveBuffs('attacker'),
     ...gearBuffs('attacker'),
     ...kitBuffs('attacker'),
@@ -1959,13 +1959,14 @@ export function buildDamageReport(
   // buffId du passif qui l'en empêche).
   const chipRefusedBy = new Map<ActiveBuff, string>();
   const chipReplacing = (e: BossPassivesInfo['entries'][number]): string | undefined => {
-    if (e.side !== 'defender' || !e.active || e.callers || e.buff.type !== 'BT_STAT') return;
+    if (!e.active || e.callers || e.buff.type !== 'BT_STAT') return;
     const row = pickBuffRow(data.buffs.buffs[e.buffId] ?? [], 1);
     if (!row) return;
-    for (const chip of tgtFx.buffs) {
+    const [fx, keys] = e.side === 'attacker' ? [atkFx, attacker.fx] : [tgtFx, target.fx];
+    for (const chip of fx.buffs) {
       const kept = chipVersusPassive(chip, row);
       if (kept === 'passive') chipRefusedBy.set(chip, e.buffId);
-      if (kept === 'chip') return target.fx?.find((key) => FX_CATALOG[key] === chip);
+      if (kept === 'chip') return keys?.find((key) => FX_CATALOG[key] === chip);
     }
     return;
   };

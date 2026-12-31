@@ -727,6 +727,48 @@ describe('passifs du boss dont le jeu ne garde qu’un (`CBuff`)', () => {
     expect(chip.unresolvedFx).toEqual(['t_def — remplacée par tower_hard_mob_35_03']);
   });
 
+  // Chips du héros face aux buffs que le boss lui pose. 2000001 frappe à l'ATK,
+  // 2000003 gagne à la vitesse.
+  it.each([
+    [
+      'Grand Calamari stage 13, ATK −30 %',
+      '50105013:403400362',
+      '2000001',
+      'atk_down',
+      '4034003_5_2',
+      [607, 887, 723],
+    ],
+    [
+      'Grand Calamari stage 13, SPD −30 %',
+      '50105013:403400362',
+      '2000003',
+      'spd_down',
+      '4034003_5_1',
+      [994, 1048, 758],
+    ],
+    [
+      'Weekly Conquest Anubis Guardian, ATK +30 %',
+      '70600018:51000031',
+      '2000001',
+      'atk',
+      'licence_week_102',
+      [1698, 2480, 2022],
+    ],
+  ])('%s : la chip du héros et le buff du boss ne comptent qu’une fois', (...args) => {
+    const [, ti, hero, chip, own, damage] = args;
+    const both = run({ ti, b: [chip], en: 1 }, hero);
+    expect(both.replaced).toEqual([[own, chip]]);
+    expect(both.damage).toEqual(damage);
+    expect(both.damage).toEqual(run({ ti, en: 1 }, hero).damage);
+  });
+
+  it('Water Tower 90F enragée : l’ATK −30 % de 4 tours refuse la chip ATK +30 %', () => {
+    const ti = '40212090:62005108';
+    const both = run({ ti, b: ['atk'], en: 1 }, '2000001');
+    expect(both.damage).toEqual([1062, 1551, 1265]);
+    expect(both.unresolvedFx).toEqual(['atk — remplacée par event_monster_buff_282']);
+  });
+
   describe('chip contre passif du boss', () => {
     const chip = FX_CATALOG.t_def!;
     const row = (more: object) =>
