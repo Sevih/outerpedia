@@ -42,6 +42,7 @@ import { buildSingularity } from './singularity';
 import {
   buildBossTargets,
   checkRiftBoss,
+  defDownOnceOf,
   projectPassives,
   riftEffectOf,
   riftTierBonus,
@@ -370,6 +371,31 @@ describe('boss-targets.json — gardes du Chaos Rift', () => {
     ).toEqual(['b1', 'b2']);
   });
 
+  it('baisse de DEF non cumulable : débuff permanent de même taux, sinon rien ou une erreur', () => {
+    const row = (more: object) => [
+      {
+        level: 1,
+        type: 'BT_STAT',
+        stat: 'ST_DEF',
+        applyingType: 'OAT_RATE',
+        value: -500,
+        buffDebuffType: 'DEBUFF_IGNORE_ALL',
+        turnDuration: -1,
+        tooltipId: 1017,
+        ...more,
+      } as unknown as Parameters<typeof defDownOnceOf>[1][string][number],
+    ];
+    const once = (more: object, value = -500) =>
+      defDownOnceOf([{ id: 'x', effect: 'def', value }], { x: row({ value, ...more }) });
+    expect(once({})).toEqual(['x']);
+    expect(once({ buffDebuffType: 'NEUTRAL' })).toEqual([]);
+    expect(once({ isTypeOverlap: true })).toEqual([]);
+    expect(once({ priorityGroup: 13 })).toEqual([]);
+    expect(once({}, 500)).toEqual([]);
+    expect(() => once({}, -300)).toThrow(/non prévu/);
+    expect(() => once({ turnDuration: 4 })).toThrow(/non prévu/);
+  });
+
   it('« a un buff » ou « a un débuff » selon la catégorie visée', () => {
     const labelOf = (conditionValue: number): string | undefined => {
       const entry = {
@@ -606,6 +632,15 @@ describe.skipIf(!served && !tables)(
       },
       120_000,
     );
+
+    it('baisse de DEF non cumulable : Tyrant Toddler seul, dans les quatre modes', () => {
+      const marked = Object.values(file.modes).flatMap((m) =>
+        Object.entries(m.bosses as Record<string, BossTarget>).flatMap(([id, b]) =>
+          b.defDownOnce ? [[id, b.defDownOnce]] : [],
+        ),
+      );
+      expect(marked).toEqual([['60000004', ['singularity_passive_td_b_1']]]);
+    });
 
     it('non compté : dit pour Drakhan et Dahlia, nulle part ailleurs', () => {
       const said = Object.values(file.modes).flatMap((m) =>

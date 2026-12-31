@@ -432,6 +432,7 @@ const BOSS_TARGET = {
     buffs: '*',
     immune: '*',
     statImmune: '*',
+    defDownOnce: '*',
     uncounted: {
       arr: { obj: { what: { obj: { en: '*' } } }, opt: { class: '*', element: '*' } },
     },

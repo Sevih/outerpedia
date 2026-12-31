@@ -54,6 +54,9 @@
  *     (`buffImmune`), pour `ownDebuffs` de `characters.json`. Absent = aucun ;
  *   - `statImmune` (ajout du 27/12/2026) : stats que rien ne baisse chez le boss
  *     (`statBuffImmune`), `ST_DEF` = aucune baisse de DEF ne tient. Absent = aucune ;
+ *   - `defDownOnce` (ajout du 31/12/2026) : ids des passifs de ce boss (geas compris)
+ *     qui baissent sa DEF et que le jeu ne cumule pas avec Decreased Defense
+ *     (`defDownOnceOf`). Une seule des deux baisses compte, de même taux. Absent = aucun ;
  *   - taux de dégâts = 1000 ‰ + bonus du héros + `dmg` − `dmgRed`, jamais sous 300 ‰ :
  *     sans ce plancher la somme serait négative (`dmgRed` vaut 2500 ou 3500) ;
  *   - `passives` : ce qui change les dégâts que les héros infligent. Sans aucune
@@ -89,8 +92,10 @@
 import en from '../../src/i18n/locales/en';
 import { applyStatEnhance } from '../../src/lib/damage/aggregate';
 import { conditionBuffRef } from '../../src/lib/damage/gear';
+import { FX_CATALOG } from '../../src/lib/damage/inputs';
 import {
   addedBossPassives,
+  chipVersusPassive,
   CLASS_ENUM,
   conditionForAttacker,
   geasEntries,
@@ -175,6 +180,7 @@ export interface BossTarget {
   buffs?: number;
   immune?: string[];
   statImmune?: string[];
+  defDownOnce?: string[];
   tiers: Record<string, BossTargetTier>;
   passives: BossTargetPassive[];
   uncounted?: BossTargetUncounted[];
@@ -232,6 +238,30 @@ export function permanentBuffs(ids: string[], rows: Record<string, DamageBuffLev
       r.buffDebuffType === 'BUFF'
     );
   }).length;
+}
+
+/**
+ * Passifs qui baissent la DEF du boss et prennent la même place que Decreased Defense
+ * (`chipVersusPassive`, la règle du calculateur). Interrogée à valeurs égales : à
+ * valeurs différentes, elle départage aussi par la durée, que le fichier ne dit pas.
+ * Jette donc sur une baisse d'un autre taux ou temporaire.
+ */
+export function defDownOnceOf(
+  passives: readonly BossTargetPassive[],
+  rows: Record<string, DamageBuffLevel[]>,
+): string[] {
+  const chip = FX_CATALOG.t_def_down!;
+  const ids = new Set<string>();
+  for (const { id, effect, value } of passives) {
+    const row = rows[id]?.[0];
+    if (effect !== 'def' || (value ?? 0) >= 0 || !row) continue;
+    const probe = { ...chip, value: row.value, applyingType: row.applyingType };
+    if (chipVersusPassive(probe, row) === undefined) continue;
+    if (value !== chip.value || row.turnDuration !== -1)
+      throw new Error(`boss-targets : ${id}, baisse de DEF non cumulable d'un cas non prévu`);
+    ids.add(id);
+  }
+  return [...ids];
 }
 
 /** Rangs servis (demande du lecteur). */
@@ -961,6 +991,14 @@ export function buildBossTargets(
     checkRiftBoss(dungeon, tiers, chaosRift.tiers.length, monsters[spawn.id].statPremium);
     const { passives, ...rest } = common(fight);
     rifts[dungeon] = { ...rest, tiers, passives };
+  }
+
+  for (const boss of [worldBosses, raids, rifts, bosses].flatMap((b): BossTarget[] =>
+    Object.values(b),
+  )) {
+    const geas = (boss as GuildRaidTarget).geas ?? [];
+    const once = defDownOnceOf([...boss.passives, ...geas.flatMap((g) => g.passives)], buffs.buffs);
+    if (once.length) boss.defDownOnce = once;
   }
 
   return {

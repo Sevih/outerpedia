@@ -7075,7 +7075,8 @@
                 "en": "Boss broken"
               }
             }
-          ]
+          ],
+          "defDownOnce": ["singularity_passive_td_b_1"]
         },
         "60000005": {
           "element": "CET_WATER",
