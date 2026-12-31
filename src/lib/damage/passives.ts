@@ -185,8 +185,8 @@ export interface BossPassiveApplied extends BossPassiveEntry {
   /** `stateful` ou `maxStacks` dont tout le reste est rempli (classe, nombre
    *  d'alliés…) : la déclaration du joueur suffirait — l'UI la propose. */
   declarable?: true;
-  /** Actif, mais le jeu ne garde que cet autre buff du boss (son buffId) :
-   *  contribution 0 (`replacedPassives`). */
+  /** Actif, mais le jeu ne garde que cet autre buff : buffId d'un passif du boss
+   *  (`replacedPassives`) ou clé de la chip de cible cochée. Contribution 0. */
   replacedBy?: string;
 }
 

@@ -19,6 +19,7 @@ import equipmentData from '../../../data/generated/damage/equipment.json';
 import targetsData from '../../../data/generated/damage/targets.json';
 import {
   buildDamageReport,
+  FX_CATALOG,
   type AttackerBuildInput,
   type DamageData,
   type TargetBuildInput,
@@ -619,6 +620,57 @@ describe('passifs du boss dont le jeu ne garde qu’un (`CBuff`)', () => {
       expect(r.replaced).toEqual([]);
       expect(r.critRate).toBe(500);
     }
+  });
+
+  // Giant Ruins Guardian : la chip « DEF augmentée » et le passif du boss sont
+  // le même effet. Elle allume aussi `very_hard_ep1_2_4_1` (il réduit les coups
+  // quand il la porte), que la case du passif seule n'allume pas.
+  it('Rift 76000102 : la chip DEF +50 % et le passif du boss ne comptent qu’une fois', () => {
+    const ti = '76000102:724044001';
+    const high = 'very_hard_ep1_2_4_4';
+    const chip = run({ ti, d: ['t_def'] });
+    expect(chip.def).toBe(5346);
+    expect(chip.damage).toEqual([426, 980, 1509]);
+    const both = run({ ti, d: ['t_def'], cs: [high] });
+    expect(both.replaced).toEqual([[high, 't_def']]);
+    expect([both.def, both.damage]).toEqual([chip.def, chip.damage]);
+    const all = run({ ti, d: ['t_def'], cs: ['very_hard_ep1_2_4_3', high] });
+    expect([all.def, all.damage]).toEqual([chip.def, chip.damage]);
+  });
+
+  it('une chip d’un autre effet, ou un passif cumulable : les deux comptent', () => {
+    const ti = '76000102:724044001';
+    const cs = ['very_hard_ep1_2_4_4'];
+    // 3564 × (1 + 50 % − 50 %) : la baisse et la hausse ont deux infobulles.
+    expect(run({ ti, d: ['t_def_down'], cs })).toMatchObject({ def: 3564, replaced: [] });
+    // Même infobulle que la chip, mais `IsTypeOverlap`.
+    const own = 'tower_element_52927_0';
+    const stack = { ti: '40222035:62001021', cs: [own] };
+    const none = run({ ti: stack.ti }).def!;
+    const both = run({ ...stack, d: ['t_def'] });
+    expect(both.replaced).toEqual([]);
+    expect(both.def).toBe(none * 2);
+  });
+
+  it('en donnée, un passif de cible qu’une chip remplace a la valeur de la chip', () => {
+    const chips = Object.entries(FX_CATALOG).filter(
+      ([key, b]) => key.startsWith('t_') && b?.type === 'BT_STAT',
+    );
+    const uneven = new Set<string>();
+    let pairs = 0;
+    for (const id of Object.keys(data.targets!.targets))
+      for (const e of staticBossPassives(id, data.targets!, data.buffs)?.entries ?? []) {
+        const row = data.buffs.buffs[e.buffId]?.[0];
+        if (e.side !== 'defender' || row?.type !== 'BT_STAT' || row.isTypeOverlap) continue;
+        for (const [key, chip] of chips) {
+          if (e.buff.tooltipId !== chip!.tooltipId) continue;
+          pairs++;
+          if (e.buff.value !== chip!.value || e.buff.stat !== chip!.stat)
+            uneven.add(`${e.buffId} / ${key}`);
+        }
+      }
+    expect(pairs).toBeGreaterThan(0);
+    expect([...uneven]).toEqual([]);
   });
 
   describe('règle de remplacement', () => {

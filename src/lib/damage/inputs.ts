@@ -1951,7 +1951,23 @@ export function buildDamageReport(
     ...declaredDynamicBuffs,
   ];
   // Deux passifs du boss actifs ensemble dont le jeu ne garde qu'un (les deux
-  // enrages d'Amadeus) : l'autre reste affiché et déclaré, contribution 0.
+  // enrages d'Amadeus) : l'autre reste affiché et déclaré, contribution 0. Même
+  // sort pour un passif posé sur la cible quand la chip du même effet est
+  // cochée : une seule « DEF augmentée » en jeu. Comme dans `gatedBuffs`, c'est
+  // l'infobulle qui dit que c'est le même effet ; un passif cumulable
+  // (`IsTypeOverlap`) s'ajoute toujours.
+  const tgtChipOf = new Map(
+    tgtFx.buffs.flatMap((b) =>
+      b.type === 'BT_STAT' && b.tooltipId !== undefined ? [[b.tooltipId, b] as const] : [],
+    ),
+  );
+  const chipReplacing = (e: BossPassivesInfo['entries'][number]): string | undefined => {
+    if (e.side !== 'defender' || !e.active || e.callers || e.buff.type !== 'BT_STAT') return;
+    const row = pickBuffRow(data.buffs.buffs[e.buffId] ?? [], 1);
+    if (row?.type !== 'BT_STAT' || row.isTypeOverlap) return;
+    const chip = tgtChipOf.get(e.buff.tooltipId ?? -1);
+    return chip && target.fx?.find((key) => FX_CATALOG[key] === chip);
+  };
   const markReplaced = (): void => {
     const entries = bossPassives?.entries ?? [];
     const replaced = replacedPassives(
@@ -1959,8 +1975,8 @@ export function buildDamageReport(
       data.buffs,
     );
     for (const e of entries) {
-      const by = replaced.get(e);
-      if (by) e.replacedBy = by.buffId;
+      const by = replaced.get(e)?.buffId ?? chipReplacing(e);
+      if (by !== undefined) e.replacedBy = by;
       else delete e.replacedBy;
     }
   };
@@ -1985,7 +2001,7 @@ export function buildDamageReport(
   const forcedFlips = (): ForcedFlip[] => {
     const out: ForcedFlip[] = [];
     for (const e of bossPassives?.entries ?? []) {
-      if (!isForcedSensitiveCondition(e.condition) || e.replacedBy !== undefined) continue;
+      if (!isForcedSensitiveCondition(e.condition)) continue;
       const active = bossPassiveActive(e, { ...bossCtx, forcedSuperiority: true });
       if (active !== e.active) out.push({ entry: e, side: e.side, buff: e.buff, active, boss: e });
     }

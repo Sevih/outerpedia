@@ -1174,8 +1174,10 @@ actifs ensemble (`replacedPassives`, passives.ts) : les deux enrages d'Amadeus, 
 DEF +50 % de `very_hard_ep1_2_4_3`/`_4`. L'ordre de pose n'est pas simulé. Le moteur garde
 le plus long, le permanent face à un temporaire, puis le dernier de la liste ; entre un
 buff à groupe et un buff sans groupe, les deux (une paire en donnée, vitesse du boss). Les
-paires qu'il départage ont la même valeur : aucun montant n'en dépend. Non traité : un passif du boss
-et la chip de scénario du même effet cochés ensemble.
+paires qu'il départage ont la même valeur : aucun montant n'en dépend. Une chip de
+cible (DEF, RES, en hausse ou en baisse) remplace de même le passif du boss qui porte la
+même infobulle, sauf s'il est cumulable (`IsTypeOverlap`). Non traité : un passif du même
+effet sans infobulle, et les chips du héros face aux passifs que le boss lui pose.
 
 ### 14.2 Soins directs (BT 14 HEAL_BASED_CASTER / 15 HEAL_BASED_TARGET)
 
