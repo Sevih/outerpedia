@@ -874,33 +874,41 @@ describe('Guides — la page, sur le vrai markup', () => {
       },
       /** Le titre du guide ouvert, la version et le sous-onglet montrés. */
       shownGuide: () => [
-        all('#gd-head strong')[0]?.textContent,
-        all('#gd-versions [data-ver][aria-selected="true"]')[0]?.textContent,
+        all('#gd-head h2')[0]?.textContent,
+        all('#gd-versions [data-ver][selected]')[0]?.textContent,
         all('#gd-tabs [aria-selected="true"]')[0]?.dataset.sub,
       ],
-      /** Un clic sur une catégorie de la rangée. */
-      cat: (slug: string) => all(`#gd-cats [data-cat="${slug}"]`)[0].click(),
-      /** La rangée : chaque catégorie, son texte, l'active, les inactives. */
+      /** Le choix d'une catégorie (`''` : toutes). */
+      cat: (slug: string) => {
+        el('gd-cat').value = slug;
+        fire(el('gd-cat'), 'change');
+      },
+      /** Le menu des catégories : chacune, son texte, la choisie. */
       cats: () =>
-        all('#gd-cats [role="tab"]').map((t) => [
-          t.dataset.cat,
-          t.textContent,
-          t.getAttribute('aria-selected') === 'true',
-          (t as unknown as HTMLButtonElement).disabled,
+        all('#gd-cat option').map((o) => [
+          (o as unknown as HTMLOptionElement).value,
+          o.textContent,
+          o.hasAttribute('selected'),
         ]),
-      /** Les cartes de la liste, par catégorie. */
+      /** Les catégories de la liste. */
       shown: () => all('#gd-list .gd-cat').map((c) => c.dataset.cat),
+      /** Les guides de la liste, ceux écrits dans le code compris. */
+      rows: () => all('#gd-list [data-slug]').map((r) => r.dataset.slug),
+      /** Le choix d'une version, par son rang. */
+      ver: (i: number) => {
+        el('gd-ver').value = String(i);
+        fire(el('gd-ver'), 'change');
+      },
       stored: () => window.localStorage.getItem('quick.guides.cat'),
       open: async (cat: string, slug: string) => {
-        all(`#gd-cats [data-cat="${cat}"]`)[0].click();
         all(`#gd-list .gd-open[data-cat="${cat}"][data-slug="${slug}"]`)[0].click();
         await settle();
       },
       sub: async (id: string) => {
-        all(`#gd-tabs [data-sub="${id}"]`)[0].click();
+        all(`#gd-tabs [data-subs~="${id}"]`)[0].click();
         await settle();
       },
-      subs: () => all('#gd-tabs [role="tab"]').map((t) => t.dataset.sub),
+      subs: () => all('#gd-tabs [role="tab"]').map((t) => t.dataset.subs),
       dots: () =>
         all('#gd-tabs [role="tab"]')
           .filter((t) => t.querySelector('.dot'))
@@ -943,70 +951,55 @@ describe('Guides — la page, sur le vrai markup', () => {
     expect(page.el('tab-guides').hidden).toBe(false);
     expect(page.all('main')[0].classList.contains('wide')).toBe(true);
     expect(page.calls).toEqual([{ path: '/api/guides' }]);
-    // La première catégorie éditable s'ouvre, et l'adresse la dit.
-    expect(page.window.location.hash).toBe('#guides/general-guides');
+    // Toutes les catégories, d'abord.
+    expect(page.window.location.hash).toBe('#guides');
+    expect(page.el('gd-guide').hidden).toBe(true);
   });
 
-  it('la vue d’ensemble : une rangée de catégories dans l’ordre du serveur, UNE seule dépliée ; un bouton par guide éditable, « contenu en code » sinon, le compte', async () => {
+  it('la liste : les catégories dans l’ordre du serveur ; un bouton par guide éditable, les autres repliés sous « écrits dans le code »', async () => {
     const page = await guides();
     await page.come();
     expect(page.cats()).toEqual([
-      ['general-guides', 'General Guides4', true, false],
-      ['guild-raid', 'Guild Raid1contenu en code', false, true],
-      ['joint-challenge', 'Joint Challenge1', false, false],
-      ['special-request', 'Special Request2', false, false],
+      ['', 'Toutes les catégories (8)', true],
+      ['general-guides', 'General Guides (4)', false],
+      ['guild-raid', 'Guild Raid (1)', false],
+      ['joint-challenge', 'Joint Challenge (1)', false],
+      ['special-request', 'Special Request (2)', false],
     ]);
-    expect(page.shown()).toEqual(['general-guides']);
-    expect(page.el('gd-total').textContent).toBe('8 guides dans 4 catégories · 26 cachés');
-    const faq = page.all('#gd-list .gd-row[data-slug="beginner-faq"]')[0];
-    expect(faq.querySelector('.gd-open')).toBeNull();
-    expect(faq.classList.contains('dim')).toBe(true);
-    expect([...faq.querySelectorAll('.badge')].map((b) => b.textContent)).toEqual([
-      'contenu en code',
+    expect(page.shown()).toEqual([
+      'general-guides',
+      'guild-raid',
+      'joint-challenge',
+      'special-request',
     ]);
-    // Une autre catégorie : elle remplace la première, l'adresse et la mémoire suivent.
+    expect(page.el('gd-total').textContent).toBe('8 guides, 26 cachés');
+    const faq = page.all('#gd-list [data-slug="beginner-faq"]')[0];
+    expect(faq.classList.contains('gd-open')).toBe(false);
+    expect(faq.getAttribute('href')).toBe(
+      'https://outerpedia.local/en/guides/general-guides/beginner-faq',
+    );
+    const code = faq.closest('details') as unknown as HTMLDetailsElement;
+    expect(code.open).toBe(false);
+    expect(code.querySelector('summary')?.textContent).toMatch(/écrits? dans le code/);
+    // Une seule catégorie : l'adresse et la mémoire suivent.
     page.cat('joint-challenge');
     expect(page.shown()).toEqual(['joint-challenge']);
-    expect(page.cats().map(([slug, , on]) => [slug, on])).toEqual([
-      ['general-guides', false],
-      ['guild-raid', false],
-      ['joint-challenge', true],
-      ['special-request', false],
-    ]);
     expect(page.window.location.hash).toBe('#guides/joint-challenge');
     expect(page.stored()).toBe('joint-challenge');
     expect(page.calls).toEqual([{ path: '/api/guides' }]); // rien n'est relu : la liste tient en une réponse
-    const ann = page.all('#gd-list .gd-row[data-slug="annihilator"]')[0];
-    expect(ann.querySelector('.gd-open')?.textContent).toBe('Annihilator Joint Challenge Guide');
-    expect([...ann.querySelectorAll('td')].map((t) => t.textContent)).toEqual([
-      'Annihilator Joint Challenge Guideannihilator',
-      'Annihilator',
-      '2026-10-07',
-      '2 · 2026-10',
-      '',
-      'site ↗',
+    const ann = page.all('#gd-list .gd-open[data-slug="annihilator"]')[0];
+    expect([...ann.querySelectorAll('.row-txt > span')].map((t) => t.textContent)).toEqual([
+      'Annihilator Joint Challenge Guide',
+      '07/10/2026, 2 versions',
     ]);
-    expect(ann.querySelector('a')?.getAttribute('href')).toBe(
-      'https://outerpedia.local/en/guides/joint-challenge/annihilator',
-    );
-    // Une catégorie en code ne s'ouvre pas : ni au clic, ni au clavier (les flèches la sautent).
-    page.cat('guild-raid');
-    expect(page.shown()).toEqual(['joint-challenge']);
-    page.el('gd-cats').dispatchEvent(
-      Object.assign(new page.window.Event('keydown', { bubbles: true }), {
-        key: 'ArrowLeft',
-      }) as unknown as Event,
-    );
-    expect(page.shown()).toEqual(['general-guides']);
-    expect(page.window.location.hash).toBe('#guides/general-guides');
+    expect(ann.title).toBe('annihilator — Annihilator');
   });
 
-  it('`#guides/<cat>` ouvre cette catégorie ; `#guides` la dernière montrée ; une catégorie inconnue ou en code, la première éditable', async () => {
+  it('`#guides/<cat>` ne montre que cette catégorie ; `#guides` la dernière montrée ; une catégorie inconnue, toutes', async () => {
     const direct = await guides({ hash: '#guides/special-request', lastCat: 'joint-challenge' });
     expect(direct.el('tab-guides').hidden).toBe(false);
     expect(direct.shown()).toEqual(['special-request']);
     expect(direct.window.location.hash).toBe('#guides/special-request');
-    expect(direct.stored()).toBe('special-request');
 
     const back = await guides({ hash: '#guides', lastCat: 'joint-challenge' });
     expect(back.shown()).toEqual(['joint-challenge']);
@@ -1018,14 +1011,12 @@ describe('Guides — la page, sur le vrai markup', () => {
     await back.come();
     expect(back.shown()).toEqual(['special-request']);
 
-    for (const hash of ['#guides/nope', '#guides/guild-raid']) {
-      const page = await guides({ hash });
-      expect(page.shown()).toEqual(['general-guides']);
-      expect(page.window.location.hash).toBe('#guides/general-guides');
-    }
-    // Une mémoire qui ne vaut plus rien (catégorie disparue) : la première éditable aussi.
+    const unknown = await guides({ hash: '#guides/nope' });
+    expect(unknown.shown()).toHaveLength(4);
+    expect(unknown.window.location.hash).toBe('#guides');
+    // Une mémoire qui ne vaut plus rien (catégorie disparue) : pareil.
     const stale = await guides({ hash: '#guides', lastCat: 'monad-gate' });
-    expect(stale.shown()).toEqual(['general-guides']);
+    expect(stale.shown()).toHaveLength(4);
   });
 
   it('les guides généraux rangés par palier, dans l’ordre du serveur : un sous-titre par palier servi qui en a', async () => {
@@ -1033,38 +1024,27 @@ describe('Guides — la page, sur le vrai markup', () => {
     await page.come();
     expect(
       page
-        .all('#gd-list .gd-cat[data-cat="general-guides"] tbody.gd-tier')
+        .all('#gd-list .gd-cat[data-cat="general-guides"] .gd-band')
         .map((t) => [
           t.dataset.tier,
-          t.querySelector('.gd-tier-head th')?.textContent,
-          [...t.querySelectorAll('.gd-row')].map((r) => (r as HTMLElement).dataset.slug),
+          t.querySelector('.gd-band-head')?.textContent,
+          [...t.querySelectorAll('.gd-open')].map((r) => (r as HTMLElement).dataset.slug),
         ]),
     ).toEqual([
-      ['first-steps', 'First Stepsfirst-steps', ['beginner-faq', 'free-heroes-start-banner']],
-      ['pulls', 'Banners & Pullspulls', ['premium-limited']],
-      ['economy', 'Resources & Daily Loopeconomy', ['shop-purchase-priorities']],
+      ['first-steps', 'First Steps', ['free-heroes-start-banner']],
+      ['pulls', 'Banners & Pulls', ['premium-limited']],
+      ['economy', 'Resources & Daily Loop', ['shop-purchase-priorities']],
     ]);
-    // Une catégorie sans palier : une table plate.
+    // Une catégorie sans palier : une liste plate.
     page.cat('special-request');
-    expect(page.all('#gd-list .gd-tier')).toEqual([]);
-    expect(page.all('#gd-list .gd-row').map((r) => r.dataset.slug)).toEqual([
-      'ars-nova',
-      'amadeus',
-    ]);
+    expect(page.all('#gd-list .gd-band')).toEqual([]);
+    expect(page.rows()).toEqual(['ars-nova', 'amadeus']);
   });
 
-  it('la recherche traverse TOUTES les catégories : le début d’un mot du titre ou du slug, une carte par catégorie qui correspond ; vide, une seule catégorie', async () => {
-    const page = await guides();
-    await page.come();
+  it('la recherche traverse TOUTES les catégories : le début d’un mot du titre ou du slug ; vide, la catégorie choisie', async () => {
+    const page = await guides({ hash: '#guides/general-guides' });
     page.type(page.el('gd-q'), 'ann');
     expect(page.shown()).toEqual(['joint-challenge']);
-    // La rangée reste, sans onglet actif ; l'adresse garde la catégorie dépliée.
-    expect(page.cats().map(([slug, , on]) => [slug, on])).toEqual([
-      ['general-guides', false],
-      ['guild-raid', false],
-      ['joint-challenge', false],
-      ['special-request', false],
-    ]);
     expect(page.window.location.hash).toBe('#guides/general-guides');
     page.type(page.el('gd-q'), 'guide'); // quatre catégories, celle en code comprise
     expect(page.shown()).toEqual([
@@ -1073,7 +1053,7 @@ describe('Guides — la page, sur le vrai markup', () => {
       'joint-challenge',
       'special-request',
     ]);
-    expect(page.all('#gd-list .gd-row').map((r) => r.dataset.slug)).toEqual([
+    expect(page.rows()).toEqual([
       'premium-limited',
       'frost-legion',
       'annihilator',
@@ -1083,45 +1063,38 @@ describe('Guides — la page, sur le vrai markup', () => {
     page.type(page.el('gd-q'), 'nih'); // pas un début de mot
     expect(page.all('#gd-list .empty')[0].textContent).toBe('Aucun guide ne correspond.');
     page.type(page.el('gd-q'), 'ars-nov'); // le slug
-    expect(page.all('#gd-list .gd-row').map((r) => r.dataset.slug)).toEqual(['ars-nova']);
+    expect(page.rows()).toEqual(['ars-nova']);
     page.type(page.el('gd-q'), '');
     expect(page.shown()).toEqual(['general-guides']);
-    expect(page.all('#gd-list .gd-row')).toHaveLength(4);
-    // Un clic sur une catégorie pendant une recherche : la recherche se lève, la catégorie s'ouvre.
+    expect(page.rows()).toHaveLength(4);
+    // Une catégorie choisie pendant une recherche : la recherche se lève.
     page.type(page.el('gd-q'), 'ann');
     page.cat('special-request');
     expect(page.el('gd-q').value).toBe('');
     expect(page.shown()).toEqual(['special-request']);
   });
 
-  it('« cachés » relit avec `?hidden=1` : Adventure License entre dans la rangée, ses guides avec le badge « caché »', async () => {
+  it('« cachés » relit avec `?hidden=1` : Adventure License entre dans la liste, ses guides avec le badge « caché »', async () => {
     const page = await guides();
     await page.come();
-    expect(page.all('#gd-cats [data-cat="adventure-license"]')).toEqual([]);
-    page.el('gd-hidden').checked = true;
-    page
-      .el('gd-hidden')
-      .dispatchEvent(new page.window.Event('change', { bubbles: true }) as unknown as Event);
-    await page.settle();
+    const hidden = async (on: boolean) => {
+      page.el('gd-hidden').checked = on;
+      page
+        .el('gd-hidden')
+        .dispatchEvent(new page.window.Event('change', { bubbles: true }) as unknown as Event);
+      await page.settle();
+    };
+    expect(page.shown()).not.toContain('adventure-license');
+    await hidden(true);
     expect(page.calls.map((c) => c.path)).toEqual(['/api/guides', '/api/guides?hidden=1']);
-    expect(page.shown()).toEqual(['general-guides']); // la catégorie dépliée ne bouge pas
     page.cat('adventure-license');
-    const al = page.all('#gd-list .gd-cat[data-cat="adventure-license"]')[0];
-    expect(al.querySelector('.card-head')?.textContent).toContain('26 cachés');
-    const row = al.querySelector('.gd-row') as HTMLElement;
-    expect(row.classList.contains('off')).toBe(true);
-    expect([...row.querySelectorAll('.gd-state .badge')].map((b) => b.textContent)).toEqual([
-      'caché',
-    ]);
-    expect(row.querySelector('.gd-open')).not.toBeNull(); // éditable, même caché
-    // Décochée, la catégorie n'est plus servie : la première éditable reprend.
-    page.el('gd-hidden').checked = false;
-    page
-      .el('gd-hidden')
-      .dispatchEvent(new page.window.Event('change', { bubbles: true }) as unknown as Event);
-    await page.settle();
-    expect(page.shown()).toEqual(['general-guides']);
-    expect(page.window.location.hash).toBe('#guides/general-guides');
+    expect(page.cats().find(([slug]) => slug === 'adventure-license')?.[1]).toContain('26 cachés');
+    const row = page.all('#gd-list .gd-open')[0]; // éditable, même caché
+    expect([...row.querySelectorAll('.badge')].map((b) => b.textContent)).toEqual(['caché']);
+    // Décochée, la catégorie n'est plus servie : toutes reviennent.
+    await hidden(false);
+    expect(page.shown()).toHaveLength(4);
+    expect(page.window.location.hash).toBe('#guides');
   });
 
   it('un guide plat ouvert au clic : son état lu, l’en-tête, les sous-onglets de sa spec, l’adresse', async () => {
@@ -1129,12 +1102,15 @@ describe('Guides — la page, sur le vrai markup', () => {
     await page.come();
     await page.open('special-request', 'amadeus');
     expect(page.states()).toBe(1);
-    expect(page.el('gd-overview').hidden).toBe(true);
+    // La liste reste à côté, sa ligne marquée.
+    expect(page.all('#gd-list [aria-current]').map((r) => r.dataset.slug)).toEqual(['amadeus']);
     expect(page.el('gd-guide').hidden).toBe(false);
-    expect(page.all('#gd-head strong')[0].textContent).toBe('Amadeus Special Request Guide');
+    expect(page.el('gd-split').classList.contains('open')).toBe(true);
+    expect(page.all('#gd-head h2')[0].textContent).toBe('Amadeus Special Request Guide');
     expect(page.all('#gd-head .gd-traits')[0].textContent).toContain('Amadeus · Special Request');
     // Special Request : pas de Notes ; plat : pas de barre de versions.
-    expect(page.subs()).toEqual(['meta', 'battle', 'intro', 'tips', 'reco', 'team', 'videos']);
+    expect(page.subs()).toEqual(['tips', 'reco team', 'meta intro', 'battle videos']);
+    expect(page.shownGuide()[2]).toBe('tips');
     expect(page.el('gd-versions').hidden).toBe(true);
     expect(page.window.location.hash).toBe('#guides/special-request/amadeus');
     expect(page.count()).toBe('aucune modification');
@@ -1152,7 +1128,7 @@ describe('Guides — la page, sur le vrai markup', () => {
     expect(page.count()).toBe('1 onglet modifié');
     page.type(en, 'one\ntwo\nthree');
     await page.settle();
-    expect(page.all('#gd-panel [data-pv-list] li')).toHaveLength(3);
+    expect(page.all('#gd-panel .en [data-pv-list] li')).toHaveLength(3);
     await page.save();
     const sent = page.posted()[0];
     expect(sent.draft.versions[0].tipSections[0].tips).toEqual([
@@ -1177,7 +1153,7 @@ describe('Guides — la page, sur le vrai markup', () => {
 
     it('ses sous-onglets : Méta, Combat, Intro, Phase 1, Phase 2 ; Combat montre les trois combats de la version, « Changer… » en change un', async () => {
       const page = await guides({ hash: `${GR}/2026-09/battle` });
-      expect(page.subs()).toEqual(['meta', 'battle', 'intro', 'phase1', 'phase2']);
+      expect(page.subs()).toEqual(['phase1', 'phase2', 'meta intro', 'battle']);
       expect(page.all('#gd-head .gd-traits')[0].textContent).toContain('Main · Guild Raid');
       expect(page.all('#gd-panel [data-rgroup]').map((r) => r.textContent)).toEqual([
         'Sous-boss ASub A · Guild Raidguild_raid:AChanger…',
@@ -1185,12 +1161,9 @@ describe('Guides — la page, sur le vrai markup', () => {
         'Boss principalMain · Guild Raidguild_raid:MChanger…',
       ]);
       expect(page.all('#gd-versions [data-ver]').map((t) => t.textContent)).toEqual([
-        '2026-09récente',
-        '2025-05ancien format',
+        '2026-09 (récente)',
+        '2025-05 (ancien format)',
       ]);
-      expect(page.all('#gd-versions .gd-vtabs > .lbl')[0].textContent).toBe(
-        'Méta et Intro valent pour tout le guide ; Combat, Phase 1 et Phase 2 sont ceux de la version.',
-      );
       // Le picker ne propose que les sous-boss ; choisi, le combat change et l'onglet compte.
       page.all('#gd-panel [data-do="pick-group"][data-k="subB"]')[0].click();
       const rows = page.all('.hp-modal [data-id]');
@@ -1462,12 +1435,10 @@ describe('Guides — la page, sur le vrai markup', () => {
   it('un versionné par le hash, sur sa version : la barre des versions, les pins en lecture, « dépingler » envoie `pinned`', async () => {
     const page = await guides({ hash: `${JC}/2026-05/battle` });
     expect(
-      page
-        .all('#gd-versions [data-ver]')
-        .map((t) => [t.textContent, t.getAttribute('aria-selected')]),
+      page.all('#gd-versions [data-ver]').map((t) => [t.textContent, t.hasAttribute('selected')]),
     ).toEqual([
-      ['2026-10récente', 'false'],
-      ['2026-05', 'true'],
+      ['2026-10 (récente)', false],
+      ['2026-05', true],
     ]);
     expect(page.window.location.hash).toBe(`${JC}/2026-05`);
     // Le combat, partagé ; l'état du boss de CETTE version : tout en live.
@@ -1479,7 +1450,7 @@ describe('Guides — la page, sur le vrai markup', () => {
       'live',
     ]);
     // La version récente : un monstre épinglé, « dépingler ».
-    page.all('#gd-versions [data-ver="0"]')[0].click();
+    page.ver(0);
     await page.settle();
     expect(page.window.location.hash).toBe(`${JC}/2026-10`);
     expect(page.all('#gd-panel .gd-pin .badge').map((b) => b.textContent)).toEqual([
@@ -1499,7 +1470,7 @@ describe('Guides — la page, sur le vrai markup', () => {
   it('un autre sous-onglet par le hash, pas écrit ; un changement y compte, « Annuler » relit le disque', async () => {
     const page = await guides({ hash: `${JC}/team` });
     expect(page.window.location.hash).toBe(`${JC}/2026-10`);
-    expect(page.all('#gd-tabs [aria-selected="true"]')[0].dataset.sub).toBe('team');
+    expect(page.all('#gd-tabs [aria-selected="true"]')[0].dataset.subs).toBe('reco team');
     expect(page.all('#gd-panel .gd-slot .gd-hero .ht-n').map((s) => s.textContent)).toEqual([
       'Aer',
       'Alice',
@@ -1522,7 +1493,7 @@ describe('Guides — la page, sur le vrai markup', () => {
       'Legacy',
     ]);
     expect(page.all('#gd-panel .gd-videos li')).toHaveLength(1);
-    expect(page.all('#gd-pv-lang')[0].hidden).toBe(true); // pas de texte ici
+    expect(page.all('#gd-panel .lang-bar')).toEqual([]); // pas de texte ici
     page.all('#gd-panel [data-act="del-video"]')[0].click();
     await page.settle();
     expect(page.count()).toBe('1 onglet modifié');
@@ -1552,7 +1523,7 @@ describe('Guides — la page, sur le vrai markup', () => {
     expect(page.va('search').disabled).toBe(false);
 
     // La version ancienne (2026-05) n'a pas de vidéo : elle en reçoit une.
-    page.all('#gd-versions [data-ver]')[1].click();
+    page.ver(1);
     await page.settle();
     expect(page.all('#gd-panel .gd-videos li')).toHaveLength(0);
     page.type(page.va('url'), 'https://youtu.be/bbbbbbbbbbb');
@@ -1645,21 +1616,40 @@ describe('Guides — la page, sur le vrai markup', () => {
     await page.settle();
     const sent = page.calls.filter((c) => c.path === '/api/translate');
     expect(sent).toHaveLength(1);
+    // L'onglet « Conseils » : les conseils et les notes.
     expect((sent[0].body as { texts: string[] }).texts).toEqual([
       'Phase 1',
       'Tip one {B/BT_BARRIER}',
+      'A note',
     ]);
     expect(page.field('tips.0.title', 'jp').value).toBe('jp Phase 1');
     expect(page.val(page.field('tips.0', 'jp'))).toBe('jp Tip one {B/BT_BARRIER}');
     expect(page.val(page.field('tips.0', 'fr'))).toBe('Astuce un'); // déjà traduit : gardé
     expect(page.count()).toBe('1 onglet modifié');
-    // Ce qui vient d'être traduit s'ouvre.
-    expect(page.all('#gd-panel details[open]').length).toBeGreaterThan(0);
+    // Ce qui vient d'être traduit se montre, à côté de l'anglais.
+    expect(page.window.document.body.dataset.tr).toBe('fr');
     // L'anglais retouché depuis : « à retraduire ».
     page.type(page.field('tips.0'), 'Tip one, edited {B/BT_BARRIER}');
     expect(page.all('#gd-panel [data-text="tips.0"] [data-stale]')[0].textContent).toBe(
       'à retraduire',
     );
+  });
+
+  it('« Traduire » près d’un champ : lui seul, visible tant qu’une langue manque ou date', async () => {
+    const page = await guides({ hash: `${JC}/tips` });
+    const one = (key: string) =>
+      page.all(`#gd-panel [data-text="${key}"] [data-tr-one]`)[0] as HTMLButtonElement;
+    expect(one('tips.0').hidden).toBe(false);
+    one('tips.0').click();
+    await page.settle();
+    const sent = page.calls.filter((c) => c.path === '/api/translate');
+    expect(sent.map((c) => (c.body as { texts: string[] }).texts)).toEqual([
+      ['Tip one {B/BT_BARRIER}'],
+    ]);
+    expect(one('tips.0').hidden).toBe(true);
+    expect(one('tips.0.title').hidden).toBe(false); // lui n'a pas bougé
+    page.type(page.field('tips.0'), 'Tip one, edited {B/BT_BARRIER}');
+    expect(one('tips.0').hidden).toBe(false);
   });
 
   it('un texte que le disque sait en retard : « à retraduire » dès le chargement, réécrit par « Traduire »', async () => {
@@ -1762,7 +1752,7 @@ describe('Guides — la page, sur le vrai markup', () => {
     page.confirm.mockReturnValueOnce(false);
     await press('translate-all');
     expect(page.confirm).toHaveBeenLastCalledWith(
-      'Retraduire tout l’onglet ? Les traductions en place de 2 textes seront remplacées, y compris celles corrigées à la main.',
+      'Retraduire tout l’onglet ? Les traductions en place de 3 textes seront remplacées, y compris celles corrigées à la main.',
     );
     expect(asked()).toHaveLength(2);
     expect(page.field('tips.0.title', 'fr').value).toBe('Corrigé à la main');
@@ -1772,24 +1762,31 @@ describe('Guides — la page, sur le vrai markup', () => {
     expect(page.field('tips.0.title', 'fr').value).toBe('fr Phase 1');
   });
 
-  it('l’aperçu : UNE requête pour les textes de l’onglet, dans la langue de la savebar, 400 ms après la frappe', async () => {
+  it('l’aperçu : UNE requête par langue vue, l’anglais et celle ouverte à côté, 400 ms après la frappe', async () => {
     const page = await guides({ hash: `${JC}/intro` });
-    expect(page.previews()).toEqual([{ texts: ['Intro'], lang: 'en' }]);
-    expect(page.all('#gd-panel [data-pv="intro"]')[0].textContent).toBe('[Intro]');
-    page.all('#gd-pv-lang [data-lang="fr"]')[0].click();
+    const title = 'Annihilator Joint Challenge Guide';
+    // L'onglet « Présentation » : le titre, la description et l'intro, l'anglais seul.
+    expect(page.previews()).toEqual([{ texts: [title, 'JC desc', 'Intro'], lang: 'en' }]);
+    const shown = (lang: string) =>
+      page.all(`#gd-panel [data-pv="intro"][data-pv-lang="${lang}"]`)[0];
+    expect(shown('en').textContent).toBe('[Intro]');
+    // Du texte nu : le rendu ne dirait que le champ, la feuille le cache.
+    expect(shown('en').classList.contains('plain')).toBe(true);
+    page.all('#gd-panel [data-show-lang="on"]')[0].click();
     await page.settle();
-    expect(page.previews()[1]).toEqual({ texts: ['Intro fr'], lang: 'fr' });
-    page.type(page.field('intro'), 'Intro 2');
-    await page.settle();
-    // L'anglais a bougé, pas le français montré : la même demande ne repart pas.
     expect(page.previews()).toHaveLength(2);
-    page.all('#gd-pv-lang [data-lang="en"]')[0].click();
+    expect(page.previews()[1]).toEqual({ texts: ['', '', 'Intro fr'], lang: 'fr' });
+    expect(shown('fr').textContent).toBe('[Intro fr]');
+    page.type(page.field('intro'), 'Intro 2');
+    expect(page.previews()).toHaveLength(2); // pas encore : 400 ms
     await page.settle();
-    expect(page.previews()[2]).toEqual({ texts: ['Intro 2'], lang: 'en' });
-    page.type(page.field('intro'), 'Intro 3');
-    expect(page.previews()).toHaveLength(3); // pas encore : 400 ms
+    // Seul l'anglais a bougé : le français ne repart pas.
+    expect(page.previews()).toHaveLength(3);
+    expect(page.previews()[2].texts.at(-1)).toBe('Intro 2');
+    page.all('#gd-panel [data-show-lang=""]')[0].click();
     await page.settle();
-    expect(page.previews()[3]).toEqual({ texts: ['Intro 3'], lang: 'en' });
+    expect(page.window.document.body.dataset.tr).toBeUndefined();
+    expect(page.previews()).toHaveLength(3);
   });
 
   it('un refus SITUÉ : la saisie reste, le point rouge sur l’onglet et la version, le message sous la ligne ; `stale` garde la saisie', async () => {
@@ -1819,7 +1816,10 @@ describe('Guides — la page, sur le vrai markup', () => {
     expect(page.val(page.field('tips.0'))).toBe('bad {B/NOPE}');
     expect(page.count()).toBe('1 onglet modifié1 refus');
     expect(page.dots()).toEqual([['tips', 'dot ko']]);
-    expect(page.all('#gd-versions [data-ver="0"] .dot')[0].className).toBe('dot ko');
+    expect(page.all('#gd-versions [data-ver="0"]')[0].textContent).toBe(
+      '2026-10 (récente, refusée)',
+    );
+    expect(page.all('#gd-versions .dot')[0].className).toBe('dot ko');
     expect(
       page
         .all('#gd-panel .gd-err')
@@ -1930,10 +1930,12 @@ describe('Guides — la page, sur le vrai markup', () => {
         },
       },
     ]);
-    expect(
-      page.all('#gd-versions [data-ver]').map((t) => t.textContent?.replace('récente', '')),
-    ).toEqual(['2026-11', '2026-10', '2026-05']);
-    expect(page.all('#gd-versions [aria-selected="true"]')[0].dataset.ver).toBe('0');
+    expect(page.all('#gd-versions [data-ver]').map((t) => t.textContent)).toEqual([
+      '2026-11 (récente)',
+      '2026-10',
+      '2026-05',
+    ]);
+    expect(page.all('#gd-versions [data-ver][selected]')[0].dataset.ver).toBe('0');
     expect(page.window.location.hash).toBe(`${JC}/2026-11`);
     const link = page.all('#gd-versions .gd-note a')[0];
     expect(link.getAttribute('href')).toBe(
@@ -1942,8 +1944,7 @@ describe('Guides — la page, sur le vrai markup', () => {
     // Rien en attente : le disque relu porte la version nouvelle.
     expect(page.count()).toBe('aucune modification');
     // Avec un changement en attente, le geste est refusé.
-    page.all('#gd-tabs [data-sub="meta"]')[0].click();
-    await page.settle();
+    await page.sub('meta');
     page.type(page.field('meta.title'), 'Renamed');
     page.all('#gd-versions [data-act="add-version"]')[0].click();
     page.el('gd-newkey').value = '2026-12';
@@ -1965,7 +1966,7 @@ describe('Guides — la page, sur le vrai markup', () => {
     expect(page.count()).toBe('1 onglet modifié');
     expect(page.all('#gd-head [data-hidden]')[0].textContent).toBe('caché');
     page.confirm.mockReturnValueOnce(false);
-    page.all('#gd-head [data-act="back"]')[0].click();
+    await page.go('guides/joint-challenge');
     await page.settle();
     expect(page.el('gd-guide').hidden).toBe(false);
     page.confirm.mockReturnValueOnce(false);
@@ -1986,10 +1987,10 @@ describe('Guides — la page, sur le vrai markup', () => {
       hidden: true,
       updating: false,
     });
-    page.all('#gd-head [data-act="back"]')[0].click();
+    await page.go('guides/joint-challenge');
     await page.settle();
     expect(page.el('gd-overview').hidden).toBe(false);
-    // « ← Guides » revient sur la catégorie du guide, pas sur la première.
+    // La liste, sur la catégorie demandée.
     expect(page.window.location.hash).toBe('#guides/joint-challenge');
     expect(page.shown()).toEqual(['joint-challenge']);
     expect(page.stored()).toBe('joint-challenge');
@@ -2002,7 +2003,7 @@ describe('Guides — la page, sur le vrai markup', () => {
     expect(flags.map((b) => b.dataset.meta)).toEqual(['hidden', 'updating']);
     const box = flags[1] as unknown as HTMLInputElement;
     expect(box.closest('label')?.textContent?.trim()).toBe(
-      'En cours de mise à jour — le guide reste listé, sa page porte un avertissement',
+      'En cours de mise à jour : la page porte un avertissement',
     );
     expect(page.all('#gd-head [data-updating]')[0].textContent).toBe('');
     box.checked = true;
@@ -2033,27 +2034,25 @@ describe('Guides — la page, sur le vrai markup', () => {
       box().checked = on;
       box().dispatchEvent(new page.window.Event('change', { bubbles: true }) as unknown as Event);
     };
-    expect(box().closest('label')?.textContent?.trim()).toBe(
-      'Cachée — hors du sélecteur du site, joignable par #version=2026-10',
-    );
+    const label = () => box().closest('label')?.getAttribute('title');
+    expect(label()).toBe('Hors du sélecteur du site, joignable par #version=2026-10');
     expect(box().checked).toBe(false);
     tick(true);
     expect(page.count()).toBe('1 onglet modifié');
     const tab0 = () => page.all('#gd-versions [data-ver="0"]')[0];
-    expect(tab0().textContent).toBe('2026-10récentecachée');
-    expect(tab0().querySelector('.dot')?.className).toBe('dot edit');
+    expect(tab0().textContent).toBe('2026-10 (récente, cachée, modifiée)');
     expect(box().checked).toBe(true); // redessinée, la case garde son état
     // Une autre version : SA case, décochée.
-    page.all('#gd-versions [data-ver="1"]')[0].click();
+    page.ver(1);
     await page.settle();
-    expect(box().closest('label')?.textContent).toContain('#version=2026-05');
+    expect(label()).toContain('#version=2026-05');
     expect(box().checked).toBe(false);
     // Revenue sur la première, décochée : plus rien en attente.
-    tab0().click();
+    page.ver(0);
     await page.settle();
     tick(false);
     expect(page.count()).toBe('aucune modification');
-    expect(tab0().textContent).toBe('2026-10récente');
+    expect(tab0().textContent).toBe('2026-10 (récente)');
     tick(true);
     await page.save();
     expect(page.posted()[0].draft.versions.map((v) => v.hidden)).toEqual([true, undefined]);
@@ -2067,18 +2066,14 @@ describe('Guides — la page, sur le vrai markup', () => {
     Object.assign(row, { updating: true, hiddenVersions: 1 });
     try {
       const page = await guides({ hash: '#guides/joint-challenge' });
-      const ann = page.all('#gd-list .gd-row[data-slug="annihilator"]')[0];
-      const cells = [...ann.querySelectorAll('td')].map((t) => t.textContent);
-      expect(cells[3]).toBe('2 · 2026-10 dont 1 cachée');
-      expect([...ann.querySelectorAll('.gd-state .badge')].map((b) => b.textContent)).toEqual([
+      const ann = page.all('#gd-list .gd-open')[0];
+      expect(ann.querySelector('.lbl')?.textContent).toBe('07/10/2026, 2 versions, dont 1 cachée');
+      expect([...ann.querySelectorAll('.badge')].map((b) => b.textContent)).toEqual([
         'en mise à jour',
       ]);
       row.hiddenVersions = 2;
       const again = await guides({ hash: '#guides/joint-challenge' });
-      expect(
-        [...again.all('#gd-list .gd-row[data-slug="annihilator"]')[0].querySelectorAll('td')][3]
-          .textContent,
-      ).toBe('2 · 2026-10 dont 2 cachées');
+      expect(again.all('#gd-list .gd-open .lbl')[0].textContent).toContain('dont 2 cachées');
     } finally {
       delete row.updating;
       delete row.hiddenVersions;
@@ -2096,8 +2091,8 @@ describe('Guides — la page, sur le vrai markup', () => {
     expect(page.el('gd-guide').hidden).toBe(false);
     expect(page.shownGuide()).toEqual([
       'Annihilator Joint Challenge Guide',
-      '2026-10récente',
-      'meta',
+      '2026-10 (récente)',
+      'tips',
     ]);
     expect(page.window.location.hash).toBe(`${JC}/2026-10`);
     // Déjà à l'écran, un autre guide ouvert : un chemin en change, sur le sous-onglet qu'il porte.
@@ -2106,17 +2101,17 @@ describe('Guides — la page, sur le vrai markup', () => {
     expect(page.window.location.hash).toBe('#guides/special-request/amadeus');
     // La version et le sous-onglet ; puis le même guide, une autre version : le sous-onglet reste.
     await page.go('guides/joint-challenge/annihilator/2026-05/team');
-    expect(page.shownGuide()).toEqual(['Annihilator Joint Challenge Guide', '2026-05', 'team']);
+    expect(page.shownGuide()).toEqual(['Annihilator Joint Challenge Guide', '2026-05', 'reco']);
     expect(page.window.location.hash).toBe(`${JC}/2026-05`);
     await page.go('guides/joint-challenge/annihilator/2026-10');
     expect(page.shownGuide()).toEqual([
       'Annihilator Joint Challenge Guide',
-      '2026-10récente',
-      'team',
+      '2026-10 (récente)',
+      'reco',
     ]);
     // Un guide général, sur un onglet de sa forme.
     await page.go('guides/general-guides/shop-purchase-priorities/event');
-    expect(page.all('#gd-head .gd-traits .mono')[0].textContent).toBe(
+    expect(page.all('#gd-head .gd-traits > span')[0].title).toBe(
       'general-guides/shop-purchase-priorities',
     );
     expect(page.all('#gd-tabs [aria-selected="true"]')[0].dataset.sub).toBe('event');
@@ -2142,26 +2137,26 @@ describe('Guides — la page, sur le vrai markup', () => {
     const page = await guides({ hash: '#guides/boss/nexistepas' });
     expect(page.states()).toBe(1);
     expect(page.journal).toContain('Guide inconnu : boss/nexistepas');
-    // La section n'est pas blanche : la vue d'ensemble, sur la première
-    // catégorie (le faux n'a pas de `boss`), et l'adresse ne redit plus le guide.
+    // La section n'est pas blanche : la vue d'ensemble, sur toutes les
+    // catégories (le faux n'a pas de `boss`), et l'adresse ne redit plus le guide.
     expect(page.el('gd-overview').hidden).toBe(false);
     expect(page.el('gd-guide').hidden).toBe(true);
-    expect(page.shown()).toEqual(['general-guides']);
-    expect(page.window.location.hash).toBe('#guides/general-guides');
+    expect(page.shown()).toHaveLength(4);
+    expect(page.window.location.hash).toBe('#guides');
     // Un retour sur l'onglet n'attend plus « le guide du hash » : la vue d'ensemble, relue.
     page.all('#tabs [data-tab="comics"]')[0].click();
     const overviews = () => page.calls.filter((c) => c.path === '/api/guides').length;
     const before = overviews();
     await page.come();
     expect(overviews()).toBe(before + 1);
-    expect(page.shown()).toEqual(['general-guides']);
+    expect(page.shown()).toHaveLength(4);
     // Et un chemin ouvre son guide.
     await page.go('guides/joint-challenge/annihilator');
     expect(page.el('gd-guide').hidden).toBe(false);
     expect(page.shownGuide()).toEqual([
       'Annihilator Joint Challenge Guide',
-      '2026-10récente',
-      'meta',
+      '2026-10 (récente)',
+      'tips',
     ]);
     expect(page.window.location.hash).toBe(`${JC}/2026-10`);
     expect(page.confirm).not.toHaveBeenCalled();
@@ -2177,7 +2172,7 @@ describe('Guides — la page, sur le vrai markup', () => {
     // Un sous-onglet demandé avec ce guide ne traîne pas jusqu'au suivant.
     const sub = await guides({ hash: '#guides/special-request/ghost/tips' });
     await sub.go('guides/special-request/amadeus');
-    expect(sub.shownGuide()).toEqual(['Amadeus Special Request Guide', undefined, 'meta']);
+    expect(sub.shownGuide()).toEqual(['Amadeus Special Request Guide', undefined, 'tips']);
 
     // Un autre refus que « guide inconnu » (ici un général au contenu en code) garde sa cause au journal.
     const code = await guides({ hash: '#guides/general-guides/beginner-faq' });
@@ -2231,7 +2226,7 @@ describe('Guides — la page, sur le vrai markup', () => {
     // Confirmé : l'autre guide s'ouvre, relu du disque.
     await page.go('guides/special-request/amadeus');
     expect(page.confirm).toHaveBeenCalledTimes(5);
-    expect(page.shownGuide()).toEqual(['Amadeus Special Request Guide', undefined, 'meta']);
+    expect(page.shownGuide()).toEqual(['Amadeus Special Request Guide', undefined, 'tips']);
     expect(page.count()).toBe('aucune modification');
     expect(page.states()).toBe(2);
   });
@@ -2241,30 +2236,22 @@ describe('Guides — la page, sur le vrai markup', () => {
   it('un guide général dans la vue d’ensemble : un bouton pour les trois à fragment éditable, « contenu en code » pour les autres ; ouvert, les quatre onglets de sa forme, pas de versions, l’adresse', async () => {
     const page = await guides();
     await page.come();
-    const cat = page.all('#gd-list .gd-cat[data-cat="general-guides"]')[0];
-    expect(cat.querySelector('.card-head .badge.warn')).toBeNull();
     expect(
       page
-        .all('#gd-list .gd-cat[data-cat="general-guides"] .gd-row')
-        .map((r) => [
-          r.dataset.slug,
-          Boolean(r.querySelector('.gd-open')),
-          r.classList.contains('dim'),
-        ]),
+        .all('#gd-list .gd-cat[data-cat="general-guides"] [data-slug]')
+        .map((r) => [r.dataset.slug, r.classList.contains('gd-open')]),
     ).toEqual([
-      ['beginner-faq', false, true],
-      ['free-heroes-start-banner', true, false],
-      ['premium-limited', true, false],
-      ['shop-purchase-priorities', true, false],
+      ['free-heroes-start-banner', true],
+      ['premium-limited', true],
+      ['shop-purchase-priorities', true],
+      ['beginner-faq', false],
     ]);
     await page.open('general-guides', 'premium-limited');
     expect(page.calls.map((c) => c.path)).toContain('/api/guides/general?slug=premium-limited');
     expect(page.states()).toBe(0);
     expect(page.el('gd-guide').hidden).toBe(false);
-    expect(page.all('#gd-head strong')[0].textContent).toBe('Premium & Limited Guide');
-    expect(page.all('#gd-head .gd-traits')[0].textContent).toContain(
-      'general-guides/premium-limited',
-    );
+    expect(page.all('#gd-head h2')[0].textContent).toBe('Premium & Limited Guide');
+    expect(page.all('#gd-head .gd-traits > span')[0].title).toBe('general-guides/premium-limited');
     expect(page.subs()).toEqual([
       'premium-reviews',
       'premium-priorities',
@@ -2412,7 +2399,7 @@ describe('Guides — la page, sur le vrai markup', () => {
     const list = await guides();
     await list.come();
     expect(
-      list.all('#gd-list .gd-row[data-slug="free-heroes-start-banner"] .badge.warn')[0]
+      list.all('#gd-list .gd-open[data-slug="free-heroes-start-banner"] .badge.warn')[0]
         ?.textContent,
     ).toBe('1 héros 3★ du pool Custom non traité');
 

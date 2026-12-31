@@ -37,7 +37,9 @@ import { noteHtml } from '../gear-view.mjs';
 import { guideFight } from '../guide-fight.mjs';
 import { heroFilters, openHeroPicker } from '../hero-picker.mjs';
 import { heroTile } from '../hero-tile.mjs';
+import { langBar, openLang, showLang } from '../langs.mjs';
 import { sortable } from '../sortable.mjs';
+import { grow, markField, numbered, plain, textField } from '../text-field.mjs';
 import { videoAdder } from '../video-add.js';
 import { openTemplate } from './changelog.js';
 
@@ -62,6 +64,19 @@ const SUBS = [
   { id: 'phase1', label: 'Phase 1', scoped: true, when: (spec) => spec.raid },
   { id: 'phase2', label: 'Phase 2', scoped: true, when: (spec) => spec.raid },
 ];
+/**
+ * Les onglets de la fiche : chacun montre d'un bloc les sous-onglets de sa liste que
+ * la spec garde. `sub` reste le sous-onglet qu'on touche (`touch`) — la tranche que
+ * comptent la savebar et les refus.
+ */
+const PARTS = [
+  { label: 'Conseils', subs: ['tips', 'notes'] },
+  { label: 'Phase 1', subs: ['phase1'] },
+  { label: 'Phase 2', subs: ['phase2'] },
+  { label: 'Héros et équipes', subs: ['reco', 'team'] },
+  { label: 'Présentation', subs: ['meta', 'intro'] },
+  { label: 'Combat et vidéos', subs: ['battle', 'videos'] },
+];
 /** Le mode d'un gabarit « Mise à jour » du Journal du site, par catégorie versionnée. */
 const UPDATE_MODE = {
   'joint-challenge': 'Joint Challenge',
@@ -76,14 +91,15 @@ const PV_DELAY = 400;
 let overview = null; // `/api/guides`, relu à chaque venue sur la vue d'ensemble
 let withHidden = false; // la case « cachés »
 let query = ''; // la recherche de la vue d'ensemble
-let cat = null; // la catégorie dépliée de la vue d'ensemble (son slug)
+let cat = null; // la catégorie que la liste montre (son slug) ; '' : toutes
+let cover = null; // la catégorie dont la fiche montre la couverture vidéo, sans guide ouvert
 let sheet = null; // l'état du guide ouvert (`/api/guides/state`)
 // Le panneau « Combat » : le boss et les monstres du donjon d'un guide de stage.
 const fight = guideFight({ $, esc, getJson, state });
 let draft = null; // son brouillon, celui que la page retouche
 let meta = null; // ses textes de meta, retouchés
 let was = null; // le brouillon et le meta tels que le disque les portait au chargement
-let sub = 'meta'; // le sous-onglet montré
+let sub = 'tips'; // le sous-onglet touché : son onglet (`PARTS`) est montré
 let ver = 0; // la version montrée (index dans `draft.versions`)
 let wanted = null; // ce que le hash demande : { cat, slug, version }, tant que ce n'est pas chargé
 let wantedSub = null; // le sous-onglet que le hash demande de ce guide, tant qu'il n'est pas chargé
@@ -94,14 +110,20 @@ let refused = []; // les refus du dernier enregistrement (`GuideRefusal`)
 const pinTouched = new Set(); // les versions dont la page a touché les pins
 const texts = new Map(); // au dessin : clé d'un texte → son objet (ou sa liste, pour un bloc)
 const at = new WeakMap(); // un texte → son anglais au chargement, ou à sa dernière traduction
-const trOpen = new Set(); // les « Traductions » dépliées, par clé
 let tr = { busy: false, error: '' }; // « Traduire » : en cours, son dernier refus
 let adding = false; // le formulaire « ＋ version » est ouvert
 let created = null; // la version que « ＋ version » vient de poser : la proposition du Journal
 const pkFilters = heroFilters(); // les filtres des pickers en lignes, à eux
-// L'aperçu des textes du sous-onglet montré (`POST /api/guides/preview`) : UNE
-// requête pour tous, UNE langue pour tout le guide.
-const pv = { lang: '', seq: 0, timer: 0, sent: '', busy: false, error: '', segs: new Map() };
+// L'aperçu des textes de l'onglet montré (`POST /api/guides/preview`) : UNE requête
+// par langue vue, l'anglais et celle ouverte à côté. `by` : par langue, sa requête en cours.
+const pv = { timer: 0, error: '', by: new Map(), segs: new Map() };
+const pvOf = (lang) =>
+  pv.by.get(lang) ?? pv.by.set(lang, { seq: 0, sent: '', busy: false }).get(lang);
+/** Rien de ce qui est rendu ne vaut plus : un autre guide, un brouillon relu. */
+const pvClear = () => {
+  pv.segs.clear();
+  for (const x of pv.by.values()) x.sent = '';
+};
 let drawnBase = state.imgBase; // la base des images du dernier dessin (cf. `init`)
 
 const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
@@ -131,6 +153,17 @@ const spec = () => sheet.spec;
 const v = () => draft?.versions[ver];
 /** Les sous-onglets : ceux de la forme d'un guide général, ou ceux de la spec d'un guide de boss. */
 const subsOn = () => (gen ? gen.form.tabs : SUBS.filter((s) => !s.when || s.when(spec())));
+/** Les onglets présents : ceux de `PARTS`, ou un par onglet de la forme d'un guide général. */
+const partsOn = () =>
+  gen
+    ? gen.form.tabs.map((t) => ({ label: t.label, subs: [t.id] }))
+    : PARTS.map((p) => ({
+        ...p,
+        subs: p.subs.filter((id) => subsOn().some((s) => s.id === id)),
+      })).filter((p) => p.subs.length);
+/** L'onglet montré : celui du sous-onglet touché. */
+const part = () => partsOn().find((p) => p.subs.includes(sub)) ?? partsOn()[0];
+const firstSub = () => partsOn()[0].subs[0];
 /** Un texte localisé, tel qu'il partirait : les langues écrites. */
 const textOut = (t) =>
   Object.fromEntries(Object.entries(t ?? {}).filter(([, x]) => String(x).trim()));
@@ -323,11 +356,15 @@ function slices() {
     ),
   ];
 }
-/** Ce que compte la savebar : les sous-onglets, par version, qui diffèrent du disque. */
+/** Ce que compte la savebar : les onglets, par version, où quelque chose diffère du disque. */
 const changes = () =>
   gen
     ? subsOn().filter((t) => tabMovedGen(t.id)).length
-    : slices().filter(([tab, vi]) => tabMoved(tab, vi)).length;
+    : new Set(
+        slices()
+          .filter(([tab, vi]) => tabMoved(tab, vi))
+          .map(([tab, vi]) => `${partsOn().findIndex((p) => p.subs.includes(tab))} ${vi}`),
+      ).size;
 
 /** Les refus qui visent un sous-onglet d'une version (`version` absente : tout le guide). */
 const refusedIn = (tab, vi = ver) =>
@@ -404,34 +441,27 @@ function blockToItems(block, list, lang) {
 }
 const itemsToBlock = (list, lang) => list.map((t) => t[lang] ?? '').join('\n');
 
-// ------------------------------------------------------ la vue d'ensemble
-const dateOf = (iso) => iso || '—';
+// ------------------------------------------------------ la liste
+const dayOf = (iso) => (iso ? iso.split('-').reverse().join('/') : 'sans date');
 
-/** Une ligne de guide : un bouton quand quick l'édite, sinon une ligne atténuée et le site. */
-function rowHtml(cat, g) {
-  const site = `${esc(overview.siteBase)}/${esc(cat.slug)}/${esc(g.slug)}`;
-  // Éditable par guide : une catégorie de `GUIDE_SPECS` l'est entière, les
-  // généraux trois sur quatorze (`editable` de la ligne ; absent : celui de la catégorie).
-  const editable = g.editable ?? cat.editable;
-  const badges = `${g.hidden ? '<span class="badge off">caché</span>' : ''}${
-    g.updating ? '<span class="badge off">en mise à jour</span>' : ''
-  }${editable ? '' : '<span class="badge off">contenu en code</span>'}${
-    g.alert ? `<span class="badge warn" title="${esc(g.alert)}">${esc(g.alert)}</span>` : ''
-  }`;
-  const shy = g.hiddenVersions
-    ? ` <span class="lbl">dont ${g.hiddenVersions} cachée${g.hiddenVersions > 1 ? 's' : ''}</span>`
+/** Un guide que quick édite : son titre, sa date, ses versions, ce qui le qualifie. */
+function rowHtml(c, g) {
+  const on = sheet?.guide.category === c.slug && sheet.guide.slug === g.slug;
+  const sure = [
+    dayOf(g.updated),
+    g.versions ? plural(g.versions, 'version') : '',
+    g.hiddenVersions ? `dont ${g.hiddenVersions} cachée${g.hiddenVersions > 1 ? 's' : ''}` : '',
+  ].filter(Boolean);
+  const ex = g.ex?.total
+    ? `<span class="badge ${g.ex.covered === g.ex.total ? 'ok' : 'warn'}" title="Combinaisons boss × EX Buff avec une vidéo">${g.ex.covered}/${g.ex.total}</span>`
     : '';
-  const title = editable
-    ? `<button class="gd-open" type="button" data-cat="${esc(cat.slug)}" data-slug="${esc(g.slug)}">${esc(g.title)}</button>`
-    : `<span class="gd-name">${esc(g.title)}</span>`;
-  return `<tr class="gd-row${editable ? '' : ' dim'}${g.hidden ? ' off' : ''}" data-slug="${esc(g.slug)}">
-    <td>${title}<span class="lbl gd-slug">${esc(g.slug)}</span></td>
-    <td class="dim">${esc(g.battle || '—')}</td>
-    <td class="code">${esc(dateOf(g.updated))}</td>
-    <td>${g.versions ? `<span class="badge off">${g.versions} · ${esc(g.newest)}</span>${shy}` : '<span class="lbl">plat</span>'}</td>
-    <td class="gd-state">${badges}</td>
-    <td class="gd-site"><a href="${site}" target="_blank" rel="noopener" title="Ouvrir sur le site de dev">site ↗</a></td>
-  </tr>`;
+  return `<button class="row-btn gd-open" type="button" data-cat="${esc(c.slug)}" data-slug="${esc(g.slug)}"${
+    on ? ' aria-current="true"' : ''
+  } title="${esc([g.slug, g.battle].filter(Boolean).join(' — '))}"><span class="row-txt"><span>${esc(g.title)}</span><span class="lbl">${esc(sure.join(', '))}</span></span>${
+    g.hidden ? '<span class="badge off">caché</span>' : ''
+  }${g.updating ? '<span class="badge off">en mise à jour</span>' : ''}${
+    g.alert ? `<span class="badge warn" title="${esc(g.alert)}">${esc(g.alert)}</span>` : ''
+  }${ex}</button>`;
 }
 
 // La dernière catégorie montrée survit au rechargement ; un stockage refusé
@@ -449,33 +479,38 @@ const keepCat = (slug) => {
     localStorage.setItem(CAT_KEY, slug);
   } catch {}
 };
-/** Une catégorie qui s'ouvre : servie, et quick y édite au moins un guide. */
-const opens = (slug) => Boolean(overview?.categories.some((c) => c.slug === slug && c.editable));
-/**
- * La catégorie dépliée : celle demandée (le hash, un clic, le guide quitté)
- * tant que le serveur la sert, sinon la dernière montrée (`renderOverview` la
- * retient), sinon la première éditable.
- */
-function openCat() {
-  if (opens(cat)) return cat;
-  const last = lastCat();
-  return opens(last) ? last : (overview?.categories.find((c) => c.editable)?.slug ?? null);
-}
+/** Une catégorie servie, ou `''` : toutes. */
+const opens = (slug) => slug === '' || Boolean(overview?.categories.some((c) => c.slug === slug));
+/** La catégorie montrée : la demandée (l'adresse, le choix), sinon la dernière, sinon toutes. */
+const openCat = () => [cat, lastCat(), ''].find((slug) => slug !== null && opens(slug));
 
-/** Les lignes d'une catégorie ; sous un sous-titre par palier quand ses guides en portent un. */
+/** Les guides d'une catégorie, sous un titre par palier quand ils en portent un ; ceux écrits dans le code, repliés. */
 function rowsHtml(c) {
+  const mine = c.guides.filter((g) => g.editable ?? c.editable);
+  const code = c.guides.filter((g) => !(g.editable ?? c.editable));
   const rows = (guides) => guides.map((g) => rowHtml(c, g)).join('');
-  if (!c.guides.some((g) => g.tier)) return `<tbody>${rows(c.guides)}</tbody>`;
   const tiers = overview.tiers ?? [];
   const known = (g) => tiers.some((t) => t.key === g.tier);
-  return [...tiers, { key: '', label: 'Sans palier' }]
-    .map((t) => ({ ...t, guides: c.guides.filter((g) => (t.key ? g.tier === t.key : !known(g))) }))
-    .filter((t) => t.guides.length)
-    .map(
-      (t) =>
-        `<tbody class="gd-tier" data-tier="${esc(t.key)}"><tr class="gd-tier-head"><th colspan="6" scope="rowgroup">${esc(t.label)}<span class="lbl mono">${esc(t.key)}</span></th></tr>${rows(t.guides)}</tbody>`,
-    )
-    .join('');
+  const list = mine.some((g) => g.tier)
+    ? [...tiers, { key: '', label: 'Sans palier' }]
+        .map((t) => ({ ...t, guides: mine.filter((g) => (t.key ? g.tier === t.key : !known(g))) }))
+        .filter((t) => t.guides.length)
+        .map(
+          (t) =>
+            `<div class="gd-band" data-tier="${esc(t.key)}"><p class="gd-band-head lbl">${esc(t.label)}</p>${rows(t.guides)}</div>`,
+        )
+        .join('')
+    : rows(mine);
+  return `${list}${
+    code.length
+      ? `<details class="gd-code"${query.trim() ? ' open' : ''}><summary>${code.length} écrit${code.length > 1 ? 's' : ''} dans le code</summary>${code
+          .map(
+            (g) =>
+              `<a href="${esc(overview.siteBase)}/${esc(c.slug)}/${esc(g.slug)}" target="_blank" rel="noopener" data-slug="${esc(g.slug)}" title="Ouvrir sur le site de dev">${esc(g.title)}</a>`,
+          )
+          .join('')}</details>`
+      : ''
+  }`;
 }
 
 /**
@@ -490,7 +525,7 @@ function coverHtml(c) {
   const covered = rows.reduce((n, g) => n + g.ex.covered, 0);
   const total = rows.reduce((n, g) => n + g.ex.total, 0);
   const sorted = [...rows].sort((a, b) => b.ex.total - b.ex.covered - (a.ex.total - a.ex.covered));
-  return `<div class="card gd-cover" data-cover="${esc(c.slug)}">
+  return `<div class="gd-cover" data-cover="${esc(c.slug)}">
       <div class="card-head"><strong>Couverture vidéo EX Buff</strong><span class="badge ${covered === total ? 'ok' : 'warn'}">${covered} / ${total} combinaisons</span><span class="lbl">une combinaison boss × EX Buff est couverte dès qu’elle a une vidéo</span></div>
       <div class="scroll"><table>
         <thead><tr><th>Boss</th><th>Couvertes</th><th>Sans vidéo</th></tr></thead>
@@ -498,7 +533,7 @@ function coverHtml(c) {
           .map((g) => {
             const missing = g.ex.slots.filter((s) => !s.videos);
             const tone = !missing.length ? 'ok' : g.ex.covered ? 'warn' : 'refused';
-            return `<tr data-slug="${esc(g.slug)}"><td><button class="gd-open" type="button" data-cat="${esc(c.slug)}" data-slug="${esc(g.slug)}" data-sub="videos">${esc(g.title)}</button></td><td><span class="badge ${tone}">${g.ex.covered}/${g.ex.total}</span></td><td>${
+            return `<tr data-slug="${esc(g.slug)}"><td><button class="gd-open gd-link" type="button" data-cat="${esc(c.slug)}" data-slug="${esc(g.slug)}" data-sub="videos">${esc(g.title)}</button></td><td><span class="badge ${tone}">${g.ex.covered}/${g.ex.total}</span></td><td>${
               missing.length
                 ? `<div class="rws">${missing
                     .map(
@@ -514,91 +549,81 @@ function coverHtml(c) {
     </div>`;
 }
 
-/** La carte d'une catégorie : son en-tête, la table de ses guides. */
-const catHtml = (c) => `<div class="card gd-cat" data-cat="${esc(c.slug)}">
-      <div class="card-head"><strong>${esc(c.label)}</strong><span class="lbl mono">${esc(c.slug)}</span><span class="badge off">${plural(c.guides.length, 'guide')}</span>${
-        c.hidden ? `<span class="badge off">${c.hidden} caché${c.hidden > 1 ? 's' : ''}</span>` : ''
-      }${c.editable ? '' : '<span class="badge warn">contenu en code</span>'}</div>
-      <div class="scroll"><table>
-        <thead><tr><th>Guide</th><th>Boss / combat</th><th>Mis à jour</th><th>Versions</th><th>État</th><th><span class="sr">Site</span></th></tr></thead>
-        ${rowsHtml(c)}
-      </table></div>
-    </div>`;
+/** Une catégorie : son nom, ses guides ; la couverture vidéo derrière un bouton quand elle en a une. */
+const catHtml = (c) => `<section class="gd-cat" data-cat="${esc(c.slug)}">
+      <div class="row-group"><span>${esc(c.label)}</span>${
+        c.guides.some((g) => g.ex?.total)
+          ? `<button class="btn ghost sm" type="button" data-cover="${esc(c.slug)}">Couverture vidéo</button>`
+          : ''
+      }</div>
+      ${rowsHtml(c)}
+    </section>`;
 
-/**
- * La liste : UNE catégorie, celle de la rangée ; ou, tant que la recherche
- * n'est pas vide, les correspondances de TOUTES les catégories, une carte par
- * catégorie qui en a.
- */
+/** La liste : la catégorie choisie, ou toutes ; la recherche les traverse toujours toutes. */
 function overviewHtml() {
   const q = query.trim();
-  if (!q) {
-    const c = overview.categories.find((x) => x.slug === cat);
-    return c ? coverHtml(c) + catHtml(c) : '<div class="empty">Aucune catégorie à ouvrir.</div>';
-  }
   const cats = overview.categories
-    .map((c) => ({ ...c, guides: c.guides.filter((g) => starts(g.title, q) || starts(g.slug, q)) }))
+    .filter((c) => q || !cat || c.slug === cat)
+    .map((c) =>
+      q ? { ...c, guides: c.guides.filter((g) => starts(g.title, q) || starts(g.slug, q)) } : c,
+    )
     .filter((c) => c.guides.length);
-  if (!cats.length) return '<div class="empty">Aucun guide ne correspond.</div>';
-  return cats.map(catHtml).join('');
+  return cats.length
+    ? cats.map(catHtml).join('')
+    : '<div class="empty">Aucun guide ne correspond.</div>';
 }
 
-/**
- * La rangée des catégories, dans l'ordre du site : un onglet par catégorie
- * servie, son compte ; une catégorie dont tout le contenu est en code reste
- * visible, grise, et ne s'ouvre pas. Pendant une recherche la liste les
- * traverse toutes : aucun onglet n'est l'actif.
- */
-function catsHtml() {
-  const searching = Boolean(query.trim());
-  return overview.categories
-    .map((c) => {
-      const on = !searching && c.slug === cat;
-      return `<button class="tab" type="button" role="tab" id="gd-cat-${esc(c.slug)}" data-cat="${esc(c.slug)}" aria-selected="${on}" aria-controls="gd-list" tabindex="${c.slug === cat ? 0 : -1}"${
-        c.editable ? '' : ' disabled title="Contenu en code : rien à éditer ici"'
-      }>${esc(c.label)}<span class="badge off">${c.guides.length}</span>${
-        c.editable ? '' : '<span class="lbl">contenu en code</span>'
-      }</button>`;
-    })
-    .join('');
-}
-
-/** La rangée et la liste, redessinées ; le focus d'un onglet de catégorie lui revient. */
+/** Le choix de la catégorie et la liste, redessinés ; le focus d'une ligne lui revient. */
 function drawList() {
-  const focused = document.activeElement?.closest?.('#gd-cats [role="tab"]')?.dataset.cat;
-  $('gd-cats').innerHTML = catsHtml();
+  const { cat: fcat, slug } = document.activeElement?.closest?.('#gd-list .gd-open')?.dataset ?? {};
+  $('gd-cat').innerHTML = [
+    ['', `Toutes les catégories (${overview.counts.guides})`],
+    ...overview.categories.map((c) => [
+      c.slug,
+      `${c.label} (${c.guides.length})${c.hidden ? `, ${c.hidden} caché${c.hidden > 1 ? 's' : ''}` : ''}`,
+    ]),
+  ]
+    .map(([k, l]) => `<option value="${esc(k)}"${k === cat ? ' selected' : ''}>${esc(l)}</option>`)
+    .join('');
   $('gd-list').innerHTML = overviewHtml();
-  if (focused) $(`gd-cat-${focused}`)?.focus();
+  if (slug)
+    $('gd-list').querySelector(`.gd-open[data-cat="${fcat}"][data-slug="${slug}"]`)?.focus();
 }
 
+/** La liste, et ce que montre la fiche sans guide ouvert. */
+let seen = null; // la liste déjà montrée : une neuve amène le guide ouvert en vue
 function renderOverview() {
-  $('gd-overview').hidden = Boolean(sheet);
+  const fresh = overview !== seen;
+  seen = overview;
   $('gd-guide').hidden = !sheet;
-  if (sheet) return;
+  $('gd-none').hidden = Boolean(sheet);
   drawnBase = state.imgBase;
   if (!overview) {
-    $('gd-cats').innerHTML = '';
-    $('gd-list').innerHTML = '';
-    $('gd-total').textContent = '';
+    $('gd-list').innerHTML = $('gd-none').innerHTML = $('gd-total').textContent = '';
     return;
   }
   const { counts } = overview;
   $('gd-total').textContent =
-    `${plural(counts.guides, 'guide')} dans ${plural(counts.categories, 'catégorie')}` +
-    (counts.hidden ? ` · ${counts.hidden} caché${counts.hidden > 1 ? 's' : ''}` : '');
+    plural(counts.guides, 'guide') +
+    (counts.hidden ? `, ${counts.hidden} caché${counts.hidden > 1 ? 's' : ''}` : '');
   cat = openCat();
-  if (cat) keepCat(cat);
+  keepCat(cat);
   drawList();
+  if (fresh) inView();
+  const covered = overview.categories.find((c) => c.slug === (cover ?? cat));
+  if (!sheet)
+    $('gd-none').innerHTML =
+      (covered && coverHtml(covered)) || '<div class="empty">Choisis un guide dans la liste.</div>';
 }
 
-/** Une catégorie choisie dans la rangée : elle se déplie seule, la recherche levée. */
+/** Une catégorie choisie : la liste ne montre qu'elle (`''` : toutes), la recherche levée. */
 function showCat(slug) {
   if (!opens(slug)) return;
   cat = slug;
-  keepCat(slug);
+  cover = null;
   query = $('gd-q').value = '';
-  drawList();
-  writeHash();
+  renderOverview();
+  if (!sheet) writeHash();
 }
 
 /** La vue d'ensemble, relue du disque. */
@@ -607,7 +632,7 @@ async function loadOverview() {
   if (!o.categories) throw new Error('quick lancé avant ce code : Ctrl-C puis `pnpm quick`');
   overview = o;
   renderOverview();
-  // La catégorie dépliée est dans l'adresse (un guide ouvert entre-temps garde la sienne).
+  // La catégorie choisie est dans l'adresse (un guide ouvert entre-temps garde la sienne).
   if (!sheet && !$('tab-guides').hidden) writeHash();
 }
 const reloadOverview = () => loadOverview().catch((e) => log([`Guides illisibles : ${e}`], false));
@@ -616,35 +641,37 @@ $('gd-q').oninput = () => {
   query = $('gd-q').value;
   if (overview) drawList();
 };
-$('gd-cats').onclick = (e) => {
-  const el = e.target.closest('[role="tab"]:not([disabled])');
-  if (el) showCat(el.dataset.cat);
-};
-$('gd-cats').onkeydown = (e) => {
-  const on = (overview?.categories ?? []).filter((c) => c.editable);
-  const i = on.findIndex((c) => c.slug === cat);
-  const to = {
-    ArrowLeft: (i + on.length - 1) % on.length,
-    ArrowRight: (i + 1) % on.length,
-    Home: 0,
-    End: on.length - 1,
-  }[e.key];
-  if (to === undefined || !on.length) return;
-  e.preventDefault();
-  showCat(on[to].slug);
-  $(`gd-cat-${cat}`)?.focus();
-};
+$('gd-cat').onchange = () => showCat($('gd-cat').value);
 $('gd-hidden').onchange = () => {
   withHidden = $('gd-hidden').checked;
   reloadOverview();
 };
-$('gd-list').onclick = (e) => {
+/** Un guide de la liste ou de la couverture ; celui déjà ouvert se remontre (téléphone). */
+const pick = (e) => {
   const b = e.target.closest('.gd-open');
   if (!b) return;
   // La couverture EX Buff ouvre le guide sur ses Vidéos.
   if (b.dataset.sub) wantedSub = b.dataset.sub;
   choose(b.dataset.cat, b.dataset.slug);
 };
+$('gd-none').onclick = pick;
+$('gd-list').onclick = (e) => {
+  const c = e.target.closest('[data-cover]');
+  if (!c) return pick(e);
+  cover = c.dataset.cover;
+  if (sheet) back(cat);
+  else renderOverview();
+  if (!sheet) $('gd-split').classList.add('open');
+};
+/** Un guide vient de s'ouvrir : sa fiche (sur téléphone, à la place de la liste), sa ligne en vue. */
+const inView = () =>
+  $('gd-list').querySelector('[aria-current]')?.scrollIntoView?.({ block: 'nearest' });
+function shownSheet() {
+  $('gd-split').classList.add('open');
+  inView();
+}
+/** Téléphone : la fiche cède la place à la liste, le guide reste ouvert dessous. */
+$('gd-back').onclick = () => $('gd-split').classList.remove('open');
 
 // ------------------------------------------------------ l'en-tête du guide
 /** Le combat ou le boss d'un guide, en clair : d'après ses options. */
@@ -671,19 +698,14 @@ function head() {
   const g = sheet?.guide;
   drawnBase = state.imgBase;
   $('gd-head').innerHTML = g
-    ? `<button class="btn ghost sm" type="button" data-act="back" title="Revenir à la vue d’ensemble">← Guides</button>
-      <div class="gd-id"><strong>${esc(meta?.title[def()] || g.title)}</strong>
-        <span class="gd-traits"><span class="badge off">${esc(g.label)}</span><span class="mono">${esc(g.category)}/${esc(g.slug)}</span>${
+    ? `<div class="gd-id"><h2>${esc(meta?.title[def()] || g.title)}</h2>
+        <span class="gd-traits"><span title="${esc(`${g.category}/${g.slug}`)}">${esc(g.label)}</span>${
           battleLabel() ? `<span>${esc(battleLabel())}</span>` : ''
-        }<span class="lbl">mis à jour le ${esc(g.updated || '—')}</span>${
-          g.versions.length
-            ? `<span class="badge off">${plural(g.versions.length, 'version')}</span>`
-            : ''
-        }<span class="badge off" data-hidden>${meta?.hidden ? 'caché' : ''}</span><span class="badge off" data-updating>${
+        }<span>mis à jour le ${esc(dayOf(g.updated))}</span><span class="badge off" data-hidden>${meta?.hidden ? 'caché' : ''}</span><span class="badge off" data-updating>${
           meta?.updating ? 'en mise à jour' : ''
         }</span></span>
       </div>
-      <a class="btn ghost sm gd-site-link" href="${esc(sheet.siteBase)}/${esc(g.category)}/${esc(g.slug)}" target="_blank" rel="noopener">ouvrir sur le site ↗</a>`
+      <a class="btn ghost sm gd-site-link" href="${esc(sheet.siteBase)}/${esc(g.category)}/${esc(g.slug)}" target="_blank" rel="noopener">Voir ↗</a>`
     : '';
 }
 
@@ -699,52 +721,33 @@ function bar() {
   $('gd-save').disabled = $('gd-reset').disabled = !n || tr.busy;
 }
 
-/** Le groupe des langues de l'aperçu, dans la savebar : là où il y a des textes. */
-function pvLangs() {
-  const el = $('gd-pv-lang');
-  el.hidden = !sheet || sub === 'battle' || sub === 'videos';
-  el.innerHTML = el.hidden
-    ? ''
-    : `<span class="lbl">Aperçu</span><div class="gd-seg" role="group" aria-label="Langue de l’aperçu">${sheet.langs.shown
-        .map(
-          (l) =>
-            `<button type="button" data-lang="${esc(l)}" aria-pressed="${l === pv.lang}">${esc(l)}</button>`,
-        )
-        .join('')}</div>`;
-}
-$('gd-pv-lang').onclick = (e) => {
-  const el = e.target.closest('button[data-lang]');
-  if (!el || el.dataset.lang === pv.lang) return;
-  pv.lang = el.dataset.lang;
-  for (const b of el.parentElement.children) b.setAttribute('aria-pressed', String(b === el));
-  pvAsk();
-};
-
-/** Les sous-onglets : un point accent = modifié, rouge = refusé. */
+/** Les onglets : un point accent = modifié, rouge = refusé, pour tout ce qu'ils montrent. */
 function subTabs() {
   const row = $('gd-tabs');
   const focused = row.contains(document.activeElement);
   row.hidden = !sheet;
   row.innerHTML = row.hidden
     ? ''
-    : subsOn()
-        .map((s) => {
-          const on = s.id === sub;
-          const moved = s.scoped || s.id === 'battle' ? tabMoved(s.id) : tabMoved(s.id, 0);
-          const dot = refusedIn(s.id).length
+    : partsOn()
+        .map(({ label, subs }) => {
+          const on = subs.includes(sub);
+          const scoped = (id) => id === 'battle' || subsOn().find((s) => s.id === id)?.scoped;
+          const moved = subs.some((id) => (scoped(id) ? tabMoved(id) : tabMoved(id, 0)));
+          const dot = subs.some((id) => refusedIn(id).length)
             ? ['ko', 'refusé']
             : moved
               ? ['edit', 'modifié, pas encore enregistré']
               : null;
-          return `<button class="tab" type="button" role="tab" id="gd-tab-${s.id}" data-sub="${s.id}" aria-selected="${on}" aria-controls="gd-panel" tabindex="${on ? 0 : -1}">${s.label}${
+          return `<button class="tab" type="button" role="tab" id="gd-tab-${subs[0]}" data-sub="${subs[0]}" data-subs="${subs.join(' ')}" aria-selected="${on}" aria-controls="gd-panel" tabindex="${on ? 0 : -1}">${label}${
             dot
               ? `<span class="dot ${dot[0]}" role="img" aria-label="${dot[1]}" title="${dot[1]}"></span>`
               : ''
           }</button>`;
         })
         .join('');
-  $('gd-panel').setAttribute('aria-labelledby', `gd-tab-${sub}`);
-  if (focused) $(`gd-tab-${sub}`)?.focus();
+  const first = sheet ? part().subs[0] : '';
+  $('gd-panel').setAttribute('aria-labelledby', `gd-tab-${first}`);
+  if (focused) $(`gd-tab-${first}`)?.focus();
 }
 
 /** La date d'une clé de version, comme le site la libelle (`November 2026`). */
@@ -773,7 +776,7 @@ function changelogLink(key) {
   return `#changelog?${new URLSearchParams(values)}`;
 }
 
-/** La barre des versions d'un guide versionné : un onglet par version, « ＋ version », son formulaire. */
+/** Les versions d'un guide versionné : un menu, « ＋ version », son formulaire. */
 function versionsBar() {
   const el = $('gd-versions');
   const on = Boolean(sheet) && spec().versioned;
@@ -782,7 +785,8 @@ function versionsBar() {
     el.innerHTML = '';
     return;
   }
-  const tabs = draft.versions
+  const worst = { ko: 0, edit: 0 };
+  const picks = draft.versions
     .map((x, i) => {
       const bad = refused.some((r) => r.version === x.key);
       const moved =
@@ -790,9 +794,17 @@ function versionsBar() {
         subsOn()
           .filter((s) => s.scoped || s.id === 'battle')
           .some((s) => tabMoved(s.id, i));
-      return `<button class="tab" type="button" data-ver="${i}" aria-selected="${i === ver}">${esc(x.key)}${
-        i === 0 ? '<span class="lbl">récente</span>' : ''
-      }${x.hidden ? '<span class="lbl">cachée</span>' : ''}${rLegacy(x.raid) ? '<span class="lbl">ancien format</span>' : ''}${bad ? '<span class="dot ko" title="refusé"></span>' : moved ? '<span class="dot edit" title="modifiée"></span>' : ''}</button>`;
+      if (bad) worst.ko += 1;
+      else if (moved) worst.edit += 1;
+      const notes = [
+        i === 0 && 'récente',
+        x.hidden && 'cachée',
+        rLegacy(x.raid) && 'ancien format',
+        bad ? 'refusée' : moved && 'modifiée',
+      ].filter(Boolean);
+      return `<option value="${i}" data-ver="${i}"${i === ver ? ' selected' : ''}>${esc(x.key)}${
+        notes.length ? ` (${notes.join(', ')})` : ''
+      }</option>`;
     })
     .join('');
   // Un guild raid : la clé du mois en cours, et la copie d'une version AU
@@ -814,9 +826,8 @@ function versionsBar() {
               : '<span class="lbl">Première version : vierge.</span>'
         }
         <div class="field"><label for="gd-newname">Nom affiché, en anglais (vide : la date)</label><input id="gd-newname" class="w-text" value="${esc(nameOf(sources[0]?.key))}" autocomplete="off" /></div>
-        <button class="btn ghost" type="button" data-act="create-version">Créer la version</button>
+        <button class="btn ghost" type="button" data-act="create-version" title="Écrit le dossier sans committer : « Enregistrer » l’emportera">Créer la version</button>
         <button class="btn ghost sm" type="button" data-act="cancel-version">annuler</button>
-        <span class="lbl">Écrit le dossier sans committer : « Enregistrer » l’emportera.</span>
       </div>`
     : '';
   const note = created
@@ -825,14 +836,15 @@ function versionsBar() {
   // La case de la version MONTRÉE ; redessinée à chaque coche, elle garde le focus.
   const x = v();
   const hide = x
-    ? `<label class="check"><input type="checkbox" data-vhidden${x.hidden ? ' checked' : ''} /> Cachée — hors du sélecteur du site, joignable par <span class="mono">#version=${esc(x.key)}</span></label>`
+    ? `<label class="check" title="Hors du sélecteur du site, joignable par #version=${esc(x.key)}"><input type="checkbox" data-vhidden${x.hidden ? ' checked' : ''} /> Cachée</label>`
     : '';
-  const focused = document.activeElement?.matches?.('[data-vhidden]');
-  el.innerHTML = `<div class="gd-vtabs" role="tablist" aria-label="Versions">${tabs}<button class="btn ghost sm" type="button" data-act="add-version" aria-expanded="${adding}">＋ version</button><span class="lbl">${
-    isRaid
-      ? 'Méta et Intro valent pour tout le guide ; Combat, Phase 1 et Phase 2 sont ceux de la version.'
-      : 'Méta, Combat et Intro valent pour tout le guide ; l’état du boss, Tips, Notes, Persos, Équipe et Vidéos sont ceux de la version.'
-  }</span></div>${hide}${form}${note}`;
+  const focused = ['[data-vhidden]', '#gd-ver'].find((k) => document.activeElement?.matches?.(k));
+  const dot = worst.ko
+    ? '<span class="dot ko" title="Une version refusée"></span>'
+    : worst.edit
+      ? '<span class="dot edit" title="Une version modifiée"></span>'
+      : '';
+  el.innerHTML = `<div class="gd-vbar"><label class="lbl" for="gd-ver">Version</label><select id="gd-ver">${picks}</select>${dot}${hide}<button class="btn ghost sm" type="button" data-act="add-version" aria-expanded="${adding}">＋ version</button></div>${form}${note}`;
   // Le nom proposé suit la version choisie, tant qu'il n'est pas retouché.
   const from = $('gd-fromkey');
   if (form && from) {
@@ -843,87 +855,105 @@ function versionsBar() {
       proposed = nameOf(from.value);
     };
   }
-  if (focused) el.querySelector('[data-vhidden]')?.focus();
+  if (focused) el.querySelector(focused)?.focus();
 }
 
 // ------------------------------------------------------ les textes
 /** Le refus d'une clé, sous son champ ; vide, la ligne ne s'affiche pas. */
 const errHtml = (list) => `<p class="gd-err">${esc(list.map((r) => r.reason).join(' ; '))}</p>`;
 
-/** L'aperçu d'un texte : ses segments, tels que le site les rend. */
-const pvBody = (key) => noteHtml(viewEnv(), pv.segs.get(key) ?? []);
+/** L'aperçu d'un texte : ses segments, tels que le site les rend dans cette langue. */
+const segsOf = (key, lang) => pv.segs.get(`${lang} ${key}`) ?? [];
+const pvBody = (key, lang = def()) => noteHtml(viewEnv(), segsOf(key, lang));
+/** Le bloc de rendu d'un texte ; `plain` (du texte nu) : la feuille le cache, le champ le dit déjà. */
+const pvBox = (key, lang) =>
+  `<p class="gd-pv pv-note render${plain(segsOf(key, lang)) ? ' plain' : ''}" data-pv="${esc(key)}" data-pv-lang="${esc(lang)}">${pvBody(key, lang)}</p>`;
+/** Les lignes d'un bloc : l'anglais les compte, une traduction manquante laisse la sienne vide. */
+const pvLines = (key, list, lang) =>
+  numbered(
+    list.map(
+      (_, i) =>
+        `<li data-pv="${esc(`${key}:${i}`)}" data-pv-lang="${esc(lang)}">${pvBody(`${key}:${i}`, lang)}</li>`,
+    ),
+  );
+
+/** L'état d'un texte ou d'un bloc, pour son étiquette. */
+const markOf = (t) =>
+  Array.isArray(t)
+    ? {
+        stale: t.some(stale),
+        partial: t.some(partial),
+        tally: t.length
+          ? `${t.filter((x) => others().every((l) => x[l]?.trim())).length} / ${t.length} entières`
+          : '—',
+      }
+    : { stale: stale(t), partial: partial(t), tally: tally(t) };
+
+const field = (key, t, { label, bad, area, render }) => {
+  texts.set(key, t);
+  return textField({
+    esc,
+    def: def(),
+    others: others(),
+    label,
+    cls: `gd-text${bad.length ? ' ko' : ''}`,
+    attrs: `data-text="${esc(key)}"`,
+    act: `data-act="translate-one" data-for="${esc(key)}"`,
+    busy: tr.busy,
+    ...markOf(t),
+    area,
+    render,
+    after: errHtml(bad),
+  });
+};
 
 /**
- * Un texte localisé : l'anglais (un champ, ou une textarea qui grandit), son
- * aperçu, ses refus, puis les traductions repliées — le modèle de la Fiche
- * perso (B42). `key` identifie le texte au dessin (`texts`), `what` le nomme
- * aux lecteurs d'écran, `line` en fait un champ d'une ligne (un titre).
+ * Un texte localisé : son rendu, l'anglais (un champ, ou une textarea), ses refus, et
+ * ses traductions (`text-field.mjs`). `key` identifie le texte au dessin (`texts`),
+ * `what` le nomme aux lecteurs d'écran, `label` à l'écran, `line` en fait un champ
+ * d'une ligne (un titre).
  */
-function textHtml(key, text, { what, line = false, placeholder = '', bad = [] } = {}) {
-  texts.set(key, text);
-  const area = (lang, attrs) =>
-    line
-      ? `<input data-key="${esc(key)}" data-lang="${esc(lang)}" ${attrs} value="${esc(text[lang] ?? '')}" autocomplete="off" />`
-      : `<textarea rows="2" data-key="${esc(key)}" data-lang="${esc(lang)}" data-inline ${attrs}>\n${esc(text[lang] ?? '')}</textarea>`;
-  return `<div class="gd-text${bad.length ? ' ko' : ''}" data-text="${esc(key)}">
-    ${area(def(), `aria-label="${esc(what)}, en anglais" placeholder="${esc(placeholder)}"${bad.length ? ' class="refused"' : ''}`)}
-    <p class="gd-pv pv-note${pv.busy ? ' busy' : ''}" data-pv="${esc(key)}">${pvBody(key)}</p>
-    ${errHtml(bad)}
-    <details${trOpen.has(key) ? ' open' : ''}>
-      <summary><span class="btn ghost sm">Traductions (${others().length})</span><span class="badge warn" data-stale>${
-        stale(text) ? 'à retraduire' : ''
-      }</span><span class="lbl" data-tally>${tally(text)}</span></summary>
-      <div class="gd-trs">${others()
-        .map(
-          (lang) =>
-            `<div class="field"><label>${esc(lang)}${area(lang, `aria-label="${esc(what)}, ${esc(lang)}" placeholder="${esc(text[def()] ?? '')}"`)}</label></div>`,
-        )
-        .join('')}</div>
-    </details>
-  </div>`;
+function textHtml(key, text, { what, label = '', line = false, placeholder = '', bad = [] } = {}) {
+  const area = (lang) => {
+    const en = lang === def();
+    const attrs = `data-key="${esc(key)}" data-lang="${esc(lang)}" aria-label="${esc(what)}, ${en ? 'en anglais' : esc(lang)}" placeholder="${esc(en ? placeholder : (text[def()] ?? ''))}"${en && bad.length ? ' class="refused"' : ''}`;
+    return line
+      ? `<input ${attrs} value="${esc(text[lang] ?? '')}" autocomplete="off" />`
+      : `<textarea rows="2" data-inline ${attrs}>\n${esc(text[lang] ?? '')}</textarea>`;
+  };
+  return field(key, text, { label, bad, area, render: (lang) => pvBox(key, lang) });
 }
 
 /**
- * Un BLOC de textes (les conseils, les paragraphes d'une note d'équipe) : une
- * ligne par entrée, l'anglais porte la structure. L'aperçu rend chaque entrée
- * à sa puce ; les traductions sont des blocs aussi, remplis par index.
+ * Un BLOC de textes (les conseils, les paragraphes d'une note d'équipe) : une ligne
+ * par entrée, l'anglais porte la structure, le rendu numéroté au-dessus ; les
+ * traductions sont des blocs aussi, remplis par index.
  */
-function blockHtml(key, list, { what, placeholder = 'Une entrée par ligne…', bad = [] } = {}) {
-  texts.set(key, list);
-  const area = (lang, attrs) =>
-    `<textarea rows="4" data-key="${esc(key)}" data-lang="${esc(lang)}" data-block data-inline ${attrs}>\n${esc(itemsToBlock(list, lang))}</textarea>`;
-  const preview = list.length
-    ? `<ul>${list.map((_, i) => `<li data-pv="${esc(`${key}:${i}`)}">${pvBody(`${key}:${i}`)}</li>`).join('')}</ul>`
-    : '';
-  return `<div class="gd-text${bad.length ? ' ko' : ''}" data-text="${esc(key)}">
-    ${area(def(), `aria-label="${esc(what)}, en anglais" placeholder="${esc(placeholder)}"${bad.length ? ' class="refused"' : ''}`)}
-    <div class="gd-pv pv-note${pv.busy ? ' busy' : ''}" data-pv-list="${esc(key)}">${preview}</div>
-    ${errHtml(bad)}
-    <details${trOpen.has(key) ? ' open' : ''}>
-      <summary><span class="btn ghost sm">Traductions (${others().length})</span><span class="badge warn" data-stale>${
-        list.some(stale) ? 'à retraduire' : ''
-      }</span><span class="lbl" data-tally>${
-        list.length
-          ? `${list.filter((t) => others().every((l) => t[l]?.trim())).length} / ${list.length} entières`
-          : '—'
-      }</span></summary>
-      <div class="gd-trs">${others()
-        .map(
-          (lang) =>
-            `<div class="field"><label>${esc(lang)}${area(lang, `aria-label="${esc(what)}, ${esc(lang)}" placeholder="${esc(itemsToBlock(list, def()))}"`)}</label></div>`,
-        )
-        .join('')}</div>
-    </details>
-  </div>`;
+function blockHtml(
+  key,
+  list,
+  { what, label = 'Une ligne par entrée', placeholder = 'Une entrée par ligne…', bad = [] } = {},
+) {
+  const area = (lang) => {
+    const en = lang === def();
+    return `<textarea rows="3" data-key="${esc(key)}" data-lang="${esc(lang)}" data-block data-inline aria-label="${esc(what)}, ${en ? 'en anglais' : esc(lang)}" placeholder="${esc(en ? placeholder : itemsToBlock(list, def()))}"${en && bad.length ? ' class="refused"' : ''}>\n${esc(itemsToBlock(list, lang))}</textarea>`;
+  };
+  return field(key, list, {
+    label,
+    bad,
+    area,
+    render: (lang) =>
+      `<div class="gd-pv pv-note render" data-pv-list="${esc(key)}" data-pv-lang="${esc(lang)}">${pvLines(key, list, lang)}</div>`,
+  });
 }
 
-/** « Traduire » et « Tout retraduire », les mêmes dans chaque sous-onglet de textes : ils valent pour l'onglet montré. */
-const translateHtml = () =>
-  `<div class="gd-foot"><button class="btn ghost${tr.busy ? ' busy' : ''}" type="button" data-act="translate"${
+/** La tête d'un onglet de textes : « Traduire » et « Tout retraduire », pour tout ce qu'il montre, et les langues. */
+const toolsHtml = () =>
+  `<div class="gd-tools"><button class="btn ghost${tr.busy ? ' busy' : ''}" type="button" data-act="translate"${
     tr.busy ? ' disabled' : ''
   } title="Traduit les textes anglais de l’onglet vers ${others().join(', ')} — seulement ceux dont l’anglais a bougé (leurs traductions sont alors ÉCRASÉES) ou à qui il manque une langue ; les autres restent (DeepL, puis Claude Haiku). À relire ; rien ne s’écrit avant « Enregistrer ».">Traduire</button><button class="btn ghost sm" type="button" data-act="translate-all"${
     tr.busy ? ' disabled' : ''
-  } title="Retraduit TOUS les textes anglais de l’onglet, sur confirmation : les traductions corrigées à la main sont ÉCRASÉES.">Tout retraduire</button><span class="badge error" data-tr-error>${esc(tr.error)}</span><p class="gd-ko" data-pv-error>${esc(pv.error)}</p></div>`;
+  } title="Retraduit TOUS les textes anglais de l’onglet, sur confirmation : les traductions corrigées à la main sont ÉCRASÉES.">Tout retraduire</button><span class="badge error" data-tr-error>${esc(tr.error)}</span><p class="gd-ko" data-pv-error>${esc(pv.error)}</p>${langBar(others())}</div>`;
 
 /** Les refus d'un sous-onglet qui ne visent aucune ligne, en tête du panneau. */
 const tabErr = (tab) => errHtml(refusedIn(tab).filter((r) => r.index === undefined));
@@ -932,6 +962,7 @@ const tabErr = (tab) => errHtml(refusedIn(tab).filter((r) => r.index === undefin
 const titleField = (key, s, what, i) =>
   textHtml(key, (s.title ??= { [def()]: '' }), {
     what: `Titre ${what} ${i + 1}`,
+    label: 'Titre',
     line: true,
     placeholder:
       s.rawTitle && !hasText(s.title)
@@ -943,29 +974,16 @@ const titleField = (key, s, what, i) =>
 // ------------------------------------------------------ « Méta »
 function metaHtml() {
   const g = sheet.guide;
-  return `<div class="gd-cols">
-    <div class="card gd-card" data-card="title">
-      <div class="card-head"><strong>Titre</strong><span class="lbl">six langues</span></div>
-      <div class="gd-body">${textHtml('meta.title', meta.title, { what: 'Titre', line: true, bad: refusedAt('meta', undefined, 'title') })}</div>
-    </div>
-    <div class="card gd-card" data-card="description">
-      <div class="card-head"><strong>Description</strong><span class="lbl">SEO et cartes de liste</span></div>
-      <div class="gd-body">${textHtml('meta.description', meta.description, { what: 'Description', bad: refusedAt('meta', undefined, 'description') })}</div>
-    </div>
-    <div class="card gd-card gd-wide" data-card="flags">
+  return `<div class="card gd-card" data-card="title"><div class="gd-body">${textHtml('meta.title', meta.title, { what: 'Titre', label: 'Titre', line: true, bad: refusedAt('meta', undefined, 'title') })}</div></div>
+    <div class="card gd-card" data-card="description"><div class="gd-body">${textHtml('meta.description', meta.description, { what: 'Description', label: 'Description, pour Google et les cartes de liste', bad: refusedAt('meta', undefined, 'description') })}</div></div>
+    <div class="card gd-card" data-card="flags">
       <div class="gd-body">
-        <div class="form">
-          <label class="check"><input type="checkbox" data-meta="hidden"${meta.hidden ? ' checked' : ''} /> Caché — hors des listes du site, joignable par son URL</label>
-          <span class="lbl">icône <span class="mono">${esc(g.icon)}</span> · auteur ${esc(g.author)} · mis à jour le ${esc(g.updated || '—')} (posé au commit)</span>
-        </div>
-        <div class="form">
-          <label class="check"><input type="checkbox" data-meta="updating"${meta.updating ? ' checked' : ''} /> En cours de mise à jour — le guide reste listé, sa page porte un avertissement</label>
-        </div>
+        <label class="check"><input type="checkbox" data-meta="hidden"${meta.hidden ? ' checked' : ''} /> Caché des listes, joignable par son adresse</label>
+        <label class="check"><input type="checkbox" data-meta="updating"${meta.updating ? ' checked' : ''} /> En cours de mise à jour : la page porte un avertissement</label>
+        <span class="lbl">icône <span class="mono">${esc(g.icon)}</span>, auteur ${esc(g.author)}</span>
         ${tabErr('meta')}
       </div>
-    </div>
-    <div class="gd-wide">${translateHtml()}</div>
-  </div>`;
+    </div>`;
 }
 
 // ------------------------------------------------------ « Combat »
@@ -1029,7 +1047,7 @@ function battleHtml() {
     const g = sheet.options.groups.find((o) => o.group === group);
     body = `<div class="card-head"><strong>Combat</strong>${
       s.versioned
-        ? '<span class="lbl">un seul pour tout le guide : changer ici vaut pour toutes les versions qui en portent un</span>'
+        ? '<span class="lbl" title="Changer ici vaut pour toutes les versions qui portent un combat">le même pour toutes les versions</span>'
         : ''
     }</div>
       <div class="gd-body">
@@ -1042,7 +1060,7 @@ function battleHtml() {
   }
   const pins = s.versioned
     ? `<div class="card gd-card" data-card="pins">
-        <div class="card-head"><strong>État du boss pour ${esc(x.key)}</strong><span class="lbl">live, ou une archive figée — se dépingle ici, s’épingle depuis l’extractor</span></div>
+        <div class="card-head"><strong title="Le boss actuel, ou une archive figée : elle se dépingle ici, s’épingle depuis Extraction">État du boss pour ${esc(x.key)}</strong></div>
         <div class="gd-body">${
           sheet.pins.length
             ? sheet.pins.map(pinHtml).join('')
@@ -1055,12 +1073,7 @@ function battleHtml() {
 
 // ------------------------------------------------------ « Intro »
 const introHtml = () =>
-  `<div class="gd-stack"><div class="card gd-card" data-card="intro">
-    <div class="card-head"><strong>Intro</strong>${spec().versioned ? '<span class="lbl">partagée par toutes les versions</span>' : ''}${
-      spec().introRequired ? '<span class="badge off">requise</span>' : ''
-    }</div>
-    <div class="gd-body">${textHtml('intro', draft.intro, { what: 'Intro', bad: refusedIn('intro') })}</div>
-  </div>${translateHtml()}</div>`;
+  `<div class="card gd-card" data-card="intro"><div class="gd-body">${textHtml('intro', draft.intro, { what: 'Intro', label: `Introduction${spec().introRequired ? ', requise' : ''}`, bad: refusedIn('intro') })}</div></div>`;
 
 // ------------------------------------------------------ « Tips »
 function tipsHtml() {
@@ -1068,22 +1081,22 @@ function tipsHtml() {
   if (!spec().tipTitles) {
     const s = (x.tipSections[0] ??= { tips: [] });
     return `<div class="gd-stack"><div class="card gd-card" data-card="tips">
-      <div class="card-head"><strong>Conseils</strong><span class="lbl">un par ligne</span></div>
-      <div class="gd-body">${blockHtml('tips.0', s.tips, { what: 'Conseils', placeholder: 'Un conseil par ligne…', bad: refusedIn('tips') })}</div>
-    </div>${translateHtml()}</div>`;
+      <div class="card-head"><strong>Conseils</strong></div>
+      <div class="gd-body">${blockHtml('tips.0', s.tips, { what: 'Conseils', label: 'Un conseil par ligne', placeholder: 'Un conseil par ligne…', bad: refusedIn('tips') })}</div>
+    </div></div>`;
   }
   return `<div class="gd-stack">${
     x.tipSections.length
       ? x.tipSections
           .map(
             (s, i) => `<div class="card gd-card" data-card="tips-${i}" data-i="${i}">
-        <div class="card-head"><strong>Section ${i + 1}</strong><button class="btn icon" type="button" data-act="del-section" data-i="${i}" title="Retirer la section" aria-label="Retirer la section ${i + 1}">✕</button></div>
-        <div class="gd-body">${titleField(`tips.${i}.title`, s, 'de la section', i)}${blockHtml(`tips.${i}`, s.tips, { what: `Conseils de la section ${i + 1}`, placeholder: 'Un conseil par ligne…', bad: refusedAt('tips', i).filter((r) => r.field !== 'title') })}</div>
+        <div class="card-head"><strong>Partie ${i + 1}</strong><button class="btn icon" type="button" data-act="del-section" data-i="${i}" title="Retirer la partie" aria-label="Retirer la partie ${i + 1}">✕</button></div>
+        <div class="gd-body">${titleField(`tips.${i}.title`, s, 'de la partie', i)}${blockHtml(`tips.${i}`, s.tips, { what: `Conseils de la partie ${i + 1}`, label: 'Un conseil par ligne', placeholder: 'Un conseil par ligne…', bad: refusedAt('tips', i).filter((r) => r.field !== 'title') })}</div>
       </div>`,
           )
           .join('')
-      : '<p class="lbl">Aucune section.</p>'
-  }${tabErr('tips')}<div class="gd-foot"><button class="btn ghost sm" type="button" data-act="add-section">＋ section</button></div>${translateHtml()}</div>`;
+      : '<p class="lbl gd-nil">Aucune partie.</p>'
+  }${tabErr('tips')}<div class="gd-foot"><button class="btn ghost sm" type="button" data-act="add-section">＋ partie</button></div></div>`;
 }
 
 // ------------------------------------------------------ « Notes »
@@ -1094,13 +1107,13 @@ function notesHtml() {
       ? x.notes
           .map(
             (t, i) => `<div class="card gd-card" data-card="note-${i}">
-        <div class="card-head"><strong>Note ${i + 1}</strong><span class="lbl">un paragraphe</span><button class="btn icon" type="button" data-act="del-note" data-i="${i}" title="Retirer" aria-label="Retirer la note ${i + 1}">✕</button></div>
+        <div class="card-head"><strong>Note ${i + 1}</strong><button class="btn icon" type="button" data-act="del-note" data-i="${i}" title="Retirer" aria-label="Retirer la note ${i + 1}">✕</button></div>
         <div class="gd-body">${textHtml(`notes.${i}`, t, { what: `Note ${i + 1}`, bad: refusedAt('notes', i) })}</div>
       </div>`,
           )
           .join('')
-      : '<p class="lbl">Aucune note.</p>'
-  }${tabErr('notes')}<div class="gd-foot"><button class="btn ghost sm" type="button" data-act="add-note">＋ note</button></div>${translateHtml()}</div>`;
+      : '<p class="lbl gd-nil">Aucune note.</p>'
+  }${tabErr('notes')}<div class="gd-foot"><button class="btn ghost sm" type="button" data-act="add-note">＋ note</button></div></div>`;
 }
 
 // ------------------------------------------------------ les persos
@@ -1121,7 +1134,7 @@ const heroesHtml = (names, act, addAct, more = '') =>
 const groupHtml = (g, key, i, more, bad) =>
   `<div class="card gd-card gd-group${bad.length ? ' ko' : ''}" ${more}>
     <div class="card-head"><strong>Groupe ${i + 1}</strong><button class="btn icon" type="button" data-act="del-group" ${more} title="Retirer le groupe" aria-label="Retirer le groupe ${i + 1}">✕</button></div>
-    <div class="gd-body">${heroesHtml(g.characters, 'del-hero', 'add-hero', more)}${textHtml(`${key}.reason`, (g.reason ??= { [def()]: '' }), { what: `Raison du groupe ${i + 1}`, placeholder: 'Pourquoi ces persos (facultatif)…', bad: bad.filter((r) => r.field !== 'title') })}</div>
+    <div class="gd-body">${heroesHtml(g.characters, 'del-hero', 'add-hero', more)}${textHtml(`${key}.reason`, (g.reason ??= { [def()]: '' }), { what: `Raison du groupe ${i + 1}`, label: 'Pourquoi', placeholder: 'Pourquoi ces héros (facultatif)…', bad: bad.filter((r) => r.field !== 'title') })}</div>
   </div>`;
 
 function recoHtml() {
@@ -1140,15 +1153,15 @@ function recoHtml() {
       </div>`,
             )
             .join('')
-        : '<p class="lbl">Aucune section.</p>'
-    }${tabErr('reco')}<div class="gd-foot"><button class="btn ghost sm" type="button" data-act="add-reco-section">＋ section</button></div>${translateHtml()}</div>`;
+        : '<p class="lbl gd-nil">Aucune partie.</p>'
+    }${tabErr('reco')}<div class="gd-foot"><button class="btn ghost sm" type="button" data-act="add-reco-section">＋ section</button></div></div>`;
   return `<div class="gd-stack">${
     x.recommended.length
       ? x.recommended
           .map((g, i) => groupHtml(g, `reco.${i}`, i, `data-i="${i}"`, refusedAt('reco', i)))
           .join('')
       : '<p class="lbl">Aucun groupe.</p>'
-  }${tabErr('reco')}<div class="gd-foot"><button class="btn ghost sm" type="button" data-act="add-group">＋ groupe</button></div>${translateHtml()}</div>`;
+  }${tabErr('reco')}<div class="gd-foot"><button class="btn ghost sm" type="button" data-act="add-group">＋ groupe</button></div></div>`;
 }
 
 // ------------------------------------------------------ « Équipe »
@@ -1178,8 +1191,8 @@ function teamHtml() {
     const t = (x.teams[0] ??= { slots: [] });
     return `<div class="gd-stack"><div class="card gd-card${refusedAt('team', 0).length ? ' ko' : ''}" data-card="team-0">
       <div class="card-head"><strong>Équipe</strong><span class="lbl">${MAX_SLOTS} slots au plus ; une ligne = les alternatives d’un slot</span></div>
-      <div class="gd-body">${slotsHtml(t, 0)}${errHtml(refusedAt('team', 0).filter((r) => !r.field))}${textHtml('team.0.note', (t.note ??= { [def()]: '' }), { what: 'Note d’équipe', placeholder: 'Note (facultatif)…', bad: refusedAt('team', 0, 'note') })}</div>
-    </div>${tabErr('team')}${translateHtml()}</div>`;
+      <div class="gd-body">${slotsHtml(t, 0)}${errHtml(refusedAt('team', 0).filter((r) => !r.field))}${textHtml('team.0.note', (t.note ??= { [def()]: '' }), { what: 'Note d’équipe', label: 'Note', placeholder: 'Note (facultatif)…', bad: refusedAt('team', 0, 'note') })}</div>
+    </div>${tabErr('team')}</div>`;
   }
   return `<div class="gd-stack">${
     x.teams.length
@@ -1194,11 +1207,13 @@ function teamHtml() {
               kind === 'named'
                 ? blockHtml(`team.${i}.notes`, (t.notes ??= []), {
                     what: `Note de l’équipe ${i + 1}`,
+                    label: 'Note, un paragraphe par ligne',
                     placeholder: 'Un paragraphe par ligne…',
                     bad: bad.filter((r) => r.field !== 'title'),
                   })
                 : textHtml(`team.${i}.note`, (t.note ??= { [def()]: '' }), {
                     what: `Note de l’équipe ${i + 1}`,
+                    label: 'Note',
                     placeholder: 'Note (facultatif)…',
                     bad: bad.filter((r) => r.field === 'note'),
                   });
@@ -1209,7 +1224,7 @@ function teamHtml() {
           })
           .join('')
       : `<p class="lbl">Aucune ${word}.</p>`
-  }${tabErr('team')}<div class="gd-foot"><button class="btn ghost sm" type="button" data-act="add-team">＋ ${word}</button></div>${translateHtml()}</div>`;
+  }${tabErr('team')}<div class="gd-foot"><button class="btn ghost sm" type="button" data-act="add-team">＋ ${word}</button></div></div>`;
 }
 
 // ------------------------------------------------------ « Vidéos »
@@ -1670,7 +1685,7 @@ function rPhase1Html() {
       </div>
     </div>`;
   };
-  return `<div class="gd-stack">${R_BOSSES.map(card).join('')}${tabErr('phase1')}${translateHtml()}</div>`;
+  return `<div class="gd-stack">${R_BOSSES.map(card).join('')}${tabErr('phase1')}</div>`;
 }
 
 // --- Phase 2
@@ -1731,7 +1746,7 @@ function rBuildHtml(e, ti, bi, count) {
         meta.tag
           ? `<button class="btn ghost sm" type="button" data-act="raid" data-do="pick-token" data-kind="${k}" data-b="${bi}" aria-haspopup="dialog" title="Insérer un token {${meta.tag}/…}">＋</button>`
           : ''
-      }</div><textarea class="mono" rows="${Math.max(2, lines.length)}" data-requip="${k}" data-b="${bi}" placeholder="une option par ligne" aria-label="${meta.label} de ${esc(e.character)}, une option par ligne">\n${esc(lines.join('\n'))}</textarea><p class="gd-pv pv-note${pv.busy ? ' busy' : ''}" data-pv="${esc(`${key}.${k}`)}">${pvBody(`${key}.${k}`)}</p></div>`;
+      }</div><p class="gd-pv pv-note" data-pv="${esc(`${key}.${k}`)}">${pvBody(`${key}.${k}`)}</p><textarea class="mono" rows="${Math.max(2, lines.length)}" data-requip="${k}" data-b="${bi}" placeholder="une option par ligne" aria-label="${meta.label} de ${esc(e.character)}, une option par ligne">\n${esc(lines.join('\n'))}</textarea></div>`;
     })
     .join('');
   return `<div class="gd-rbuild${bad.length ? ' ko' : ''}" data-build="${bi}">
@@ -1740,7 +1755,7 @@ function rBuildHtml(e, ti, bi, count) {
       <span class="gd-rmoves">${rMoves(`teams.${ti}.builds`, bi, count, `le build de ${esc(e.character)}`)}</span>
     </div>
     ${rErr(bad)}
-    <div class="gd-rprio"><div class="gd-rh"><span>Priorité de stats</span><button class="btn ghost sm" type="button" data-act="raid" data-do="pick-token" data-kind="prio" data-b="${bi}" aria-haspopup="dialog" title="Ajouter un token {S/…}">＋</button></div><input class="mono" data-rprio data-b="${bi}" value="${esc(prio)}" placeholder="{S/ATK} > {S/CHC}" autocomplete="off" aria-label="Priorité de stats de ${esc(e.character)}, séparées par >" /><p class="gd-pv pv-note${pv.busy ? ' busy' : ''}" data-pv="${esc(`${key}.prio`)}">${pvBody(`${key}.prio`)}</p></div>
+    <div class="gd-rprio"><div class="gd-rh"><span>Priorité de stats</span><button class="btn ghost sm" type="button" data-act="raid" data-do="pick-token" data-kind="prio" data-b="${bi}" aria-haspopup="dialog" title="Ajouter un token {S/…}">＋</button></div><p class="gd-pv pv-note" data-pv="${esc(`${key}.prio`)}">${pvBody(`${key}.prio`)}</p><input class="mono" data-rprio data-b="${bi}" value="${esc(prio)}" placeholder="{S/ATK} > {S/CHC}" autocomplete="off" aria-label="Priorité de stats de ${esc(e.character)}, séparées par >" /></div>
     <div class="gd-requips">${equip}</div>
     ${blockHtml(`${key}.notes`, (e.notes ??= []), { what: `Notes du build de ${e.character}`, placeholder: 'Une note par ligne…' })}
   </div>`;
@@ -1787,11 +1802,11 @@ function rTeamHtml(t, ti, r) {
   return `<div class="card gd-card${bad.length ? ' ko' : ''}" data-card="team-${ti}">
     <div class="card-head"><strong>Équipe ${ti + 1}</strong><span class="lbl">${plural(t.slots.length, 'poste')} · ${active} geas · ${plural(t.builds.length, 'build')}</span><button class="btn icon" type="button" data-act="raid" data-do="move-team" data-d="-1" title="Avancer l’équipe" aria-label="Avancer l’équipe"${ti ? '' : ' disabled'}>←</button><button class="btn icon gd-rnext" type="button" data-act="raid" data-do="move-team" data-d="1" title="Reculer l’équipe" aria-label="Reculer l’équipe"${ti < r.teams.length - 1 ? '' : ' disabled'}>→</button><button class="btn icon gd-rnext" type="button" data-act="raid" data-do="del-team" title="Retirer l’équipe" aria-label="Retirer l’équipe ${ti + 1}">✕</button></div>
     <div class="gd-body">
-      ${rSec('Titre', 'le nom de l’onglet de l’équipe, et sa pastille', `${textHtml(`p2.${ti}.title`, t.title, { what: `Titre de l’équipe ${ti + 1}`, line: true, placeholder: 'Titre (requis)', bad: at('title') })}${badge}`)}
+      ${rSec('Titre', '', `${textHtml(`p2.${ti}.title`, t.title, { what: `Titre de l’équipe ${ti + 1}`, label: 'Nom de l’onglet', line: true, placeholder: 'Titre (requis)', bad: at('title') })}${badge}`)}
       ${rSec('Postes', `${rOpts().maxSlots} au plus ; une ligne = les alternatives d’un poste`, `${rSlots(t.slots, `teams.${ti}.slots`)}${rErr(at('slots'))}`)}
       ${rSec('Geas actifs', 'ceux que les deux sous-boss de la version débloquent, rangés par le signe de leurs points comme sur le site', `${rGeasHtml(t, r)}${rErr(at('geas'))}`)}
       ${rSec('Builds', 'un par perso ; le site les trie par vitesse, un build sans SPD garde sa place', `${builds || '<p class="lbl">Aucun build.</p>'}<div class="gd-foot"><button class="btn ghost sm" type="button" data-act="raid" data-do="add-build" aria-haspopup="dialog">＋ build</button></div>${textHtml(`p2.${ti}.buildsNote`, (t.buildsNote ??= { [def()]: '' }), { what: 'Note de pied des builds', placeholder: 'Note de pied du tableau (facultatif)…', bad: at('buildsNote') })}`)}
-      ${rSec('Notes', 'des paragraphes et des listes à puces, dans l’ordre', `${notes || '<p class="lbl">Aucune note.</p>'}<div class="gd-foot"><button class="btn ghost sm" type="button" data-act="raid" data-do="add-p">＋ paragraphe</button><button class="btn ghost sm" type="button" data-act="raid" data-do="add-ul">＋ liste</button></div>`)}
+      ${rSec('Notes', 'des paragraphes et des listes à puces, dans l’ordre', `${notes || '<p class="lbl gd-nil">Aucune note.</p>'}<div class="gd-foot"><button class="btn ghost sm" type="button" data-act="raid" data-do="add-p">＋ paragraphe</button><button class="btn ghost sm" type="button" data-act="raid" data-do="add-ul">＋ liste</button></div>`)}
       ${rSec('Vidéo', '', `${rVideo(t, `teams.${ti}`)}${rErr(at('video'))}`)}
     </div>
   </div>`;
@@ -1812,7 +1827,7 @@ function rPhase2Html() {
   return `<div class="gd-stack">
     <div class="gd-rbar"><div class="gd-rteams" role="tablist" aria-label="Équipes de phase 2">${tabs}</div><button class="btn ghost sm" type="button" data-act="raid" data-do="add-team">＋ équipe</button><span class="lbl">une équipe à la fois ; glisser un onglet, ou ← →, change l’ordre du site</span></div>
     ${t ? rTeamHtml(t, rTeam, r) : '<div class="empty">Aucune équipe : « ＋ équipe » pour commencer.</div>'}
-    ${tabErr('phase2')}${translateHtml()}
+    ${tabErr('phase2')}
   </div>`;
 }
 
@@ -2837,7 +2852,7 @@ function genTabHtml() {
     .filter((b) => b.kind === 'heroes' && b.pool)
     .map((b) => poolHtml(tab, b))
     .join('');
-  return `<div class="gd-stack">${pools}${blocks}${errHtml(refusedIn(tab.id).filter((r) => !r.key))}${translateHtml()}</div>`;
+  return `<div class="gd-stack">${pools}${blocks}${errHtml(refusedIn(tab.id).filter((r) => !r.key))}</div>`;
 }
 
 /** Le picker en choix unique : le nom du perso choisi. */
@@ -2877,6 +2892,8 @@ function genAct(el, act) {
       return translate();
     case 'translate-all':
       return translate(true);
+    case 'translate-one':
+      return translate(false, texts.get(el.dataset.for));
     case 'gen-add': {
       const list = ensureAt(gen.data, path, () => []);
       list.push(block?.kind === 'texts' ? { [def()]: '' } : blankEntry(block?.fields));
@@ -3166,7 +3183,6 @@ async function loadGeneral(slug, keep = false, idle = false) {
   const other = !gen || gen.slug !== slug;
   sheet = s;
   wanted = null;
-  pv.lang ||= s.langs.default;
   was = JSON.parse(JSON.stringify(s.data));
   draft = null;
   meta = null;
@@ -3175,8 +3191,7 @@ async function loadGeneral(slug, keep = false, idle = false) {
     refused = [];
     pinTouched.clear();
     tr = { busy: tr.busy, error: '' };
-    pv.segs.clear();
-    pv.sent = '';
+    pvClear();
     openEntry = null;
     genBaseline();
   } else gen.was = was;
@@ -3186,7 +3201,6 @@ async function loadGeneral(slug, keep = false, idle = false) {
     if (!tabs.some((t) => t.id === sub) || !first) sub = tabs[0].id;
     created = null;
     adding = false;
-    trOpen.clear();
     genOpen.clear();
   }
   // Le sous-onglet que le hash demande passe devant, s'il est de ce guide.
@@ -3194,6 +3208,7 @@ async function loadGeneral(slug, keep = false, idle = false) {
   wantedSub = null;
   ver = 0;
   render();
+  shownSheet();
   if (!$('tab-guides').hidden) writeHash();
 }
 
@@ -3227,22 +3242,22 @@ async function importFile(file) {
   return undefined;
 }
 $('gd-drop').onclick = () => $('gd-file').click();
-$('gd-drop').onkeydown = (e) => {
-  if (e.key === 'Enter' || e.key === ' ') {
-    e.preventDefault();
-    $('gd-file').click();
-  }
-};
-$('gd-drop').ondragover = (e) => {
+// Un fichier glissé n'importe où sur l'écran ; une vignette qu'on déplace n'en est pas un.
+const hasFile = (e) => [...(e.dataTransfer?.types ?? [])].includes('Files');
+$('gd-split').ondragover = (e) => {
+  if (!hasFile(e)) return;
   e.preventDefault();
-  $('gd-drop').classList.add('over');
+  $('gd-split').classList.add('over');
 };
-$('gd-drop').ondragleave = () => $('gd-drop').classList.remove('over');
-$('gd-drop').ondrop = (e) => {
-  e.preventDefault();
-  $('gd-drop').classList.remove('over');
+$('gd-split').ondragleave = (e) => {
+  if (!$('gd-split').contains(e.relatedTarget)) $('gd-split').classList.remove('over');
+};
+$('gd-split').ondrop = (e) => {
+  $('gd-split').classList.remove('over');
   const f = e.dataTransfer?.files?.[0];
-  if (f) importFile(f);
+  if (!f) return;
+  e.preventDefault();
+  importFile(f);
 };
 $('gd-file').onchange = () => {
   const f = $('gd-file').files?.[0];
@@ -3251,27 +3266,35 @@ $('gd-file').onchange = () => {
 };
 
 // ------------------------------------------------------ le dessin
-/** Une textarea prend la hauteur de son texte (deux lignes au moins, par `rows`). */
-function grow(area) {
-  if (!area.scrollHeight) return;
-  area.style.height = 'auto';
-  area.style.height = `${area.scrollHeight + 2}px`;
-}
 const growAll = (root) => root.querySelectorAll('textarea[data-key]').forEach(grow);
 
-/** Les « Traductions » dépliées à l'écran : un redessin les rouvre. */
-function keepOpen() {
-  for (const d of $('gd-panel').querySelectorAll('[data-text] details')) {
-    const k = d.closest('[data-text]').dataset.text;
-    if (d.open) trOpen.add(k);
-    else trOpen.delete(k);
+/** Ce que dessine chaque sous-onglet d'un guide de boss ; `sub` lui donne ses refus. */
+function subHtml(id) {
+  const was = sub;
+  sub = id;
+  try {
+    return {
+      meta: metaHtml,
+      battle: spec().raid ? rBattleHtml : battleHtml,
+      intro: introHtml,
+      tips: tipsHtml,
+      notes: notesHtml,
+      reco: recoHtml,
+      team: teamHtml,
+      videos: videosHtml,
+      phase1: rPhase1Html,
+      phase2: rPhase2Html,
+    }[id]();
+  } finally {
+    sub = was;
   }
 }
+/** L'intertitre d'un sous-onglet qui n'est pas le premier de son onglet. */
+const SUB_TITLES = { notes: 'Notes', team: 'Équipes', videos: 'Vidéos' };
 
-/** Le sous-onglet montré, redessiné en entier. */
+/** L'onglet montré, redessiné en entier. */
 function render() {
   const panel = $('gd-panel');
-  keepOpen();
   texts.clear();
   tokens.clear();
   renderOverview();
@@ -3283,43 +3306,34 @@ function render() {
     bar();
     subTabs();
     versionsBar();
-    pvLangs();
     return;
   }
   // Les refus qui ne visent aucun sous-onglet (le disque a changé, la forme) : en tête.
   const global = errHtml(refused.filter((r) => !subsOn().some((t) => t.id === r.tab)));
   if (gen) {
     if (!subsOn().some((t) => t.id === sub)) sub = subsOn()[0].id;
-    panel.innerHTML = global + genTabHtml();
+    panel.innerHTML = global + toolsHtml() + genTabHtml();
     growAll(panel);
     head();
     subTabs();
     versionsBar();
     bar();
-    pvLangs();
     pvAsk();
     return;
   }
+  if (!subsOn().some((t) => t.id === sub)) sub = firstSub();
   if (!v() && sub !== 'meta' && sub !== 'intro') sub = 'meta';
-  const content = !v()
-    ? sub === 'meta'
-      ? metaHtml()
-      : sub === 'intro'
-        ? introHtml()
-        : '<div class="empty">Aucune version : « ＋ version » pour commencer.</div>'
-    : {
-        meta: metaHtml,
-        battle: spec().raid ? rBattleHtml : battleHtml,
-        intro: introHtml,
-        tips: tipsHtml,
-        notes: notesHtml,
-        reco: recoHtml,
-        team: teamHtml,
-        videos: videosHtml,
-        phase1: rPhase1Html,
-        phase2: rPhase2Html,
-      }[sub]();
-  panel.innerHTML = global + content;
+  const { subs } = part();
+  const shared = sub === 'meta' || sub === 'intro';
+  const content = subs
+    .map(
+      (id, i) =>
+        `<div class="gd-part" data-part="${id}">${i && SUB_TITLES[id] ? `<h2>${SUB_TITLES[id]}</h2>` : ''}${subHtml(id)}</div>`,
+    )
+    .join('');
+  panel.innerHTML = `${global}${texts.size ? toolsHtml() : ''}${
+    shared && spec().versioned ? '<p class="lbl">Vaut pour toutes les versions.</p>' : ''
+  }${content}`;
   growAll(panel);
   head();
   counted(() => {
@@ -3327,7 +3341,6 @@ function render() {
     versionsBar();
     bar();
   });
-  pvLangs();
   pvAsk();
 }
 
@@ -3337,23 +3350,15 @@ function marks() {
   for (const el of panel.querySelectorAll('[data-text]')) {
     const t = texts.get(el.dataset.text);
     if (!t) continue;
-    const list = Array.isArray(t);
-    el.querySelector('[data-stale]').textContent = (list ? t.some(stale) : stale(t))
-      ? 'à retraduire'
-      : '';
-    el.querySelector('[data-tally]').textContent = list
-      ? t.length
-        ? `${t.filter((x) => others().every((l) => x[l]?.trim())).length} / ${t.length} entières`
-        : '—'
-      : tally(t);
+    markField(el, markOf(t));
     el.classList.remove('ko');
     el.querySelector('.refused')?.classList.remove('refused');
     const err = el.querySelector('.gd-err');
     if (err) err.textContent = '';
   }
-  if (!gen && sub === 'meta') {
-    const strong = $('gd-head').querySelector('strong');
-    if (strong) strong.textContent = meta.title[def()] || sheet.guide.title;
+  if (!gen) {
+    const title = $('gd-head').querySelector('h2');
+    if (title) title.textContent = meta.title[def()] || sheet.guide.title;
     const hidden = $('gd-head').querySelector('[data-hidden]');
     if (hidden) hidden.textContent = meta.hidden ? 'caché' : '';
     const updating = $('gd-head').querySelector('[data-updating]');
@@ -3367,53 +3372,53 @@ function marks() {
 }
 
 // ------------------------------------------------------ l'aperçu
-/** L'aperçu des textes en place : son atténuation, et `redraw` son contenu. */
-function pvPaint(redraw) {
+/** L'aperçu des textes en place : son atténuation, et `redraw` son contenu, dans une langue. */
+function pvPaint(lang, redraw) {
   const panel = $('gd-panel');
   for (const el of panel.querySelectorAll('[data-pv], [data-pv-list]')) {
-    el.classList.toggle('busy', pv.busy);
+    if ((el.dataset.pvLang ?? def()) !== lang) continue;
+    el.classList.toggle('busy', pvOf(lang).busy);
     if (!redraw) continue;
-    if (el.dataset.pv !== undefined) el.innerHTML = pvBody(el.dataset.pv);
+    if (el.dataset.pvList !== undefined)
+      el.innerHTML = pvLines(el.dataset.pvList, texts.get(el.dataset.pvList) ?? [], lang);
     else {
-      const list = texts.get(el.dataset.pvList) ?? [];
-      el.innerHTML = list.length
-        ? `<ul>${list.map((_, i) => `<li data-pv="${esc(`${el.dataset.pvList}:${i}`)}">${pvBody(`${el.dataset.pvList}:${i}`)}</li>`).join('')}</ul>`
-        : '';
+      el.innerHTML = pvBody(el.dataset.pv, lang);
+      if (el.classList.contains('render'))
+        el.classList.toggle('plain', plain(segsOf(el.dataset.pv, lang)));
     }
   }
   for (const el of panel.querySelectorAll('[data-pv-error]')) el.textContent = pv.error;
 }
 
-/** Les textes à prévisualiser du sous-onglet montré : clé → texte dans la langue de l'aperçu. */
-function pvTexts() {
+/** Les textes à prévisualiser de l'onglet montré : clé → texte dans cette langue, vide s'il n'est pas écrit. */
+function pvTexts(lang) {
   const out = [];
-  const pick = (t) => (t[pv.lang]?.trim() ? t[pv.lang] : (t[def()] ?? ''));
   for (const [key, t] of texts)
-    if (Array.isArray(t)) t.forEach((x, i) => out.push([`${key}:${i}`, pick(x)]));
-    else out.push([key, pick(t)]);
+    if (Array.isArray(t)) t.forEach((x, i) => out.push([`${key}:${i}`, x[lang] ?? '']));
+    else out.push([key, t[lang] ?? '']);
   // Les chaînes nues d'un build de guild raid (priorité, équipement) : telles quelles.
-  for (const [key, value] of tokens) out.push([key, value]);
+  if (lang === def()) for (const [key, value] of tokens) out.push([key, value]);
   return out;
 }
 
 /**
- * Demande l'aperçu de TOUS les textes du sous-onglet montré, dans la langue de
- * la savebar — une langue qu'un texte ne porte pas se replie sur l'anglais,
- * comme au rendu du site. Pendant la requête le rendu précédent reste,
- * atténué ; une réponse arrivée après une requête plus récente est ignorée ;
- * un refus est dit près de « Traduire », et se retente au prochain changement.
+ * Demande l'aperçu de TOUS les textes de l'onglet montré, dans une langue. Pendant la
+ * requête le rendu précédent reste, atténué ; une réponse arrivée après une requête
+ * plus récente est ignorée ; un refus est dit près de « Traduire », et se retente au
+ * prochain changement.
  */
-async function pvFetch() {
+async function pvFetch(lang) {
   if (!sheet) return;
-  const shown = pvTexts();
+  const shown = pvTexts(lang);
   if (!shown.length) return;
-  const body = JSON.stringify({ texts: shown.map(([, t]) => t), lang: pv.lang });
+  const mine = pvOf(lang);
+  const body = JSON.stringify({ texts: shown.map(([, t]) => t), lang });
   const sent = `${shown.map(([k]) => k).join()} ${body}`;
-  if (sent === pv.sent) return;
-  pv.sent = sent;
-  const mine = ++pv.seq;
-  pv.busy = true;
-  pvPaint(false);
+  if (sent === mine.sent) return;
+  mine.sent = sent;
+  const seq = ++mine.seq;
+  mine.busy = true;
+  pvPaint(lang, false);
   let error = '';
   try {
     const res = await fetch('/api/guides/preview', {
@@ -3422,25 +3427,46 @@ async function pvFetch() {
       body,
     });
     const r = await res.json();
-    if (mine !== pv.seq) return;
+    if (seq !== mine.seq) return;
     if (!res.ok || !r.segments) throw new Error(r.error ?? r.log?.[0] ?? `réponse ${res.status}`);
-    shown.forEach(([k], i) => pv.segs.set(k, r.segments[i] ?? []));
+    shown.forEach(([k], i) => pv.segs.set(`${lang} ${k}`, r.segments[i] ?? []));
   } catch (e) {
-    if (mine !== pv.seq) return;
+    if (seq !== mine.seq) return;
     error = `Aperçu indisponible : ${e instanceof Error ? e.message : String(e)}`;
-    pv.sent = '';
+    mine.sent = '';
   }
   pv.error = error;
-  pv.busy = false;
-  pvPaint(true);
+  mine.busy = false;
+  pvPaint(lang, true);
 }
+const pvAll = () => {
+  if (!sheet) return;
+  pvFetch(def());
+  if (others().includes(openLang())) pvFetch(openLang());
+};
+document.addEventListener('quick:langs', () => {
+  if (!sheet || $('tab-guides').hidden) return;
+  growAll($('gd-panel'));
+  pvAll();
+});
 function pvAsk(delay = 0) {
   clearTimeout(pv.timer);
-  if (delay) pv.timer = setTimeout(pvFetch, delay);
-  else pvFetch();
+  if (delay) pv.timer = setTimeout(pvAll, delay);
+  else pvAll();
 }
 
 // ------------------------------------------------------ la saisie
+// Un onglet montre plusieurs sous-onglets : celui qu'on touche devient `sub`, avant tout
+// ce que le geste déclenche.
+for (const type of ['focusin', 'click', 'input', 'change'])
+  $('gd-panel').addEventListener(
+    type,
+    (e) => {
+      const el = e.target.closest?.('[data-part]');
+      if (el) sub = el.dataset.part;
+    },
+    true,
+  );
 $('gd-panel').oninput = (e) => {
   if (!sheet) return;
   const note = e.target.closest('[data-tnote]');
@@ -3462,7 +3488,7 @@ $('gd-panel').oninput = (e) => {
     if (field.tagName === 'TEXTAREA') grow(field);
     // Une traduction pas encore écrite montre l'anglais qu'elle remplacera.
     if (lang === def())
-      for (const other of field.closest('[data-text]').querySelectorAll('.gd-trs [data-key]')) {
+      for (const other of field.closest('[data-text]').querySelectorAll('.tr [data-key]')) {
         other.placeholder = field.value;
         // Une ligne insérée ou retirée décale celles des traductions, à l'écran aussi.
         if (field.hasAttribute('data-block')) other.value = itemsToBlock(t, other.dataset.lang);
@@ -3505,8 +3531,7 @@ $('gd-panel').onchange = (e) => {
     marks();
   }
 };
-// Des « Traductions » dépliées : leurs textarea prennent leur hauteur. Un groupe
-// (`group`) déplié le reste d'un dessin à l'autre : sa clé dans `genOpen`.
+// Un groupe (`group`) déplié : ses textarea prennent leur hauteur, et il le reste d'un dessin à l'autre : sa clé dans `genOpen`.
 $('gd-panel').addEventListener(
   'toggle',
   (e) => {
@@ -3597,6 +3622,8 @@ $('gd-panel').onclick = (e) => {
       return translate();
     case 'translate-all':
       return translate(true);
+    case 'translate-one':
+      return translate(false, texts.get(el.dataset.for));
     // Méta — rien de plus que la case (`onchange`).
     // Combat.
     case 'pick-group': {
@@ -3746,13 +3773,7 @@ $('gd-panel').onclick = (e) => {
   }
 };
 
-$('gd-head').onclick = (e) => {
-  if (e.target.closest('[data-act="back"]')) back();
-};
-
 $('gd-versions').onclick = (e) => {
-  const tab = e.target.closest('[data-ver]');
-  if (tab) return showVersion(Number(tab.dataset.ver));
   const el = e.target.closest('[data-act]');
   if (!el) return;
   const { act } = el.dataset;
@@ -3779,6 +3800,7 @@ $('gd-versions').onclick = (e) => {
   }
 };
 $('gd-versions').onchange = (e) => {
+  if (e.target.id === 'gd-ver') return showVersion(Number(e.target.value));
   const box = e.target.closest('input[data-vhidden]');
   if (!box || !v()) return;
   if (box.checked) v().hidden = true;
@@ -3798,16 +3820,22 @@ $('gd-versions').onkeydown = (e) => {
  * langues sont alors toutes réécrites), ou une langue manque (elle seule est
  * posée, une traduction corrigée à la main reste) —, d'un seul appel
  * (`POST /api/translate`). `whole` (« Tout retraduire ») : tous, langues en
- * place ÉCRASÉES, sur confirmation. Rien ne part au disque avant
+ * place ÉCRASÉES, sur confirmation. `only` : ce texte (ou ce bloc) seul. Rien ne part au disque avant
  * « Enregistrer ». Un refus va au journal, rien ne bouge.
  */
-async function translate(whole = false) {
+async function translate(whole = false, only = null) {
   if (tr.busy || !sheet) return;
   const todo = [];
   // Les textes de l'onglet : ceux dessinés — ou, pour un guide général, ceux de ses données.
   // … et pour une phase d'un guild raid, ceux de TOUTES ses équipes, pas de la seule montrée.
   const phase = !gen && spec().raid && (sub === 'phase1' || sub === 'phase2');
-  for (const t of gen ? genTexts(sub) : phase ? rTexts(raid(), sub) : texts.values())
+  for (const t of only
+    ? [only]
+    : gen
+      ? genTexts(sub)
+      : phase
+        ? rTexts(raid(), sub)
+        : texts.values())
     for (const x of Array.isArray(t) ? t : [t])
       if (en(x) && (whole || stale(x) || partial(x)))
         todo.push({ text: x, en: x[def()], all: whole || stale(x) });
@@ -3860,7 +3888,7 @@ async function translate(whole = false) {
       else at.set(x.text, x.en);
       filled += got.length;
     });
-    forgive(sub);
+    for (const id of part().subs) forgive(id);
     log(
       [
         filled
@@ -3879,10 +3907,8 @@ async function translate(whole = false) {
     log([`Traduction refusée : ${tr.error}`], false);
   } finally {
     tr.busy = false;
-    // Ce qui vient d'être traduit s'ouvre : c'est à relire (`render` reprend
-    // les « Traductions » dépliées à l'écran).
-    if (filled)
-      for (const d of $('gd-panel').querySelectorAll('[data-text] details')) d.open = true;
+    // Ce qui vient d'être traduit se montre : c'est à relire.
+    if (filled) showLang(openLang() || others()[0]);
     render();
   }
 }
@@ -3903,17 +3929,18 @@ const writeHash = () =>
   );
 
 function showSub(id) {
-  if (id === sub || !subsOn().some((s) => s.id === id)) return;
+  if (!subsOn().some((s) => s.id === id) || part().subs.includes(id)) return;
   sub = id;
   render();
+  $('gd-sheet').scrollTop = 0;
 }
 $('gd-tabs').onclick = (e) => {
   const el = e.target.closest('[role="tab"]');
   if (el) showSub(el.dataset.sub);
 };
 $('gd-tabs').onkeydown = (e) => {
-  const on = subsOn();
-  const i = on.findIndex((s) => s.id === sub);
+  const on = partsOn();
+  const i = on.findIndex((p) => p.subs.includes(sub));
   const to = {
     ArrowLeft: (i + on.length - 1) % on.length,
     ArrowRight: (i + 1) % on.length,
@@ -3922,8 +3949,8 @@ $('gd-tabs').onkeydown = (e) => {
   }[e.key];
   if (to === undefined) return;
   e.preventDefault();
-  showSub(on[to].id);
-  $(`gd-tab-${sub}`)?.focus();
+  showSub(on[to].subs[0]);
+  $(`gd-tab-${on[to].subs[0]}`)?.focus();
 };
 
 function showVersion(i) {
@@ -3964,7 +3991,6 @@ async function load(cat, slug, keep = false, idle = false) {
   const other = sheet?.guide.category !== cat || sheet?.guide.slug !== slug;
   sheet = s;
   wanted = null;
-  pv.lang ||= s.langs.default;
   was = JSON.parse(JSON.stringify({ draft: s.draft, meta: s.meta }));
   if (!keep || other) {
     draft = s.draft;
@@ -3972,16 +3998,14 @@ async function load(cat, slug, keep = false, idle = false) {
     refused = [];
     pinTouched.clear();
     tr = { busy: tr.busy, error: '' };
-    pv.segs.clear();
-    pv.sent = '';
+    pvClear();
     baseline();
   }
   if (other) {
-    // Un autre guide s'ouvre sur Méta ; le premier garde le sous-onglet montré.
-    if (!first || !subsOn().some((t) => t.id === sub)) sub = 'meta';
+    // Un autre guide s'ouvre sur ses conseils ; le premier garde l'onglet montré.
+    if (!first || !subsOn().some((t) => t.id === sub)) sub = firstSub();
     created = null;
     adding = false;
-    trOpen.clear();
     vidAdd.reset();
     for (const adder of exAdders.values()) adder.reset();
     raidVid.reset();
@@ -3994,6 +4018,7 @@ async function load(cat, slug, keep = false, idle = false) {
   const i = draft.versions.findIndex((x) => x.key === key);
   ver = i >= 0 ? i : 0;
   render();
+  shownSheet();
   if (!$('tab-guides').hidden) writeHash();
 }
 /** Pendant une relecture d'office : une saisie, une traduction, ou un autre guide est passé devant. */
@@ -4003,7 +4028,12 @@ const reload = (cat, slug) => load(cat, slug).catch((e) => log([`Guide illisible
 
 /** Un guide choisi dans la vue d'ensemble (ou par le hash). */
 function choose(cat, slug) {
-  if (sheet && sheet.guide.category === cat && sheet.guide.slug === slug) return;
+  if (sheet && sheet.guide.category === cat && sheet.guide.slug === slug) {
+    $('gd-split').classList.add('open');
+    if (wantedSub) showSub(wantedSub);
+    wantedSub = null;
+    return;
+  }
   if (!canDrop()) return;
   reload(cat, slug);
 }
@@ -4029,10 +4059,11 @@ function canDrop() {
  * Retour à la vue d'ensemble, sur la catégorie du guide (ou `to`, celle que le
  * hash demande) : sur confirmation s'il reste des changements.
  */
-function back(to = sheet?.guide.category) {
+function back(to = cat) {
   if (!sheet || !canDrop()) return;
   cat = to;
   sheet = draft = meta = was = gen = null;
+  $('gd-split').classList.remove('open');
   refused = [];
   render();
   writeHash();
@@ -4072,6 +4103,7 @@ $('gd-save').onclick = async () => {
       // Le disque fait foi : relu, il porte la saisie.
       await load(category, slug);
       refused = r.refused ?? [];
+      reloadOverview(); // sa date, ses versions, dans la liste
     } else if (r.stale)
       staleNote($('gd-bar'), {
         copy: () => (gen ? genClean(gen.data) : { draft: draftOut(), meta: metaOut() }),
@@ -4255,6 +4287,7 @@ sections.register('guides', {
   open: () => {
     const to = asked();
     const coming = wanted && wanted.cat === to?.cat && wanted.slug === to.slug;
+    if (!overview && (sheet || wanted || to?.slug)) reloadOverview();
     if (to && !coming) return follow(to);
     if (wanted) return undefined; // le guide du hash arrive
     if (!sheet) {

@@ -403,7 +403,7 @@ main.split > section {
   max-width: 1180px;
 }
 /* « Liste » : sur téléphone, de la fiche à la liste. */
-.split-back {
+.btn.split-back {
   display: none;
 }
 /* Une ligne de liste : une image, un nom et sa précision, ce qui la qualifie à droite. */
@@ -550,18 +550,44 @@ body[data-tr='kr'] .txt > .tr[data-lang='kr'],
 body[data-tr='zh'] .txt > .tr[data-lang='zh'] {
   display: grid;
 }
+/* Trois rangées communes aux deux langues : le rendu, l'étiquette, le champ. */
 .txt > .en,
 .txt > .tr {
-  align-content: end;
-  grid-template-rows: 1fr;
-  gap: 6px;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
 }
 .txt > .en {
   display: grid;
 }
+.txt .render {
+  grid-row: 1;
+}
+.txt-head {
+  grid-row: 2;
+}
+.txt textarea,
+.txt input {
+  grid-row: 3;
+}
+.txt > .en,
+.txt > .tr,
+.txt > .en > *,
+.txt > .tr > * {
+  min-width: 0;
+}
+body:not([data-tr]) [data-tally] {
+  display: none;
+}
 @media (min-width: 1101px) {
   body[data-tr] .txt {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body[data-tr] .txt > .en,
+  body[data-tr] .txt > .tr {
+    grid-row: 1 / span 3;
+  }
+  .txt > :not(.en, .tr) {
+    grid-column: 1 / -1;
   }
 }
 /* Le rendu d'un texte ; vide (rien à montrer de plus que le champ), il s'efface. */
@@ -572,7 +598,8 @@ body[data-tr='zh'] .txt > .tr[data-lang='zh'] {
   background: var(--surface-sunken);
   overflow-wrap: anywhere;
 }
-.render:empty {
+.render:empty,
+.render.plain {
   display: none;
 }
 .render.busy {
@@ -722,7 +749,7 @@ body[data-tr='zh'] .txt > .tr[data-lang='zh'] {
   .split-cols.open .split-list {
     display: none;
   }
-  .split-back {
+  .btn.split-back {
     display: inline-flex;
     align-self: flex-start;
   }

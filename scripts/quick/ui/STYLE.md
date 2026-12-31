@@ -1655,58 +1655,44 @@ le dossier du sprite quand ce n'est pas `equipment`.
 
 ## Guides — croquis
 
-### Guides (`wide`, fait — F18 ; guides généraux et import, F19 ; une catégorie à la fois, A37)
+### Guides (`split`, F18 ; guides généraux et import, F19 ; refaits le 31/12/2026)
 
-La vue d'ensemble des guides du site et l'éditeur des guides de boss (les
-catégories de `GUIDE_SPECS`, guild raid compris depuis F33), l'éditeur « Guide editor » de l'admin sans
-ses catégories mortes — et, sous la même coquille, les trois guides généraux à
-fragment éditable et l'import de contribution (F19, plus bas). Croquis du
-rendu :
+La liste des guides du site à gauche, le guide choisi à droite : les guides de
+boss (`GUIDE_SPECS`, guild raid compris, F33), les généraux à fragment éditable
+et l'import de contribution. Croquis du rendu :
 
 ```
-.head  Guides — Les guides de boss du site, par catégorie : un clic ouvre le guide… la date du guide est re-datée dans le même commit…
-LA VUE D'ENSEMBLE (#gd-overview, `#guides/<cat>`) — UNE catégorie à la fois (A37)
-.card.pad  .form : [Chercher 30ch « début d'un mot du titre ou du slug »] [☐ cachés] « 93 guides dans 10 catégories · 57 cachés »
-.card.pad  .form : .drop « Importer une contribution — glisser ici (ou cliquer) le JSON d'un outil /contribute ou d'une review de Shiraen… » (F19 : `POST /api/guides/import`, le journal dit l'issue, la vue d'ensemble se relit ; un fichier qui n'est pas du JSON est refusé sans appel)
-.gd-cats (role tablist, le `.tab` de 32 px des sous-onglets, sur plusieurs lignes plutôt qu'en défilement)  [General Guides 14] [Adventure 20] [Guild Raid 5] [World Boss 6] [Skyward Tower 2 contenu en code] … — une entrée par catégorie SERVIE, dans l'ordre du site (vivante : au moins un guide visible — sans « cachés », Adventure License et Monad Gate n'y sont pas) : son libellé, le badge de son compte ; une catégorie dont quick n'édite AUCUN guide (tour, autres) reste là, grise, « contenu en code », `disabled` — elle ne s'ouvre pas, ses guides ne se voient que par la recherche
-   UNE .card.gd-cat sous la rangée : la catégorie dépliée — celle du hash, sinon la dernière montrée (`localStorage` `quick.guides.cat`), sinon la première éditable ; ← → Home End passent d'une catégorie éditable à l'autre
-   la recherche non vide traverse TOUTES les catégories : la rangée reste (aucun onglet actif), la liste montre une .card.gd-cat par catégorie qui a une correspondance, celles en code comprises ; un clic sur une catégorie lève la recherche et l'ouvre ; vide : une seule catégorie
-     card-head : le libellé anglais · le slug (chasse fixe) · badge « N guides » · badge « N cachés » · badge warn « contenu en code » (une catégorie dont quick n'édite AUCUN guide : tour, monad, autres)
-     table : Guide (titre = un bouton pour un guide éditable — `editable` de la LIGNE : les catégories de `GUIDE_SPECS`, et trois généraux sur quatorze —, son slug dessous en chasse fixe) | Boss / combat (en clair) | Mis à jour (chasse fixe) | Versions (badge « 5 · 2026-10 », suivi de « dont 1 cachée » quand des versions le sont — B66 ; ou « plat ») | État (badges « caché », « en mise à jour », « contenu en code ») | « site ↗ » (le site de dev du poste, nouvel onglet)
-     une ligne « contenu en code » est atténuée (pas de bouton) ; une ligne cachée l'est davantage
-     Dimensional Singularity (C29) : AU-DESSUS de la table, .card.gd-cover « Couverture vidéo EX Buff » · badge « 0 / 32 combinaisons » (ok quand tout est couvert, warn sinon) · .lbl « une combinaison boss × EX Buff est couverte dès qu'elle a une vidéo » ; table Boss (un bouton : ouvre le guide sur Vidéos) | Couvertes (badge « n/m » : ok tout, warn en partie, refused rien) | Sans vidéo (.rws : icône 24 px + nom de chaque cible sans vidéo, « — » sinon) ; les boss les plus démunis d'abord (`ex` de la ligne, servi par `GET /api/guides`)
-     General Guides : ses guides rangés par PALIER (`tier` de la ligne) — un tbody.gd-tier par palier servi (`tiers`, l'ordre de lecture du site) qui en a, ouvert par un sous-titre en travers de la table (tr.gd-tier-head : « First Steps » · sa clé en chasse fixe), puis Banners & Pulls, Resources & Daily Loop, Heroes & Gear ; dans un palier, l'ordre du serveur
-   .empty « Aucun guide ne correspond. »
-LE GUIDE (#gd-guide, `#guides/<cat>/<slug>` ; la vue d'ensemble se cache)
-.card.pad.gd-head  [← Guides] titre anglais (celui de Méta, en direct) ; dessous badge off de la catégorie · cat/slug (chasse fixe) · le boss ou le combat · « mis à jour le … » · badge « N versions » · badge « caché » · badge « en mise à jour » (B66) … [ouvrir sur le site ↗]
-.savebar   2 onglets modifiés · 1 refus   Aperçu [en|fr|es|jp|kr|zh]   [Annuler] [Enregistrer]   (TOUT le guide part : brouillon, meta, `was` ; un commit) — « Aperçu » absent de Combat et Vidéos
-.gd-tabs (role tablist, le `.tab` de 32 px de la Fiche perso)  [Méta] [Combat] [Intro] [Tips] [Notes] [Persos] [Équipe] [Vidéos] — Notes, Équipe, Vidéos selon la spec de la catégorie ; un point accent = l'onglet diffère du disque, rouge = un refus
-.gd-versions (versionné seulement)  [2026-10 récente] [2026-05] [2025-12] … [＋ version]  « Méta, Combat et Intro valent pour tout le guide ; l'état du boss, Tips, Notes, Persos, Équipe et Vidéos sont ceux de la version. »
-   un onglet de version cachée porte « cachée » après sa clé ; sous la rangée, la case de la version MONTRÉE (B66) : [☐ Cachée — hors du sélecteur du site, joignable par #version=2026-10] (`version.json { hidden }`, sa tranche propre `version` dans le compte de la savebar)
-   un point sur l'onglet d'une version : accent = modifiée (contenu ou case « Cachée »), rouge = refusée ; « ＋ version » déplie .gd-addv : [Nouvelle version AAAA-MM] [Dupliquer depuis ▾] [Nom affiché, en anglais (vide : la date)] (repris de la version dupliquée, traduit à la création) [Créer la version] annuler · « Écrit le dossier sans committer : « Enregistrer » l'emportera. »
-   après la création : p.gd-note « Version 2026-11 posée sur le disque, pas encore committée… [Ouvrir le Journal du site prérempli ↗] » (le gabarit « Mise à jour » du Journal, guide · mode · mois · slug)
-#gd-panel — Méta : .gd-cols, deux .card (Titre | Description), puis la carte des drapeaux en pleine largeur, puis [Traduire]
-   LE TEXTE (.gd-text, celui de la Fiche perso) : [l'anglais — un champ d'une ligne pour un titre, une textarea de deux lignes qui grandit sinon] · .gd-pv l'aperçu (les segments que le site rendra, une balise inconnue en ROUGE) · .gd-err son refus · ▸ [Traductions (5)] badge warn « à retraduire » « 3 / 5 » — déplié : cinq champs fr · es · jp · kr · zh, trois par rangée, placeholder = l'anglais
-   [☐ Caché — hors des listes du site, joignable par son URL]  « icône … · auteur … · mis à jour le … (posé au commit) »
-   dessous : [☐ En cours de mise à jour — le guide reste listé, sa page porte un avertissement] (`meta.updating`, B66)
+LA LISTE (#gd-overview.split-list, `#guides/<cat>` ; `#guides` : toutes)
+.split-head  [Titre du guide] [⭱ importer (#gd-drop : cliquer, ou déposer un JSON n'importe où sur l'écran — F19, `POST /api/guides/import`)]
+   [Toutes les catégories (108) ▾] (#gd-cat ; la choisie est retenue dans `localStorage` `quick.guides.cat`) · « 108 guides, 67 cachés » [☐ cachés]
+.split-rows#gd-list  une section.gd-cat par catégorie (.row-group : son nom ; Dimensional Singularity : [Couverture vidéo])
+   un guide = .row-btn.gd-open : titre · « 24/12/2026, 4 versions, dont 1 cachée » · badges d'exception seulement (caché, en mise à jour, « 0/1 » vidéos, héros non traités) ; l'ouvert : `aria-current` ; slug et combat au survol
+   General Guides : par palier (.gd-band, `tier` de la ligne)
+   ceux que quick n'édite pas : repliés, details.gd-code « 11 écrits dans le code », des liens vers le site
+   la recherche (début d'un mot du titre ou du slug) traverse toutes les catégories ; choisir une catégorie la lève
+LE GUIDE (#gd-sheet.split-sheet) — sans guide : « Choisis un guide dans la liste. », ou la couverture vidéo EX Buff (table Boss | Couvertes | Sans vidéo, les plus démunis d'abord)
+   #gd-head : titre · catégorie · combat · « mis à jour le … » · badges caché / en mise à jour · [Voir ↗]
+   #gd-versions (versionné) : [2026-10 (récente, cachée, ancien format, modifiée, refusée) ▾] · un point si une version est modifiée ou refusée · [☐ Cachée] (la version montrée, B66) · [＋ version] (déplie .gd-addv : clé, dupliquer depuis, nom affiché ; puis .gd-note : le Journal prérempli)
+   #gd-tabs : [Conseils] [Héros et équipes] [Présentation] [Combat et vidéos] ; un raid : [Phase 1] [Phase 2] [Présentation] [Combat et vidéos] (`PARTS` : chaque onglet réunit des sous-onglets de la donnée, `data-subs` ; `…/team` dans une adresse ouvre celui qui le porte) ; un point accent = modifié, rouge = refusé
+   en tête du panneau, s'il porte des textes : [Traduire] [Tout retraduire] … [Voir les traductions]
+   #gd-bar.savebar : « 2 onglets modifiés · 1 refus » [Annuler] [Enregistrer] (tout le guide part, un commit) ; l'avis « le disque a changé » s'y pose
+LE TEXTE et LE BLOC (`ui/text-field.mjs`, voir « Un texte localisé ») : rendu, champ anglais, « à retraduire », « Traduire » de ce seul champ
+#gd-panel — Présentation : Titre · Description · [☐ Caché] [☐ En cours de mise à jour] · l'intro
 #gd-panel — Combat : .card « Combat » (group) : icône 36 px · nom · mode · group (chasse fixe) [Changer…] (le picker partagé en LIGNES : icône, nom, id ; recherche par début de mot) — versionné : « un seul pour tout le guide : changer ici vaut pour toutes les versions qui en portent un »
    adventure : .card « Donjons » — ol : nom · id · ↑ ↓ ✕ par donjon, [＋ donjon] (picker en lignes) ; « Au moins un donjon est requis. » en rouge
    dimensional-singularity : .card « Boss » — nom · id [Changer…] (picker en lignes sur tous les monstres)
    versionné : .card « État du boss pour 2026-10 » — une .gd-pin par monstre du combat : icône · nom · difficultés · badge ok « live » + « N archives — s'épingle depuis l'extractor » / « jamais versionné », ou badge warn « épinglé · v2 · note » [dépingler] (le pin se LIT et se DÉPINGLE ici, il ne se crée pas : extractor, 19-20)
-#gd-panel — Intro : .card « Intro » (badge « requise » selon la spec ; « partagée par toutes les versions ») : le texte ; [Traduire]
-#gd-panel — Tips : sans titres (special request, irregular, AL, adventure) : .card « Conseils » : LE BLOC (.gd-text à textarea de quatre lignes, UN CONSEIL PAR LIGNE ; l'aperçu en liste à puces ; les traductions sont des blocs aussi, remplis par index — l'anglais porte la structure : une ligne jp en plus ne crée pas de conseil)
-   avec titres (joint, world boss, dim) : une .card « Section n » par section — ✕ en tête, le titre (placeholder « Titre automatique — saisir pour remplacer » quand un `rawTitle` est préservé), le bloc ; [＋ section] ; [Traduire]
-#gd-panel — Notes : une .card « Note n » par paragraphe (✕), le texte ; [＋ note] ; [Traduire]
-#gd-panel — Persos : une .card « Groupe n » par groupe — ✕, .gd-heroes (une tuile par perso : la vignette de perso en 44 px, le nom d'affichage anglais dessous, ✕ au coin ; un nom hors du roster : la case « ? » et la tuile cerclée de rouge) [＋ héros] (le picker partagé en multi, les persos du groupe cochés), la raison ; [＋ groupe] ; [Traduire]
+#gd-panel — Conseils : LE BLOC, un conseil par ligne, un rendu numéroté ; avec titres (joint, world boss, dim) : une « Partie n » par section — ✕, son titre (automatique tant qu'il est vide), son bloc ; [＋ partie] ; dessous les notes, une par paragraphe, [＋ note]
+#gd-panel — Persos : une .card « Groupe n » par groupe — ✕, .gd-heroes (une tuile par perso : la vignette de perso en 44 px, le nom d'affichage anglais dessous, ✕ au coin ; un nom hors du roster : la case « ? » et la tuile cerclée de rouge) [＋ héros] (le picker partagé en multi, les persos du groupe cochés), la raison ; [＋ groupe]
    en sections (world boss, dim) : une .card « Section n » (✕, titre) qui porte ses groupes et son [＋ groupe] ; [＋ section]
 #gd-panel — Équipe : slots (joint) : UNE .card « Équipe » — .gd-slots : une ligne numérotée par slot = ses alternatives en tuiles [＋ héros] ✕, [＋ slot] (4 au plus) ; la note
    buckets (special request) : une .card par plage — « Stages [1] → [5] » ✕, les slots, la note ; [＋ plage de stages]
    sections (world boss) : une .card « Phase n » — ✕, titre, slots, note ; [＋ équipe (phase)]
-   named (irregular, AL) : une .card « Équipe n » — ✕, titre (auto ou libre), slots, la note en BLOC (un paragraphe par ligne) ; [＋ équipe] ; [Traduire]
+   named (irregular, AL) : une .card « Équipe n » — ✕, titre (auto ou libre), slots, la note en BLOC (un paragraphe par ligne) ; [＋ équipe]
 #gd-panel — Vidéos : .card « Vidéos » badge du compte ; une ligne par vidéo : titre · auteur · plateforme · id · badge du `label` (préservé) · ✕
    puis .card « Ajouter une vidéo » · .lbl « YouTube, Twitch ou Bilibili — elle part avec « Enregistrer » » : le formulaire partagé (`video-add.js`, B48), avec [Libellé d'onglet] ; la vidéo se pose en fin de liste de la version MONTRÉE (chaque version a la sienne, une ancienne comprise)
    dimensional-singularity (`spec.exVideos`, C29) : p.lbl « 3 combinaisons boss × EX Buff, dérivées de la rotation… » ; une .card.gd-exslot par combinaison du boss choisi au Combat (`options.exSlots`) — card-head : icône d'élément ou de classe 24 px · « EX · Striker » · la desc du jeu en .lbl · badge ok « 2 vidéos » ou warn « aucune vidéo » ; corps : ses vidéos (la ligne ci-dessus, ✕ chacune, plusieurs permises) puis SON formulaire partagé (`gd-va-<cible>`), qui pose la vidéo avec cet `ex` ; puis .card « Combinaison disparue de la rotation » (badge warn, la vidéo gardée, badge warn « ex · healer », le choix de combinaison) s'il y en a ; puis .card « Vidéos d'avant l'EX Buff » (badge off du compte, .lbl « tournées avant le patch du 20/11/2026… ») : leurs lignes, chacune avec un .gd-vex discret [combinaison ▾ — aucune | EX · Striker…], sans incitation ; une ligne refusée (`ex` inconnu, doublon exact) : titre rouge, la raison dessous ; sans combinaison dans la donnée : la liste et l'ajout ordinaires
-UN GUILD RAID (F33 ; `#guides/guild-raid/<slug>/<version>`, `…/phase2` pour un lien ou le banc) : la même coquille, ses sous-onglets à lui — [Méta] [Combat] [Intro] [Phase 1] [Phase 2] ; « Méta et Intro valent pour tout le guide ; Combat, Phase 1 et Phase 2 sont ceux de la version. » ; l'onglet d'une version à l'ancien format porte « ancien format » ; « ＋ version » : la clé préremplie du mois, [Dupliquer depuis ▾] ne liste que les versions au gabarit
+UN GUILD RAID (F33 ; `#guides/guild-raid/<slug>/<version>`, `…/phase2` pour un lien ou le banc) : la même coquille ; « ＋ version » : la clé préremplie du mois, [Dupliquer depuis ▾] ne liste que les versions au gabarit
    Combat : .card « Combats de 2026-08 » — trois lignes .gd-battle.gd-rgroup : le rôle (.gd-rrole : Sous-boss A, Sous-boss B, Boss principal) · icône 36 px · nom · group (chasse fixe) [Changer…] (le picker en lignes, sur les sous-boss ou sur les boss principaux) ; puis la carte « État des boss » des versionnés (.gd-pin, [dépingler])
    Phase 1 : une .card par sous-boss (card-head : icône 28 px · « Sous-boss A » · son combat), en SECTIONS .gd-rsec (titre en capitales grises .gd-rh + indication, un filet entre deux) : Notes (LE BLOC, un paragraphe par ligne) · Persos recommandés (une .gd-rgroup-row par groupe : tuiles ✕ [＋ héros] · ✕ du groupe · la raison, LE TEXTE ; [＋ groupe]) · Équipe (.gd-slots : « ＋ poste », 4 au plus ; la note) · Vidéo (une ligne : titre · plateforme · id · [Auteur 22ch] · ✕ ; sinon [＋ vidéo] ouvre le formulaire partagé `video-add.js` dans la section, [annuler])
    Phase 2 : .gd-rbar — .gd-rteams (role tablist : un onglet de 32 px par équipe, sa pastille 20 px — élément ou sprite d'effet — et son titre ; `draggable`, le trait d'insertion de `sortable.mjs` ; un point rouge = refusée) [＋ équipe] · « une équipe à la fois ; glisser un onglet, ou ← →, change l'ordre du site » ; puis LA carte de l'équipe montrée (card-head : « Équipe n » · « 4 postes · 11 geas · 4 builds » · ← → ✕), en sections :
@@ -1715,11 +1701,11 @@ UN GUILD RAID (F33 ; `#guides/guild-raid/<slug>/<version>`, `…/phase2` pour un
      Geas actifs : .gd-geas-cols, deux colonnes (une sous 1000 px) « Bonus de score 9 / 10 » | « Malus de score 2 / 10 » — rangés par le SIGNE des points, comme sur le site ; un .gd-geas par geas du pool des deux sous-boss de la version (bouton `aria-pressed` : cadre de grade + glyphe 36 px · le texte du jeu · les points en chasse fixe, vert « +20% » / rouge « -45% » ; actif = bord accent) ; un geas actif hors du pool : .chip.gd-stray rouge « geas 30 — hors du pool de la version » ✕ ; sans table : « Aucun geas déblocable… » en rouge
      Builds : une .gd-rbuild par perso (tuile 44 px · .gd-rstats : huit champs de 9ch SPD EFF ATK DEF HP CHC CHD Trans. · ↑ ↓ ✕) ; « Priorité de stats » [＋] (le picker en lignes pose un token `{S/…}`) : un champ en chasse fixe, les tokens séparés par « > », son aperçu ; .gd-requips : une colonne par pièce (Arme, Amulette, Talisman, Set, EE) — [＋] (token `{I-W/…}`, `{I-A/…}`, `{I-T/…}`, `{AS/…}`), une textarea en chasse fixe, UNE OPTION PAR LIGNE, son aperçu (.gd-pv : le rendu du site, une balise inconnue en rouge) ; ses notes (LE BLOC, une note par ligne) ; [＋ build] (le picker en choix unique) ; la note de pied du tableau (LE TEXTE)
      Notes : une .gd-rnote par bloc, dans l'ordre — « Paragraphe » (LE TEXTE) ou « Liste à puces » (LE BLOC, une puce par ligne), ↑ ↓ ✕ ; [＋ paragraphe] [＋ liste]
-     Vidéo (comme en phase 1) ; [Traduire] en pied : il vaut pour TOUTES les équipes de la phase, pas la seule montrée
+     Vidéo (comme en phase 1) ; « Traduire » vaut pour TOUTES les équipes de la phase, pas la seule montrée
    une version à l'ancien format : .card.pad.gd-legacy (bord ambre) — badge warn « ancien format » · « Version 2026-02 : ancien format, non éditable dans quick. » · ce qui l'écarte du gabarit (trois écarts, « et N de plus ») ; dessous ses fichiers en LECTURE (.gd-old, badge off « lecture ») : les combats sans [Changer…], les sous-boss et les équipes en tuiles et en texte gris (.gd-ro), un `turnOrder` sous un badge warn — aucun champ, aucun geste
    un refus (`GuideRefusal` : onglet `battle` / `phase1` / `phase2`, le rang du sous-boss ou de l'équipe, le champ) : la carte cerclée de rouge, sa raison sous la section (« geas : … », « build 2 : … »), le point rouge sur l'onglet et sur l'équipe
 en tête du panneau : les refus qui ne visent aucun onglet (le disque a changé, la forme) en rouge
-le hash : `#guides/<cat>` (la vue d'ensemble, sur cette catégorie), `#guides/<cat>/<slug>` (un guide), `#guides/<cat>/<slug>/<version>` (une version) — la page les écrit ; `#guides` seul se lit (la dernière catégorie montrée) et se réécrit en `#guides/<cat>` ; « ← Guides » revient sur la catégorie du guide ; `…/<sous-onglet>` (`tips`, `team`…) en plus, pour un lien ou le banc, ne s'écrit pas ; la page déjà chargée, un chemin (`sections.go('guides/<cat>/<slug>')`, « ouvrir dans Guides » de l'Extraction) se lit pareil à chaque venue (A44) : ce guide, sa version, son sous-onglet, ou la vue d'ensemble sur la catégorie — un guide ouvert qui porte des changements ne se quitte que sur la confirmation de « ← Guides » ; refusé, il reste et l'adresse le redit ; le même guide demandé garde sa saisie ; un guide que le serveur ne connaît pas, au chargement comme par un chemin : « Guide inconnu : `<cat>/<slug>` » au journal, le guide ouvert reste, sinon la vue d'ensemble sur sa catégorie (ou celle d'`openCat`), et l'adresse ne le redit plus
+le hash : `#guides/<cat>` (la vue d'ensemble, sur cette catégorie), `#guides/<cat>/<slug>` (un guide), `#guides/<cat>/<slug>/<version>` (une version) — la page les écrit ; `#guides` seul : la dernière catégorie montrée, sinon toutes ; `…/<sous-onglet>` (`tips`, `team`…) en plus, pour un lien ou le banc, ne s'écrit pas ; la page déjà chargée, un chemin (`sections.go('guides/<cat>/<slug>')`, « ouvrir dans Guides » de l'Extraction) se lit pareil à chaque venue (A44) : ce guide, sa version, son sous-onglet, ou la vue d'ensemble sur la catégorie — un guide ouvert qui porte des changements ne se quitte que sur confirmation ; refusé, il reste et l'adresse le redit ; le même guide demandé garde sa saisie ; un guide que le serveur ne connaît pas, au chargement comme par un chemin : « Guide inconnu : `<cat>/<slug>` » au journal, le guide ouvert reste, sinon la vue d'ensemble sur sa catégorie (ou celle d'`openCat`), et l'adresse ne le redit plus
 UN GUIDE GÉNÉRAL (F19 ; `#guides/general-guides/<slug>`, `…/<onglet>` pour un lien ou le banc) : la même coquille — en-tête (titre, badge « General Guides », cat/slug, la date), savebar, .gd-tabs — mais les sous-onglets, les cartes et les champs viennent de la FORME servie (`spec.tabs` : onglets › blocs › champs, cf. `general-guide-form.ts`) ; la page ne connaît aucun des quatre guides
    un bloc = une .card.gd-card (card-head : son libellé, son indication, badge du compte) : un texte seul (LE TEXTE), des textes (une rangée numérotée par texte, ✕, [＋ paragraphe]), ou une liste d'entrées
    une entrée : une CARTE (.gd-entry — en tête le perso de l'entrée en tuile 44 px + [Changer…], ou « Source n » / « Item n » ; ✕ ; le corps : les champs, les courts côte à côte) ; ou une LIGNE compacte — un produit du jeu (.gd-prod : [S|A|B|C] (.gd-prio, re-cliquer efface) · icône + nom · coût avec l'icône de la monnaie · « 5 / daily » … [＋ note] ; la note ouverte = LE TEXTE sous la ligne), un palier de priorité (.gd-rank : rang · tuile du perso [Changer…] · [Palier ▾ : les crans PLEINS du perso, 3★ 4★ 5★ 6★] ↑ ↓ ✕)
@@ -1751,10 +1737,14 @@ héros fusion (`levels`, C13), les refs, les langues — F19), et de `GET /api/g
 de meta éditables, la `spec`, les options des pickers selon elle, les `refs`,
 les pins en lecture, les langues) — la page n'en recopie aucune règle. Les
 textes sont ceux de la Fiche perso : l'aperçu par `POST /api/guides/preview`
-(`previewInline`, UNE requête pour tous les textes du sous-onglet montré, 400 ms
-après la dernière frappe, dans la langue de la savebar), « Traduire » par
-`POST /api/translate` qui ÉCRASE les cinq langues des textes anglais de
-l'onglet. La savebar compte les SOUS-ONGLETS (par version) qui diffèrent du
+(`previewInline`, UNE requête par langue vue pour tous les textes de l'onglet
+montré, 400 ms après la dernière frappe), « Traduire » par
+`POST /api/translate` (les langues manquantes, toutes si l'anglais a changé ;
+« Tout retraduire » écrase, sur confirmation). Un bloc suit l'anglais ligne à
+ligne (`alignLines`, `block-items.mjs`) : une ligne intacte garde ses
+traductions où qu'elle aille, une retouchée garde la sienne « à retraduire »,
+une qu'on ne rattache pas avec certitude est nouvelle. La savebar compte les
+ONGLETS (par version) qui diffèrent du
 disque, le brouillon nettoyé comme le store l'écrirait (une section sans
 conseil, un groupe vide, une équipe sans slot ne comptent pas) ; `pinned` ne
 part que si la page a dépinglé. « Enregistrer » envoie TOUT à `POST
@@ -1781,21 +1771,7 @@ store les écrirait (un texte facultatif vide, une case décochée ne comptent
 pas). L'import (`POST /api/guides/import`, `importContributionAction`) remet
 le JSON tel quel à `importContribution` de l'admin puis committe ce qu'il a
 écrit, `chore(guides): import <kind>`. Un autre guide, ou quitter l'onglet,
-avec des changements en attente : sur confirmation (`canLeave`). Propres à
-l'onglet, dans `tabs/guides.css` : `.gd-cats`, `.gd-cat`, `.gd-tier`
-(`-head`), `.gd-open`, `.gd-slug`, `.gd-row`, `.gd-state`, `.gd-site`, `.gd-head`,
-`.gd-id`, `.gd-traits`, `.gd-pv-lang`, `.gd-seg` (le segmenté, recopié),
-`.gd-tabs`, `.gd-versions`, `.gd-vtabs`, `.gd-addv`, `.gd-note`, `.gd-stack`,
-`.gd-cols`, `.gd-wide`, `.gd-card`, `.gd-body`, `.gd-foot`, `.gd-err`,
-`.gd-ko`, `.gd-text`, `.gd-trs`, `.gd-pv` (ses segments `.pv-*` sont dans
-`pv.css`), `.gd-battle`, `.gd-dungeons`, `.gd-pin`, `.gd-pn`,
-`.gd-heroes`, `.gd-hero`, `.gd-slots`, `.gd-slot`, `.gd-group`,
-`.gd-videos`, `.gd-vt` ; pour les pickers en lignes, sous `.hp-modal` :
-`.gd-pico`, `.gd-pk`, `.gd-pname`, `.gd-pid` ; pour les guides généraux (F19) :
-`.gd-field` (`-inline`, `-text`, `-hero`, `-check`), `.gd-entry`, `.gd-sub`,
-`.gd-nested`, `.gd-rows`, `.gd-prod` (`-row`, `-item`, `-name`, `-cost`,
-`-limit`), `.gd-rank` (`-n`), `.gd-prio`, `.gd-impact`, `.gd-gen-text`, et
-`.drop.busy` pour l'import.
+avec des changements en attente : sur confirmation (`canLeave`).
 
 ## Outils — croquis
 

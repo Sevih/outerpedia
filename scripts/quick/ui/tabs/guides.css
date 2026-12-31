@@ -1,253 +1,106 @@
-/* Onglet « Guides » : la vue d'ensemble (la rangée des catégories, la carte de
-   celle qui est dépliée, une table de guides), puis le guide ouvert — son en-tête, la savebar, les sous-onglets, la
-   barre des versions, et les cartes de chaque sous-onglet : les textes à tags
-   inline (l'anglais, l'aperçu, les traductions repliées — le modèle de la
-   Fiche perso, `c-text`), les persos en tuiles (`c-hero`), les pins, les
-   donjons. Le reste — carte, `.form`, `.savebar`, `.btn`, `.badge`, `.tab` —
-   vient de `quick.css` ; le picker partagé, de `hero-picker.css`. Préfixe
-   `gd-` : `g-` est à Gear reco. */
+/* Onglet « Guides » : la liste des guides à gauche, à droite le guide ouvert — son nom,
+   sa version, ses onglets, et ce que chacun montre d'un bloc. Le reste — `.split-*`,
+   `.row-btn`, `.txt`, `.render`, `.savebar`, `.btn`, `.badge`, `.tab` — vient de
+   `quick.css` ; le picker partagé, de `hero-picker.css`. Préfixe `gd-` : `g-` est à
+   Gear reco. */
 
-/* ------------------------------------------------------- la vue d'ensemble */
-#tab-guides #gd-overview,
+/* ---------------------------------------------------------------- la liste */
+#tab-guides .gd-find {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#tab-guides #gd-q {
+  flex: 1;
+  min-width: 0;
+}
+#tab-guides #gd-cat {
+  width: 100%;
+}
+#tab-guides .row-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#tab-guides .gd-band-head {
+  margin: 0;
+  padding: 8px 8px 2px;
+}
+#tab-guides .gd-code {
+  padding: 4px 8px;
+}
+#tab-guides .gd-code summary {
+  color: var(--content-muted);
+  font-size: 13.5px;
+}
+#tab-guides .gd-code a {
+  display: block;
+  padding: 3px 16px;
+  color: var(--content-muted);
+}
+/* Une contribution glissée au-dessus de l'écran. */
+#tab-guides #gd-split.over {
+  outline: 2px dashed var(--accent);
+  outline-offset: -6px;
+}
+
+/* ---------------------------------------------------------------- le guide */
 #tab-guides #gd-guide {
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
-#tab-guides #gd-overview[hidden],
-#tab-guides #gd-guide[hidden] {
-  display: none;
-}
-#tab-guides #gd-list {
+#tab-guides .gd-top {
   display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-/* La rangée des catégories : le `.tab` de 32 px des sous-onglets, sur
-   plusieurs lignes plutôt qu'en défilement (dix catégories et leurs comptes). */
-#tab-guides .gd-cats {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  border-bottom: 1px solid var(--line-subtle);
-}
-#tab-guides .gd-cats:empty {
-  display: none;
-}
-#tab-guides .gd-cats .tab {
-  flex: none;
-  height: 32px;
-  padding: 0 12px;
-  font-size: 13px;
-}
-#tab-guides .gd-cats .tab:focus-visible {
-  outline-offset: -2px;
-}
-/* Une catégorie dont tout le contenu est en code : visible, grise, inactive. */
-#tab-guides .gd-cats .tab:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-#tab-guides .gd-cats .tab:disabled:hover {
-  color: var(--content-muted);
-}
-#tab-guides .gd-cats .tab .lbl {
-  font-size: 11px;
-}
-#tab-guides .gd-cat .card-head {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
   flex-wrap: wrap;
 }
-/* Le sous-titre d'un palier des guides généraux, en travers de la table. */
-#tab-guides .gd-tier-head th {
-  padding-top: 14px;
-  color: var(--content);
-  font-size: 12.5px;
-  letter-spacing: 0;
-  text-transform: none;
-}
-#tab-guides .gd-tier + .gd-tier .gd-tier-head th {
-  border-top: 1px solid var(--line-subtle);
-}
-#tab-guides .gd-tier-head .lbl {
-  margin-left: 8px;
-  font-size: 11.5px;
-  font-weight: 400;
-}
-#tab-guides .gd-cat table {
-  width: 100%;
-}
-/* Le titre d'un guide éditable est un bouton : le texte du site, souligné au survol. */
-#tab-guides .gd-open {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--content);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-#tab-guides .gd-open:hover {
-  color: var(--accent);
-  text-decoration: underline;
-}
-#tab-guides .gd-open:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-#tab-guides .gd-slug {
-  display: block;
-  font-family: var(--mono);
-  font-size: 11.5px;
-}
-/* Un guide dont le contenu est en code : atténué ; un guide caché : plus encore. */
-#tab-guides .gd-row.dim .gd-name {
-  color: var(--content-muted);
-}
-#tab-guides .gd-row.off > td {
-  opacity: 0.6;
-}
-#tab-guides .gd-state {
-  white-space: nowrap;
-}
-#tab-guides .gd-state .badge + .badge {
-  margin-left: 6px;
-}
-#tab-guides .gd-site {
-  text-align: right;
-  white-space: nowrap;
-}
-
-/* ---------------------------------------------------------------- l'en-tête */
 #tab-guides .gd-head {
-  flex-direction: row;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 14px 20px;
+  flex: 1 1 380px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
 }
 #tab-guides .gd-id {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  flex: 1;
   min-width: 0;
-  flex: 1 1 320px;
 }
-#tab-guides .gd-id strong {
-  font-size: 16px;
+#tab-guides .gd-id h2 {
+  font-size: 21px;
 }
 #tab-guides .gd-traits {
   display: flex;
-  align-items: center;
-  gap: 6px 14px;
   flex-wrap: wrap;
+  gap: 2px 14px;
   color: var(--content-muted);
-  font-size: 13px;
-}
-#tab-guides .gd-site-link {
-  margin-left: auto;
-}
-
-/* ---------------------------------------------------------------- savebar */
-#tab-guides .savebar[hidden] {
-  display: none;
+  font-size: 13.5px;
 }
 #tab-guides #gd-count {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex: 1 1 200px;
-  min-width: 0;
-}
-#tab-guides #gd-count span {
-  margin-right: 0;
-}
-#tab-guides .gd-msg {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-/* La langue de l'aperçu, une pour tout le guide : le groupe segmenté de la Fiche perso. */
-#tab-guides .gd-pv-lang {
-  display: flex;
-  align-items: center;
   gap: 8px;
 }
-#tab-guides .gd-pv-lang[hidden] {
-  display: none;
-}
-#tab-guides .gd-pv-lang .lbl {
-  margin-right: 0;
-}
-#tab-guides .gd-seg {
-  display: inline-flex;
-  height: 34px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-}
-#tab-guides .gd-seg button {
-  padding: 0 10px;
-  border: 0;
-  background: transparent;
-  color: var(--content-muted);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-}
-#tab-guides .gd-seg button[aria-pressed='true'] {
-  background: var(--accent);
-  color: var(--accent-fg);
-}
-#tab-guides .gd-seg button:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: -2px;
-}
-
-/* ------------------------------------------- les sous-onglets, les versions
-   La rangée des sous-onglets de la Fiche perso (`.tab` en 32 px), puis celle
-   des versions : un onglet par version, « ＋ version » et son formulaire, et
-   la note d'une version qui vient d'être posée. */
-#tab-guides .gd-tabs,
-#tab-guides .gd-vtabs {
+#tab-guides .gd-tabs {
   display: flex;
-  align-items: center;
   gap: 4px;
   border-bottom: 1px solid var(--line-subtle);
   overflow-x: auto;
 }
-#tab-guides .gd-tabs[hidden],
-#tab-guides .gd-versions[hidden] {
-  display: none;
-}
-#tab-guides .gd-tabs .tab,
-#tab-guides .gd-vtabs .tab {
-  flex: none;
-  height: 32px;
-  padding: 0 12px;
-  font-size: 13px;
-}
-#tab-guides .gd-tabs .tab:focus-visible,
-#tab-guides .gd-vtabs .tab:focus-visible {
+#tab-guides .gd-tabs .tab:focus-visible {
   outline-offset: -2px;
 }
-#tab-guides .tab .dot.edit {
+#tab-guides .dot.edit {
   background: var(--accent);
 }
-#tab-guides .gd-vtabs .tab .lbl {
-  font-size: 11px;
-}
-#tab-guides .gd-vtabs .btn {
-  flex: none;
-  margin-left: 6px;
-}
-#tab-guides .gd-vtabs > .lbl {
-  margin-left: auto;
-  padding-left: 12px;
-  white-space: nowrap;
+#tab-guides .gd-vbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 #tab-guides .gd-versions {
   display: flex;
@@ -263,35 +116,52 @@
 #tab-guides .gd-note {
   margin: 0;
 }
+#tab-guides #gd-panel,
+#tab-guides .gd-part {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
 #tab-guides #gd-panel:empty {
   display: none;
 }
+#tab-guides #gd-panel > p {
+  margin: 0;
+}
+/* La tête d'un onglet de textes : traduire, et les langues à droite. */
+#tab-guides .gd-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#tab-guides .gd-tools .lang-bar {
+  margin-left: auto;
+}
 
-/* ---------------------------------------------------------------- les cartes
-   Un sous-onglet est une pile de cartes (`.gd-stack`) ; Méta en montre deux
-   côte à côte (`.gd-cols`, une seule sous 1000 px). */
+/* ---------------------------------------------------------------- les blocs
+   Une partie du guide : un titre et son contenu, sans cadre ; un groupe de héros, un
+   formulaire, eux, en ont un (`.gd-group`, `.gd-section > … > .gd-group`). */
 #tab-guides .gd-stack {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 26px;
 }
-#tab-guides .gd-cols {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  align-items: start;
+#tab-guides .gd-card:not(.gd-group, [data-block]) {
+  border: 0;
+  background: none;
 }
-#tab-guides .gd-wide {
-  grid-column: 1 / -1;
+#tab-guides .gd-card:not(.gd-group, [data-block]) > .card-head {
+  min-height: 0;
+  padding: 0 0 8px;
+  border: 0;
+  font-size: 16px;
 }
-@media (max-width: 1000px) {
-  #tab-guides .gd-cols {
-    grid-template-columns: minmax(0, 1fr);
-  }
+#tab-guides .gd-card:not(.gd-group, [data-block]) > .gd-body {
+  padding: 0;
 }
 #tab-guides .gd-card .card-head {
   flex-wrap: wrap;
-  border-bottom: 1px solid var(--line-subtle);
 }
 #tab-guides .gd-card .card-head .btn.icon {
   margin-left: auto;
@@ -303,10 +173,16 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 16px 20px 18px;
+  padding: 14px 16px 16px;
 }
 #tab-guides .gd-body p {
   margin: 0;
+}
+#tab-guides .gd-nil {
+  margin: 0;
+}
+#tab-guides .gd-nil ~ .gd-foot {
+  margin-top: -12px;
 }
 #tab-guides .gd-foot {
   display: flex;
@@ -334,41 +210,13 @@
   display: none;
 }
 
-/* ---------------------------------------------------------------- les textes
-   Un texte à tags inline, celui de la Fiche perso : l'anglais (un champ d'une
-   ligne pour un titre, une textarea qui grandit sinon), son aperçu sur le fond
-   de la page, ses refus, puis les traductions repliées, trois par rangée. */
-#tab-guides .gd-text {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-#tab-guides .gd-text textarea,
-#tab-guides .gd-text input {
-  width: 100%;
-  min-height: 0;
-  font-size: 13px;
-}
+/* ---------------------------------------------------------------- les textes */
 #tab-guides .gd-text .refused {
   border-color: var(--danger);
 }
 #tab-guides .gd-text.ko {
   padding-left: 10px;
   border-left: 2px solid var(--danger);
-}
-#tab-guides .gd-trs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-#tab-guides .gd-trs .field {
-  min-width: 0;
-}
-#tab-guides .gd-trs label {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
 }
 #tab-guides summary {
   display: flex;
@@ -377,49 +225,25 @@
   flex-wrap: wrap;
   width: max-content;
   max-width: 100%;
-  list-style: none;
   cursor: pointer;
 }
-#tab-guides summary::-webkit-details-marker {
-  display: none;
-}
-#tab-guides details[open] summary {
+#tab-guides details[open] > summary {
   margin-bottom: 8px;
 }
 #tab-guides summary:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 1px;
 }
-@media (max-width: 1300px) {
-  #tab-guides .gd-cols .gd-trs {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 900px) {
-  #tab-guides .gd-trs {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-/* L'aperçu : les segments de `noteHtml` (`.pv-*`, réglés par `pv.css`), sur le
-   fond de la page ; une liste à puces pour un bloc (un conseil par ligne). */
+/* L'aperçu : les segments de `noteHtml` (`.pv-*`, réglés par `pv.css`). */
 #tab-guides .gd-pv {
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: var(--surface-base);
-  color: var(--content);
-  font-size: 14px;
-  line-height: 1.65;
+  line-height: 1.6;
   transition: opacity 0.12s;
 }
 #tab-guides .gd-pv:empty {
   display: none;
 }
 #tab-guides .gd-pv.busy {
-  opacity: 0.45;
-}
-#tab-guides .gd-pv ul {
-  margin: 0;
-  padding-left: 20px;
+  opacity: 0.6;
 }
 #tab-guides .gd-pv li:empty::after {
   content: '…';
@@ -578,9 +402,21 @@
   flex-basis: 100%;
   margin: 0;
 }
-/* La couverture vidéo EX Buff, au-dessus de la table des guides DS. */
+/* La couverture vidéo EX Buff, à la place de la fiche. */
 #tab-guides .gd-cover .card-head {
   flex-wrap: wrap;
+}
+#tab-guides .gd-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+#tab-guides .gd-link:hover {
+  text-decoration: underline;
 }
 #tab-guides .gd-cover table {
   width: 100%;
@@ -1078,8 +914,8 @@
   flex: none;
   margin-top: 2px;
 }
-/* L'import : la zone de dépôt occupée pendant la requête. */
-#tab-guides .drop.busy {
+/* L'import, pendant la requête. */
+#tab-guides #gd-drop.busy {
   opacity: 0.55;
   cursor: progress;
 }
@@ -1396,7 +1232,7 @@
   display: none;
 }
 @media (min-width: 1500px) {
-  main:has(#gd-fight:not([hidden])) {
+  #tab-guides .split-sheet:has(#gd-fight:not([hidden])) > * {
     max-width: 1800px;
   }
   #tab-guides #gd-guide:has(> #gd-fight:not([hidden])) {

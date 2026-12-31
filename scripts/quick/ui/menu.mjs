@@ -59,13 +59,15 @@ export const GROUPS = [
         id: 'guides',
         label: 'Guides',
         wide: true,
+        split: true,
         sub: 'Les guides du site, leurs versions et leurs textes',
         help: [
           'Une ligne = un conseil. L’anglais porte la structure ; « Traduire » remplit les autres langues, à relire.',
           '« Enregistrer » envoie tout le guide ; sa date se met à jour en même temps.',
           'Les guides écrits dans le code ne s’éditent pas ici.',
           'Un guild raid s’édite par version, au nouveau format seulement ; les anciennes versions se lisent.',
-          'Une contribution (le JSON d’un outil /contribute) s’importe d’ici : fusionnée, traduite et enregistrée d’un coup.',
+          'Présentation et combat valent pour toutes les versions ; le reste est celui de la version choisie.',
+          'Une contribution (le JSON d’un outil /contribute) se glisse n’importe où sur cet écran : fusionnée, traduite et enregistrée d’un coup.',
         ],
       },
       {
