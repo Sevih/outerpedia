@@ -25,12 +25,12 @@
       "es": "Salvo en el caso de Leo, cada 3 turnos la habilidad definitiva en Furia del jefe inflige {D/BUFF_REMOVAL} y después {D/BT_SEALED_IR}, que no se puede eliminar: provoca su Ruptura antes de que la lance."
     },
     {
-      "en": "Don't rely on counterattacks to break the boss: they deal at least 50% less {D/BT_WG_DMG}, and at 40% Health or less its attacks no longer trigger them.",
-      "jp": "反撃でのブレイクには頼らないこと。反撃の{D/BT_WG_DMG}は50%以上減少し、ボスのHPが40%以下になると、その攻撃では反撃が発動しなくなる。",
-      "kr": "반격으로 보스를 브레이크하려 하지 마세요. 반격의 {D/BT_WG_DMG}는 50% 이상 감소하며, 보스의 체력이 40% 이하가 되면 보스의 공격에 반격이 발동하지 않습니다.",
-      "zh": "不要指望靠反击使首领力竭：反击造成的{D/BT_WG_DMG}至少降低50%，且首领生命值不高于40%时，其攻击不再触发反击。",
-      "fr": "Ne comptez pas sur les contre-attaques pour briser le boss : elles infligent au moins 50 % de {D/BT_WG_DMG} en moins, et à 40 % de PV ou moins, ses attaques ne les déclenchent plus.",
-      "es": "No confíes en los contraataques para provocar la Ruptura del jefe: infligen al menos un 50 % menos de {D/BT_WG_DMG} y, con un 40 % de Vida o menos, sus ataques ya no los activan."
+      "en": "{B/COUNTERATTACK} helps a lot to break the boss: counterattacks happen outside your characters' turns, so their {D/BT_WG_DMG} is a bonus, and with {I-T/Rogue's Charm} or {I-T/Sage's Charm} they also generate Chain Points, which means more Skill Chains. At 40% Health or less, the boss's attacks no longer trigger them.",
+      "jp": "{B/COUNTERATTACK}はボスのブレイクに大いに役立つ。反撃は味方のターン外に発生するため、その{D/BT_WG_DMG}はおまけになり、{I-T/Rogue's Charm}か{I-T/Sage's Charm}を装備していればチェーンポイントも溜まり、チェーンスキルの回数が増える。ボスのHPが40%以下になると、ボスの攻撃では反撃が発動しなくなる。",
+      "kr": "{B/COUNTERATTACK}은 보스를 브레이크하는 데 큰 도움이 됩니다. 반격은 아군의 턴이 아닐 때 발생하므로 그 {D/BT_WG_DMG}는 덤이며, {I-T/Rogue's Charm}이나 {I-T/Sage's Charm}을 장착하면 체인 포인트도 생성되어 스킬 체인을 더 자주 쓸 수 있습니다. 보스의 체력이 40% 이하가 되면 보스의 공격에 반격이 발동하지 않습니다.",
+      "zh": "{B/COUNTERATTACK}对使首领力竭很有帮助：反击发生在我方角色的回合之外，因此其{D/BT_WG_DMG}是额外的收益；装备{I-T/Rogue's Charm}或{I-T/Sage's Charm}时，反击还会产生连携点数，从而能更频繁地使用连携技能。首领生命值不高于40%时，其攻击不再触发反击。",
+      "fr": "{B/COUNTERATTACK} aide beaucoup à briser le boss : les contre-attaques se font en dehors du tour de vos personnages, leurs {D/BT_WG_DMG} sont donc un bonus, et avec {I-T/Rogue's Charm} ou {I-T/Sage's Charm}, elles génèrent aussi des points de chaîne, donc plus de chaînes de compétences. À 40 % de PV ou moins, les attaques du boss ne les déclenchent plus.",
+      "es": "{B/COUNTERATTACK} ayuda mucho a provocar la Ruptura del jefe: los contraataques ocurren fuera del turno de tus personajes, así que su {D/BT_WG_DMG} es un extra, y con {I-T/Rogue's Charm} o {I-T/Sage's Charm} también generan puntos de cadena, lo que permite más Cadenas de Habilidades. Con un 40 % de Vida o menos, los ataques del jefe ya no los activan."
     },
     {
       "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on characters with an elemental advantage. The extra {D/BT_WG_DMG} should help.",
