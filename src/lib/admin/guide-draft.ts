@@ -185,7 +185,7 @@ export const GUIDE_SPECS: Record<string, CatSpec> = {
     contentShape: 'story',
     monster: 'dungeons-meta',
     dungeonModes: ['chaos_rift'],
-    teams: 'none',
+    teams: 'sections', // dans `content.json`, clé `teams`
     videos: true,
     notes: true,
     tipTitles: false,
@@ -680,11 +680,21 @@ export function toContentDraft(
         tipSections: c.tips?.length ? [{ tips: c.tips }] : [],
         notes: c.note ? (Array.isArray(c.note) ? c.note : [c.note]) : [],
         recommended: c.recommended ?? [],
+        teams: readTeams(spec.teams, c.teams),
         videos: c.videos ?? [],
       }),
     ],
   };
 }
+
+/**
+ * Dans `content.json`, une équipe seule et sans titre reste sous `sections`, la forme
+ * convenue avec le site ; la forme courte n'est gardée que si le fichier l'a déjà.
+ */
+const asSections = (teams: RawTeams | null, before: RawTeams | undefined): RawTeams | null =>
+  teams && 'slots' in teams && !(before && 'slots' in before)
+    ? { sections: [teams as { slots: string[][]; note?: LText }] }
+    : teams;
 
 /**
  * `disk` : le fichier en place. Un guide dont l'écran n'édite pas les équipes
@@ -716,7 +726,9 @@ export function fromContentDraft(spec: CatSpec, draft: GuideDraft, disk?: RawCon
   const tips = clean(v.tipSections.flatMap((s) => s.tips));
   const notes = clean(v.notes);
   const recommended = writeRecommended(v.recommended);
-  const teams = spec.teams === 'none' ? (disk as StoryContent | undefined)?.teams : undefined;
+  const before = (disk as StoryContent | undefined)?.teams;
+  const teams =
+    spec.teams === 'none' ? before : asSections(writeTeams(spec.teams, v.teams), before);
   const out: StoryContent = {
     intro: draft.intro,
     // Une seule note reste au format simple (diff minimal), plusieurs → tableau.

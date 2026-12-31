@@ -1181,9 +1181,11 @@ const slotsHtml = (t, ti) =>
 function teamHtml() {
   const x = v();
   const kind = spec().teams;
+  // Une section est une phase chez un World Boss (versionné), une équipe au choix ailleurs.
+  const phase = kind === 'sections' && spec().versioned;
   const word = {
     buckets: 'plage de stages',
-    sections: 'équipe (phase)',
+    sections: phase ? 'équipe (phase)' : 'équipe',
     named: 'équipe',
     slots: 'équipe',
   }[kind];
@@ -1202,7 +1204,7 @@ function teamHtml() {
             const head =
               kind === 'buckets'
                 ? `<span class="lbl">Stages</span><input class="w-qty" type="number" min="1" data-stage="0" data-i="${i}" value="${esc(t.stages?.[0] ?? 1)}" aria-label="Premier stage" /><span class="lbl">→</span><input class="w-qty" type="number" min="1" data-stage="1" data-i="${i}" value="${esc(t.stages?.[1] ?? 1)}" aria-label="Dernier stage" />`
-                : `<strong>${kind === 'sections' ? 'Phase' : 'Équipe'} ${i + 1}</strong>`;
+                : `<strong>${phase ? 'Phase' : 'Équipe'} ${i + 1}</strong>`;
             const note =
               kind === 'named'
                 ? blockHtml(`team.${i}.notes`, (t.notes ??= []), {

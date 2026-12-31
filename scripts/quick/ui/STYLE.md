@@ -1067,6 +1067,7 @@ LE TEXTE et LE BLOC (`ui/text-field.mjs`, voir « Un texte localisé ») : rendu
 #gd-panel — Équipe : slots (joint) : UNE .card « Équipe » — .gd-slots : une ligne numérotée par slot = ses alternatives en tuiles [＋ héros] ✕, [＋ slot] (4 au plus) ; la note
    buckets (special request) : une .card par plage — « Stages [1] → [5] » ✕, les slots, la note ; [＋ plage de stages]
    sections (world boss) : une .card « Phase n » — ✕, titre, slots, note ; [＋ équipe (phase)]
+   sections (chaos rift, dans `content.json`, clé `teams`, absente sans équipe) : la même .card, « Équipe n » ; [＋ équipe]
    named (irregular, AL) : une .card « Équipe n » — ✕, titre (auto ou libre), slots, la note en BLOC (un paragraphe par ligne) ; [＋ équipe]
 #gd-panel — Vidéos : .card « Vidéos » badge du compte ; une ligne par vidéo : titre · auteur · plateforme · id · badge du `label` (préservé) · ✕
    puis .card « Ajouter une vidéo » · .lbl « YouTube, Twitch ou Bilibili — elle part avec « Enregistrer » » : le formulaire partagé (`video-add.js`, B48), avec [Libellé d'onglet] ; la vidéo se pose en fin de liste de la version MONTRÉE (chaque version a la sienne, une ancienne comprise)
