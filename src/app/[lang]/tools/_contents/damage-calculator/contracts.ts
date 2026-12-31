@@ -523,9 +523,10 @@ export interface DcLabels {
     hiddenAfterAttack: string;
     hiddenFullResource: string;
     hiddenBossSkill: string;
-    /** Chip sans effet à cause du boss (`{buff}`) — `report.bossChips`. */
+    /** Chip face au même effet du boss (`{buff}`) — `report.bossChips`. */
     bossChipSame: string;
     bossChipRefused: string;
+    bossChipReplaces: string;
     ownBuffsHint: string;
     teamBuffsHint: string;
     /** Gabarits des conditions à buff RÉFÉRENCÉ (placeholder `{buff}` → tag

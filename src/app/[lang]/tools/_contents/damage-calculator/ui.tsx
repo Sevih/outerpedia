@@ -18,6 +18,7 @@ import {
 import { Modal } from '@/components/ui/Modal';
 import { Thumbnail } from '@/components/ui/Thumbnail';
 import type { DcChar, DcEffectRef, DcLabels, DcTarget, DcTranscendTier } from './contracts';
+import type { BossChipState } from '@/lib/damage/inputs';
 
 export const vars = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? `{${key}}`));
@@ -683,26 +684,24 @@ export function slotLabel(slot: string, labels: { skills: { dualAttack: string }
   return slot.replace(/^DA(?![a-z])/i, labels.skills.dualAttack);
 }
 
-/** Pourquoi une chip cochée ne change rien : le boss porte ou pose déjà le même
- *  effet, ou le sien garde la place. En clair sous les chips, pas en infobulle :
- *  au téléphone, elle ne s'ouvre pas. */
+/** Ce qu'une chip cochée devient quand le boss a un effet sur la même stat :
+ *  comptée une fois, ignorée, ou à la place du sien. En clair sous les chips, pas
+ *  en infobulle : au téléphone, elle ne s'ouvre pas. */
 export function BossChipNotes({
   chips,
   states,
-  sameLabel,
-  refusedLabel,
+  labels,
 }: {
   chips: readonly { key: string; name: string }[];
-  states: Readonly<Record<string, 'same' | 'refused'>> | undefined;
-  sameLabel: string;
-  refusedLabel: string;
+  states: Readonly<Record<string, BossChipState>> | undefined;
+  labels: Readonly<Record<BossChipState, string>>;
 }) {
   return chips.map((c) => {
     const state = states?.[c.key];
     if (!state) return null;
     return (
       <p key={c.key} className="text-content-subtle text-2xs">
-        {(state === 'same' ? sameLabel : refusedLabel).replace('{buff}', c.name)}
+        {labels[state].replace('{buff}', c.name)}
       </p>
     );
   });

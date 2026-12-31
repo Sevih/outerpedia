@@ -843,7 +843,9 @@ const jp: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.boss_chip_same':
     '{buff}：ボスがすでに同じ効果を付与しているため、1回だけ計算',
   'tools.damage-calculator.context.boss_chip_refused':
-    '{buff}：同じステータスにボスのより長い効果があるため、計算対象外',
+    '{buff}：同じステータスではボス自身の効果が優先されるため、計算対象外',
+  'tools.damage-calculator.context.boss_chip_replaces':
+    '{buff}：同じステータスへのボスの効果と置き換え',
   'tools.damage-calculator.context.fallen_allies': '倒れた味方と空き枠の数',
   'tools.damage-calculator.context.kills': '敵を倒したターン数',
   'tools.damage-calculator.context.tgt_buffs': '対象のバフ数',

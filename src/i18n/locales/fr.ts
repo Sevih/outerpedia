@@ -864,7 +864,9 @@ const fr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.boss_chip_same':
     '{buff} : le boss applique déjà cet effet, il ne compte qu’une fois',
   'tools.damage-calculator.context.boss_chip_refused':
-    '{buff} : ne compte pas, le boss a un effet plus long sur la même stat',
+    '{buff} : ne compte pas, l’effet du boss sur la même stat prend sa place',
+  'tools.damage-calculator.context.boss_chip_replaces':
+    '{buff} : remplace l’effet du boss sur la même stat',
   'tools.damage-calculator.context.fallen_allies': 'Alliés morts ou places vides',
   'tools.damage-calculator.context.kills': 'Tours finis par une victime',
   'tools.damage-calculator.context.tgt_buffs': 'Buffs sur la cible',

@@ -1077,6 +1077,9 @@ export interface SlotReport {
   detonations?: SlotDetonationLine[];
 }
 
+/** Ce que devient une chip cochée face à un passif du boss (`bossChips`). */
+export type BossChipState = 'same' | 'refused' | 'replaces';
+
 export interface DamageReportResult {
   /** Stats de COMBAT reconstruites (par slug UI saisi) — § 16.1, buff de
    *  guilde § 16.2 déjà appliqué au HP quand actif. */
@@ -1095,9 +1098,10 @@ export interface DamageReportResult {
    *  présent dès que la cible porte un `monsterId`. */
   bossPassives?: BossPassivesInfo;
   /** Chips cochées que le boss rend sans effet, par clé : `same` = il porte ou
-   *  pose déjà le même effet, compté une fois ; `refused` = son passif, plus
-   *  long, garde la place (`chipVersusPassive`). Absent si aucune. */
-  bossChips?: Record<string, 'same' | 'refused'>;
+   *  pose déjà le même effet, compté une fois ; `refused` = son passif d'une
+   *  autre valeur garde la place ; `replaces` = la chip prend la sienne
+   *  (`chipVersusPassive`). Absent si aucune. */
+  bossChips?: Record<string, BossChipState>;
   /** Stats de l'attaquant qui pèsent un MONTANT dans ce scénario (base +
    *  lectures des buffs actifs : § 9.1, § 10.1, § 14) — filtre des chips de
    *  passifs de boss (`passiveAffectsDamageAmount`). */
@@ -3130,11 +3134,18 @@ export function buildDamageReport(
     if (g !== undefined) e.stateGroup = g;
   }
 
-  const bossChips: Record<string, 'same' | 'refused'> = {};
+  const bossChips: Record<string, BossChipState> = {};
   const activeKeys = [...(attacker.fx ?? []), ...(target.fx ?? [])];
   for (const key of activeKeys) {
-    if (chipRefusedBy.has(FX_CATALOG[key] as ActiveBuff)) bossChips[key] = 'refused';
-    else if (bossPassives?.entries.some((e) => e.replacedBy === key)) bossChips[key] = 'same';
+    const chip = FX_CATALOG[key];
+    const gone = (bossPassives?.entries ?? []).filter((e) => e.replacedBy === key);
+    if (chip && chipRefusedBy.has(chip)) bossChips[key] = 'refused';
+    else if (gone.length)
+      bossChips[key] = gone.every(
+        (e) => e.buff.value === chip?.value && e.buff.applyingType === chip?.applyingType,
+      )
+        ? 'same'
+        : 'replaces';
   }
   return {
     combatStats,

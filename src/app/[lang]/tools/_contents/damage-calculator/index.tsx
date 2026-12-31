@@ -779,6 +779,7 @@ export default async function DamageCalculator({ lang }: { lang: Lang }) {
       hiddenBossSkill: t(k('context.hidden_boss_skill')),
       bossChipSame: t(k('context.boss_chip_same')),
       bossChipRefused: t(k('context.boss_chip_refused')),
+      bossChipReplaces: t(k('context.boss_chip_replaces')),
       ownBuffsHint: t(k('context.own_buffs_hint')),
       teamBuffsHint: t(k('context.team_buffs_hint')),
     },

@@ -1181,9 +1181,14 @@ même infobulle, c'est le même effet et il ne compte qu'une fois, sauf passif c
 (`IsTypeOverlap`). Autre infobulle ou aucune : règle sans groupe ci-dessus
 (`CCharacterBattle.FindBuffByTypeNotOverlap` : même type, même stat, même polarité, et
 `CBuff.CheckCreateBuffRemainTurnCountDisable` pour la durée). À valeurs égales, un seul
-compte. À valeurs différentes, un passif permanent, posé le premier, refuse la chip, et un
-passif plus long que les 3 tours d'un buff standard aussi : la DEF +99999 de Skyward
-Tower: Hard 35F ne prend pas le +50 % en plus. Un passif à groupe d'une autre infobulle
+compte. À valeurs différentes, c'est un CHOIX : le client compare la durée du nouveau buff
+aux tours RESTANTS de l'ancien, que le scénario ne dit pas. Un passif permanent, posé le
+premier, refuse la chip : la DEF +99999 de Skyward Tower: Hard 35F ne prend pas le +50 % en
+plus. Un passif que le boss repose à chaque tour (`CreateType` `ON_TURN…`) et au moins
+aussi long qu'une chip (4 tours au plus, S3 de 2000129) reste aussi : DEF −50 % de World
+Boss Harshna. Un passif posé une seule fois laisse la place à la chip, comptée seule : dès
+qu'il lui reste aussi peu de tours, elle le remplace, et la cocher décrit cet état (ATK
+−30 % posée à l'enrage, Water Tower 90F et Universal Tower 50F). Un passif à groupe d'une autre infobulle
 s'ajoute (ordre inconnu). Vaut pour les chips de la cible et pour celles du héros face aux
 buffs que le boss lui pose (`BuffDebuffType` NEUTRAL compte comme un buff).
 Aucun relevé en jeu ne porte sur ces cas.

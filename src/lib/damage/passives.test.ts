@@ -552,6 +552,7 @@ describe('passifs du boss dont le jeu ne garde qu’un (`CBuff`)', () => {
       dmgRed: r.targetStats.dmgRed,
       res: r.targetStats.res,
       critRate: r.combatStats.critical_rate,
+      atk: r.combatStats.atk,
       unresolvedFx: r.unresolvedFx,
       bossChips: r.bossChips,
       damage: r.slots
@@ -781,11 +782,25 @@ describe('passifs du boss dont le jeu ne garde qu’un (`CBuff`)', () => {
     expect(both.damage).toEqual(run({ ti, en: 1 }, hero).damage);
   });
 
-  it('Water Tower 90F enragée : l’ATK −30 % de 4 tours refuse la chip ATK +30 %', () => {
-    const ti = '40212090:62005108';
+  // ATK −30 % posée une seule fois, à l'entrée en enrage : la chip la remplace.
+  it.each([
+    ['Water Tower 90F', '40212090:62005108'],
+    ['Universal Tower 50F', '40252050:62101044'],
+  ])('%s enragée : la chip ATK +30 %% prend la place de l’ATK −30 %% du boss', (_, ti) => {
     const both = run({ ti, b: ['atk'], en: 1 }, '2000001');
-    expect(both.damage).toEqual([1062, 1551, 1265]);
-    expect(both.unresolvedFx).toEqual(['atk — remplacée par event_monster_buff_282']);
+    expect(both.replaced).toEqual([['event_monster_buff_282', 'atk']]);
+    expect(both.bossChips).toEqual({ atk: 'replaces' });
+    expect(both.atk).toBe(6500);
+    expect(run({ ti, en: 1 }, '2000001').atk).toBe(3500);
+  });
+
+  // DEF −50 % reposée à chaque fin de tour : elle garde la place.
+  it('World Boss Harshna : la DEF −50 % du boss refuse la chip DEF +50 %', () => {
+    const z = { ti: '55600001:4086025', cs: ['4086025_6_1'] };
+    const both = run({ ...z, d: ['t_def'] }, '2000001');
+    expect(both.bossChips).toEqual({ t_def: 'refused' });
+    expect(both.def).toBe(run(z, '2000001').def);
+    expect(both.def).toBeLessThan(run({ ti: z.ti }, '2000001').def!);
   });
 
   describe('chip contre passif du boss', () => {
@@ -810,12 +825,27 @@ describe('passifs du boss dont le jeu ne garde qu’un (`CBuff`)', () => {
       ['débuff', { buffDebuffType: 'DEBUFF', value: -500 }, undefined],
       ['premium', { type: 'BT_STAT_PREMIUM' }, undefined],
       ['autre valeur, permanent', { value: 200, turnDuration: -1 }, 'passive'],
-      ['autre valeur, 4 tours', { value: 200, turnDuration: 4 }, 'passive'],
+      [
+        'autre valeur, reposé à chaque tour, 4 tours',
+        { value: 200, turnDuration: 4, createType: 'ON_TURN_END_DEFENDER' },
+        'passive',
+      ],
+      [
+        'autre valeur, reposé mais plus court',
+        { value: 200, turnDuration: 2, createType: 'ON_TURN' },
+        undefined,
+      ],
+      [
+        'autre valeur, posé une seule fois',
+        { value: 200, turnDuration: 4, createType: 'SKILL_FINISH' },
+        'chip',
+      ],
     ])('%s', (_, more, kept) => {
       expect(chipVersusPassive(chip, row(more))).toBe(kept);
     });
 
-    // Rouge = un passif court d'une autre valeur : la durée ne tranche plus.
+    // Rouge = un passif reposé à chaque tour, d'une autre valeur et plus court
+    // qu'une chip : la règle ne le tranche pas.
     it('en donnée, toute paire qui se remplace est tranchée', () => {
       const open = new Set<string>();
       for (const id of Object.keys(data.targets!.targets))

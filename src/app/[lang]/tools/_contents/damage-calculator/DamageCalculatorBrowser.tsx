@@ -2476,8 +2476,11 @@ export function DamageCalculatorBrowser({
                             <BossChipNotes
                               chips={relevantFx(group.options)}
                               states={report?.bossChips}
-                              sameLabel={L.context.bossChipSame}
-                              refusedLabel={L.context.bossChipRefused}
+                              labels={{
+                                same: L.context.bossChipSame,
+                                refused: L.context.bossChipRefused,
+                                replaces: L.context.bossChipReplaces,
+                              }}
                             />
                           </div>
                         ))}

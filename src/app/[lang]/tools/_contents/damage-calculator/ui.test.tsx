@@ -35,8 +35,11 @@ describe('BossChipNotes', () => {
       { key: 't_def', name: 'Increased Defense' },
       { key: 't_res', name: 'Increased Resilience' },
     ],
-    sameLabel: '{buff}: once',
-    refusedLabel: '{buff}: not counted',
+    labels: {
+      same: '{buff}: once',
+      refused: '{buff}: not counted',
+      replaces: '{buff}: instead',
+    },
   };
   it('nomme chaque chip concernée, et elle seule', () => {
     const html = renderToStaticMarkup(<BossChipNotes {...props} states={{ t_def: 'same' }} />);

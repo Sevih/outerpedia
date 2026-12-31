@@ -1222,18 +1222,26 @@ export function replacedPassives<T extends Pick<BossPassiveEntry, 'buffId' | 'si
   return out;
 }
 
-/** Tours au plus d'un buff standard posé par un héros (lignes de `buffs.json`
- *  aux infobulles des chips) : ce que vaut une chip, qui n'a pas de durée. */
-const CHIP_MAX_TURNS = 3;
+/** Tours au plus d'un buff standard posé par un héros, tous niveaux de skill
+ *  compris (S3 de 2000129 au niveau qui le porte à 4) : ce que vaut une chip,
+ *  qui n'a pas de durée. */
+const CHIP_MAX_TURNS = 4;
 
 /**
  * Une chip et un passif du boss sur le même porteur : lequel le jeu garde ;
  * `undefined`, les deux. Même infobulle : le même effet, la chip le dit. Sinon la
  * règle sans groupe de `CBuff` (`IsTypeOverlap` à faux, même type, même stat,
- * même polarité). À valeurs égales, la chip : le montant est le même. À valeurs
- * différentes, le passif s'il est permanent (posé le premier, il refuse la chip)
- * ou plus long qu'une chip ; aucun autre cas en donnée (gardé par un test). Un
- * passif à groupe d'une autre infobulle : ordre inconnu, les deux.
+ * même polarité). À valeurs égales, la chip : le montant est le même.
+ *
+ * À valeurs différentes, un CHOIX : le client compare la durée du nouveau buff
+ * aux tours RESTANTS de l'ancien, que le scénario ne dit pas.
+ *   - passif permanent : il est posé le premier et refuse la chip ;
+ *   - passif que le boss repose à chaque tour (`createType` `ON_TURN…`), au moins
+ *     aussi long qu'une chip : il reprend la place, il reste ;
+ *   - passif posé une seule fois (à l'enrage) : la chip le remplace dès qu'il lui
+ *     reste aussi peu de tours qu'à elle, et la cocher décrit cet état.
+ * Un passif reposé mais plus court qu'une chip n'existe pas en donnée (gardé par
+ * un test). Un passif à groupe d'une autre infobulle : ordre inconnu, les deux.
  */
 export function chipVersusPassive(
   chip: ActiveBuff,
@@ -1250,7 +1258,9 @@ export function chipVersusPassive(
     return undefined;
   if (chip.value === passive.value && chip.applyingType === passive.applyingType) return 'chip';
   const turns = passive.turnDuration ?? 0;
-  return turns === -1 || turns > CHIP_MAX_TURNS ? 'passive' : undefined;
+  if (turns === -1) return 'passive';
+  if (!passive.createType?.startsWith('ON_TURN')) return 'chip';
+  return turns >= CHIP_MAX_TURNS ? 'passive' : undefined;
 }
 
 /** Entrées statiques → entrées évaluées contre le scénario. */

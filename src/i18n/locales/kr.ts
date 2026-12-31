@@ -832,7 +832,8 @@ const kr: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.boss_chip_same':
     '{buff}: 보스가 이미 같은 효과를 부여하고 있어 한 번만 계산',
   'tools.damage-calculator.context.boss_chip_refused':
-    '{buff}: 같은 스탯에 지속 시간이 더 긴 보스 효과가 있어 계산에서 제외',
+    '{buff}: 같은 스탯에 대한 보스 자체 효과가 우선 적용되어 계산에서 제외',
+  'tools.damage-calculator.context.boss_chip_replaces': '{buff}: 같은 스탯에 대한 보스 효과를 대체',
   'tools.damage-calculator.context.fallen_allies': '사망한 아군과 빈자리 수',
   'tools.damage-calculator.context.kills': '적을 처치한 턴 수',
   'tools.damage-calculator.context.tgt_buffs': '대상의 버프 수',

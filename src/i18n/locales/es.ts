@@ -868,7 +868,9 @@ const es: Record<TranslationKey, string> = {
   'tools.damage-calculator.context.boss_chip_same':
     '{buff}: el jefe ya aplica este efecto, solo cuenta una vez',
   'tools.damage-calculator.context.boss_chip_refused':
-    '{buff}: no cuenta, el jefe tiene un efecto más largo sobre la misma estadística',
+    '{buff}: no cuenta, el efecto del jefe sobre la misma estadística ocupa su lugar',
+  'tools.damage-calculator.context.boss_chip_replaces':
+    '{buff}: sustituye el efecto del jefe sobre la misma estadística',
   'tools.damage-calculator.context.fallen_allies': 'Aliados caídos o puestos vacíos',
   'tools.damage-calculator.context.kills': 'Turnos terminados con una baja',
   'tools.damage-calculator.context.tgt_buffs': 'Bonos en el objetivo',

@@ -861,7 +861,9 @@ const en = {
   'tools.damage-calculator.context.boss_chip_same':
     '{buff}: the boss already applies this effect, so it only counts once',
   'tools.damage-calculator.context.boss_chip_refused':
-    '{buff}: not counted, the boss has a longer effect on the same stat',
+    '{buff}: not counted, the boss’s own effect on the same stat takes its place',
+  'tools.damage-calculator.context.boss_chip_replaces':
+    '{buff}: replaces the boss’s effect on the same stat',
   'tools.damage-calculator.context.fallen_allies': 'Dead allies or empty slots',
   'tools.damage-calculator.context.kills': 'Turns ended with a kill',
   'tools.damage-calculator.context.tgt_buffs': 'Buffs on the target',
