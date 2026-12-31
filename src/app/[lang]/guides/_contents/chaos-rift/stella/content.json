@@ -121,6 +121,28 @@
         "fr": "Options de DPS {E/Dark}.",
         "es": "Opciones de DPS de {E/Dark}."
       }
+    },
+    {
+      "characters": ["Dianne", "Viella"],
+      "reason": {
+        "en": "{C/Healer} options outside {E/Dark}: both remove debuffs from all allies and grant them {B/BT_IMMUNE} for 3 turns.",
+        "jp": "{E/Dark}以外の{C/Healer}の選択肢：どちらも味方全体のデバフを解除し、{B/BT_IMMUNE}を3ターン付与する。",
+        "kr": "{E/Dark} 이외의 {C/Healer} 선택지: 둘 다 아군 전체의 디버프를 해제하고 3턴 동안 {B/BT_IMMUNE}을 부여합니다.",
+        "zh": "{E/Dark}以外的{C/Healer}选择：两者都能解除全体友军的减益效果，并提供3回合的{B/BT_IMMUNE}。",
+        "fr": "Options de {C/Healer} hors {E/Dark} : toutes deux dissipent les débuffs de tous les alliés et leur confèrent {B/BT_IMMUNE} pendant 3 tours.",
+        "es": "Opciones de {C/Healer} que no son de {E/Dark}: ambas eliminan los debuffs de todos los aliados y les otorgan {B/BT_IMMUNE} durante 3 turnos."
+      }
+    },
+    {
+      "characters": ["Gnosis Nella"],
+      "reason": {
+        "en": "Support option outside {E/Dark}: her {SK/Gnosis Nella|S2} deals heavy {D/BT_WG_DMG} and can inflict {D/BT_COOL_CHARGE} for 2 turns.",
+        "jp": "{E/Dark}以外のサポート候補：{SK/Gnosis Nella|S2}は大きな{D/BT_WG_DMG}を与え、2ターン分の{D/BT_COOL_CHARGE}を付与できる。",
+        "kr": "{E/Dark} 이외의 서포트 선택지: 그녀의 {SK/Gnosis Nella|S2}은 높은 {D/BT_WG_DMG}를 입히고, 2턴만큼 {D/BT_COOL_CHARGE}를 부여할 수 있습니다.",
+        "zh": "{E/Dark}以外的辅助选择：她的{SK/Gnosis Nella|S2}可造成大量{D/BT_WG_DMG}，并能施加2回合的{D/BT_COOL_CHARGE}。",
+        "fr": "Option de soutien hors {E/Dark} : sa {SK/Gnosis Nella|S2} inflige beaucoup de {D/BT_WG_DMG} et peut infliger {D/BT_COOL_CHARGE} de 2 tours.",
+        "es": "Opción de apoyo que no es de {E/Dark}: su {SK/Gnosis Nella|S2} inflige mucho {D/BT_WG_DMG} y puede infligir {D/BT_COOL_CHARGE} de 2 turnos."
+      }
     }
   ]
 }

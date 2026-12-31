@@ -98,6 +98,28 @@
         "fr": "Options de DPS {E/Earth}.",
         "es": "Opciones de DPS de {E/Earth}."
       }
+    },
+    {
+      "characters": ["Gnosis Nella", "Akari"],
+      "reason": {
+        "en": "Support options outside {E/Earth}: both can inflict {D/BT_SEALED} to prevent his buffs. {P/Gnosis Nella}'s attacks can't land critical hits, so they never grant him {B/BT_STAT|ST_PIERCE_POWER_RATE}.",
+        "jp": "{E/Earth}以外のサポート候補：どちらも{D/BT_SEALED}でボスのバフを防げる。{P/Gnosis Nella}の攻撃はクリティカルが発生しないため、ボスに{B/BT_STAT|ST_PIERCE_POWER_RATE}を与えない。",
+        "kr": "{E/Earth} 이외의 서포트 선택지: 둘 다 {D/BT_SEALED}로 보스의 버프를 막을 수 있습니다. {P/Gnosis Nella}의 공격은 치명타가 발생하지 않아 보스에게 {B/BT_STAT|ST_PIERCE_POWER_RATE}를 주지 않습니다.",
+        "zh": "{E/Earth}以外的辅助选择：两者都能通过{D/BT_SEALED}阻止他获得增益效果。{P/Gnosis Nella}的攻击不会暴击，因此不会让他获得{B/BT_STAT|ST_PIERCE_POWER_RATE}。",
+        "fr": "Options de soutien hors {E/Earth} : toutes deux peuvent infliger {D/BT_SEALED} pour empêcher ses buffs. Les attaques de {P/Gnosis Nella} ne font jamais de coup critique et ne lui donnent donc pas {B/BT_STAT|ST_PIERCE_POWER_RATE}.",
+        "es": "Opciones de apoyo que no son de {E/Earth}: ambas pueden infligir {D/BT_SEALED} para evitar sus buffs. Los ataques de {P/Gnosis Nella} no pueden ser críticos, así que nunca le otorgan {B/BT_STAT|ST_PIERCE_POWER_RATE}."
+      }
+    },
+    {
+      "characters": ["Drakhan"],
+      "reason": {
+        "en": "DPS option outside {E/Earth}: {SK/Drakhan|S2} inflicts {D/BT_DOT_CURSE} and ignores Resilience.",
+        "jp": "{E/Earth}以外のDPS候補：{SK/Drakhan|S2}は効果抵抗を無視して{D/BT_DOT_CURSE}を付与する。",
+        "kr": "{E/Earth} 이외의 DPS 선택지: {SK/Drakhan|S2}는 효과 저항을 무시하고 {D/BT_DOT_CURSE}를 부여합니다.",
+        "zh": "{E/Earth}以外的输出选择：{SK/Drakhan|S2}可无视效果抵抗施加{D/BT_DOT_CURSE}。",
+        "fr": "Option de DPS hors {E/Earth} : {SK/Drakhan|S2} inflige {D/BT_DOT_CURSE} en ignorant la Résilience.",
+        "es": "Opción de DPS que no es de {E/Earth}: {SK/Drakhan|S2} inflige {D/BT_DOT_CURSE} e ignora la RES."
+      }
     }
   ]
 }

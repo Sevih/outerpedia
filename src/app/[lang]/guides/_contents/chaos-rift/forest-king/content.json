@@ -99,6 +99,17 @@
         "fr": "Options de DPS {E/Fire}. {P/Bryn} confère aussi {B/CHARISMA} et {B/BT_BARRIER} à tous ses alliés avec sa {SK/Bryn|S2}.",
         "es": "Opciones de DPS de {E/Fire}. {P/Bryn} también otorga {B/CHARISMA} y {B/BT_BARRIER} a todos los aliados con su {SK/Bryn|S2}."
       }
+    },
+    {
+      "characters": ["Dianne", "Viella"],
+      "reason": {
+        "en": "{C/Healer} options outside {E/Fire}: both remove debuffs from all allies and grant them {B/BT_IMMUNE} for 3 turns.",
+        "jp": "{E/Fire}以外の{C/Healer}の選択肢：どちらも味方全体のデバフを解除し、{B/BT_IMMUNE}を3ターン付与する。",
+        "kr": "{E/Fire} 이외의 {C/Healer} 선택지: 둘 다 아군 전체의 디버프를 해제하고 3턴 동안 {B/BT_IMMUNE}을 부여합니다.",
+        "zh": "{E/Fire}以外的{C/Healer}选择：两者都能解除全体友军的减益效果，并提供3回合的{B/BT_IMMUNE}。",
+        "fr": "Options de {C/Healer} hors {E/Fire} : toutes deux dissipent les débuffs de tous les alliés et leur confèrent {B/BT_IMMUNE} pendant 3 tours.",
+        "es": "Opciones de {C/Healer} que no son de {E/Fire}: ambas eliminan los debuffs de todos los aliados y les otorgan {B/BT_IMMUNE} durante 3 turnos."
+      }
     }
   ]
 }

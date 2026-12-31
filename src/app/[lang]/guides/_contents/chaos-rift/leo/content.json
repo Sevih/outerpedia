@@ -85,6 +85,28 @@
         "fr": "Options de {C/Defender} {E/Light} : {P/Anarky} est recommandée pour la {B/BT_BARRIER} et le {B/COUNTERATTACK} qu'elle confère à toute l'équipe.",
         "es": "Opciones de {C/Defender} de {E/Light}: se recomienda {P/Anarky} por la {B/BT_BARRIER} y el {B/COUNTERATTACK} que otorga a todo el equipo."
       }
+    },
+    {
+      "characters": ["Resonance Hanbyul Lee", "Christina"],
+      "reason": {
+        "en": "Support options outside {E/Light}: {SK/Resonance Hanbyul Lee|S3} steals 2 buffs, {SK/Christina|S3} removes 1, and both can inflict {D/BT_SEALED} without triggering Counterattack.",
+        "jp": "{E/Light}以外のサポート候補：{SK/Resonance Hanbyul Lee|S3}はバフを2つ奪い、{SK/Christina|S3}は1つ解除する。どちらも反撃を発動させずに{D/BT_SEALED}を付与できる。",
+        "kr": "{E/Light} 이외의 서포트 선택지: {SK/Resonance Hanbyul Lee|S3}은 버프 2개를 훔치고, {SK/Christina|S3}는 1개를 해제하며, 둘 다 반격을 발동시키지 않고 {D/BT_SEALED}를 부여할 수 있습니다.",
+        "zh": "{E/Light}以外的辅助选择：{SK/Resonance Hanbyul Lee|S3}可夺取2个增益效果，{SK/Christina|S3}可解除1个，两者都能施加{D/BT_SEALED}且不会触发反击。",
+        "fr": "Options de soutien hors {E/Light} : {SK/Resonance Hanbyul Lee|S3} vole 2 buffs, {SK/Christina|S3} en retire 1, et toutes deux peuvent infliger {D/BT_SEALED} sans déclencher de contre-attaque.",
+        "es": "Opciones de apoyo que no son de {E/Light}: {SK/Resonance Hanbyul Lee|S3} roba 2 buffs, {SK/Christina|S3} elimina 1, y ambas pueden infligir {D/BT_SEALED} sin activar Contraataque."
+      }
+    },
+    {
+      "characters": ["Santa Sweetheart Luna"],
+      "reason": {
+        "en": "DPS option outside {E/Light}: she is immune to {D/BT_STUN}, and a single hit can't take more than 45% of her Max Health.",
+        "jp": "{E/Light}以外のDPS候補：{D/BT_STUN}に免疫を持ち、1回の攻撃で最大HPの45%を超えるダメージを受けない。",
+        "kr": "{E/Light} 이외의 DPS 선택지: {D/BT_STUN}에 면역이며, 한 번의 공격으로 최대 체력의 45%를 넘는 피해를 받지 않습니다.",
+        "zh": "{E/Light}以外的输出选择：她免疫{D/BT_STUN}，且单次受到的伤害不会超过其最大生命值的45%。",
+        "fr": "Option de DPS hors {E/Light} : elle est immunisée à {D/BT_STUN}, et un seul coup ne peut pas lui retirer plus de 45 % de ses PV max.",
+        "es": "Opción de DPS que no es de {E/Light}: es inmune a {D/BT_STUN}, y un solo golpe no puede quitarle más del 45 % de su Vida máxima."
+      }
     }
   ],
   "videos": [

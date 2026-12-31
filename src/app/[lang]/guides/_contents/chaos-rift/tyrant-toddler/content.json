@@ -77,6 +77,39 @@
         "fr": "Autres options de DPS {E/Earth}.",
         "es": "Otras opciones de DPS de {E/Earth}."
       }
+    },
+    {
+      "characters": ["Dianne", "Primine"],
+      "reason": {
+        "en": "{C/Healer} options outside {E/Earth}: both grant {B/IMMUNITY} to all allies for 3 turns.",
+        "jp": "{E/Earth}以外の{C/Healer}の選択肢：どちらも味方全体に{B/IMMUNITY}を3ターン付与する。",
+        "kr": "{E/Earth} 이외의 {C/Healer} 선택지: 둘 다 아군 전체에게 3턴 동안 {B/IMMUNITY}을 부여합니다.",
+        "zh": "{E/Earth}以外的{C/Healer}选择：两者都能为全体友军提供3回合的{B/IMMUNITY}。",
+        "fr": "Options de {C/Healer} hors {E/Earth} : toutes deux confèrent {B/IMMUNITY} à tous les alliés pendant 3 tours.",
+        "es": "Opciones de {C/Healer} que no son de {E/Earth}: ambas otorgan {B/IMMUNITY} a todos los aliados durante 3 turnos."
+      }
+    },
+    {
+      "characters": ["Monad Eva"],
+      "reason": {
+        "en": "Another {C/Healer} option: she can't be inflicted with {D/BT_FREEZE}, and her {SK/Monad Eva|S3} grants {B/BT_STAT|ST_SPEED} to all allies.",
+        "jp": "もう1人の{C/Healer}の選択肢：自身は{D/BT_FREEZE}にならず、{SK/Monad Eva|S3}は味方全体に{B/BT_STAT|ST_SPEED}を付与する。",
+        "kr": "또 다른 {C/Healer} 선택지: 자신은 {D/BT_FREEZE}에 걸리지 않으며, {SK/Monad Eva|S3}은 아군 전체에게 {B/BT_STAT|ST_SPEED}를 부여합니다.",
+        "zh": "另一位{C/Healer}选择：她不会陷入{D/BT_FREEZE}，且{SK/Monad Eva|S3}可为全体友军提供{B/BT_STAT|ST_SPEED}。",
+        "fr": "Autre option de {C/Healer} : elle ne peut pas subir {D/BT_FREEZE}, et sa {SK/Monad Eva|S3} confère {B/BT_STAT|ST_SPEED} à tous les alliés.",
+        "es": "Otra opción de {C/Healer}: no puede sufrir {D/BT_FREEZE}, y su {SK/Monad Eva|S3} otorga {B/BT_STAT|ST_SPEED} a todos los aliados."
+      }
+    },
+    {
+      "characters": ["Gnosis Nella"],
+      "reason": {
+        "en": "Support option outside {E/Earth}: her {SK/Gnosis Nella|S2} deals heavy {D/BT_WG_DMG} and can inflict {D/BT_COOL_CHARGE} for 2 turns.",
+        "jp": "{E/Earth}以外のサポート候補：{SK/Gnosis Nella|S2}は大きな{D/BT_WG_DMG}を与え、2ターン分の{D/BT_COOL_CHARGE}を付与できる。",
+        "kr": "{E/Earth} 이외의 서포트 선택지: 그녀의 {SK/Gnosis Nella|S2}은 높은 {D/BT_WG_DMG}를 입히고, 2턴만큼 {D/BT_COOL_CHARGE}를 부여할 수 있습니다.",
+        "zh": "{E/Earth}以外的辅助选择：她的{SK/Gnosis Nella|S2}可造成大量{D/BT_WG_DMG}，并能施加2回合的{D/BT_COOL_CHARGE}。",
+        "fr": "Option de soutien hors {E/Earth} : sa {SK/Gnosis Nella|S2} inflige beaucoup de {D/BT_WG_DMG} et peut infliger {D/BT_COOL_CHARGE} de 2 tours.",
+        "es": "Opción de apoyo que no es de {E/Earth}: su {SK/Gnosis Nella|S2} inflige mucho {D/BT_WG_DMG} y puede infligir {D/BT_COOL_CHARGE} de 2 turnos."
+      }
     }
   ]
 }

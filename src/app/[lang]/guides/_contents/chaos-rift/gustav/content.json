@@ -9,12 +9,12 @@
   },
   "tips": [
     {
-      "en": "His S3 deals 100% additional damage to targets that are not {E/Water}, so a mono {E/Water} team is recommended.",
-      "jp": "S3は{E/Water}以外の対象に100%の追加ダメージを与えるため、{E/Water}の単一属性チームが推奨されます。",
-      "kr": "그의 S3는 {E/Water}가 아닌 대상에게 100%의 추가 피해를 주므로, {E/Water}로만 구성된 팀을 추천합니다.",
-      "zh": "他的S3会对非{E/Water}目标造成100%的额外伤害，因此建议组建纯{E/Water}队伍。",
-      "fr": "Sa S3 inflige 100 % de dégâts supplémentaires aux cibles qui ne sont pas {E/Water} : une équipe entièrement {E/Water} est donc recommandée.",
-      "es": "Su S3 inflige un 100 % de daño adicional a los objetivos que no son de {E/Water}, por lo que se recomienda un equipo compuesto exclusivamente por personajes de {E/Water}."
+      "en": "His S3 deals 100% additional damage to targets that are not {E/Water}: beyond the 2 required {E/Water} heroes, pick characters who can take the hit.",
+      "jp": "S3は{E/Water}以外の対象に100%の追加ダメージを与える。必須の{E/Water}ヒーロー2人以外は、この攻撃に耐えられるキャラクターを選ぼう。",
+      "kr": "그의 S3는 {E/Water}가 아닌 대상에게 100%의 추가 피해를 줍니다. 필수인 {E/Water} 영웅 2명 외에는 이 공격을 버틸 수 있는 캐릭터를 고르세요.",
+      "zh": "他的S3会对非{E/Water}目标造成100%的额外伤害：除必须上阵的2名{E/Water}英雄外，请选择能承受这次攻击的角色。",
+      "fr": "Sa S3 inflige 100 % de dégâts supplémentaires aux cibles qui ne sont pas {E/Water} : en plus des 2 Héros {E/Water} obligatoires, choisissez des personnages capables d'encaisser.",
+      "es": "Su S3 inflige un 100 % de daño adicional a los objetivos que no son de {E/Water}: además de los 2 héroes de {E/Water} obligatorios, elige personajes que puedan aguantar el golpe."
     },
     {
       "en": "Having a {E/Water} {C/Defender} as frontline will prevent the boss from {B/BT_COOL_CHARGE} its ult.",
@@ -82,6 +82,39 @@
         "zh": "{E/Water}辅助。她的{SK/Tamara|S3}可对首领施加{D/BT_COOL_CHARGE}，减少首领使用必杀技的次数。",
         "fr": "Soutien {E/Water}. Grâce à sa compétence {SK/Tamara|S3}, elle peut infliger {D/BT_COOL_CHARGE} et réduire le nombre de fois où le boss utilise son ultime.",
         "es": "Apoyo de {E/Water}. Gracias a su habilidad {SK/Tamara|S3}, puede infligir {D/BT_COOL_CHARGE} y reducir el número de veces que el jefe utiliza su habilidad definitiva."
+      }
+    },
+    {
+      "characters": ["Dianne", "Viella"],
+      "reason": {
+        "en": "{C/Healer} options outside {E/Water}: both remove debuffs from all allies and grant them {B/BT_IMMUNE} for 3 turns.",
+        "jp": "{E/Water}以外の{C/Healer}の選択肢：どちらも味方全体のデバフを解除し、{B/BT_IMMUNE}を3ターン付与する。",
+        "kr": "{E/Water} 이외의 {C/Healer} 선택지: 둘 다 아군 전체의 디버프를 해제하고 3턴 동안 {B/BT_IMMUNE}을 부여합니다.",
+        "zh": "{E/Water}以外的{C/Healer}选择：两者都能解除全体友军的减益效果，并提供3回合的{B/BT_IMMUNE}。",
+        "fr": "Options de {C/Healer} hors {E/Water} : toutes deux dissipent les débuffs de tous les alliés et leur confèrent {B/BT_IMMUNE} pendant 3 tours.",
+        "es": "Opciones de {C/Healer} que no son de {E/Water}: ambas eliminan los debuffs de todos los aliados y les otorgan {B/BT_IMMUNE} durante 3 turnos."
+      }
+    },
+    {
+      "characters": ["Gnosis Nella"],
+      "reason": {
+        "en": "Support option outside {E/Water}: her {SK/Gnosis Nella|S2} deals heavy {D/BT_WG_DMG} and can inflict {D/BT_COOL_CHARGE} for 2 turns.",
+        "jp": "{E/Water}以外のサポート候補：{SK/Gnosis Nella|S2}は大きな{D/BT_WG_DMG}を与え、2ターン分の{D/BT_COOL_CHARGE}を付与できる。",
+        "kr": "{E/Water} 이외의 서포트 선택지: 그녀의 {SK/Gnosis Nella|S2}은 높은 {D/BT_WG_DMG}를 입히고, 2턴만큼 {D/BT_COOL_CHARGE}를 부여할 수 있습니다.",
+        "zh": "{E/Water}以外的辅助选择：她的{SK/Gnosis Nella|S2}可造成大量{D/BT_WG_DMG}，并能施加2回合的{D/BT_COOL_CHARGE}。",
+        "fr": "Option de soutien hors {E/Water} : sa {SK/Gnosis Nella|S2} inflige beaucoup de {D/BT_WG_DMG} et peut infliger {D/BT_COOL_CHARGE} de 2 tours.",
+        "es": "Opción de apoyo que no es de {E/Water}: su {SK/Gnosis Nella|S2} inflige mucho {D/BT_WG_DMG} y puede infligir {D/BT_COOL_CHARGE} de 2 turnos."
+      }
+    },
+    {
+      "characters": ["Santa Sweetheart Luna", "Heatwave Cop Delta"],
+      "reason": {
+        "en": "DPS options outside {E/Water}: a single hit can't take more than 45% of {P/Santa Sweetheart Luna}'s Max Health, and {P/Heatwave Cop Delta} increases the damage of all allies by 30%.",
+        "jp": "{E/Water}以外のDPS候補：{P/Santa Sweetheart Luna}は1回の攻撃で最大HPの45%を超えるダメージを受けず、{P/Heatwave Cop Delta}は味方全体の与ダメージを30%増加させる。",
+        "kr": "{E/Water} 이외의 DPS 선택지: {P/Santa Sweetheart Luna}는 한 번의 공격으로 최대 체력의 45%를 넘는 피해를 받지 않으며, {P/Heatwave Cop Delta}는 아군 전체의 피해를 30% 증가시킵니다.",
+        "zh": "{E/Water}以外的输出选择：{P/Santa Sweetheart Luna}单次受到的伤害不会超过其最大生命值的45%，{P/Heatwave Cop Delta}则使全体友军造成的伤害提高30%。",
+        "fr": "Options de DPS hors {E/Water} : un seul coup ne peut pas retirer plus de 45 % des PV max de {P/Santa Sweetheart Luna}, et {P/Heatwave Cop Delta} augmente de 30 % les dégâts de tous les alliés.",
+        "es": "Opciones de DPS que no son de {E/Water}: un solo golpe no puede quitarle a {P/Santa Sweetheart Luna} más del 45 % de su Vida máxima, y {P/Heatwave Cop Delta} aumenta un 30 % el daño de todos los aliados."
       }
     }
   ]
