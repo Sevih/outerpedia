@@ -23,6 +23,7 @@ import {
   getAllCharacters,
   getCharacter,
   getCharacterListItems,
+  slugForId,
 } from '@/lib/data/characters';
 import { gearById, getEEViews, loadEquipmentEditorial } from '@/lib/data/equipment';
 import { eeEditorChips, eeModelForView, type EeChipMeta } from '@/lib/data/equipment-detail';
@@ -51,7 +52,14 @@ import type {
 import { isPvpEligible, type SynergyGroup } from '@datagen/curated/character';
 import type { EquipmentCuratedEntry } from '@datagen/curated/equipment';
 import { refreshVideoMeta } from '@datagen/video-meta';
-import { NOTE_LANGS, type Outcome, type Report, journal, sameJson } from './common';
+import {
+  DEV_SITE_BASE_DEFAULT,
+  NOTE_LANGS,
+  type Outcome,
+  type Report,
+  journal,
+  sameJson,
+} from './common';
 import { EFFECT_SPRITE } from './effects';
 import { mtimeOf, readGeneratedJson } from './extraction';
 import { GEAR_RECO_PATH, tagsOf } from './gear-reco';
@@ -290,12 +298,12 @@ export function characterCoverage(
       field('gear', 'Gear reco', 'gear', (id) => Boolean(gear[id]?.length)),
       field(
         'ee',
-        'EE',
-        'ee',
+        'Rang de l’EE',
+        'fiche',
         (id) => Boolean(ee[id]?.rank || ee[id]?.rank10),
         roster.filter((c) => eeOwners.has(c.id)),
       ),
-      field('shortName', 'Nom court', 'names', (id) => said(short[id])),
+      field('shortName', 'Nom court', 'fiche', (id) => said(short[id])),
       field(
         'release',
         'Date de sortie',
@@ -516,12 +524,21 @@ export async function characterSheetState(
   if (!c) return { error: `perso inconnu : ${id}` };
   const read = disk.disk();
   const curated = read.curated[id] ?? {};
+  const slug = slugForId(id);
   const item = disk.eeItem(id);
   const ee: SheetEe | null = item
     ? { ...item, ...eeCuratedState(read.ee[id]), catalog: disk.eeCatalog() }
     : null;
   return {
-    char: { ...sheetRosterRow(c), chain: c.chainType ?? '', tags: c.tags ?? [] },
+    char: {
+      ...sheetRosterRow(c),
+      chain: c.chainType ?? '',
+      tags: c.tags ?? [],
+      /** Sa page sur le site de dev, comme les liens des guides ; rien sans slug public. */
+      site: slug
+        ? `${process.env.DEV_SITE_BASE || DEV_SITE_BASE_DEFAULT}/${DEFAULT_LANG}/characters/${slug}`
+        : '',
+    },
     /** Une Core Fusion n'a pas de priorité de skills : la page ne la propose pas. */
     coreFusion: Boolean(getCharacter(id)?.fusion),
     curated,

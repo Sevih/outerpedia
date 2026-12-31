@@ -1124,289 +1124,117 @@ le panneau ; à la fermeture le focus revient à `opener()`.
 
 ## Éditeurs — croquis
 
-### Fiche perso (`wide`, coquille et sous-onglet Fiche — C11 ; Pros / Cons et Synergies — B42 ; Skills — B39 ; EE — B43 ; Gear reco — B40 ; l'arrivée sur le récap — B46)
+### Fiches héros (`wide`, `split` — la liste et la fiche ; refait le 31/12)
 
-Ce que le wiki sait d'UN perso, en sous-onglets comme sur sa fiche du site :
-l'éditeur « Character » de l'admin, son onglet « Skills (buff/debuff) », ses
-outils Pro / Con et Synergy, l'éditeur de son EE, et ses recos de gear. Croquis
-du rendu :
+Ce que le wiki sait d'UN héros. À gauche la liste, à droite la fiche en
+sous-onglets, en bas UNE barre pour tout. Croquis :
 
 ```
-.head  Fiche perso — Ce que le wiki sait d'un perso, par sous-onglets. Rien ne s'écrit à la saisie… Les rangs et le rôle se règlent aussi dans la grille Rangs.
-.card.pad.c-char  l'en-tête de perso : [← Récap] (.btn.ghost.sm) · sa vignette en 56 px (`heroTile`, B45), nom, élément · classe · sous-classe (son icône) · ★★★ · badge off « chaîne join » ; à droite [Changer de perso] (le picker de héros)
-   sans perso : « Aucun perso choisi. », [Choisir un perso] — le picker ne s'ouvre QU'À ce bouton — et, dans `#c-panel`, le récap de la curation (l'arrivée, B46)
-   [← Récap] ferme la fiche (`#character`) et relit le récap ; des changements en attente : sur confirmation, celle de [Changer de perso]
-#c-panel — l'arrivée, sans perso : .card.c-recap, le récap de la curation
-  card-head : « Curation — 129 persos » · .lbl « Par champ : ce qui est fait, puis les persos à qui il manque — un clic en ouvre un là où le champ se règle. »
-  .c-cov-row, une par champ (grille : libellé 200 px | compte | manquants ; sous 700 px les manquants passent dessous) :
-     le libellé (gras) · le compte en badge « 48 / 129 » (off ; ok — vert — quand rien ne manque : la charte n'a pas de barre de progression)
-     .c-cov-miss : les persos à qui le champ manque, par nom — la vignette de perso en 32 px (`heroTile`), chacune un bouton (.c-cov-hero, `title` = le nom) ; « complet » (.lbl) quand il n'y en a pas
-        au-delà de 24 : [… et 57 autres] (.btn.ghost.sm) déplie le reste, et le champ reste déplié d'une venue à l'autre
-     un clic sur une vignette ouvre le perso LÀ OÙ LE CHAMP SE RÈGLE : sa fiche sur le sous-onglet (`#character/<id>/<sous-onglet>`), ou une autre section (`#names/<id>`, `#extractor/character/<id>`)
-  les champs : Pros / Cons (`pros-cons`) · Synergies (`synergies`) · Priorité de skills, Tags, Rang PvE, Rang PvP (`fiche` ; le PvP compté parmi les persos qu'il admet, base 3★ — `title` du libellé « parmi les persos de base 3★ (règle du site : pas de rang PvP pour un 1★ ou 2★ natif) ») · Gear reco (`gear`) · EE (`ee`, compté parmi les persos qui en ont un) · Nom court (Noms) · Date de sortie (Extraction, en lecture ; ne manque qu'au perso sans date d'AUCUNE source, `title` du libellé « curée ou dérivée des notes de MAJ ») · Vidéos (`fiche`)
-.savebar   2 changements · 1 refus · 1 erreur · « Priorité de skills · Skill 2 : entre 1 et 3, ou vide »   Aperçu [en|fr|es|jp|kr|zh]   [Annuler] [Enregistrer]   (UNE barre pour tous les sous-onglets, sauf les builds de Gear reco, qui ont la leur ; absente sans perso)
-   « Aperçu » (.c-pv-lang, le groupe segmenté .c-seg — celui de Gear reco) : la langue de l'aperçu des textes, `en` d'office, UNE pour toute la fiche ; absent du sous-onglet Fiche, qui n'a pas de texte
-.c-tabs (role tablist — la rangée des onglets de builds de Gear reco, `.tab` en 32 px)  [Fiche ●] [Pros / Cons ●] [Synergies] [Skills] [EE] [Gear reco]
-   un point accent = des changements pas encore enregistrés DANS ce sous-onglet (pour Gear reco, ses builds en attente), rouge = un refus ou une erreur
-   [EE] est ÉTEINT (`disabled`, `title` « pas d'EE ») pour un perso sans équipement exclusif : le clavier le saute, `…/ee` vaut `fiche`
-   clavier : ← → (les bouts se rejoignent), Début, Fin ; `tabindex` 0 sur l'actif, -1 ailleurs
-   Gear reco n'est pas dessiné dans `#c-panel` : il a son hôte, `#c-gear`, à côté (croquis plus bas) — y revenir retrouve ses builds en attente
-#c-panel (le `tabpanel`) — Fiche : .c-cols, deux colonnes de .card (une seule sous 1000 px)
-  .card « Rangs »   card-head : titre · badge edit « modifié » · badge ko « refusé »
-     .form : [Rang PvE ▾] [Rang PvP ▾] [Rôle ▾] — la cellule de Rangs : l'icône du rang dans le cadre, bord et fond accent quand modifiée, bord danger quand refusée, son refus dessous en rouge
-     PAR TRANSCENDANCE  table : [palier ▾] | [rang ▾] | [rôle ▾] | ✕ — une ligne par palier qui porte une valeur ; le menu du palier propose le sien et ceux qui sont libres, en changer emmène rang et rôle
-        [＋ palier] (.btn.ghost.sm : le premier palier libre ; éteint quand les quatre sont là) · « Vide = palier non noté : il hérite… » · un palier hérité hors des pleins est DIT, pas édité
-        sans palier : « Aucun palier : le rang et le rôle valent à toute transcendance. »
-  .card « Kit »     card-head : titre · badges
-     PRIORITÉ DE SKILLS  .form : [Skill 1] [Skill 2] [Ultimate] (nombre, 1 à 3) « 1 à 3 ; vide = non renseigné. » — une valeur hors de 1 à 3 : champ rouge, l'erreur dessous, rien n'est envoyé
-     TAGS  les tags humains en cases (.check : free) ; dessous « déduits des données » puis les tags du jeu en .badge.off (lecture)
-  .card « Vidéos » (pleine largeur ; B48 : éditable)  card-head : titre · badge edit « modifié » · badge ko « refusé » · badge off du compte
-     .c-videos, une ligne par vidéo : miniature 120 × 68 (YouTube seul) · titre · badge off de la plateforme (« twitch », « bilibili » — rien pour YouTube) · auteur · date · ✕ (.btn.icon, au bout) ; filet accent à gauche d'une vidéo AJOUTÉE ; « aucune vidéo » ; le refus du serveur dessous, en rouge
-     AJOUTER UNE VIDÉO  le formulaire partagé (`video-add.js`, plus haut), sans libellé : la vidéo se pose en fin de liste
-     chaque vidéo ajoutée ou retirée compte pour un changement dans la savebar ; la liste part ENTIÈRE, dans l'ordre de la page (`curated.videos`), contrôlée contre `was` comme les autres champs
-#c-panel — Pros / Cons (F24) : .c-cols, UNE .card par colonne, côte à côte (une seule sous 1000 px)
-  .card « Pros » | .card « Cons »   card-head : titre · badge off (le compte de lignes) · badge edit « modifié » · badge ko « refusé » · .lbl « une ligne par pro ; dans chaque langue, la ligne i traduit le pro i » (le contrat)
-     .c-view  LE RENDU DU SITE (`ProsConsSection`), sur le fond de la page : une ligne (.c-vl) par rang = la puce du composant (.c-sign : `+` émeraude pour les pros, `−` rouge pour les cons) puis l'aperçu de la ligne (.c-pv, 13 px, première lettre en capitale) dans la langue de la savebar — les segments que le site rendra (icône + libellé dans la couleur du site, un effet sur sa tuile noire teintée, un item sur son cadre), un tag inconnu en ROUGE ; le texte BRUT tant que l'aperçu n'est pas arrivé ; atténué pendant que la requête court ; filet accent à gauche pour un rang modifié, rouge pour un rang refusé ; « Aucun pro. » / « Aucun con. »
-     [textarea EN, une ligne = un pro, qui grandit avec ses lignes — les lignes vides ignorées, pas de numérotation]   (bord danger quand un rang est refusé)
-     .c-shift  en ambre, quand l'anglais a bougé : ce que l'enregistrement fera des traductions — « 1 ligne nouvelle sans traduction, 2 traductions orphelines retranchées » (A47) ; vide, rien
-     .c-err  les refus de la colonne : ceux de la page (« Cons · fr : 3 lignes, l'anglais en a 2 »), puis ceux du serveur par rang (« Pro 3 : tag inconnu … »)
-     <details> [Traductions (5)] · badge warn « à retraduire » (une ligne nouvelle a pris la place d'une ligne traduite) · « 3 / 5 » (les langues traduites à chaque rang)   — replié ; déplié : cinq textarea fr · es · jp · kr · zh, trois par rangée (une seule dans `.c-cols` sous 1300 px), chacune UNE LIGNE PAR RANG, placeholder = l'anglais ligne à ligne ; dessous (.c-tc) ses rangs écrits « 4 / 5 » et, en ambre, « 6 lignes, l'anglais en a 5 » quand elle en a trop
-     une traduction qui a MOINS de lignes que l'anglais laisse les rangs manquants vides (« pas traduit », à traduire) ; PLUS de lignes, tapées en trop : une erreur de la page (savebar « 1 erreur », carte cerclée, point rouge), rien ne part tant qu'elle reste
-     réordonner, insérer, effacer = le faire dans l'anglais ; les traductions SUIVENT LEUR LIGNE (A47), dans les textarea des langues aussi — une ligne retouchée est nouvelle, sans traduction
-  sous les deux cartes : [Traduire] (.btn.ghost, `title` : les lignes périmées ou pas encore traduites, il ÉCRASE leurs traductions) · badge error (son refus) · le refus du champ entier (`stale`, forme)
-#c-panel — Synergies : .c-syn, une pile de .card.c-group, une par groupe
-  .card   card-head : « Groupe 1 » · badge edit « modifié » · badge ko « refusé » … ✕ à droite (retire le groupe)
-     .c-heroes : des tuiles (.c-hero : la vignette de perso en 44 px et le nom dessous — `heroTile` avec `name`, B45 —, ✕ au coin) puis [＋ héros] (.btn.ghost.sm — le picker de héros en `multi`, les héros du groupe cochés, le perso de la fiche exclu)
-     la raison : le TEXTE d'une ligne, comme un pro
-  sous la pile : [＋ groupe] [Traduire] · badge error · le refus du champ ; « Aucune synergie. »
-#c-panel — Skills : .c-cols, une .card.c-skill par carte de skill, deux par rangée (une seule sous 1000 px) — mains, passifs, chaîne, duo
-  .card   card-head : icône du skill 36 px (le duo n'en a pas) · nom · id · type (chasse fixe) · badge edit « modifié » · badge ko « refusé »
-     .c-desc   la description telle que le jeu l'écrit, en anglais : ses couleurs, ses sauts de ligne (`gameText` de `gear-view.mjs`)
-     .c-chips  les chips d'effets, puis [＋ effet] (.btn.ghost.sm)
-        une chip = la `.chip` de la charte : tuile de l'effet 22 px (.pv-fx de `pv.css` : fond noir, l'icône en masque teinté buff ou debuff ; cadre vide sans icône) · nom · ✕ (`title` de la chip = sa ref)
-        ✕ sur une chip du kit la MASQUE : pointillés, atténuée, nom barré, et [rétablir] à la place de ✕
-        un effet AJOUTÉ : badge edit « ajoutée », son ✕ le retire
-        bord accent (.dirty) : la chip n'est pas dans l'état que le disque porte
-     .c-err    le refus de la carte, en rouge
-  [＋ effet] ouvre le picker partagé sur le catalogue des effets : « Ajouter un effet — <skill> », la recherche sur le nom, [Tous | Buffs | Debuffs], des tuiles en lignes (tuile 28 px + nom) ; les homonymes sont départagés (« Barrier (buff) », « Barrier (irremovable, buff) ») ; un effet déjà ajouté à la carte n'est plus proposé
-  sous les cartes : le refus du champ entier (cartes illisibles au serveur) ; .empty « Kit illisible : … » / « Aucune carte de skill. »
-  puis, EN LECTURE (F31 — aucun bouton, hors savebar) : .card.c-wide « Bursts » (une colonne .c-burst par burst : « Burst n · <coût> AP », .c-desc, ses chips sans ✕) et .card.c-wide « Transcendance » (table : palier · « +x % ATK · +y % DEF · +z % HP » cumulés · lignes du passif) ; absentes sans burst, sans palier ; sur la carte burstable, une chip que seuls ses bursts apportent porte le badge off « via burst 1, 2 »
-#c-panel — EE : .c-cols — l'en-tête en pleine largeur, puis Rangs | Passifs côte à côte, puis Chips en pleine largeur (une colonne sous 1000 px)
-  .card.pad.c-ee  l'en-tête : la tuile d'item 56 px (`itemTile` de `gear-view.mjs` — cadre de rareté, icône, étoiles) · le nom dans la couleur du grade · « porté aussi par <perso> » en .lbl quand le site montre un second porteur
-  .card « Rangs »    card-head : titre · badge edit « modifié » · badge ko « refusé »
-     .form : [Au déblocage ▾] [À +10 ▾] — la cellule de Rangs (`eeRank`, `eeRank10`), sur l'échelle des EE (S à D) plus vide ; son refus dessous
-     « Les colonnes « EE base » et « EE +10 » de la grille Rangs. » (.lbl)
-  .card « Passifs »  card-head : titre · « en lecture »
-     par passif : badge off « Déblocage » / « +10 » · son nom · son texte tel que le jeu l'écrit (.c-desc)
-  .card « Chips » (pleine largeur)   card-head : titre · badges
-     .c-chips  la rangée d'une carte de Skills : les chips que les passifs posent (✕ masque → pointillés, [rétablir]), les effets ajoutés (badge « ajoutée », ✕ retire), [＋ effet] (le picker d'effets de Skills, « Ajouter un effet — <EE> ») ; « aucune chip » quand il n'y en a pas
-     .c-err    le refus des chips, en rouge
-     .c-memo   l'aide-mémoire : une ligne .lbl par chip VISIBLE et par ajout que le jeu décrit — tuile de l'effet · nom en gras — sa description
-.card.ko (une carte qui porte un refus ou une erreur) : bord danger
-le hash : `#character/<id>/<sous-onglet>` (`fiche` · `pros-cons` · `synergies` · `skills` · `ee` · `gear` ; `#character/<id>` = `fiche`, un sous-onglet inconnu aussi, et `ee` pour un perso sans EE) — la page l'écrit au choix du perso et du sous-onglet : recharger y revient
-   `#character/<id>/skills/picker/<n>` ouvre en plus le picker d'effets de la n-ième carte (à partir de 1) — pour le banc, la page ne l'écrit pas
+.split-cols #c-split
+  #c-side.split-list
+     [Nom ou alias]  le nom, les alias et les mots de recherche du jeu (`/api/names/state`)
+     [Tous les héros ▾ | Sans Pros / Cons (83) | …]  un champ vide : la liste ne montre qu'eux, et un clic ouvre LÀ OÙ LE CHAMP SE RÈGLE
+        le nom court et les tags sont facultatifs : pas au menu, sauf choisis depuis l'avancement
+     .seg #c-el  [Tous] puis les cinq éléments (`IG_Turn_Element_*`)
+     #c-heroes.split-rows  .row-btn : la vignette 36 px (`heroTile`, sans icônes) · nom · élément · classe (`IG_Turn_Class_*`)
+  #c-sheet.split-sheet
+     sans héros : .c-recap « Ce qui est rempli », une ligne par champ — nom, jauge, « 49 / 132 » (vert au complet) ; un clic pose le filtre de la liste
+     #c-who  vignette 56 px, nom, élément · classe · sous-classe · étoiles · chaîne ; [Avancement] [Extraction] [Voir sur le site ↗]
+     #c-tabs  [Fiche] [Pros / Cons] [Synergies] [Skills] [EE] [Gear reco]
+        le point : rouge, un refus ou une erreur ; accent, modifié ; jaune, un champ encore vide au disque (`title` : lequel)
+        [EE] éteint sans EE ; clavier ← → Début Fin
+     #c-panel (ou #c-gear pour Gear reco)
+  .savebar #c-bar  « 3 changements » · « 1 refus » · « pas enregistré : Gear reco » … [Annuler] [Enregistrer]
+     dessous, une ligne par envoi (.c-notes) : l'avis « le disque a changé » de la fiche, des noms, des builds (`#g-bar`, avec « Remettre »)
+au téléphone : la liste, ou la fiche (`open` sur `.split-cols`) ; [← Liste] revient sans rien fermer
 ```
 
-Le récap de l'arrivée vient de `GET /api/character/coverage`
-(`characterCoverage` : `{ total, fields: [{ key, label, sub, hint?, done, missing }] }`,
-gardé au serveur tant qu'aucun des cinq curés lus ni les dates de sortie
-générées n'ont bougé), RELU à chaque venue sans perso — un enregistrement
-vient peut-être de bouger les comptes ; le dernier lu reste à l'écran pendant
-la lecture.
-Le roster vient de `GET /api/character/roster`, lu UNE fois pour la page
-(`readHeroRoster()` de `lib.js`, partagé avec les vignettes) ; la fiche d'un
-perso de `GET /api/character/state?id=` (`characterSheetState` : sa ligne, sa
-chaîne, ses tags dérivés, son entrée curée entière, ses rangs et les listes de
-leurs menus, les tags humains, ses vidéos — la page n'en recopie aucun), relue
-à chaque venue sur l'onglet quand rien n'est en attente (un rang a pu changer
-dans Rangs). Les rangs sont des CELLULES, celles de Rangs : même forme
-envoyée, même refus par cellule. « Enregistrer » envoie toute la fiche à
-`POST /api/character` (`saveCharacterSheet`) — les cellules modifiées, les
-champs hors rangs qui ont bougé (chacun entier), et l'entrée que la page
-avait chargée (`was`) — pour UN commit `chore(characters): <perso>`, puis
-relit le disque. Une cellule enregistrée ou refusée n'est plus « modifiée » :
-la refusée montre la valeur du disque, cerclée, son refus dessous. Un champ
-hors rangs refusé garde sa saisie — sauf si c'est le disque qui avait changé
-sous lui (`stale`, rien n'est alors écrit) : il montre le disque. Une frappe
-ne redessine pas la carte (le champ garde le curseur) : ses badges, le point
-du sous-onglet et la savebar suivent ; seule la table des paliers est
-redessinée, quand un palier est ajouté, retiré ou déplacé. « Annuler » relit
-le disque. Changer de perso ou quitter l'onglet avec des changements en
-attente demande confirmation (`canLeave`).
+**Une barre, trois envois.** « Enregistrer » envoie l'un après l'autre, chacun
+avec sa garde et son commit, seulement ce qui a bougé : la fiche
+(`POST /api/character`), le nom court et les alias (`POST /api/names`), les
+builds (`POST /api/gear-reco`). Une erreur de la page, où qu'elle soit, retient
+tout. Un envoi refusé n'arrête pas les suivants : sa saisie reste, la barre le
+nomme (`data-failed`), le journal donne sa raison et ce qui est passé. « Annuler »
+relit les trois. Quitter l'onglet ou changer de héros avec des changements en
+attente : sur confirmation.
 
-Pros / Cons et Synergies (B42) sont des TEXTES À TAGS INLINE (`{B/…}`,
-`{SK/Aer|S3}`…), sur le modèle de la Note de Gear reco : l'anglais se saisit,
-« Traduire » génère les autres langues, à relire. Une ligne compte dans la
-savebar dès qu'elle diffère du disque — ajoutée (vide, elle ne compte pas et
-ne part pas), modifiée, retirée ; chaque liste part ENTIÈRE (`curated.prosCons`
-avec ses deux listes, `curated.synergies`), les langues d'un texte dans
-l'ordre où le fichier les portait. L'aperçu : UNE requête pour toutes les
-lignes du sous-onglet montré (`POST /api/character/preview` →
-`renderInlineBatch`, l'aperçu de l'admin), 400 ms après la dernière frappe,
-dans la langue de la savebar — une langue qu'une ligne ne porte pas se replie
-sur l'anglais, comme au rendu ; les segments sont rendus par `noteHtml` de
-`gear-view.mjs`, COMME LE SITE (`InlinePreview.tsx`), famille par famille :
-une icône (18 px) et son libellé dans la classe de couleur du site, à 2 px
-(`InlineIcon`) ; un effet sur LA TUILE du site (`effectTile`, `.pv-fx` — fond
-noir arrondi, l'icône en masque de luminance teinté de sa nature sur trois
-couches, `--buff-tint` / `--debuff-tint` ; une icône « Interruption » garde
-ses couleurs), son nom souligné ; un item sur le cadre de son grade
-(`SLOT_FRAME`, `singularity` compris), une stat avec son icône, à 4 px
-(`.pv-seg.wide`). Le tooltip du site passe en `title` — « nom — description »,
-sans les balises de couleur du jeu, et rien sans description — et ses liens ne
-sont pas posés. Les règles sont dans UNE feuille, `ui/pv.css`, liée par
-`index.html` avant les onglets : les jetons du site qui manquent à `quick.css`
-(`--buff`, `--debuff`, `--buff-tint`, `--debuff-tint`, `--stat`,
-`--highlight`, `--equipment`, recopiés de `globals.css`), ses classes de
-couleur (`text-buff`, `text-item-legendary`, `text-earth`…), les segments
-(`.pv-*`) et la tuile — pour la fiche, la note d'un build de Gear reco, Guides
-et Événements, qui n'en gardent que leur conteneur.
-`effectTile(env, icon, isDebuff, px)` est aussi la tuile des chips d'effets
-de la fiche (22 px, 28
-dans le picker), de Monstres (22 et 28 px), d'Extraction (22 px) et de l'onglet Effets (28 et 48 px) : le module pose le côté
-quand ce n'est pas les 18 px d'un texte. « à retraduire » : l'anglais a bougé depuis le chargement (ou
-depuis le dernier « Traduire ») et des traductions sont en place ; enregistré
-sans traduire, le badge reste après un rechargement (`late` de l'état,
-`ui/late.mjs`). « Traduire »
-envoie les textes anglais du sous-onglet à `POST /api/translate` et ÉCRASE les
-cinq autres langues, l'anglais fait foi ; ce qu'il vient de traduire se
-déplie ; un refus (pas de clé, le moteur) va au journal et à côté du bouton,
-rien ne bouge. À l'enregistrement le serveur CONTRÔLE avant d'écrire, comme
-les notes de Gear reco : chaque tag de chaque langue par la résolution du
-site (`checkText`), l'anglais présent, la parité des balises d'un texte écrit
-dans toutes les langues, les héros d'une synergie dans le roster, pas de
-groupe sans héros. Un écart est un refus SITUÉ (`list`, `index` dans la liste
-envoyée) : la ligne garde sa saisie, son message dessous, sa carte cerclée,
-le point rouge sur son sous-onglet — y retoucher le lève. `refs` de l'état
-(`buildInlineRefs`, les listes de saisie assistée de l'admin) est servi, pas
-encore lu par la page : ce n'est PAS le contrôle (à apparence égale elle ne
-garde qu'une clé d'effet).
+**Fiche** : « Rangs » (PvE, PvP, EE, EE +10, rôle — les cellules de Rangs, même
+forme envoyée, même refus par cellule —, puis les paliers de transcendance),
+« Skills et tags », « Nom court et recherche » (`tabs/hero-names.js` : le nom
+complet et son verdict de largeur, le nom court et le sien, les alias ; les mots
+déjà cherchables repliés), « Vidéos » (`video-add.js`).
 
-Pros / Cons a changé de forme avec F24 (revue de Sevih du 12/10 : « plutôt
-que d'avoir 1 section par pro, 1 section avec tous les pros en texte et le
-rendu ») : le MODÈLE et le serveur ne bougent pas — deux listes de textes
-localisés, dans l'ordre du fichier —, mais une colonne est UNE carte : le
-rendu du site en tête (`ProsConsSection`, la puce `+` émeraude ou `−` rouge
-par rang, l'aperçu de la ligne dans la langue de la savebar, le texte brut
-tant qu'il n'est pas arrivé, redessiné à chaque frappe de l'anglais), puis UN
-texte anglais, une ligne par pro (les lignes vides ignorées, pas de
-numérotation), puis les traductions repliées, une textarea par langue, elle
-aussi une ligne par rang. LE RANG EST L'IDENTITÉ d'une ligne : la ligne i de
-chaque langue traduit le pro i (dit dans l'en-tête de la carte), un pro se
-compare au disque par son rang (la savebar compte les rangs qui diffèrent,
-un rang que le disque porte et que la page n'a plus compris), un refus du
-serveur se pose sur son rang (rouge dans le rendu, « Pro 3 : … » sous le
-texte, `pros:<rang>`). Une traduction qui a MOINS de lignes que l'anglais
-laisse les rangs manquants vides — « pas traduit », « 4 / 5 » dessous ; PLUS
-de lignes, c'est une erreur de la page (« 6 lignes, l'anglais en a 5 » en
-ambre sous la textarea et sous la carte, « 1 erreur » dans la savebar, point
-rouge) : rien ne part tant qu'elle reste, et la page ne retranche rien
-d'elle-même — pendant un réordonnement par couper-coller l'anglais passe
-par moins de lignes, retrancher les traductions à ce moment les perdrait.
-Les traductions SUIVENT LEUR LIGNE (A47) : chaque rang retient l'anglais que
-ses traductions traduisent (celui du disque, ou du dernier « Traduire »), et
-une ligne anglaise identique à cet anglais les garde, effacée plus haut,
-insérée ou déplacée ; une ligne retouchée est nouvelle, sans traduction. Les
-textarea des langues, le rendu et les comptes montrent déjà ce qui s'écrira ;
-sous l'anglais, en ambre (`.c-shift`), ce que l'enregistrement fera : « 1
-ligne nouvelle sans traduction, 1 traduction orpheline retranchée » — les
-orphelines sont celles d'un anglais que plus aucune ligne ne porte, gardées
-de côté tant que la fiche n'est pas enregistrée (retaper la ligne les rend).
-La colonne part PAR RANG avec `from`, le rang qui porte les traductions de
-chaque ligne anglaise : c'est le serveur qui réaligne (`cleanProsCons`) et
-retranche. « À retraduire » : une ligne nouvelle a pris la place d'une ligne
-traduite. « Traduire » n'envoie
-que les lignes périmées ou qu'une langue n'a pas ; une ligne traduite partout
-et à jour ne repart pas (le `title` du bouton le dit) ; ce qu'il a traduit
-déplie les « Traductions » de sa colonne. L'aperçu reste UNE requête pour les
-rangs des deux colonnes (`pros:<rang>`, `cons:<rang>` ; un rang sans anglais
-n'y est pas). Synergies garde le TEXTE de B42, une ligne par groupe.
+**Pros / Cons, Synergies** : des textes à tags inline, par `text-field.mjs`. En
+tête de l'onglet [Traduire] [Tout retraduire] et les langues à droite
+(`langs.mjs`). UNE carte par colonne : le rendu du site numéroté (`numbered` ; le
+chiffre vert pour un pro, rouge pour un con ; un filet accent sur une ligne
+modifiée, rouge sur une refusée), puis UN texte, une ligne par point, la langue
+ouverte à côté. Les lignes vides ne comptent pas.
 
-Skills (B39) porte l'éditeur de kit de l'admin (`CharacterKitEditor`) : la
-présentation seule, la donnée extraite reste fidèle aux tables. `kit` de
-l'état sert tout — les cartes et leurs chips telles que l'admin les calcule
-(`characterKitCards` de `src/lib/admin/character-kit.ts`, sur l'extraction du
-jeu ; les icônes de skill sont celles du site), ce que
-`data/curated/character-skills.json` masque (`chipHide`) et ajoute
-(`chipAdd`) sur CES cartes, le catalogue des effets et le dossier de leurs
-icônes ; sans tables du jeu sur le poste, `kit.error` le dit et le reste de la
-fiche se lit. Un geste sur une chip redessine SA carte seule (le focus reste
-sur la chip, ou va à « ＋ effet ») ; la savebar compte chaque chip masquée,
-rétablie, ajoutée ou retirée, le point du sous-onglet suit. « Enregistrer »
-joint `kit` à l'envoi de la fiche : les seules cartes modifiées, leurs deux
-listes ENTIÈRES (une ref héritée du fichier, que la carte ne montre pas, y
-reste). Le serveur recalcule les cartes du perso, n'écrit que les listes qui
-bougent (`applyCharacterKitCuration`) et refuse, SITUÉ à la carte (`card`),
-une ref ajoutée qui n'est pas une chip de la carte ou un effet du catalogue ;
-le commit — toujours UN, `chore(characters): <perso>` — porte alors AUSSI
-`character-skills.json`. Une carte refusée garde sa saisie, cerclée, son
-message dessous ; y retoucher le lève.
+- Les traductions suivent leur ligne (`alignLines`) : inchangée ou déplacée, elle
+  garde les siennes ; retouchée, elles restent, « à retraduire » ; nouvelle, elle
+  n'en a pas ; coupée puis recollée, elle les retrouve tant que la fiche n'est pas
+  relue. Une ligne retouchée ET déplacée sans certitude est nouvelle.
+- Plus de lignes traduites que d'anglais : une erreur de la page, rien ne part —
+  retrancher perdrait un texte pendant un couper-coller.
+- « Traduire » remplit les langues qui manquent, et refait toutes celles d'un texte
+  dont l'anglais a bougé ; celui d'un champ ne vaut que pour lui ; « Tout
+  retraduire » demande confirmation. Ce qui vient d'être traduit se montre.
+- L'aperçu (`POST /api/character/preview`) : une requête par langue à l'écran pour
+  tout l'onglet, 400 ms après la dernière frappe ; en attendant, le rendu précédent
+  atténué, ou le texte brut. Un tag que le site ne connaît pas sort en rouge.
+- Un refus est situé (`list`, `index` dans l'envoi) : la ligne, sa carte, le point
+  du sous-onglet ; y retoucher le lève.
+- Une synergie : ses héros en vignettes de 44 px, [＋ Héros] (le picker partagé en
+  `multi`, le héros de la fiche exclu), sa raison.
 
-EE (B43) porte l'éditeur des EE de l'admin (`EeCuratedEditor`), DANS la fiche
-du perso qui le porte. `ee` de l'état sert tout (`null` : pas d'EE, l'onglet
-est éteint) — l'item (nom, `icon` sous `images/equipment`, grade, étoiles), le
-second porteur que le site montre (`companion`), ce que la section `ee` de
-`data/curated/equipment.json` en cure (`rank`, `rank10`, `chipHide`,
-`chipAdd`), les chips AUTO (`eeEditorChips`), les passifs, et le catalogue de
-Skills avec la description de chaque effet ; `eeTiers` est l'échelle des deux
-rangs. Les rangs sont des CELLULES (`eeRank`, `eeRank10`), les mêmes que dans
-Rangs : elles partent dans `ranks`, comptent dans CE sous-onglet, se refusent
-une à une. Les chips sont UNE carte de Skills (`chipHtml` lit ses listes par
-`eeAt`) : un geste redessine la carte « Chips » seule, aide-mémoire compris.
-« Enregistrer » joint `ee` à l'envoi quand une chip a bougé — ses deux listes
-ENTIÈRES et l'entrée curée que la page avait chargée (`was`). Le serveur
-refuse `stale`, sans rien écrire, si le disque en porte une autre (Rangs ou
-l'admin a écrit entre-temps), contrôle les refs (`planEe` : masquer vise une
-chip de l'EE, ajouter un effet du catalogue ; une ref héritée du fichier
-reste) et écrit par UN SEUL `upsertEeCurated`, le rang des cellules et les
-chips fusionnés — le store prend les quatre champs d'un coup, deux écritures
-s'écraseraient. Le commit, toujours UN, porte alors `equipment.json`.
+**Skills, EE** : le texte du jeu dans un bloc de rendu, puis les effets en chips —
+tuile de l'effet, nom BLEU pour un buff, ROUGE pour un debuff. ✕ masque une chip du
+kit (barrée, [rétablir]) ou retire un ajout ; [＋ Effet] ouvre le picker partagé.
+« Bursts » et « Transcendance » sont repliés, en lecture. L'EE garde ses passifs en
+lecture et ses effets ; ses deux rangs sont dans « Fiche ». Ce sont les listes de
+`character-skills.json` et `equipment.json`, envoyées ENTIÈRES (une ref héritée
+reste), avec l'entrée chargée (`was`).
 
-Propres à l'onglet, dans `tabs/character.css` : `.c-char`, `.c-who` et
-consorts (l'en-tête de perso), `.c-tabs`, `.c-cols`, `.c-card`,
-`.c-body`, `.c-cell`, `.c-rkico`, `.c-pt` (la cellule de Rangs, recopiée),
-`.c-tiers`, `.c-err`, `.c-tags`, `.c-derived`, `.c-videos` ; pour les textes :
-`.c-pv-lang`, `.c-seg`, `.c-lines`, `.c-line`, `.c-text`, `.c-pv`, `.c-trs`,
-`.c-ko`, `.c-syn`, `.c-group`, `.c-heroes`, `.c-hero` (les segments, leurs
-couleurs et la tuile d'effet sont dans `pv.css`, pour la fiche ET pour Gear
-reco) ; pour Skills : `.c-skill`,
-`.c-skico`, `.c-skid`, `.c-desc`, `.c-chips`, `.c-chip`, `.c-chn` ; pour EE :
-`.c-ee`, `.c-een`, `.c-passive`, `.c-memo`, et la tuile d'item `.gv-*` de
-Gear reco recopiée sous `.c-ee` (`gear.css` ne la règle que sous `#c-gear`).
+Le hash : `#character/<id>/<sous-onglet>` (`fiche` par défaut, et pour un
+sous-onglet inconnu). `…/skills/picker/<n>` ouvre le picker d'effets de la n-ième
+carte, pour le banc.
 
-### Fiche perso › Gear reco (fait — B29, pickers C7, tuiles C8, aperçu C9, onglets de builds B32 ; sous-onglet de la fiche — B40)
+L'avancement vient de `GET /api/character/coverage` (`characterCoverage`), relu à
+chaque venue et après un enregistrement ; le roster est lu une fois pour la page ;
+la fiche (`GET /api/character/state?id=`) est relue à chaque venue quand rien n'est
+en attente. Une cellule refusée montre le disque, cerclée ; un autre champ refusé
+garde sa saisie. `pv.css` porte les couleurs du site, les segments et la tuile
+d'effet, pour toutes les sections.
 
-Les builds du perso de la fiche. Ce n'est plus une section mais un MODULE,
-`tabs/gear.js`, que `character.js` monte dans son hôte `#c-gear` à la première
-venue sur le sous-onglet (`mountGear(host, charRow, { build, picker, onChange })`),
-dont il compte les builds en attente (`gearChanges()`) et qu'il vide quand la
-fiche change de perso (`gearReset()`). Le module pose lui-même son markup — pas
-de `tabs/gear.html` — et sa feuille, `tabs/gear.css`, est chargée par
-`character.css` (`@import`) : tout y est sous `#c-gear`. Son UI est celle de
-l'ancienne section, moins l'en-tête de perso et « Changer de perso », que la
-fiche porte. Deux barres à l'écran, donc : celle de la fiche, qui ne compte ni
-n'envoie les builds, et la sienne — `POST /api/gear-reco`, son commit à part
-(`chore(gear-reco): <perso>`). `dirty` et `canLeave` de la section, et la
-confirmation avant de changer de perso, comptent les deux.
+### Fiches héros › Gear reco
+
+Les builds du héros de la fiche : un MODULE, `tabs/gear.js`, que `character.js`
+monte dans son hôte `#c-gear` à la première venue
+(`mountGear(host, charRow, { build, picker, onChange })`). Il n'a pas de barre : la
+fiche compte ses builds en attente (`gearChanges()`), ses erreurs (`gearBad()`),
+les envoie (`gearSave()`, un commit à eux, `chore(gear-reco): <perso>`), les relit
+(`gearReload()`) et le vide en changeant de héros (`gearReset()`). Ses avis vont
+dans `#g-bar`, une ligne de la barre. Sa feuille, `tabs/gear.css`, est chargée par
+`character.css` ; tout y est sous `#c-gear`.
 
 ```
-#c-gear (le `tabpanel` du sous-onglet ; `#c-panel` est alors caché) — la pile d'une section, 18 px d'écart
-p.hint     « Les builds ont leur barre et leur commit à eux : « Enregistrer » de la fiche, au-dessus, ne les envoie pas. … »
-.savebar   1 changement · 1 erreur · « Build PvP : stat principale non permise » Aperçu [en|fr|es|jp|kr|zh] [＋ build] [Annuler] [Enregistrer]
-.g-tabs (role tablist ; absente sans build)  [Speed] [High Crit ●] [Build 3 ●] — un onglet par build, dans leur ordre : son nom calculé, ou « Build n » ; le `.tab` des sections de la coquille en 32 px (filet accent sous l'actif) ; un point accent = build nouveau ou modifié, pas encore enregistré (ce que compte la savebar), un point rouge = build en erreur (un onglet caché ne cache pas une erreur)
-   clavier : ← → (les bouts se rejoignent), Début, Fin — l'onglet est montré aussitôt et prend le focus (`tabindex` 0 sur l'actif, -1 ailleurs)
-   « ＋ build » et « Dupliquer » activent le nouveau, « Monter » / « Descendre » emmènent l'onglet, « Supprimer » active le voisin précédent, « Annuler » et « Enregistrer » (ceux de SA barre) gardent l'onglet, un autre perso revient au premier
+#c-gear (le `tabpanel` du sous-onglet ; `#c-panel` est alors caché)
+.c-tools #g-tools  [Traduire] [Tout retraduire] … les langues : les notes de TOUS les builds du héros
+.g-tabs (role tablist)  [Speed] [High Crit ●] [＋ Build] — un onglet par build ; point accent, nouveau ou modifié ; rouge, en erreur
+   clavier : ← → (les bouts se rejoignent), Début, Fin
+   « ＋ Build » et « Dupliquer » activent le nouveau, « Monter » / « Descendre » emmènent l'onglet, « Supprimer » active le voisin précédent
 .card (LE build montré — un seul à la fois, `#g-list` est le `tabpanel`)  card-head : « Build » nom (`strong.g-name`, CALCULÉ depuis les sets et les mentions, jamais saisi ; « sans nom ») badge « modifié » · dupliquer ↑ ↓ ✕ (btn icon)
    .g-tags sous la tête : une bascule par mention ajoutée au nom (.btn.ghost.sm, `aria-pressed` ; la liste fermée du serveur)
-   grille 2 colonnes, 18 × 28 px : Armes | Talismans (badge preset $slug, ou « sans preset ») | Amulettes | Sets | Substats (le seul menu de preset, + « régler à la pièce ») | Note (pleine largeur : UNE textarea, l'anglais ; dessous [Traduire] [Tout retraduire] badge error · « 212 caractères » à droite — « Tout retraduire » (B60) envoie toute note anglaise non vide du perso et ÉCRASE ses cinq langues, à jour ou non ; « Traduire » renvoie aussi une note corrigée puis enregistrée sans traduire ; puis « Traductions (5) » replié, badge warn « à retraduire », 5 textarea fr · es · jp · kr · zh, trois par rangée)
-   une arme, une amulette = [bouton 240px : tuile d'item 44 px + nom coloré par le grade, un clic ouvre le picker du slot] [ses stats principales en bascules, aria-pressed] ✕ ; « ＋ arme » (.btn.ghost.sm) ouvre le même picker
-   talismans = une rangée de tuiles (tuile d'item 44 px + nom + ✕), « ＋ talisman » ouvre le picker
+   grille 2 colonnes, 18 × 28 px : Armes | Talismans (badge preset $slug, ou « sans preset ») | Amulettes | Sets | Substats (le seul menu de preset, + « Régler à la pièce ») | Réacteur et Module Chaos | Note (pleine largeur, `text-field.mjs` : le rendu, l'anglais, la langue ouverte)
+   une arme, une amulette = [bouton 240px : tuile d'item 44 px + nom coloré par le grade, un clic ouvre le picker du slot] [ses stats principales en bascules, aria-pressed] ✕ ; « ＋ Arme » (.btn.ghost.sm) ouvre le même picker
+   talismans = une rangée de tuiles (tuile d'item 44 px + nom + ✕), « ＋ Talisman » ouvre le picker
    sets = une rangée par combo : [tuiles helmet + armor du premier set, 32 px] nom « 2p » + [tuiles gloves + shoes du second] nom « 2p » … badge $slug ou « sans preset » ✕ (un set joué à 4 : ses quatre tuiles, « 4p ») ; « Composer un mix… » est la seule façon de les éditer (un principal, des secondaires)
 le picker de pièces (UNE modale pour les armes ou les amulettes, les talismans, les sets — `gPkOpen`, lot C7 ; le perso, lui, se choisit dans la fiche) : titre + badge · recherche · rangée de filtres optionnelle (le groupe segmenté des sets) · grille de tuiles (tuile d'item 64 px, nom coloré dessous, badge AP / CP ou « hors classe » ; un set = ses quatre pièces de 34 px en grille 2 × 2 ; anneau accent sur le choix, pastille ✓ en haut à gauche, `disabled` grisé — un set sans bonus 2 pièces parmi les secondaires) · un pied [récapitulatif] [Annuler] [Valider]
    clavier : Entrée dans la recherche = « Valider » (Ctrl + Entrée aussi) ; Entrée ou Espace sur une tuile la coche ou la décoche ; Échap, la croix, le voile ferment sans rien poser ; Tab reste dans le panneau
-   en bas de la carte, sur le fond de la page : ▾ APERÇU (un bouton, `aria-expanded` ; ouvert d'office, rien n'est retenu) puis le build COMME LA FICHE PERSO le montrera — rangées à étiquette de 96 px (Weapon | Accessory | Talisman : tuile 44 px, nom au grade, puces de stat principale ; Armor Set : une ligne par combo, tuiles 32 px, puis la légende des bonus ; Substat Priority en barre, comme `SubstatPrioBar` — par stat, icône 14 px et abréviation, puis six segments de 6 px, pleins en jaune `#facc15` jusqu'à son rang, le reste en gris `#3f3f46`, 336 px au plus ; Notes : icône + libellé coloré par balise, une balise que le site ne résout pas en ROUGE, une pièce inconnue aussi) ; rien n'y est cliquable, une description passe en `title`
+   en bas de la carte, sur le fond de la page : ▾ SUR LE SITE (un bouton, `aria-expanded` ; ouvert d'office, rien n'est retenu) puis le build COMME LA FICHE PERSO le montrera — rangées à étiquette de 96 px (Weapon | Accessory | Talisman : tuile 44 px, nom au grade, puces de stat principale ; Armor Set : une ligne par combo, tuiles 32 px, puis la légende des bonus ; Substat Priority en barre, comme `SubstatPrioBar` — par stat, icône 14 px et abréviation, puis six segments de 6 px, pleins en jaune `#facc15` jusqu'à son rang, le reste en gris `#3f3f46`, 336 px au plus ; Notes : icône + libellé coloré par balise, une balise que le site ne résout pas en ROUGE, une pièce inconnue aussi) ; rien n'y est cliquable, une description passe en `title`
 le hash : `#character/<id>/gear` (écrit par la fiche) ; pour un lien ou le banc, sans que la page l'écrive, `#character/<id>/gear/build/<n>` ouvre sur le n-ième build (à partir de 1, borné) et `…/picker/<slot>` y ouvre en plus un picker (`weapons` / `amulets` / `talismans` / `sets` du build montré) — les deux se combinent : `#character/<id>/gear/build/2/picker/weapons`. Les anciens liens de la section sont REDIRIGÉS par `character.js` : `#gear/<id>…` vaut `#character/<id>/gear…`, `#gear` seul ouvre la fiche sur ce sous-onglet
-l'aperçu (`previewHtml` de `ui/gear-view.mjs`, pur et testé ; classes `.pv-*`) rend ce que répond `POST /api/gear-reco/preview` — les builds de la page résolus par le résolveur du site, dans la langue du groupe segmenté de la savebar (une pour toutes les cartes, `en` d'office). UNE requête pour tous les builds du perso à chaque changement (400 ms après la dernière frappe), gardée par build : changer d'onglet redessine depuis elle, sans requête ; pendant qu'elle court le rendu précédent reste, atténué (`.busy`) ; un refus s'écrit en rouge DANS le bloc — la seule exception à « le journal est le seul retour », l'aperçu se relançant à chaque touche. Les couleurs sont les classes du site (`text-buff`, `text-item-legendary`…) traduites en jetons ; ceux qui manquaient à `quick.css` (`--buff`, `--debuff`, `--buff-tint`, `--debuff-tint`, `--stat`, `--highlight`, `--equipment`) sont recopiés de `globals.css` dans `ui/pv.css`, une fois pour toutes les sections, avec les segments de note (`.pv-seg`, `.pv-fx`…) ; `tabs/gear.css` ne garde que la mise en page du build
+l'aperçu (`previewHtml` de `ui/gear-view.mjs`, pur et testé ; classes `.pv-*`) rend ce que répond `POST /api/gear-reco/preview` — les builds de la page résolus par le résolveur du site, dans la langue ouverte par « Voir les traductions », sinon en anglais. Une requête par langue à l'écran pour tous les builds du héros à chaque changement (400 ms après la dernière frappe), gardée par build : changer d'onglet redessine depuis elle, sans requête ; pendant qu'elle court le rendu précédent reste, atténué (`.busy`) ; un refus s'écrit en rouge DANS le bloc — la seule exception à « le journal est le seul retour », l'aperçu se relançant à chaque touche. Les couleurs sont les classes du site (`text-buff`, `text-item-legendary`…) traduites en jetons ; ceux qui manquaient à `quick.css` (`--buff`, `--debuff`, `--buff-tint`, `--debuff-tint`, `--stat`, `--highlight`, `--equipment`) sont recopiés de `globals.css` dans `ui/pv.css`, une fois pour toutes les sections, avec les segments de note (`.pv-seg`, `.pv-fx`…) ; `tabs/gear.css` ne garde que la mise en page du build
 la tuile d'item (`ui/gear-view.mjs`, pur et testé ; classes `.gv-*` de `tabs/gear.css`) est celle de /equipment (`EquipmentIcon.tsx`) : cadre de rareté `images/ui/bg/TI_Slot_<Grade>.webp`, icône à 6 % de marge, étoiles en bas (18 % de la tuile, chevauchement 30 %), icône d'effet en haut à droite (26 %), icône de classe dessous (24 %) si la pièce n'a qu'une classe ; le nom prend le jeton `--item-*` de son grade (`GRADE_TOKEN`)
 .card.ko (un build refusé) : bord danger, badge « stat principale non permise », le message sous la pièce
 ```

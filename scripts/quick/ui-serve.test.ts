@@ -96,10 +96,15 @@ describe('assemblePage — la coquille et ses onglets', () => {
       );
     }
     expect(menuTabs(assemblePage(page, readTab))).toEqual(TABS);
-    // Et rien dans `tabs/` que la coquille ne réclame pas — sauf Gear reco, qui
-    // n'est plus une section : un module et sa feuille, sans markup à lui.
+    // Et rien dans `tabs/` que la coquille ne réclame pas — sauf deux
+    // modules des Fiches héros : Gear reco (et sa feuille), le nom court et les alias.
     expect(readdirSync(resolve(UI, 'tabs')).sort()).toEqual(
-      [...TABS.flatMap((t) => [`${t}.css`, `${t}.html`, `${t}.js`]), 'gear.css', 'gear.js'].sort(),
+      [
+        ...TABS.flatMap((t) => [`${t}.css`, `${t}.html`, `${t}.js`]),
+        'gear.css',
+        'gear.js',
+        'hero-names.js',
+      ].sort(),
     );
   });
 

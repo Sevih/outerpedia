@@ -200,7 +200,8 @@ describe('hold — toute section qui enregistre se fige pendant l’envoi', () =
     .map((f) => [f, readFileSync(resolve(UI, 'tabs', f), 'utf8')] as const)
     .filter(([, code]) => /-save'\)\.classList\.add\('busy'\)/.test(code));
 
-  it('onze onglets enregistrent par une barre', () => expect(saving).toHaveLength(11));
+  // Les builds partent par la barre de la fiche du héros : pas de barre à eux.
+  it('dix onglets enregistrent par une barre', () => expect(saving).toHaveLength(10));
   it.each(saving)('%s', (_file, code) => {
     const sent = code.slice(code.search(/-save'\)\.classList\.add\('busy'\)/));
     expect(sent).toMatch(/const release = hold\('[a-z]+'\);[^]*finally \{[^}]*release\(\);/);

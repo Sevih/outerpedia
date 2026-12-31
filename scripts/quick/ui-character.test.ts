@@ -227,6 +227,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
   };
 
   type Call = { path: string; body?: unknown };
+  type NameSent = { id: string; short: Text; aliases: string[]; was: unknown };
   type Saved = { ok: boolean; log: string[]; [more: string]: unknown };
 
   /** Gear reco : un build tel que le disque l'écrit, les listes et les presets du serveur. */
@@ -355,23 +356,10 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
         ),
         field('rank', 'Rang PvE', 'fiche', (id) => Boolean(cur[id]?.rank)),
         field('gear', 'Gear reco', 'gear', (id) => Boolean(gear[id]?.length)),
-        field('shortName', 'Nom court', 'names', () => false),
+        field('shortName', 'Nom court', 'fiche', () => false),
       ],
     };
   };
-  /** Un récap à un seul champ, `n` persos manquants : de quoi dépasser les vingt-quatre montrés. */
-  const crowd = (n: number): Coverage => ({
-    total: n,
-    fields: [
-      {
-        key: 'tags',
-        label: 'Tags',
-        sub: 'fiche',
-        done: 0,
-        missing: Array.from({ length: n }, (_, i) => ({ id: `9${i}`, name: `Perso ${i + 1}` })),
-      },
-    ],
-  });
 
   /**
    * La page de quick dans un document happy-dom, comme pour Noms et Effets : la
@@ -405,6 +393,8 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       companion?: { id: string; name: string };
       /** Gear reco : la réponse à un enregistrement des builds (d'office, écrit). */
       gearSaved?: (body: unknown) => Saved;
+      /** Nom court et alias : la réponse à un enregistrement (d'office, écrit). */
+      namesSaved?: (body: unknown) => Saved;
       /** Le récap servi (d'office : celui du disque, cf. `coverage`) ; `null` : le serveur le refuse. */
       coverage?: (() => Coverage) | null;
       /** Aer servi comme une Core Fusion, sa priorité de skills sur le disque ou non. */
@@ -436,7 +426,35 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       chips: { chipHide: {}, chipAdd: {}, ...opts.chips } as { chipHide: Chips; chipAdd: Chips },
       ee: { rank: 'A', rank10: 'S', chipHide: [], chipAdd: [], ...opts.ee } as EeDisk,
       gear: gearDisk(),
+      names: {} as Record<string, { short: Text; aliases: string[] }>,
     };
+    const LANGS = ['en', 'jp', 'kr', 'zh', 'fr', 'es'];
+    /** Noms, tels que le serveur les sert : un nom de 12 lettres et plus « déborde ». */
+    const namesState = () => ({
+      langs: LANGS,
+      width: 80,
+      rows: ROSTER.map((c) => {
+        const { short, aliases } = disk.names[c.id] ?? { short: {}, aliases: [] };
+        const fit = (l: string) => {
+          const s = short[l] ?? short.en;
+          return s ? s.length < 12 : null;
+        };
+        return {
+          id: c.id,
+          name: c.name,
+          full: Object.fromEntries(LANGS.map((l) => [l, c.name])),
+          short,
+          aliases,
+          base: [c.name.toLowerCase(), `jp-${c.id}`],
+          fits: {
+            full: Object.fromEntries(LANGS.map((l) => [l, c.name.length < 12])),
+            short: Object.fromEntries(LANGS.map((l) => [l, fit(l)])),
+          },
+          todo: false,
+        };
+      }),
+    });
+    const nameCalls: unknown[] = [];
     if (opts.coreFusion === 'vide') delete disk.curated[AER].skillPriority;
     if (opts.pros) disk.curated[AER].prosCons = { ...disk.curated[AER].prosCons, pros: opts.pros };
     const calls: Call[] = [];
@@ -485,7 +503,12 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
         const cu = disk.curated[id] ?? {};
         return answer({
           late: opts.late,
-          char: { ...row, chain: 'join', tags: id === AER ? ['ignore-defense'] : [] },
+          char: {
+            ...row,
+            chain: 'join',
+            tags: id === AER ? ['ignore-defense'] : [],
+            site: `https://site.test/en/characters/${row.name.toLowerCase()}`,
+          },
           coreFusion: id === AER && Boolean(opts.coreFusion),
           curated: cu,
           ranks: {
@@ -661,6 +684,24 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
           },
         });
       }
+      if (url.pathname === '/api/names/state') return answer(namesState());
+      if (url.pathname === '/api/names/fit')
+        return answer({ fits: (body as { texts: string[] }).texts.map((s) => s.length < 12) });
+      if (url.pathname === '/api/names') {
+        nameCalls.push(body);
+        const [c] = (body as { changes: NameSent[] }).changes;
+        const out = opts.namesSaved?.(body);
+        if (out) return answer(out);
+        disk.names[c.id] = { short: c.short, aliases: c.aliases };
+        return answer({
+          ok: true,
+          log: ['fait'],
+          refused: [],
+          stale: [],
+          reasons: {},
+          saved: [c.id],
+        });
+      }
       if (url.pathname === '/api/gear-reco') {
         const sent = body as { id: string; builds: GearBuild[] };
         const out = opts.gearSaved?.(body) ?? { ok: true, log: ['fait'], written: true };
@@ -765,22 +806,23 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
           (b as unknown as HTMLButtonElement).disabled ? b.title : '',
           b.querySelector('.dot')?.className ?? '',
         ]),
-      count: () => el('c-count').textContent,
-      /** Le récap : ses lignes telles qu'elles se lisent — libellé, compte, manquants, la suite. */
+      /** L'état de la barre, sans ce que le dernier enregistrement n'a pas écrit (`failed`). */
+      count: () =>
+        [...el('c-count').children]
+          .filter((x) => !x.hasAttribute('data-failed') && !/gardée ici/.test(x.textContent))
+          .map((x) => x.textContent)
+          .join(''),
+      failed: () => el('c-count').querySelector('[data-failed]')?.textContent ?? '',
+      /** L'avancement : ses lignes telles qu'elles se lisent — champ, compte. */
       recap: () =>
-        all('#c-panel .c-cov-row').map((row) => [
-          row.querySelector('strong')?.textContent,
+        all('#c-panel [data-cov]').map((row) => [
+          row.querySelector('.row-txt')?.textContent,
           row.querySelector('.badge')?.textContent,
-          [...row.querySelectorAll('.c-cov-hero')].map((b) => b.getAttribute('title')),
-          row.querySelector('[data-cov-more], .lbl')?.textContent ?? '',
         ]),
-      /** La vignette d'un manquant, dans la ligne d'un champ. */
-      missing: (key: string, id: string) =>
-        all(`#c-panel [data-cov="${key}"] .c-cov-hero`).find((b) => b.dataset.covId === id)!,
       coverages: () => calls.filter((c) => c.path === '/api/character/coverage').length,
       save: async () => {
         el('c-save').click();
-        for (let i = 0; i < 6; i++) await settle();
+        for (let i = 0; i < 12; i++) await settle();
       },
       posted: () => calls.filter((c) => c.path === '/api/character').map((c) => c.body),
       /** La carte Vidéos : ses lignes telles qu'elles se lisent, son formulaire d'ajout. */
@@ -814,13 +856,13 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
           )[0] as unknown as HTMLTextAreaElement
         ).value.replace(/^\n/, ''),
       /** Le rendu du site d'une colonne : ses rangs. */
-      view: (list: string) => all(`#c-panel [data-view="${list}"] .c-vl`),
-      /** Ce rendu tel qu'il se lit : la puce, l'aperçu. */
-      rendered: (list: string) =>
-        all(`#c-panel [data-view="${list}"] .c-vl`).map((li) => [
-          li.querySelector('.c-sign')?.textContent,
-          li.querySelector('[data-pv]')?.textContent,
-        ]),
+      view: (list: string, lang = 'en') =>
+        all(`#c-panel [data-pv-list="${list}"][data-pv-lang="${lang}"] li`),
+      /** Ce rendu tel qu'il se lit, ligne à ligne. */
+      rendered: (list: string, lang = 'en') =>
+        all(`#c-panel [data-pv-list="${list}"][data-pv-lang="${lang}"] li`).map(
+          (li) => li.textContent,
+        ),
       /** La textarea d'une ligne, dans une langue. */
       area: (line: HTMLElement, lang = 'en') =>
         line.querySelector(`textarea[data-lang="${lang}"]`) as unknown as HTMLTextAreaElement,
@@ -869,10 +911,16 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       mention: (id: string) => all(`#g-list [data-act="tag"][data-tag="${id}"]`)[0].click(),
       note: (lang = 'en') =>
         all(`#g-list textarea[data-lang="${lang}"]`)[0] as unknown as HTMLTextAreaElement,
-      gearCount: () => el('g-count').textContent,
-      gearSave: async () => {
-        el('g-save').click();
-        for (let i = 0; i < 8; i++) await settle();
+      /** Nom court et alias : ce qui est parti. */
+      namesPosted: () => nameCalls,
+      /** La liste : ses héros, et un clic sur l'un d'eux. */
+      name: () => all('#c-who h2')[0]?.textContent,
+      heroes: () => all('#c-heroes [data-hero-id]').map((b) => b.dataset.heroId),
+      hero: async (id: string) => {
+        all('#c-heroes [data-hero-id]')
+          .find((b) => b.dataset.heroId === id)!
+          .click();
+        for (let i = 0; i < 6; i++) await settle();
       },
       /** Les tuiles du picker de pièces : leur nom, cochée ou non. */
       tiles: () =>
@@ -904,65 +952,60 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.el('page-title').textContent).toBe('Fiches héros');
   });
 
-  it('sans perso : le récap de la curation, le picker FERMÉ — il ne s’ouvre qu’à son bouton', async () => {
+  it('sans héros : la liste, l’avancement par champ, et rien de lu en trop', async () => {
     const page = await character({ hash: '#character' });
-    expect(page.el('c-who').textContent).toBe('Aucun perso choisi.');
-    expect(page.el('c-pick-label').textContent).toBe('Choisir un perso');
-    expect(page.el('c-pick').disabled).toBe(false);
+    expect(page.el('c-who').hidden).toBe(true);
     expect(page.el('c-bar').hidden).toBe(true);
     expect(page.el('c-tabs').hidden).toBe(true);
-    // Le roster est lu UNE fois, puis le récap ; aucun état de perso n'est demandé.
     expect(page.calls).toEqual([
       { path: '/api/character/roster' },
       { path: '/api/character/coverage' },
     ]);
-    expect(page.el('hp-modal')).toBeNull();
-
-    // Une carte, une ligne par champ : libellé, compte, les manquants par nom.
-    expect(page.all('#c-panel .c-recap .card-head strong')[0].textContent).toBe(
-      'Curation — 3 persos',
-    );
+    expect(page.heroes()).toEqual([AER, AIS, ALICE]);
+    expect(page.all('#c-heroes [aria-current]')).toEqual([]);
     expect(page.recap()).toEqual([
-      ['Pros / Cons', '1 / 3', ['Ais Wallenstein', 'Alice'], ''],
-      ['Rang PvE', '2 / 3', ['Alice'], ''],
-      ['Gear reco', '1 / 3', ['Ais Wallenstein', 'Alice'], ''],
-      ['Nom court', '0 / 3', ['Aer', 'Ais Wallenstein', 'Alice'], ''],
+      ['Pros / Cons', '1 / 3'],
+      ['Rang PvE', '2 / 3'],
+      ['Gear reco', '1 / 3'],
+      ['Nom court', '0 / 3'],
     ]);
-    expect(page.all('#c-panel .c-cov-row .badge').map((b) => b.className)).toEqual([
-      'badge off',
-      'badge off',
-      'badge off',
-      'badge off',
-    ]);
-    // Un manquant : la vignette du site en 32 px, dans un bouton que son nom et son champ disent.
-    const alice = page.missing('rank', ALICE);
-    expect(alice.getAttribute('aria-label')).toBe('Alice — Rang PvE');
-    expect(alice.querySelector('.ht')?.getAttribute('style')).toBe('--ht:32px');
-    expect(
-      ['.ht-bg', '.ht-face', '.ht-el img', '.ht-cls'].map((part) =>
-        alice.querySelector(part)?.getAttribute('src'),
-      ),
-    ).toEqual([
-      'https://img.test/images/ui/boss/CT_Slot_Unique.webp',
-      `https://img.test/images/characters/faceicon/FI_${ALICE}.webp`,
-      'https://img.test/images/ui/boss/CT_Element_Earth.webp',
-      'https://img.test/images/ui/boss/CT_Class_Mage.webp',
-    ]);
-    // Le panneau du récap n'est celui d'aucun sous-onglet.
+    // Le panneau de l'avancement n'est celui d'aucun sous-onglet.
     expect(page.el('c-panel').hasAttribute('aria-labelledby')).toBe(false);
-
-    // Le picker : à son bouton, et à lui seul.
-    page.el('c-pick').click();
-    expect(page.el('hp-modal').hidden).toBe(false);
-    expect(page.el('hp-title').textContent).toBe('Choisir un perso');
-    expect(page.all('#hp-results .hp-n').map((n) => n.textContent)).toEqual([
-      'Aer',
-      'Ais Wallenstein',
-      'Alice',
-    ]);
+    expect(page.el('hp-modal')).toBeNull();
   });
 
-  it('récap : un champ sans manquant est dit complet, en vert', async () => {
+  it('la liste : par nom, alias, élément et champ manquant ; un filtre ouvre là où le champ se règle', async () => {
+    const page = await character({ hash: '#character' });
+    const q = page.el('c-q') as unknown as HTMLInputElement;
+    page.type(q as never, 'ais');
+    expect(page.heroes()).toEqual([AIS]);
+    // Un mot de recherche du jeu, dans une autre langue.
+    page.type(q as never, `jp-${ALICE}`);
+    expect(page.heroes()).toEqual([ALICE]);
+    page.type(q as never, 'zzz');
+    expect(page.heroes()).toEqual([]);
+    expect(page.el('c-heroes').textContent).toBe('Aucun héros ne correspond.');
+    page.type(q as never, '');
+
+    page.all('#c-el [data-elem="earth"]')[0].click();
+    expect(page.heroes()).toEqual([ALICE]);
+    page.all('#c-el [data-elem=""]')[0].click();
+    expect(page.heroes()).toHaveLength(3);
+
+    // Un nom court est facultatif : pas au menu de ce qui manque.
+    expect(page.all('#c-miss option').map((o) => o.textContent)).toEqual([
+      'Tous les héros',
+      'Sans Pros / Cons (2)',
+      'Sans Rang PvE (1)',
+      'Sans Gear reco (2)',
+    ]);
+    page.pick(page.el('c-miss') as never, 'prosCons');
+    expect(page.heroes()).toEqual([AIS, ALICE]);
+    await page.hero(AIS);
+    expect(page.window.location.hash).toBe(`#character/${AIS}/pros-cons`);
+  });
+
+  it('avancement : un champ complet est en vert, et n’a rien à lister', async () => {
     const page = await character({
       hash: '#character',
       coverage: () => ({
@@ -970,11 +1013,14 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
         fields: [{ key: 'rank', label: 'Rang PvE', sub: 'fiche', done: 3, missing: [] }],
       }),
     });
-    expect(page.recap()).toEqual([['Rang PvE', '3 / 3', [], 'complet']]);
-    expect(page.all('#c-panel .c-cov-row .badge')[0].className).toBe('badge ok');
+    expect(page.recap()).toEqual([['Rang PvE', '3 / 3']]);
+    expect(page.all('#c-panel [data-cov] .badge')[0].className).toBe('badge ok');
+    expect((page.all('#c-panel [data-cov]')[0] as unknown as HTMLButtonElement).disabled).toBe(
+      true,
+    );
   });
 
-  it('récap : un libellé qui porte un `hint` le dit au survol, les autres n’ont pas de `title`', async () => {
+  it('avancement : un champ qui porte un `hint` le dit au survol, les autres n’ont pas de `title`', async () => {
     const page = await character({
       hash: '#character',
       coverage: () => ({
@@ -1001,7 +1047,9 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       }),
     });
     expect(
-      page.all('#c-panel .c-cov-row > strong').map((s) => [s.textContent, s.getAttribute('title')]),
+      page
+        .all('#c-panel [data-cov]')
+        .map((b) => [b.querySelector('.row-txt')?.textContent, b.getAttribute('title')]),
     ).toEqual([
       ['Rang PvE', null],
       [
@@ -1012,136 +1060,102 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     ]);
   });
 
-  it('récap : un clic sur un manquant ouvre sa fiche sur le sous-onglet du champ', async () => {
+  it('avancement : un champ filtre la liste sur ceux à qui il manque', async () => {
     const page = await character({ hash: '#character' });
-    page.missing('prosCons', AIS).click();
-    await page.settle();
-    await page.settle();
-    expect(page.window.location.hash).toBe(`#character/${AIS}/pros-cons`);
-    expect(page.all('#c-who strong')[0].textContent).toBe('Ais Wallenstein');
-    expect(page.subs().map(([label, on]) => [label, on])).toContainEqual(['Pros / Cons', 'true']);
-    expect(page.all('#c-panel .c-recap')).toEqual([]);
-    expect(page.el('c-panel').getAttribute('aria-labelledby')).toBe('c-tab-pros-cons');
-    expect(page.el('hp-modal')).toBeNull();
+    const field = (key: string) =>
+      page.all('#c-panel [data-cov]').find((b) => b.dataset.cov === key)!;
+    field('gear').click();
+    expect(page.heroes()).toEqual([AIS, ALICE]);
+    await page.hero(ALICE);
+    expect(page.window.location.hash).toBe(`#character/${ALICE}/gear`);
+    expect(page.el('c-gear').hidden).toBe(false);
+    expect(page.gearStates()).toEqual([`/api/gear-reco/state?id=${ALICE}`]);
 
-    // Gear reco de même : son hôte, monté pour ce perso.
-    const gear = await character({ hash: '#character' });
-    gear.missing('gear', ALICE).click();
-    for (let i = 0; i < 6; i++) await gear.settle();
-    expect(gear.window.location.hash).toBe(`#character/${ALICE}/gear`);
-    expect(gear.el('c-gear').hidden).toBe(false);
-    expect(gear.gearStates()).toEqual([`/api/gear-reco/state?id=${ALICE}`]);
+    // Un champ facultatif se filtre d'ici.
+    const names = await character({ hash: '#character' });
+    names
+      .all('#c-panel [data-cov]')
+      .find((b) => b.dataset.cov === 'shortName')!
+      .click();
+    expect(names.heroes()).toEqual([AER, AIS, ALICE]);
   });
 
-  it('récap : un champ réglé dans une autre section y mène, sur ce perso', async () => {
-    const page = await character({ hash: '#character' });
-    page.missing('shortName', AIS).click();
-    await page.settle();
-    // Noms (pas chargé ici) lit ce chemin à son `open()` : la section, et l'adresse.
+  it('un champ réglé dans une autre section y mène, sur ce héros', async () => {
+    const page = await character({
+      hash: '#character',
+      coverage: () => ({
+        total: 3,
+        fields: [
+          {
+            key: 'release',
+            label: 'Date de sortie',
+            sub: 'names',
+            done: 2,
+            missing: [{ id: AIS, name: 'Ais Wallenstein' }],
+          },
+        ],
+      }),
+    });
+    page.pick(page.el('c-miss') as never, 'release');
+    await page.hero(AIS);
     expect(page.el('tab-character').hidden).toBe(true);
-    expect(page.el('tab-names').hidden).toBe(false);
     expect(page.window.location.hash).toBe(`#names/${AIS}`);
     expect(page.states()).toBe(0);
   });
 
-  it('récap : au-delà de vingt-quatre manquants, « … et n autres », déplié au clic — et qui le reste', async () => {
-    const page = await character({ hash: '#character', coverage: () => crowd(30) });
-    const [[, count, shown, more]] = page.recap();
-    expect(count).toBe('0 / 30');
-    expect(shown).toHaveLength(24);
-    expect(more).toBe('… et 6 autres');
-    page.all('#c-panel [data-cov-more]')[0].click();
-    expect(page.recap()[0][2]).toHaveLength(30);
-    expect(page.all('#c-panel [data-cov-more]')).toEqual([]);
-    // Relu au retour sur l'onglet, le champ déplié le reste.
-    page.all('#tabs [data-tab="effects"]')[0].click();
-    page.all('#tabs [data-tab="character"]')[0].click();
-    await page.settle();
-    expect(page.coverages()).toBe(2);
-    expect(page.recap()[0][2]).toHaveLength(30);
-
-    // Vingt-quatre tout juste : tous montrés, sans suite ; vingt-cinq : « 1 autre ».
-    const exact = await character({ hash: '#character', coverage: () => crowd(24) });
-    expect(exact.recap()[0][2]).toHaveLength(24);
-    expect(exact.recap()[0][3]).toBe('');
-    const one = await character({ hash: '#character', coverage: () => crowd(25) });
-    expect(one.recap()[0][2]).toHaveLength(24);
-    expect(one.recap()[0][3]).toBe('… et 1 autre');
-  });
-
-  it('« ← Récap » ferme la fiche et relit le récap : un enregistrement a bougé les comptes', async () => {
+  it('« Avancement » ferme la fiche et relit les comptes', async () => {
     const page = await character({ hash: `#character/${ALICE}/fiche` });
-    expect(page.coverages()).toBe(0);
+    const read = page.coverages();
     const back = () => page.all('#c-who [data-act="recap"]')[0];
-    expect(back().textContent).toBe('← Récap');
-    // Alice reçoit un rang, sur le disque : le récap relu ne la compte plus manquante.
+    expect(back().textContent).toBe('Avancement');
     page.disk.curated[ALICE] = { rank: 'B' };
     back().click();
     await page.settle();
     expect(page.window.location.hash).toBe('#character');
-    expect(page.el('c-who').textContent).toBe('Aucun perso choisi.');
-    expect(page.el('c-pick-label').textContent).toBe('Choisir un perso');
+    expect(page.el('c-who').hidden).toBe(true);
     expect(page.el('c-bar').hidden).toBe(true);
     expect(page.el('c-tabs').hidden).toBe(true);
     expect(page.el('c-gear').hidden).toBe(true);
-    expect(page.coverages()).toBe(1);
-    expect(page.recap()[1]).toEqual(['Rang PvE', '3 / 3', [], 'complet']);
-    expect(page.el('hp-modal')).toBeNull();
-
-    // Revenir sur l'onglet le relit encore ; avec une fiche ouverte, non.
-    page.all('#tabs [data-tab="effects"]')[0].click();
-    page.all('#tabs [data-tab="character"]')[0].click();
+    expect(page.coverages()).toBe(read + 1);
+    expect(page.recap()[1]).toEqual(['Rang PvE', '3 / 3']);
+    // Revenir sur l'onglet les relit encore.
+    page.go('effects');
+    page.go('character');
     await page.settle();
-    expect(page.coverages()).toBe(2);
-    page.missing('prosCons', AIS).click();
-    await page.settle();
-    await page.settle();
-    page.all('#tabs [data-tab="effects"]')[0].click();
-    page.all('#tabs [data-tab="character"]')[0].click();
-    await page.settle();
-    expect(page.coverages()).toBe(2);
+    expect(page.coverages()).toBe(read + 2);
   });
 
-  it('« ← Récap » avec des changements en attente : sur confirmation, comme pour changer de perso', async () => {
+  it('« Avancement » avec des changements en attente : sur confirmation', async () => {
     const page = await character({ hash: `#character/${AER}` });
     page.pick(page.cell('rank'), 'S');
     const back = () => page.all('#c-who [data-act="recap"]')[0];
-
     page.confirm.mockReturnValueOnce(false);
     back().click();
     await page.settle();
     expect(page.confirm).toHaveBeenLastCalledWith(
       'Abandonner 1 changement non enregistré sur Aer ?',
     );
-    expect(page.all('#c-who strong')[0].textContent).toBe('Aer');
+    expect(page.name()).toBe('Aer');
     expect(page.count()).toBe('1 changement');
-    expect(page.coverages()).toBe(0);
 
     back().click();
     await page.settle();
     expect(page.window.location.hash).toBe('#character');
     expect(page.all('#c-panel .c-recap')).toHaveLength(1);
-    // La saisie abandonnée ne revient pas avec le perso.
-    page.missing('prosCons', AIS).click();
-    await page.settle();
-    await page.settle();
-    page.el('c-pick').click();
-    page.all('#hp-results .hp-tile')[0].click();
-    await page.settle();
-    await page.settle();
-    expect(page.all('#c-who strong')[0].textContent).toBe('Aer');
+    // La saisie abandonnée ne revient pas avec le héros.
+    await page.hero(AER);
+    expect(page.name()).toBe('Aer');
     expect(page.count()).toBe('aucune modification');
     expect(page.confirm).toHaveBeenCalledTimes(2);
   });
 
-  it('récap illisible : le journal le dit, le picker reste à son bouton', async () => {
+  it('avancement illisible : le journal le dit, la liste reste', async () => {
     const page = await character({ hash: '#character', coverage: null });
     expect(page.el('c-panel').innerHTML).toBe('');
     expect(page.el('journal').dataset.state).toBe('ko');
-    expect(page.el('log').textContent).toContain('Récap illisible');
+    expect(page.el('log').textContent).toContain('Avancement illisible');
     expect(page.el('log').textContent).toContain('curé illisible');
-    expect(page.el('hp-modal')).toBeNull();
-    expect(page.el('c-pick').disabled).toBe(false);
+    expect(page.heroes()).toHaveLength(3);
   });
 
   it('le roster de la page : UNE lecture pour la Fiche et pour les vignettes de Bannières, dans les deux sens', async () => {
@@ -1153,20 +1167,13 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     // La vignette de Bannières a la ligne entière : rareté, élément, classe.
     expect(page.all('#b-list .b-who > .ht').map(tileLook)).toEqual([TILE_FULL]);
 
-    // De Bannières à la Fiche perso : son picker a le roster, dans l'ordre servi.
+    // De Bannières à la Fiche perso : sa liste a le roster, dans l'ordre servi.
     page.go('character');
     await page.settle();
     expect(page.el('tab-character').hidden).toBe(false);
-    expect(page.el('c-pick').disabled).toBe(false);
-    page.el('c-pick').click();
-    expect(page.all('#hp-results .hp-n').map((n) => n.textContent)).toEqual([
-      'Aer',
-      'Ais Wallenstein',
-      'Alice',
-    ]);
-    page.all('#hp-results .hp-tile')[0].click();
-    await page.settle();
-    expect(page.el('c-pick-label').textContent).toBe('Changer de perso');
+    expect(page.heroes()).toEqual([AER, AIS, ALICE]);
+    await page.hero(AER);
+    expect(page.name()).toBe('Aer');
 
     // Et retour, puis encore la Fiche : toujours une seule requête.
     page.go('banners');
@@ -1176,14 +1183,14 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.rosterReads()).toBe(1);
   });
 
-  it('roster illisible : le journal de la Fiche le dit avec sa raison, le picker reste éteint — et la lecture n’est pas retenue', async () => {
+  it('roster illisible : le journal de la Fiche le dit avec sa raison, la liste reste vide — et la lecture n’est pas retenue', async () => {
     const page = await character({ hash: '#character', rosterDown: true, banners: true });
     expect(page.rosterReads()).toBe(1);
     expect(page.el('journal').dataset.state).toBe('ko');
     expect(page.el('log').textContent).toContain(
       'Fiche perso illisible : Error: /api/character/roster : HTTP 500 — roster illisible',
     );
-    expect(page.el('c-pick').disabled).toBe(true);
+    expect(page.heroes()).toEqual([]);
     expect(page.el('c-panel').innerHTML).toBe('');
     // Une section à vignettes redemande en venant à l'écran : nouvelle
     // tentative, sans un mot de plus au journal, ses vignettes neutres.
@@ -1194,56 +1201,36 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.all('#log > div')).toHaveLength(1);
   });
 
-  it('un perso choisi dans le picker : sa fiche, son en-tête, et l’adresse qui le dit', async () => {
+  it('un héros choisi dans la liste : sa fiche, son en-tête, et l’adresse qui le dit', async () => {
     const page = await character({ hash: '#character' });
-    page.el('c-pick').click();
-    page.all('#hp-results .hp-tile')[0].click();
-    await page.settle();
-    await page.settle();
-
-    expect(page.el('hp-modal').hidden).toBe(true);
+    await page.hero(AER);
     expect(page.window.location.hash).toBe(`#character/${AER}/fiche`);
-    expect(page.all('#c-who strong')[0].textContent).toBe('Aer');
-    expect(page.all('#c-who .c-trait').map((t) => t.textContent)).toEqual([
-      'fire',
-      'striker',
-      'attacker',
-    ]);
-    expect(page.all('#c-who .c-trait img').map((i) => i.getAttribute('src'))).toEqual([
+    expect(page.name()).toBe('Aer');
+    expect(page.all('#c-who .c-traits img').map((i) => i.getAttribute('src'))).toEqual([
       'https://img.test/images/ui/elem/IG_Turn_Element_Fire.webp',
       'https://img.test/images/ui/class/IG_Turn_Class_Striker.webp',
       'https://img.test/images/ui/class/CM_Sub_Class_Attacker.webp',
     ]);
-    expect(page.all('#c-who .c-stars img')).toHaveLength(3);
-    expect(page.all('#c-who .badge.off')[0].textContent).toBe('chaîne join');
-    // La vignette du site, 56 px : le fond de sa rareté, son visage, son élément, sa classe.
-    const who = page.all('#c-who > .ht')[0];
-    expect(who.getAttribute('style')).toBe('--ht:56px');
-    expect(
-      ['.ht-bg', '.ht-face', '.ht-el img', '.ht-cls'].map((part) =>
-        who.querySelector(part)?.getAttribute('src'),
-      ),
-    ).toEqual([
-      'https://img.test/images/ui/boss/CT_Slot_Unique.webp',
-      `https://img.test/images/characters/faceicon/FI_${AER}.webp`,
-      'https://img.test/images/ui/boss/CT_Element_Fire.webp',
-      'https://img.test/images/ui/boss/CT_Class_Striker.webp',
-    ]);
-    expect(page.all('#c-who .ht-n')).toEqual([]);
-    expect(page.el('c-pick-label').textContent).toBe('Changer de perso');
+    expect(page.all('#c-who .c-traits')[0].textContent).toMatch(
+      /Fire.*Striker.*Attacker.*3★.*chaîne join/,
+    );
+    const site = page.all('#c-who a[target="_blank"]')[0];
+    expect(site.getAttribute('href')).toBe('https://site.test/en/characters/aer');
     expect(page.el('c-bar').hidden).toBe(false);
     expect(page.count()).toBe('aucune modification');
-    // « Changer de perso » rouvre le picker, l'anneau sur le perso en cours.
-    page.el('c-pick').click();
-    expect(page.el('hp-modal').hidden).toBe(false);
-    expect(page.all('#hp-results [aria-current="true"]').map((t) => t.dataset.id)).toEqual([AER]);
+    expect(page.all('#c-heroes [aria-current="true"]').map((b) => b.dataset.heroId)).toEqual([AER]);
+    // Au téléphone la fiche prend la place de la liste ; « ← Liste » y revient, sans rien fermer.
+    expect(page.el('c-split').classList.contains('open')).toBe(true);
+    page.el('c-back').click();
+    expect(page.el('c-split').classList.contains('open')).toBe(false);
+    expect(page.name()).toBe('Aer');
   });
 
   it('`#character/2000055/fiche` ouvre l’onglet sur la fiche, sans picker', async () => {
     const page = await character({ hash: `#character/${AER}/fiche` });
     expect(page.el('tab-character').hidden).toBe(false);
     expect(page.all('#tabs [data-tab="character"]')[0].getAttribute('aria-current')).toBe('page');
-    expect(page.all('#c-who strong')[0].textContent).toBe('Aer');
+    expect(page.name()).toBe('Aer');
     expect(page.el('hp-modal')).toBeNull();
     expect(page.window.location.hash).toBe(`#character/${AER}/fiche`);
     // `#character/<id>` vaut « fiche », un sous-onglet inconnu aussi.
@@ -1251,12 +1238,12 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(bare.window.location.hash).toBe(`#character/${AIS}/fiche`);
     const nope = await character({ hash: `#character/${AIS}/nope` });
     expect(nope.window.location.hash).toBe(`#character/${AIS}/fiche`);
-    expect(nope.all('#c-who strong')[0].textContent).toBe('Ais Wallenstein');
+    expect(nope.name()).toBe('Ais Wallenstein');
   });
 
   it('un perso que le roster ne connaît pas : le journal le dit, la page reste sans perso, sur le récap', async () => {
     const page = await character({ hash: '#character/nope' });
-    expect(page.el('c-who').textContent).toBe('Aucun perso choisi.');
+    expect(page.el('c-who').hidden).toBe(true);
     expect(page.el('journal').dataset.state).toBe('ko');
     expect(page.el('log').textContent).toContain('perso inconnu : nope');
     expect(page.recap()).toHaveLength(4);
@@ -1324,11 +1311,12 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     }
   });
 
-  it('la fiche : trois cartes — Rangs, Kit, Vidéos — remplies du disque', async () => {
+  it('la fiche : ses quatre cartes remplies du disque', async () => {
     const page = await character({ hash: `#character/${AER}` });
     expect(page.all('#c-panel .c-card > .card-head strong').map((s) => s.textContent)).toEqual([
       'Rangs',
-      'Kit',
+      'Skills et tags',
+      'Nom court et recherche',
       'Vidéos',
     ]);
     expect(['rank', 'rankPvp', 'role'].map((f) => page.val(page.cell(f)))).toEqual([
@@ -1336,13 +1324,13 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       'C',
       'dps',
     ]);
-    expect(page.all('#c-panel label[for="c-f-rank"]')[0].textContent).toBe('Rang PvE');
+    expect(page.all('#c-panel label[for="c-f-rank"]')[0].textContent).toBe('PvE');
     // L'icône du rang, dans le cadre du menu.
     expect(page.all('#c-panel .c-rkico')[0].getAttribute('src')).toBe(
       'https://img.test/images/ui/rank/IG_Event_Rank_A.webp',
     );
     expect(page.tiers()).toEqual([]);
-    expect(page.el('c-tiers').textContent).toContain('Aucun palier');
+    expect(page.el('c-tiers').textContent).toContain('valent à toute transcendance');
     expect([
       page.prio('first').value,
       page.prio('second').value,
@@ -1351,7 +1339,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.prio('first').type).toBe('number');
     expect(page.tag('free').checked).toBe(true);
     // Les tags que le jeu donne : en lecture.
-    expect(page.all('#c-panel .c-derived .lbl')[0].textContent).toBe('déduits des données');
+    expect(page.all('#c-panel .c-derived .lbl')[0].textContent).toBe('Donnés par le jeu');
     expect(page.all('#c-panel .c-derived .badge.off').map((b) => b.textContent)).toEqual([
       'ignore-defense',
     ]);
@@ -1373,9 +1361,9 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
 
     const ais = await character({ hash: `#character/${AIS}` });
     expect(ais.all('#c-panel [data-card="videos"] .c-body > .lbl')[0].textContent).toBe(
-      'aucune vidéo',
+      'Aucune vidéo.',
     );
-    expect(ais.all('#c-panel .c-derived')[0].textContent).toBe('déduits des données— aucun');
+    expect(ais.all('#c-panel .c-derived')).toEqual([]);
     expect(ais.tag('free').checked).toBe(false);
     expect(ais.prio('first').value).toBe('');
   });
@@ -1424,12 +1412,12 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     ]);
     expect(page.all('#c-tiers thead th').map((th) => th.textContent)).toEqual([
       'Transcendance',
-      'Rang PvE',
+      'PvE',
       'Rôle',
       'Retirer',
     ]);
     expect(page.el('c-tiers').textContent).toContain(
-      'Hérité hors paliers pleins, conservé tel quel : Rang Trans 5 : C.',
+      'Hors paliers pleins, conservé tel quel : Rang Trans 5 : C.',
     );
     // Le menu d'un palier : le sien, plus ceux qui sont libres.
     expect(
@@ -1440,7 +1428,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
   it('« ＋ palier » ajoute le premier palier libre ; son rang choisi, il compte', async () => {
     const page = await character({ hash: `#character/${AER}` });
     const add = () => page.all('#c-tiers [data-act="add-step"]')[0] as unknown as HTMLButtonElement;
-    expect(add().textContent).toBe('＋ palier');
+    expect(add().textContent).toBe('＋ Palier');
     add().click();
     expect(page.tiers()).toEqual([['3', '', '']]);
     // Un palier ajouté et laissé vide n'est pas un changement.
@@ -1523,7 +1511,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     page.type(page.prio('second'), '7');
     expect(page.prio('second').classList.contains('refused')).toBe(true);
     expect(page.all('#c-panel [data-err="skillPriority"]')[0].textContent).toBe(
-      'Priorité de skills · Skill 2 : entre 1 et 3, ou vide',
+      'Ordre des skills · Skill 2 : entre 1 et 3, ou vide',
     );
     expect(page.all('#c-panel [data-card="kit"]')[0].classList.contains('ko')).toBe(true);
     expect(page.subs()[0][3]).toBe('dot ko');
@@ -1777,34 +1765,107 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.count()).toBe('aucune modification');
   });
 
-  it('changer de perso avec des changements en attente : sur confirmation, sinon le picker reste', async () => {
+  it('changer de héros avec des changements en attente : sur confirmation', async () => {
     const page = await character({ hash: `#character/${AER}` });
     page.pick(page.cell('rank'), 'S');
-    page.el('c-pick').click();
-    const other = () => page.all('#hp-results .hp-tile').find((t) => t.dataset.id === AIS)!;
-
     page.confirm.mockReturnValueOnce(false);
-    other().click();
+    await page.hero(AIS);
     expect(page.confirm).toHaveBeenLastCalledWith(
       'Abandonner 1 changement non enregistré sur Aer ?',
     );
-    expect(page.el('hp-modal').hidden).toBe(false);
-    expect(page.all('#c-who strong')[0].textContent).toBe('Aer');
+    expect(page.name()).toBe('Aer');
+    expect(page.count()).toBe('1 changement');
+    // Le même héros recliqué ne relit ni n'abandonne rien.
+    const before = page.states();
+    await page.hero(AER);
+    expect(page.states()).toBe(before);
+    expect(page.count()).toBe('1 changement');
 
-    other().click();
-    await page.settle();
-    await page.settle();
-    expect(page.el('hp-modal').hidden).toBe(true);
-    expect(page.all('#c-who strong')[0].textContent).toBe('Ais Wallenstein');
+    await page.hero(AIS);
+    expect(page.name()).toBe('Ais Wallenstein');
     expect(page.count()).toBe('aucune modification');
     expect(page.window.location.hash).toBe(`#character/${AIS}/fiche`);
-    // Le même perso recliqué : le picker se ferme, rien n'est relu.
-    const before = page.states();
-    page.el('c-pick').click();
-    other().click();
-    await page.settle();
-    expect(page.el('hp-modal').hidden).toBe(true);
-    expect(page.states()).toBe(before);
+  });
+
+  // ------------------------------------------------ le nom court, les alias, la barre unique
+  const shortIn = (page: { all: (s: string) => HTMLElement[] }, lang = 'en') =>
+    page.all(`#c-panel [data-short="${lang}"]`)[0] as unknown as HTMLInputElement;
+
+  it('le nom court et les alias : comptés dans la barre, envoyés à part de la fiche', async () => {
+    const page = await character({ hash: `#character/${AER}` });
+    page.type(shortIn(page) as never, 'Ae');
+    page.type(page.el('c-alias') as never, 'surfer');
+    page.el('c-alias').dispatchEvent(
+      new page.window.KeyboardEvent('keydown', {
+        key: 'Enter',
+        bubbles: true,
+        cancelable: true,
+      }) as unknown as Event,
+    );
+    expect(page.all('#c-panel [data-mod="names"]')[0].textContent).toBe('modifié');
+    expect(page.count()).toContain('changement');
+    await page.save();
+    expect(page.posted()).toEqual([]);
+    expect(page.namesPosted()).toMatchObject([
+      { changes: [{ id: AER, short: { en: 'Ae' }, aliases: ['surfer'] }] },
+    ]);
+    expect(page.count()).toBe('aucune modification');
+    expect(shortIn(page).value).toBe('Ae');
+  });
+
+  it('un enregistrement, trois envois : le refusé garde sa saisie, la barre le nomme, les autres sont écrits', async () => {
+    const page = await character({
+      hash: `#character/${AER}`,
+      saved: (_, disk) => {
+        disk[AER] = { ...disk[AER], rank: 'S' };
+        return { ok: true, log: ['fiche écrite'], written: true, stale: false, refused: [] };
+      },
+      namesSaved: () => ({
+        ok: false,
+        log: ['REFUSÉ : nom court déjà pris'],
+        written: false,
+        stale: [],
+        refused: [AER],
+        reasons: { [AER]: ['nom court déjà pris'] },
+        saved: [],
+      }),
+    });
+    page.pick(page.cell('rank'), 'S');
+    page.type(shortIn(page) as never, 'Ae');
+    page.sub('gear');
+    for (let i = 0; i < 6; i++) await page.settle();
+    page.mention('pvp');
+    await page.save();
+    expect(page.posted()).toHaveLength(1);
+    expect(page.namesPosted()).toHaveLength(1);
+    expect(page.gearPosted()).toHaveLength(1);
+    expect(page.failed()).toBe('pas enregistré : le nom court et les alias');
+    expect(page.el('journal').dataset.state).toBe('ko');
+    expect(page.el('log').textContent).toContain('Enregistré : la fiche.');
+    expect(page.el('log').textContent).toContain('Enregistré : Gear reco.');
+    expect(page.el('log').textContent).toContain('nom court déjà pris');
+    page.sub('fiche');
+    expect(page.val(page.cell('rank'))).toBe('S');
+    expect(page.cell('rank').className).toBe('');
+    expect(shortIn(page).value).toBe('Ae');
+    expect(page.count()).toContain('1 changement');
+
+    // Renvoyé : lui seul repart.
+    await page.save();
+    expect(page.posted()).toHaveLength(1);
+    expect(page.gearPosted()).toHaveLength(1);
+    expect(page.namesPosted()).toHaveLength(2);
+  });
+
+  it('une erreur retient tout l’enregistrement, nom court compris', async () => {
+    const page = await character({ hash: `#character/${AER}/gear` });
+    page.sub('fiche');
+    page.type(page.prio('second'), '9');
+    page.type(shortIn(page) as never, 'Ae');
+    await page.save();
+    expect(page.posted()).toEqual([]);
+    expect(page.namesPosted()).toEqual([]);
+    expect(page.failed()).toBe('');
   });
 
   // ------------------------------------------------ la carte Vidéos, éditable
@@ -2116,14 +2177,8 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.count()).toContain('1 changement');
 
     page.type(page.va('q'), 'Aer');
-    page.el('c-pick').click();
-    page
-      .all('#hp-results .hp-tile')
-      .find((t) => t.dataset.id === AIS)!
-      .click();
-    await page.settle();
-    await page.settle();
-    expect(page.all('#c-who strong')[0].textContent).toBe('Ais Wallenstein');
+    await page.hero(AIS);
+    expect(page.name()).toBe('Ais Wallenstein');
     expect(page.videos()).toEqual([]);
     expect(page.va('q').value).toBe('');
     expect(page.count()).toBe('aucune modification');
@@ -2139,97 +2194,51 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     provider: 'deepl',
   });
 
-  it('`#character/2000055/pros-cons` : une carte par colonne — le rendu du site, UN texte anglais (une ligne = un pro), UN aperçu pour l’onglet', async () => {
+  it('`#character/2000055/pros-cons` : une carte par colonne — UN rendu numéroté, UN texte anglais (une ligne = un pro)', async () => {
     const page = await character({ hash: PROS });
     expect(page.window.location.hash).toBe(PROS);
-    expect(page.subs().map((t) => t.slice(0, 2))).toEqual([
-      ['Fiche', 'false'],
-      ['Pros / Cons', 'true'],
-      ['Synergies', 'false'],
-      ['Skills', 'false'],
-      ['EE', 'false'],
-      ['Gear reco', 'false'],
-    ]);
     expect(page.all('#c-panel .c-card > .card-head strong').map((h) => h.textContent)).toEqual([
       'Pros',
       'Cons',
     ]);
     expect(page.all('#c-panel [data-n]').map((b) => b.textContent)).toEqual(['2', '1']);
-    expect(page.all('#c-panel .c-card > .card-head .lbl').map((l) => l.textContent)).toEqual([
-      'une ligne par pro ; dans chaque langue, la ligne i traduit le pro i',
-      'une ligne par con ; dans chaque langue, la ligne i traduit le con i',
-    ]);
-    // L'anglais : une textarea par colonne, une ligne par pro.
     expect(page.colText('pros')).toBe(`${BEACH.en}\nstrong`);
     expect(page.colText('cons')).toBe('slow');
-    expect(page.col('pros').getAttribute('aria-label')).toBe(
-      'Pros, en anglais — une ligne par pro',
-    );
-    expect(page.col('pros').getAttribute('rows')).toBe('3');
-    expect(page.col('cons').getAttribute('placeholder')).toBe('Un con par ligne');
-    // Plus de « ＋ pro » ni de ✕ : une ligne s'ajoute ou se retire dans le texte.
+    expect(page.col('pros').getAttribute('aria-label')).toBe('Pros, en anglais');
+    // Une ligne s'ajoute ou se retire dans le texte : aucun geste par ligne.
     expect(page.all('#c-panel [data-act="add-line"], #c-panel [data-act="del-line"]')).toEqual([]);
     expect(page.count()).toBe('aucune modification');
 
-    // En tête, le rendu du site : la puce du composant, puis l'aperçu de la
-    // ligne — UNE requête pour tout l'onglet, pros et cons, dans la langue de la savebar.
+    // Le rendu, au-dessus du champ : UNE requête pour tout l'onglet, en anglais.
     expect(page.previews()).toEqual([{ texts: [BEACH.en, 'strong', 'slow'], lang: 'en' }]);
-    expect(page.all('#c-panel .c-view').map((v) => v.className)).toEqual([
-      'c-view pros',
-      'c-view cons',
-    ]);
-    expect(page.rendered('pros')).toEqual([
-      ['+', 'Strips buffs with BT_REMOVE_BUFF (en)'],
-      ['+', 'strong'],
-    ]);
-    expect(page.rendered('cons')).toEqual([['−', 'slow']]);
-    const pv = page.view('pros')[0].querySelector('[data-pv]') as unknown as HTMLElement;
-    expect(pv.dataset.pv).toBe('pros:0');
-    expect(pv.querySelector('.pv-seg.text-buff .pv-u')?.textContent).toBe('BT_REMOVE_BUFF (en)');
-    expect(pv.classList.contains('busy')).toBe(false);
-
-    // Le groupe des langues : dans la savebar, `en` d'office ; absent de « Fiche ».
-    expect(page.el('c-pv-lang').hidden).toBe(false);
-    expect(
-      page.all('#c-pv-lang button').map((b) => [b.textContent, b.getAttribute('aria-pressed')]),
-    ).toEqual([
-      ['en', 'true'],
-      ['fr', 'false'],
-      ['es', 'false'],
-      ['jp', 'false'],
-      ['kr', 'false'],
-      ['zh', 'false'],
-    ]);
-    page.sub('fiche');
-    expect(page.el('c-pv-lang').hidden).toBe(true);
-    expect(page.window.location.hash).toBe(`#character/${AER}/fiche`);
+    expect(page.rendered('pros')).toEqual(['Strips buffs with BT_REMOVE_BUFF (en)', 'strong']);
+    expect(page.rendered('cons')).toEqual(['slow']);
+    expect(page.view('pros')[0].querySelector('.pv-seg.text-buff .pv-u')?.textContent).toBe(
+      'BT_REMOVE_BUFF (en)',
+    );
     // Revenu, l'onglet se redessine sur le rendu reçu : la même requête ne repart pas.
+    page.sub('fiche');
     page.sub('pros-cons');
     await page.settle();
     expect(page.previews()).toHaveLength(1);
-    expect(page.rendered('pros')[0][1]).toBe('Strips buffs with BT_REMOVE_BUFF (en)');
+    expect(page.rendered('pros')[0]).toBe('Strips buffs with BT_REMOVE_BUFF (en)');
   });
 
   it('pendant que l’aperçu court, le rendu précédent reste, atténué ; une ligne nouvelle montre son texte brut', async () => {
     const page = await character({ hash: PROS });
-    const pv = (i: number) =>
-      page.view('pros')[i].querySelector('[data-pv]') as unknown as HTMLElement;
-    expect(pv(1).textContent).toBe('strong');
+    const busy = () =>
+      page.all('#c-panel [data-pv-list="pros"][data-pv-lang="en"]')[0].classList.contains('busy');
     const release = page.hold();
     page.type(page.col('pros'), `${BEACH.en}\nstronger\nGrants {B/BT_ADDITIVE_TURN}`);
-    // Le rendu suit la frappe : le rang retouché garde son rendu, le rang nouveau son brut.
-    expect(pv(1).textContent).toBe('strong');
-    expect(pv(2).textContent).toBe('Grants {B/BT_ADDITIVE_TURN}');
-    expect(pv(2).classList.contains('busy')).toBe(false);
+    expect(page.rendered('pros').slice(1)).toEqual(['strong', 'Grants {B/BT_ADDITIVE_TURN}']);
+    expect(busy()).toBe(false);
     await vi.advanceTimersByTimeAsync(400);
     expect(page.previews()).toHaveLength(2);
-    expect(pv(1).classList.contains('busy')).toBe(true);
-    expect(pv(1).textContent).toBe('strong');
+    expect(busy()).toBe(true);
     release();
     await page.settle();
-    expect(pv(1).classList.contains('busy')).toBe(false);
-    expect(pv(1).textContent).toBe('stronger');
-    expect(pv(2).textContent).toBe('Grants BT_ADDITIVE_TURN (en)');
+    expect(busy()).toBe(false);
+    expect(page.rendered('pros').slice(1)).toEqual(['stronger', 'Grants BT_ADDITIVE_TURN (en)']);
   });
 
   it('une ligne = un pro : les lignes vides ignorées, le compte et le rendu suivent la frappe, l’aperçu part 400 ms après, en UNE requête', async () => {
@@ -2259,8 +2268,8 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       lang: 'en',
     });
     // Un tag que le site ne résout pas sort en ROUGE, comme dans Gear reco.
-    expect(page.text(page.view('pros')[2], '[data-pv] .pv-unknown')).toBe('{B/Foo}');
-    expect(page.rendered('pros')[2]).toEqual(['+', 'Grants {B/Foo} and BT_ADDITIVE_TURN (en)']);
+    expect(page.text(page.view('pros')[2], '.pv-unknown')).toBe('{B/Foo}');
+    expect(page.rendered('pros')[2]).toBe('Grants {B/Foo} and BT_ADDITIVE_TURN (en)');
     // La frappe n'a pas redessiné la textarea : elle garde la main et son texte, lignes vides comprises.
     expect(page.col('pros').value).toBe(typed);
     // La ligne effacée : plus rien en attente.
@@ -2269,61 +2278,38 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.view('pros')).toHaveLength(2);
   });
 
-  it('les traductions, repliées : une textarea par langue, ligne à ligne — l’anglais en placeholder, « 1 / 2 » dessous, « à retraduire » par rang', async () => {
+  it('« Voir les traductions » : UNE langue à côté de l’anglais, ligne à ligne ; elles suivent leur ligne', async () => {
     const page = await character({ hash: PROS });
-    const card = page.all('#c-panel [data-card="pros"]')[0];
-    const fold = card.querySelector('details') as unknown as HTMLDetailsElement;
-    expect(fold.open).toBe(false);
-    expect(fold.dataset.fold).toBe('pros');
-    expect(page.text(card, 'summary .btn')).toBe('Traductions (5)');
-    // Les langues complètes : aucune — « strong » n'est traduit nulle part.
-    expect(page.text(card, '[data-tally]')).toBe('0 / 5');
-    expect(page.all('#c-panel [data-card="pros"] .c-trs label').map((l) => l.textContent)).toEqual([
-      'fr',
-      'es',
-      'jp',
-      'kr',
-      'zh',
-    ]);
+    const card = () => page.all('#c-panel [data-card="pros"]')[0];
+    // L'anglais seul : les autres langues sont là, cachées.
+    expect(page.window.document.body.dataset.lang ?? '').toBe('');
+    expect(page.text(card(), '[data-tally]')).toBe('1 / 2 entières');
+    page.act('translate').parentElement!.querySelector<HTMLElement>('[data-show-lang]')!.click();
+    await page.settle();
+    expect(page.previews().at(-1)).toEqual({ texts: [BEACH.fr, '', ''], lang: 'fr' });
+    expect(page.rendered('pros', 'fr')).toEqual(['Retire les buffs avec BT_REMOVE_BUFF (fr)', '']);
     expect(page.colText('pros', 'fr')).toBe(BEACH.fr);
     expect(page.col('pros', 'fr').getAttribute('placeholder')).toBe(`${BEACH.en}\nstrong`);
-    expect(page.text(card, '[data-tc="fr"]')).toBe('1 / 2');
-    expect(page.text(card, '[data-over="fr"]')).toBe('');
-    expect(page.text(card, '[data-stale]')).toBe('');
+    expect(page.text(card(), '[data-stale]')).toBe('');
 
-    // L'anglais du rang 1 retouché : ses traductions datent d'un autre texte.
+    // L'anglais du rang 1 retouché : ses traductions restent, à retraduire.
     page.type(page.col('pros'), 'Removes buffs with {D/BT_REMOVE_BUFF}\nstrong');
-    expect(page.text(card, '[data-stale]')).toBe('à retraduire');
-    expect(card.querySelector('[data-stale]')?.className).toBe('badge warn');
-    expect(page.col('pros', 'fr').placeholder).toBe(
-      'Removes buffs with {D/BT_REMOVE_BUFF}\nstrong',
-    );
-    // Remis, plus rien ; le rang 2, sans traduction, n'a jamais rien à retraduire.
-    page.type(page.col('pros'), `${BEACH.en}\nstronger`);
-    expect(page.text(card, '[data-stale]')).toBe('');
-    expect(page.count()).toBe('1 changement');
-
-    // Réordonner l'anglais : les traductions SUIVENT leur ligne — rien à retraduire.
-    page.type(page.col('pros'), `stronger\n${BEACH.en}`);
-    expect(page.text(card, '[data-stale]')).toBe('');
-    expect(page.col('pros', 'fr').value).toBe(`\n${BEACH.fr}`);
-    expect(page.text(card, '[data-tc="fr"]')).toBe('1 / 2');
-    expect(page.view('pros').map((li) => li.classList.contains('dirty'))).toEqual([true, true]);
-    expect(page.count()).toBe('2 changements');
-    page.type(page.col('pros'), `${BEACH.en}\nstronger`);
     expect(page.col('pros', 'fr').value).toBe(BEACH.fr);
+    expect(page.text(card(), '[data-stale]')).toBe('à retraduire');
+    page.type(page.col('pros'), `${BEACH.en}\nstronger`);
+    expect(page.text(card(), '[data-stale]')).toBe('');
 
-    // Une traduction se retouche à la main, ligne à ligne : la ligne 2 va au rang 2.
-    page.type(page.col('pros', 'fr'), 'Retire {D/BT_REMOVE_BUFF}\nplus fort');
-    expect(page.text(card, '[data-tc="fr"]')).toBe('2 / 2');
-    // Le français est complet : une langue sur cinq.
-    expect(page.text(card, '[data-tally]')).toBe('1 / 5');
+    // Réordonné : les traductions suivent, rien à retraduire.
+    page.type(page.col('pros'), `stronger\n${BEACH.en}`);
+    expect(page.col('pros', 'fr').value).toBe(`\n${BEACH.fr}`);
+    expect(page.text(card(), '[data-stale]')).toBe('');
     expect(page.count()).toBe('2 changements');
-    // Un rang laissé vide dit « pas traduit » là ; la ligne suivante reste à sa place.
+    page.type(page.col('pros'), `${BEACH.en}\nstronger`);
+
+    // Une traduction se retouche à la main ; un rang vide dit « pas traduit » là.
+    page.type(page.col('pros', 'fr'), 'Retire {D/BT_REMOVE_BUFF}\nplus fort');
     page.type(page.col('cons'), 'slow\nweak');
     page.type(page.col('cons', 'fr'), '\nfaible');
-    expect(page.text(page.all('#c-panel [data-card="cons"]')[0], '[data-tc="fr"]')).toBe('1 / 2');
-    expect(page.count()).toBe('3 changements');
     await page.save();
     const sent = (page.posted()[0] as { changes: { curated: { prosCons: Curated['prosCons'] } } })
       .changes.curated;
@@ -2340,17 +2326,14 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(Object.keys(sent.prosCons?.pros?.[0] ?? {})).toEqual(Object.keys(BEACH));
   });
 
-  it('une traduction qui a PLUS de lignes que l’anglais : dit en ambre sous elle, sous la carte, et rien ne part', async () => {
+  it('une traduction qui a PLUS de lignes que l’anglais : dit sous la carte, et rien ne part', async () => {
     const page = await character({ hash: PROS });
     const card = page.all('#c-panel [data-card="cons"]')[0];
     page.type(page.col('cons', 'fr'), 'lent\nfragile');
-    expect(page.text(card, '[data-over="fr"]')).toBe('2 lignes, l’anglais en a 1');
-    expect(card.querySelector('[data-over="fr"]')?.className).toBe('badge warn');
-    expect(page.text(card, '[data-tc="fr"]')).toBe('1 / 1');
     expect(page.text(card, '.c-err')).toBe('Cons · fr : 2 lignes, l’anglais en a 1');
     expect(card.classList.contains('ko')).toBe(true);
     expect(page.all('#c-panel [data-ko="cons"]')[0].textContent).toBe('refusé');
-    expect(page.count()).toBe('2 changements1 erreurCons · fr : 2 lignes, l’anglais en a 1');
+    expect(page.count()).toBe('1 changement1 erreurCons · fr : 2 lignes, l’anglais en a 1');
     expect(page.subs()[1][3]).toBe('dot ko');
     // Le rendu ne montre que les rangs de l'anglais.
     expect(page.view('cons')).toHaveLength(1);
@@ -2361,7 +2344,6 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.el('log').textContent).toContain('Rien n’est envoyé tant qu’il reste des erreurs');
     // L'anglais rattrape : plus d'écart, et la ligne part à son rang.
     page.type(page.col('cons'), 'slow\nfrail');
-    expect(page.text(card, '[data-over="fr"]')).toBe('');
     expect(page.text(card, '.c-err')).toBe('');
     expect(card.classList.contains('ko')).toBe(false);
     expect(page.count()).toBe('2 changements');
@@ -2372,33 +2354,6 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       { en: 'slow', fr: 'lent' },
       { en: 'frail', fr: 'fragile' },
     ]);
-  });
-
-  it('la langue de l’aperçu : un clic dans la savebar, la requête part aussitôt — une langue absente se replie sur l’anglais', async () => {
-    const page = await character({ hash: PROS });
-    const fr = page.all('#c-pv-lang button[data-lang="fr"]')[0];
-    fr.click();
-    await page.settle();
-    expect(fr.getAttribute('aria-pressed')).toBe('true');
-    expect(page.all('#c-pv-lang button[data-lang="en"]')[0].getAttribute('aria-pressed')).toBe(
-      'false',
-    );
-    expect(page.previews().at(-1)).toEqual({ texts: [BEACH.fr, 'strong', 'slow'], lang: 'fr' });
-    expect(page.rendered('pros')).toEqual([
-      ['+', 'Retire les buffs avec BT_REMOVE_BUFF (fr)'],
-      ['+', 'strong'],
-    ]);
-    // Une traduction tapée : le rang garde son rendu jusqu'à l'aperçu suivant, qui la montre.
-    page.type(page.col('pros', 'fr'), `${BEACH.fr}\nfort`);
-    expect(page.rendered('pros')[1]).toEqual(['+', 'strong']);
-    await page.preview();
-    expect(page.previews().at(-1)).toEqual({ texts: [BEACH.fr, 'fort', 'slow'], lang: 'fr' });
-    expect(page.rendered('pros')[1]).toEqual(['+', 'fort']);
-    // La langue vaut pour toute la fiche : Synergies la garde.
-    page.sub('synergies');
-    expect(page.all('#c-pv-lang button[data-lang="fr"]')[0].getAttribute('aria-pressed')).toBe(
-      'true',
-    );
   });
 
   it('une ligne que le disque sait en retard : « à retraduire » dès le chargement, même déplacée ; « Traduire » la réécrit', async () => {
@@ -2419,60 +2374,53 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(badge()).toBe('');
   });
 
-  it('« Traduire » : les lignes périmées ou pas encore traduites, d’UN appel — leurs cinq langues ÉCRASÉES, la colonne dépliée', async () => {
+  it('« Traduire » : ce qui manque ou a vieilli, d’UN appel ; la langue s’ouvre, « Tout retraduire » demande', async () => {
     const page = await character({ hash: PROS, translated: deepl });
-    const button = page.act('translate');
-    expect(button.className).toBe('btn ghost');
-    expect(button.title).toContain('les lignes périmées ou pas encore traduites');
-    expect(button.title).toContain('ÉCRASE');
+    expect(page.act('translate').title).toContain('ÉCRASÉES');
     // BEACH est traduit partout et à jour : il ne repart pas ; « strong » et « slow » n'ont rien.
-    button.click();
+    page.act('translate').click();
     for (let i = 0; i < 4; i++) await page.settle();
     expect(page.translations()).toEqual([{ texts: ['strong', 'slow'] }]);
     const card = () => page.all('#c-panel [data-card="pros"]')[0];
     expect(page.colText('pros', 'fr')).toBe(`${BEACH.fr}\nfr:strong`);
     expect(page.colText('pros', 'zh')).toBe(`${BEACH.zh}\nzh:strong`);
     expect(page.colText('cons', 'es')).toBe('es:slow');
-    expect(page.text(card(), '[data-tally]')).toBe('5 / 5');
-    expect(page.text(card(), '[data-tc="fr"]')).toBe('2 / 2');
-    // Ce qui vient d'être traduit s'ouvre : c'est à relire — les deux colonnes.
-    expect(
-      page.all('#c-panel details[data-fold]').map((d) => (d as unknown as HTMLDetailsElement).open),
-    ).toEqual([true, true]);
+    // Ce qui vient d'être traduit se montre : c'est à relire.
+    expect(page.all('#c-panel .lang-bar [aria-pressed="true"]')[0].textContent).toBe('fr');
     expect(page.act('translate').disabled).toBe(false);
     expect(page.count()).toBe('2 changements');
-    expect(page.el('journal').dataset.state).toBe('ok');
     expect(page.el('log').textContent).toContain('2 textes : 10 traductions posées par DeepL');
 
-    // Rien de périmé ni d'incomplet : rien ne part.
     page.act('translate').click();
     for (let i = 0; i < 4; i++) await page.settle();
     expect(page.translations()).toHaveLength(1);
-    expect(page.el('log').textContent).toContain(
-      'Rien à traduire : chaque ligne est traduite partout, et à jour.',
-    );
+    expect(page.el('log').textContent).toContain('Rien à traduire');
 
     // L'anglais du rang 1 retouché : lui seul repart, ses cinq langues écrasées.
-    page.type(page.col('pros'), 'Removes buffs\nstrong');
+    page.type(page.col('pros'), 'Removes buffs with {D/BT_REMOVE_BUFF}\nstrong');
     expect(page.text(card(), '[data-stale]')).toBe('à retraduire');
-    page.act('translate').click();
+    page.act('translate-one', card()).click();
     for (let i = 0; i < 4; i++) await page.settle();
-    expect(page.translations().at(-1)).toEqual({ texts: ['Removes buffs'] });
-    expect(page.colText('pros', 'fr')).toBe('fr:Removes buffs\nfr:strong');
+    expect(page.translations().at(-1)).toEqual({
+      texts: ['Removes buffs with {D/BT_REMOVE_BUFF}'],
+    });
+    expect(page.colText('pros', 'fr')).toBe('fr:Removes buffs with {D/BT_REMOVE_BUFF}\nfr:strong');
     expect(page.text(card(), '[data-stale]')).toBe('');
+
+    // Tout refaire écrase aussi ce qui était corrigé à la main : refusé, rien ne part.
+    page.confirm.mockReturnValueOnce(false);
+    page.act('translate-all').click();
+    for (let i = 0; i < 4; i++) await page.settle();
+    expect(page.translations()).toHaveLength(2);
 
     await page.save();
     const pros = (page.posted()[0] as { changes: { curated: { prosCons: { pros: Text[] } } } })
       .changes.curated.prosCons.pros;
     // Une langue nouvelle se range dans l'ordre du moteur, celui du fichier.
     expect(Object.keys(pros[1])).toEqual(['en', 'jp', 'kr', 'zh', 'fr', 'es']);
-    expect(pros[0]).toEqual({
-      en: 'Removes buffs',
-      jp: 'jp:Removes buffs',
-      kr: 'kr:Removes buffs',
-      zh: 'zh:Removes buffs',
-      fr: 'fr:Removes buffs',
-      es: 'es:Removes buffs',
+    expect(pros[0]).toMatchObject({
+      en: 'Removes buffs with {D/BT_REMOVE_BUFF}',
+      jp: 'jp:Removes buffs with {D/BT_REMOVE_BUFF}',
     });
   });
 
@@ -2500,148 +2448,52 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(none.count()).toBe('aucune modification');
   });
 
-  it('une ligne effacée du texte : elle compte par son rang, la liste part ENTIÈRE sans elle ; la suivante n’hérite pas de ses traductions', async () => {
-    const page = await character({ hash: PROS });
-    const card = page.all('#c-panel [data-card="pros"]')[0];
-    page.type(page.col('pros'), BEACH.en ?? '');
-    expect(page.view('pros')).toHaveLength(1);
-    expect(page.all('#c-panel [data-n]').map((b) => b.textContent)).toEqual(['1', '1']);
-    expect(page.count()).toBe('1 changement');
-    expect(page.text(card, '[data-shift]')).toBe('');
-    // Effacer le PREMIER : « strong » monte au rang 1 SANS les traductions de
-    // BEACH — orphelines, dites sous le texte ; rien à retraduire.
-    page.type(page.col('pros'), 'strong');
-    expect(page.col('pros', 'fr').value).toBe('');
-    expect(page.text(card, '[data-stale]')).toBe('');
-    expect(page.text(card, '[data-shift]')).toBe('1 traduction orpheline retranchée');
-    expect(page.count()).toBe('2 changements');
-    page.type(page.col('pros'), BEACH.en ?? '');
-    expect(page.col('pros', 'fr').value).toBe(BEACH.fr);
-    expect(page.text(card, '[data-shift]')).toBe('');
-    expect(page.count()).toBe('1 changement');
-
-    await page.save();
-    // Rien à réaligner : la colonne part comme avant, sans `from`.
-    expect((page.posted()[0] as { changes: unknown }).changes).toEqual({
-      ranks: [],
-      curated: { prosCons: { pros: [BEACH], cons: [{ en: 'slow' }] } },
-      was: page.disk.curated[AER],
-    });
-  });
-
   // Trois pros traduits : ce que l'anglais devient dit où vont leurs traductions.
   const tr = (word: string): Text => ({ en: word, fr: `fr:${word}`, es: `es:${word}` });
   const THREE = [tr('alpha'), tr('beta'), tr('gamma')];
-  type SentCols = { pros: Text[]; cons: Text[]; from?: { pros?: (number | null)[] } };
+  type SentCols = { pros: Text[]; cons: Text[] };
   const sentCols = (body: unknown) =>
     (body as { changes: { curated: { prosCons: SentCols } } }).changes.curated.prosCons;
 
-  it('le compteur sous l’anglais : la 2e de trois effacée, la 3e garde ses traductions — « 1 traduction orpheline retranchée », et `from` part au serveur', async () => {
+  it('une ligne effacée, ajoutée, retouchée, déplacée : chaque traduction reste avec SA ligne', async () => {
     const page = await character({ hash: PROS, pros: THREE });
-    const card = page.all('#c-panel [data-card="pros"]')[0];
-    const shift = () => card.querySelector('[data-shift]') as unknown as HTMLElement;
-    expect(shift().className).toBe('c-shift');
-    expect(shift().textContent).toBe('');
-    expect(page.colText('pros', 'fr')).toBe('fr:alpha\nfr:beta\nfr:gamma');
-
+    const fr = () => page.col('pros', 'fr').value;
+    const mark = () => page.text(page.all('#c-panel [data-card="pros"]')[0], '[data-stale]');
     page.type(page.col('pros'), 'alpha\ngamma');
-    // Les traductions suivent leur ligne, à l'écran aussi ; rien n'est en trop.
-    expect(page.col('pros', 'fr').value).toBe('fr:alpha\nfr:gamma');
-    expect(page.col('pros', 'es').value).toBe('es:alpha\nes:gamma');
-    expect(page.text(card, '[data-tc="fr"]')).toBe('2 / 2');
-    expect(page.text(card, '[data-over="fr"]')).toBe('');
-    expect(page.text(card, '[data-stale]')).toBe('');
-    expect(shift().textContent).toBe('1 traduction orpheline retranchée');
+    expect(fr()).toBe('fr:alpha\nfr:gamma');
     expect(page.count()).toBe('2 changements');
-    expect(page.view('pros').map((li) => li.classList.contains('dirty'))).toEqual([false, true]);
-
-    // Une ligne retouchée est NOUVELLE : sans traduction, celles de l'ancienne orphelines.
-    page.type(page.col('pros'), 'alpha!\ngamma\ndelta');
-    expect(page.col('pros', 'fr').value).toBe('\nfr:gamma');
-    expect(shift().textContent).toBe(
-      '2 lignes nouvelles sans traduction, 2 traductions orphelines retranchées',
-    );
-    expect(page.text(card, '[data-stale]')).toBe('à retraduire');
-    // Remise, elle retrouve les siennes : la page n'a rien retranché d'elle-même.
-    page.type(page.col('pros'), 'alpha\ngamma');
-    expect(page.col('pros', 'fr').value).toBe('fr:alpha\nfr:gamma');
-    expect(shift().textContent).toBe('1 traduction orpheline retranchée');
+    page.type(page.col('pros'), 'alpha\nnew\ngamma');
+    expect(fr()).toBe('fr:alpha\n\nfr:gamma');
+    expect(mark()).toBe('');
+    // « beta » recollé retrouve les siennes, mises de côté jusque-là.
+    page.type(page.col('pros'), 'gamma\nalpha\nnew\nbeta');
+    expect(fr()).toBe('fr:gamma\nfr:alpha\n\nfr:beta');
+    expect(mark()).toBe('');
+    // Une ligne retouchée garde les siennes, à retraduire.
+    page.type(page.col('pros'), 'gamma\nalpha!\nnew\nbeta');
+    expect(fr()).toBe('fr:gamma\nfr:alpha\n\nfr:beta');
+    expect(mark()).toBe('à retraduire');
+    page.type(page.col('pros'), 'gamma\nalpha\nnew\nbeta');
+    expect(mark()).toBe('');
 
     await page.save();
-    // Par rang, tels que la page les tenait ; `from` dit quel rang porte les traductions de chaque ligne.
     expect(sentCols(page.posted()[0])).toEqual({
-      pros: [tr('alpha'), { ...tr('beta'), en: 'gamma' }, { fr: 'fr:gamma', es: 'es:gamma' }],
+      pros: [tr('gamma'), tr('alpha'), { en: 'new' }, tr('beta')],
       cons: [{ en: 'slow' }],
-      from: { pros: [0, 2] },
     });
   });
 
-  it('une ligne insérée au milieu, deux lignes réordonnées : les traductions suivent, la ligne nouvelle n’en a pas', async () => {
-    const page = await character({ hash: PROS, pros: THREE });
-    const card = page.all('#c-panel [data-card="pros"]')[0];
-    page.type(page.col('pros'), 'alpha\nnew\nbeta\ngamma');
-    expect(page.col('pros', 'fr').value).toBe('fr:alpha\n\nfr:beta\nfr:gamma');
-    expect(page.text(card, '[data-shift]')).toBe('1 ligne nouvelle sans traduction');
-    expect(page.text(card, '[data-stale]')).toBe('');
-    expect(page.text(card, '[data-tc="fr"]')).toBe('3 / 4');
-    expect(page.count()).toBe('3 changements');
-    await page.save();
-    expect(sentCols(page.posted()[0])).toMatchObject({
-      pros: [
-        tr('alpha'),
-        { ...tr('beta'), en: 'new' },
-        { ...tr('gamma'), en: 'beta' },
-        { en: 'gamma' },
-      ],
-      from: { pros: [0, null, 1, 2] },
-    });
-
-    const swap = await character({ hash: PROS, pros: THREE });
-    swap.type(swap.col('pros'), 'beta\nalpha\ngamma');
-    expect(swap.col('pros', 'fr').value).toBe('fr:beta\nfr:alpha\nfr:gamma');
-    expect(swap.text(swap.all('#c-panel [data-card="pros"]')[0], '[data-shift]')).toBe('');
-    expect(swap.count()).toBe('2 changements');
-    // L'aperçu dans une autre langue montre la traduction de LA ligne, pas celle du rang.
-    swap.all('#c-pv-lang button[data-lang="fr"]')[0].click();
-    await swap.settle();
-    expect(swap.previews().at(-1)).toEqual({
-      texts: ['fr:beta', 'fr:alpha', 'fr:gamma', 'slow'],
-      lang: 'fr',
-    });
-    await swap.save();
-    expect(sentCols(swap.posted()[0])).toMatchObject({
-      pros: [{ ...tr('alpha'), en: 'beta' }, { ...tr('beta'), en: 'alpha' }, tr('gamma')],
-      from: { pros: [1, 0, 2] },
-    });
-  });
-
-  it('une traduction retouchée ou « Traduire » après un anglais déplacé : écrite sur SA ligne, les orphelines restent dites', async () => {
+  it('une ligne déplacée puis une traduction retouchée ou « Traduire » : écrits sur SA ligne', async () => {
     const page = await character({ hash: PROS, pros: THREE, translated: deepl });
-    const card = () => page.all('#c-panel [data-card="pros"]')[0];
     page.type(page.col('pros'), 'alpha\ngamma\ndelta');
-    expect(page.col('pros', 'fr').value).toBe('fr:alpha\nfr:gamma');
-    // Le français de « gamma », retouché à son rang d'aujourd'hui.
     page.type(page.col('pros', 'fr'), 'fr:alpha\nfr:GAMMA');
     expect(page.col('pros', 'es').value).toBe('es:alpha\nes:gamma');
-    expect(page.text(card(), '[data-shift]')).toBe(
-      '1 ligne nouvelle sans traduction, 1 traduction orpheline retranchée',
-    );
-    // « Traduire » comble la ligne nouvelle (et les autres, à qui il manque trois
-    // langues) : chacune à SON rang — les traductions de « beta » restent orphelines.
     page.act('translate').click();
     for (let i = 0; i < 4; i++) await page.settle();
+    // Il leur manque trois langues : elles seules sont remplies, le français retouché reste.
     expect(page.translations()).toEqual([{ texts: ['alpha', 'gamma', 'delta', 'slow'] }]);
-    expect(page.text(card(), '[data-shift]')).toBe('1 traduction orpheline retranchée');
-    // « beta », retapé : ses traductions du disque reviennent, mises de côté jusque-là.
-    page.type(page.col('pros'), 'alpha\ngamma\ndelta\nbeta');
-    expect(page.col('pros', 'fr').value).toBe('fr:alpha\nfr:gamma\nfr:delta\nfr:beta');
-    expect(page.text(card(), '[data-shift]')).toBe('');
-    await page.save();
-    // La ligne retapée part à son rang, ses traductions derrière la colonne : `from` les lui rend.
-    const sent = sentCols(page.posted()[0]);
-    expect(sent.from).toEqual({ pros: [0, 1, 2, 4] });
-    expect(sent.pros[2]).toMatchObject({ en: 'delta', fr: 'fr:delta' });
-    expect(sent.pros.slice(3)).toEqual([{ en: 'beta' }, { fr: 'fr:beta', es: 'es:beta' }]);
+    expect(page.colText('pros', 'fr')).toBe('fr:alpha\nfr:GAMMA\nfr:delta');
+    expect(page.colText('pros', 'jp')).toBe('jp:alpha\njp:gamma\njp:delta');
   });
 
   it('un tag refusé à l’enregistrement : situé sur SON rang — carte cerclée, le rang en rouge dans le rendu, le message sous le texte, saisie gardée', async () => {
@@ -2733,10 +2585,9 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     page.all('.stale-note [data-act="stale-reload"]')[0].click();
     await page.settle();
     expect(page.colText('pros')).toBe('from elsewhere');
-    expect(page.rendered('pros')).toEqual([['+', 'from elsewhere']]);
+    expect(page.rendered('pros')).toEqual(['from elsewhere']);
     expect(page.colText('cons')).toBe('');
     expect(page.view('cons')).toEqual([]);
-    expect(page.all('#c-panel [data-view="cons"] .lbl')[0].textContent).toBe('Aucun con.');
     expect(page.all('.stale-note')).toEqual([]);
   });
 
@@ -2763,21 +2614,20 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect([face.getAttribute('width'), face.getAttribute('height')]).toEqual(['44', '44']);
     expect(tile.querySelector('.ht-el')?.getAttribute('data-el')).toBe('fire');
     expect(page.act('del-hero', group).getAttribute('aria-label')).toBe('Retirer Aer');
-    expect(page.act('add-hero', group).textContent).toBe('＋ héros');
+    expect(page.act('add-hero', group).textContent).toBe('＋ Héros');
     expect(page.area(group).value.trim()).toBe('Feeds {B/BT_ADDITIVE_TURN}');
     expect(page.area(group).getAttribute('aria-label')).toBe('Raison du groupe 1, en anglais');
     expect(page.text(group, '[data-tally]')).toBe('1 / 5');
     expect(page.previews()).toEqual([{ texts: ['Feeds {B/BT_ADDITIVE_TURN}'], lang: 'en' }]);
     expect(page.text(group, '[data-pv]')).toBe('Feeds BT_ADDITIVE_TURN (en)');
-    expect(page.all('#c-panel > .c-syn > .c-foot button').map((b) => b.textContent)).toEqual([
-      '＋ groupe',
-      'Traduire',
-    ]);
+    expect(page.all('#c-panel .c-foot button').map((b) => b.textContent)).toEqual(['＋ Groupe']);
 
-    // Sans synergie : la phrase, et les deux boutons.
+    // Sans synergie : la phrase, et le bouton.
     const aer = await character({ hash: `#character/${AER}/synergies` });
     expect(aer.lines('synergies')).toEqual([]);
-    expect(aer.all('#c-panel .c-syn > .lbl')[0].textContent).toBe('Aucune synergie.');
+    expect(aer.all('#c-panel .c-stack > .lbl')[0].textContent).toBe(
+      'Aucune synergie pour ce héros.',
+    );
     expect(aer.previews()).toEqual([]);
   });
 
@@ -2867,9 +2717,12 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     page.act('translate').click();
     for (let i = 0; i < 4; i++) await page.settle();
     expect(page.translations()).toEqual([{ texts: ['Feeds {B/BT_ADDITIVE_TURN}', 'alone'] }]);
-    expect(page.area(page.lines('synergies')[0], 'fr').value.trim()).toBe(
-      'fr:Feeds {B/BT_ADDITIVE_TURN}',
+    // Le français du premier était à jour : il reste ; les langues absentes sont remplies.
+    expect(page.area(page.lines('synergies')[0], 'fr').value.trim()).toBe('Nourrit');
+    expect(page.area(page.lines('synergies')[0], 'jp').value.trim()).toBe(
+      'jp:Feeds {B/BT_ADDITIVE_TURN}',
     );
+    expect(page.area(page.lines('synergies')[1], 'fr').value.trim()).toBe('fr:alone');
     // ✕ en tête de carte retire le groupe.
     page.act('del-line', page.lines('synergies')[0]).click();
     expect(page.lines('synergies')).toHaveLength(1);
@@ -2942,7 +2795,6 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.window.location.hash).toBe(SKILLS);
     expect(page.subs()[3]).toEqual(['Skills', 'true', '', '']);
     // Pas de texte à tags ici : le groupe « Aperçu » de la savebar s'efface.
-    expect(page.el('c-pv-lang').hidden).toBe(true);
     expect(page.previews()).toEqual([]);
 
     expect(kitCards(page).map((c) => page.text(c, '.card-head strong'))).toEqual([
@@ -2966,10 +2818,10 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     ]);
     // La description, telle que le jeu l'écrit : sa couleur, son `\n` littéral.
     const [first, second, chain] = kitCards(page);
-    expect(first.querySelector('.c-desc')?.innerHTML).toBe(
+    expect(first.querySelector('.render')?.innerHTML).toBe(
       'Attacks with a <span style="color:#28d9ed">40%</span> chance.<br>Second line.',
     );
-    expect(second.querySelector('.c-desc')).toBeNull();
+    expect(second.querySelector('.render')).toBeNull();
 
     expect(chips(first)).toEqual([
       ['Increased Crit Hit Chance', '', '✕'],
@@ -2994,7 +2846,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     );
     // Chaque carte a son « ＋ effet », le duo sans chip compris.
     expect(kitCards(page).map((c) => page.act('add-chip', c)?.textContent)).toEqual(
-      Array(4).fill('＋ effet'),
+      Array(4).fill('＋ Effet'),
     );
     expect(page.count()).toBe('aucune modification');
   });
@@ -3134,15 +2986,18 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.window.document.activeElement).toBe(
       page.act('add-chip', first()) as unknown as Element,
     );
-    // La modale du picker de héros est la même : « Changer de perso » la rouvre sur des persos.
+    // La modale du picker de héros est la même : une synergie la rouvre sur des héros.
     page.act('add-chip', first()).click();
     expect(tiles(page)).toEqual(['Burned', 'Immunity (buff)']);
     page.el('hp-close').click();
-    page.el('c-pick').click();
+    page.sub('synergies');
+    page.act('add-line').click();
+    page.act('add-hero').click();
     expect(page.el('hp-q').placeholder).toBe('Chercher un perso…');
     expect(page.el('hp-results').classList.contains('rows')).toBe(false);
-    expect(page.all('#hp-results .ht')).toHaveLength(3);
+    expect(page.all('#hp-results .ht')).toHaveLength(2);
     page.el('hp-close').click();
+    page.sub('skills');
 
     // ✕ sur une chip ajoutée la retire : celle du picker ne compte plus, celle du disque compte.
     chip(first(), '9', 'add').querySelector('button')!.click();
@@ -3390,13 +3245,11 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     return { ok: true, log: ['fait'], written: true, stale: false, refused: [] };
   };
 
-  it('`#character/2000055/ee` : la tuile de l’EE, ses deux rangs, ses passifs en lecture, ses chips et leur aide-mémoire', async () => {
+  it('`#character/2000055/ee` : la tuile de l’EE, ses passifs en lecture, ses chips et leur aide-mémoire', async () => {
     const page = await character({ hash: EE });
     expect(page.window.location.hash).toBe(EE);
     expect(page.subs()[4]).toEqual(['EE', 'true', '', '']);
     expect(page.el('c-panel').getAttribute('aria-labelledby')).toBe('c-tab-ee');
-    // Pas de texte à tags ici : le groupe « Aperçu » de la savebar s'efface.
-    expect(page.el('c-pv-lang').hidden).toBe(true);
 
     // L'en-tête : un ITEM — son cadre de rareté, son icône, ses étoiles —, son nom dans la couleur du grade.
     const head = page.all('#c-panel .c-ee')[0];
@@ -3412,34 +3265,13 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(head.querySelector('.c-een')?.getAttribute('style')).toBe('color:var(--item-legendary)');
     expect(head.querySelector('.lbl')).toBeNull();
 
-    // Les rangs : deux cellules de Rangs, sur l'échelle des EE (pas de E) plus vide.
-    const ranks = eeCard(page, 'ee-ranks');
-    expect([...ranks.querySelectorAll('label')].map((l) => l.textContent)).toEqual([
-      'Au déblocage',
-      'À +10',
-    ]);
-    expect(page.val(page.cell('eeRank'))).toBe('A');
-    expect(page.val(page.cell('eeRank10'))).toBe('S');
-    expect([...page.cell('eeRank').options].map((o) => o.value)).toEqual([
-      '',
-      'S',
-      'A',
-      'B',
-      'C',
-      'D',
-    ]);
-    expect([...ranks.querySelectorAll('.c-rkico')].map((i) => i.getAttribute('src'))).toEqual([
-      'https://img.test/images/ui/rank/IG_Event_Rank_A.webp',
-      'https://img.test/images/ui/rank/IG_Event_Rank_S.webp',
-    ]);
-
     // Les passifs, en lecture : le déblocage puis +10, le texte tel que le jeu l'écrit.
     const passives = eeCard(page, 'ee-passives');
     expect([...passives.querySelectorAll('.badge')].map((b) => b.textContent)).toEqual([
       'Déblocage',
       '+10',
     ]);
-    expect([...passives.querySelectorAll('.c-desc')].map((d) => d.innerHTML)).toEqual([
+    expect([...passives.querySelectorAll('.render')].map((d) => d.innerHTML)).toEqual([
       'Penetration <span style="color:#28d9ed">+20%</span> when using To the Beach?',
       'Line one.<br>Line two.',
     ]);
@@ -3452,7 +3284,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     ]);
     expect(chip(eeCard(page), AUTO).querySelector('.pv-fx')?.className).toBe('pv-fx buff');
     expect(chip(eeCard(page), 'SYS_NO_DESC').querySelector('.pv-fx')?.className).toBe('pv-fx none');
-    expect(page.act('add-chip', eeCard(page)).textContent).toBe('＋ effet');
+    expect(page.act('add-chip', eeCard(page)).textContent).toBe('＋ Effet');
     // L'aide-mémoire : une chip sans description n'y est pas.
     expect(memo(page)).toEqual(['Priority Increase — Increases the target’s Priority.']);
     expect(page.all('#c-panel .c-memo li')[0].className).toBe('lbl');
@@ -3495,42 +3327,34 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
 
     // Changer de perso depuis l'EE d'Aer : Ais n'en a pas, sa fiche s'ouvre sur « Fiche ».
     const aer = await character({ hash: EE });
-    aer.el('c-pick').click();
-    aer.all('#hp-results .hp-tile')[1].click();
-    await aer.settle();
-    await aer.settle();
-    expect(aer.all('#c-who strong')[0].textContent).toBe('Ais Wallenstein');
+    await aer.hero(AIS);
+    expect(aer.name()).toBe('Ais Wallenstein');
     expect(aer.window.location.hash).toBe(`#character/${AIS}/fiche`);
     expect(aer.subs()[4]).toEqual(['EE', 'false', 'pas d’EE', '']);
   });
 
-  it('les deux rangs : des cellules de Rangs — surlignées, comptées dans CE sous-onglet, envoyées comme elles', async () => {
-    const page = await character({ hash: EE, saved: writeEe });
+  it('les deux rangs de l’EE, dans Fiche : l’échelle des EE, surlignés, envoyés comme ceux de Rangs', async () => {
+    const page = await character({ hash: `#character/${AER}`, saved: writeEe });
+    expect(page.all('#c-panel label[for="c-f-eeRank"]')[0].textContent).toBe('EE');
+    expect(page.all('#c-panel label[for="c-f-eeRank10"]')[0].textContent).toBe('EE +10');
+    // Pas de E sur l'échelle des EE.
+    expect([...page.cell('eeRank').options].map((o) => o.value)).toEqual([
+      '',
+      'S',
+      'A',
+      'B',
+      'C',
+      'D',
+    ]);
     page.pick(page.cell('eeRank10'), 'A');
-
     expect(page.cell('eeRank10').className).toBe('dirty');
-    expect(eeCard(page, 'ee-ranks').querySelectorAll('.c-rkico')[1].getAttribute('src')).toBe(
-      'https://img.test/images/ui/rank/IG_Event_Rank_A.webp',
-    );
-    expect(page.count()).toBe('1 changement');
-    expect(page.all('#c-panel [data-mod="ee-ranks"]')[0].textContent).toBe('modifié');
-    expect(page.all('#c-panel [data-mod="ee-chips"]')[0].textContent).toBe('');
-    expect(page.subs()[4]).toEqual(['EE', 'true', '', 'dot edit']);
-    // Pas dans Fiche : ni son point, ni le badge de sa carte Rangs.
-    expect(page.subs()[0][3]).toBe('');
-    page.sub('fiche');
-    expect(page.all('#c-panel [data-mod="ranks"]')[0].textContent).toBe('');
-    page.pick(page.cell('rank'), 'S');
-    expect(page.count()).toBe('2 changements');
-    expect(page.subs().map((t) => t[3])).toEqual(['dot edit', '', '', '', 'dot edit', '']);
-    page.pick(page.cell('rank'), 'A');
-    page.sub('ee');
-    expect(page.val(page.cell('eeRank10'))).toBe('A');
+    expect(page.all('#c-panel [data-mod="ranks"]')[0].textContent).toBe('modifié');
+    expect(page.subs().map((t) => t[3])).toEqual(['dot edit', '', '', '', '', '']);
     page.pick(page.cell('eeRank'), '');
     expect(page.count()).toBe('2 changements');
 
     await page.save();
-    // Les rangs de l'EE partent en cellules ; sans chip touchée, pas de `ee`.
+    // Ils partent en cellules ; sans chip touchée, pas de `ee`.
     expect(page.posted()).toEqual([
       {
         id: AER,
@@ -3547,11 +3371,9 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.count()).toBe('aucune modification');
     expect(page.val(page.cell('eeRank'))).toBe('');
     expect(page.val(page.cell('eeRank10'))).toBe('A');
-    expect(page.cell('eeRank10').className).toBe('');
-    // Vidé : le cadre perd son icône.
-    expect(
-      (eeCard(page, 'ee-ranks').querySelectorAll('.c-rkico')[0] as unknown as HTMLElement).hidden,
-    ).toBe(true);
+    // Sans EE, pas de case pour son rang.
+    const ais = await character({ hash: `#character/${AIS}` });
+    expect(ais.all('#c-panel [data-field="eeRank"]')).toEqual([]);
   });
 
   it('✕ masque une chip : barrée, « rétablir », sortie de l’aide-mémoire — comptée ; rétablie, elle ne compte plus', async () => {
@@ -3564,7 +3386,6 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     ]);
     expect(memo(page)).toEqual([]);
     expect(page.text(eeCard(page), '.card-head .badge.edit')).toBe('modifié');
-    expect(page.all('#c-panel [data-mod="ee-ranks"]')[0].textContent).toBe('');
     expect(page.count()).toBe('1 changement');
     expect(page.subs()[4][3]).toBe('dot edit');
     // Le focus reste sur la chip : son bouton, devenu « rétablir ».
@@ -3643,7 +3464,9 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     ]);
     expect(page.count()).toBe('aucune modification');
 
+    page.sub('fiche');
     page.pick(page.cell('eeRank'), 'S');
+    page.sub('ee');
     chip(eeCard(page), 'SYS_NO_DESC').querySelector('button')!.click();
     chip(eeCard(page), AUTO).querySelector('button')!.click();
     page.act('add-chip', eeCard(page)).click();
@@ -3677,8 +3500,9 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       ['404', '', '✕'],
       ['Burned', '', '✕'],
     ]);
-    expect(page.val(page.cell('eeRank'))).toBe('S');
     expect(page.text(eeCard(page), '.card-head .badge.edit')).toBe('');
+    page.sub('fiche');
+    expect(page.val(page.cell('eeRank'))).toBe('S');
   });
 
   it('un refus situé : la carte des chips cerclée, son message dessous, sa saisie gardée — la cellule refusée montre le disque', async () => {
@@ -3696,26 +3520,26 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       }),
     });
     chip(eeCard(page), AUTO).querySelector('button')!.click();
+    page.sub('fiche');
     page.pick(page.cell('eeRank10'), 'B');
+    page.sub('ee');
     await page.save();
 
     expect(eeCard(page).classList.contains('ko')).toBe(true);
     expect(page.text(eeCard(page), '.card-head .badge.ko')).toBe('refusé');
     expect(page.text(eeCard(page), '[data-err="ee"]')).toBe('« x » : pas une chip de cet EE');
     expect(chips(eeCard(page))[0]).toEqual(['Priority Increase', 'off dirty', 'rétablir']);
-    // La cellule refusée n'est plus « modifiée » : le disque, cerclé, son refus dessous.
-    expect(page.cell('eeRank10').className).toBe('refused');
-    expect(page.val(page.cell('eeRank10'))).toBe('S');
-    expect(eeCard(page, 'ee-ranks').classList.contains('ko')).toBe(true);
-    expect(page.text(eeCard(page, 'ee-ranks'), '[data-err="eeRank10"]')).toBe(
-      'la page avait « S », le disque porte « A »',
-    );
     expect(page.count()).toBe('1 changement2 refus');
     expect(page.subs()[4][3]).toBe('dot ko');
-    // Rien de tout ça n'est de la Fiche.
-    expect(page.subs()[0][3]).toBe('');
+    // La cellule refusée, dans Fiche, n'est plus « modifiée » : le disque, cerclé, son refus dessous.
     page.sub('fiche');
-    expect(page.all('#c-panel [data-card="ranks"]')[0].classList.contains('ko')).toBe(false);
+    expect(page.cell('eeRank10').className).toBe('refused');
+    expect(page.val(page.cell('eeRank10'))).toBe('S');
+    expect(page.all('#c-panel [data-card="ranks"]')[0].classList.contains('ko')).toBe(true);
+    expect(page.text(page.el('c-panel'), '[data-err="eeRank10"]')).toBe(
+      'la page avait « S », le disque porte « A »',
+    );
+    expect(page.subs()[0][3]).toBe('dot ko');
     page.sub('ee');
 
     // Y retoucher lève le refus des chips.
@@ -3759,16 +3583,18 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
   it('« Annuler » rend l’EE du disque ; changer de sous-onglet garde la saisie, `canLeave` la retient', async () => {
     const page = await character({ hash: EE, ee: { chipHide: [AUTO] } });
     chip(eeCard(page), AUTO).querySelector('button')!.click();
+    page.sub('fiche');
     page.pick(page.cell('eeRank'), 'C');
+    page.sub('ee');
     page.act('add-chip', eeCard(page)).click();
     page.all('#hp-results .hp-tile')[1].click();
     expect(page.count()).toBe('3 changements');
 
-    page.sub('skills');
+    page.sub('fiche');
     expect(page.subs()[4][3]).toBe('dot edit');
-    page.sub('ee');
     expect(page.val(page.cell('eeRank'))).toBe('C');
     expect(page.cell('eeRank').className).toBe('dirty');
+    page.sub('ee');
     expect(chips(eeCard(page))).toEqual([
       ['Priority Increase', 'dirty', '✕'],
       ['Silent', '', '✕'],
@@ -3784,11 +3610,12 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     await page.settle();
     await page.settle();
     expect(page.count()).toBe('aucune modification');
-    expect(page.val(page.cell('eeRank'))).toBe('A');
     expect(chips(eeCard(page))).toEqual([
       ['Priority Increase', 'off', 'rétablir'],
       ['Silent', '', '✕'],
     ]);
+    page.sub('fiche');
+    expect(page.val(page.cell('eeRank'))).toBe('A');
     expect(page.posted()).toEqual([]);
   });
 
@@ -3828,31 +3655,16 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     // Ni en-tête de perso ni « Changer de perso » à lui : la fiche les a.
     expect(page.el('g-who')).toBeNull();
     expect(page.el('g-pick')).toBeNull();
-    expect(page.all('#c-who strong')[0].textContent).toBe('Aer');
-    // Sa savebar, ses onglets de builds, la carte du premier.
-    expect(page.el('g-bar').hidden).toBe(false);
-    expect(page.gearCount()).toBe('aucune modification');
+    expect(page.name()).toBe('Aer');
+    // Pas de barre à lui : celle de la fiche.
+    expect(page.el('g-save')).toBeNull();
+    expect(page.el('c-bar').hidden).toBe(false);
+    expect(page.count()).toBe('aucune modification');
     expect(page.builds()).toEqual([
       ['Speed', 'true', ''],
       ['Critical Strike', 'false', ''],
     ]);
     expect(page.buildName()).toBe('Speed');
-    expect(page.all('#g-pv-lang button').map((b) => b.textContent)).toEqual([
-      'en',
-      'fr',
-      'es',
-      'jp',
-      'kr',
-      'zh',
-    ]);
-    // Au-dessus de sa barre, qui enregistre quoi ; la barre de la fiche reste,
-    // sans langue d'aperçu (ce sous-onglet a la sienne).
-    expect(page.all('#c-gear > p.hint')[0].textContent).toContain(
-      '« Enregistrer » de la fiche, au-dessus, ne les envoie pas',
-    );
-    expect(page.el('c-bar').hidden).toBe(false);
-    expect(page.el('c-pv-lang').hidden).toBe(true);
-
     // Un autre sous-onglet, puis le retour : le module est resté monté, rien n'est relu.
     page.sub('fiche');
     expect(page.el('c-gear').hidden).toBe(true);
@@ -3900,11 +3712,9 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     // `#gear/<id>` : le perso, son premier build — ici aucun —, pas de picker.
     const plain = await geared(`#gear/${AIS}`);
     expect(plain.window.location.hash).toBe(`#character/${AIS}/gear`);
-    expect(plain.all('#c-who strong')[0].textContent).toBe('Ais Wallenstein');
+    expect(plain.name()).toBe('Ais Wallenstein');
     expect(plain.gearStates()).toEqual([`/api/gear-reco/state?id=${AIS}`]);
-    expect(plain.all('#g-list .empty')[0].textContent).toBe(
-      'Aucun build pour ce perso : « ＋ build » en ajoute un.',
-    );
+    expect(plain.all('#g-list .empty')[0].textContent).toBe('Aucun build pour ce héros.');
     expect(plain.el('g-modal').hidden).toBe(true);
 
     // `#gear` seul : la fiche, faute de perso sur le récap — le perso choisi s'ouvre sur Gear reco.
@@ -3913,9 +3723,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(bare.gearStates()).toEqual([]);
     expect(bare.el('hp-modal')).toBeNull();
     expect(bare.all('#c-panel .c-recap')).toHaveLength(1);
-    bare.el('c-pick').click();
-    bare.all('#hp-results .hp-tile')[0].click();
-    for (let i = 0; i < 6; i++) await bare.settle();
+    await bare.hero(AER);
     expect(bare.window.location.hash).toBe(`#character/${AER}/gear`);
     expect(bare.builds()).toHaveLength(2);
   });
@@ -3939,26 +3747,25 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       ['Critical Strike', 'false', ''],
       ['Build 3', 'true', 'dot ko'],
     ]);
-    expect(page.gearCount()).toContain('1 changement');
-    expect(page.gearCount()).toContain('sans nom');
+    expect(page.count()).toContain('1 changement');
+    expect(page.count()).toContain('sans nom');
     page.mention('pvp');
     expect(page.builds()[2]).toEqual(['PvP', 'true', 'dot edit']);
-    expect(page.gearCount()).toBe('1 changement');
-    // Le sous-onglet de la fiche porte le point ; sa savebar ne compte pas les builds.
+    expect(page.count()).toBe('1 changement');
+    // Le sous-onglet porte le point, la barre de la fiche les compte.
     expect(page.subs()[5]).toEqual(['Gear reco', 'true', '', 'dot edit']);
-    expect(page.count()).toBe('aucune modification');
-    expect(page.el('c-save').disabled).toBe(true);
+    expect(page.el('c-save').disabled).toBe(false);
 
-    // « Annuler » de SA barre relit les builds du disque.
-    page.el('g-reset').click();
+    // « Annuler » relit les builds du disque avec le reste.
+    page.el('c-reset').click();
     for (let i = 0; i < 6; i++) await page.settle();
     expect(page.gearStates()).toHaveLength(2);
     expect(page.builds()).toHaveLength(2);
-    expect(page.gearCount()).toBe('aucune modification');
+    expect(page.count()).toBe('aucune modification');
     expect(page.subs()[5][3]).toBe('');
   });
 
-  it('Gear reco : l’aperçu — une requête pour tous les builds, la langue de la barre, 400 ms après une frappe', async () => {
+  it('Gear reco : l’aperçu — une requête pour tous les builds, la langue ouverte, 400 ms après une frappe', async () => {
     const page = await geared(`#character/${AER}/gear/build/2`);
     // Les builds tels qu'ils partiraient : intacts, ceux du disque.
     expect(page.gearPreviews()).toEqual([{ builds: gearDisk()[AER], lang: 'en' }]);
@@ -3967,7 +3774,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(pv()).toContain('en: Crit first.');
 
     // Une autre langue : une requête, aussitôt.
-    page.all('#g-pv-lang button[data-lang="fr"]')[0].click();
+    page.all('#g-tools [data-show-lang]')[0].click();
     await page.settle();
     await page.settle();
     expect(page.gearPreviews()).toHaveLength(2);
@@ -3978,12 +3785,13 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     page.type(page.note(), 'Crit, then speed.');
     expect(page.gearPreviews()).toHaveLength(2);
     await page.preview();
-    expect(page.gearPreviews()).toHaveLength(3);
-    expect(page.gearPreviews()[2]).toMatchObject({
-      lang: 'fr',
-      builds: [{}, { note: { en: 'Crit, then speed.' } }],
-    });
-    expect(page.gearCount()).toBe('1 changement');
+    // L'anglais et la langue ouverte : les deux rendus sont à l'écran.
+    expect(page.gearPreviews()).toHaveLength(4);
+    expect(page.gearPreviews().slice(2)).toMatchObject([
+      { lang: 'en', builds: [{}, { note: { en: 'Crit, then speed.' } }] },
+      { lang: 'fr' },
+    ]);
+    expect(page.count()).toBe('1 changement');
   });
 
   it('Gear reco : un picker de pièces — cocher puis « Valider » pose, Échap ferme sans rien poser', async () => {
@@ -4007,14 +3815,14 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     page.fire(page.el('g-q'), 'keydown', 'Escape');
     expect(page.el('g-modal').hidden).toBe(true);
     expect(pieces()).toEqual(['Surefire Greatsword', 'Death’s Hold']);
-    expect(page.gearCount()).toBe('aucune modification');
+    expect(page.count()).toBe('aucune modification');
 
     add().click();
     page.all('#g-results .g-tile')[1].click();
     page.all('#g-foot [data-pk="ok"]')[0].click();
     expect(page.el('g-modal').hidden).toBe(true);
     expect(pieces()).toEqual(['Surefire Greatsword', 'Twin B', 'Death’s Hold']);
-    expect(page.gearCount()).toBe('1 changement');
+    expect(page.count()).toBe('1 changement');
     expect(page.builds()[0]).toEqual(['Speed', 'true', 'dot edit']);
 
     // Les autres slots ouvrent la même modale : les talismans, le mix de sets.
@@ -4038,45 +3846,31 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(page.el('g-modal').hidden).toBe(true);
   });
 
-  it('Gear reco : « Enregistrer » de SA barre poste les builds, à part ; celle de la fiche ne les envoie pas', async () => {
+  it('Gear reco : « Enregistrer » de la fiche poste les builds à part, et seulement s’ils ont bougé', async () => {
     const page = await geared();
     page.mention('pvp');
-    expect(page.gearCount()).toBe('1 changement');
-    expect(page.builds()[0]).toEqual(['Speed (PvP)', 'true', 'dot edit']);
-    // La savebar de la fiche ne compte pas les builds : son bouton reste éteint.
-    expect(page.count()).toBe('aucune modification');
-    expect(page.el('c-save').disabled).toBe(true);
-    await page.save();
-    expect(page.posted()).toEqual([]);
-    expect(page.gearPosted()).toEqual([]);
-
-    // Un rang en plus : la fiche part seule, les builds restent en attente.
-    page.sub('fiche');
-    page.pick(page.cell('rank'), 'S');
     expect(page.count()).toBe('1 changement');
+    expect(page.builds()[0]).toEqual(['Speed (PvP)', 'true', 'dot edit']);
     await page.save();
-    expect(page.posted()).toHaveLength(1);
-    expect(page.gearPosted()).toEqual([]);
-    expect(page.subs()[5]).toEqual(['Gear reco', 'false', '', 'dot edit']);
-    await page.gear();
-    expect(page.gearStates()).toHaveLength(1);
-    expect(page.gearCount()).toBe('1 changement');
-
-    // Sa barre : la liste entière du perso, un build intact tel que le disque l'écrit.
-    await page.gearSave();
+    // La fiche n'a pas bougé : elle ne part pas. Un build intact part tel que le disque l'écrit.
+    expect(page.posted()).toEqual([]);
     const [speed, crit] = gearDisk()[AER];
     expect(page.gearPosted()).toEqual([
       { id: AER, builds: [{ tags: ['pvp'], ...speed }, crit], was: gearDisk()[AER] },
     ]);
     // Écrit : le disque est relu, le build montré reste le même.
     expect(page.gearStates()).toHaveLength(2);
-    expect(page.gearCount()).toBe('aucune modification');
+    expect(page.count()).toBe('aucune modification');
     expect(page.builds()).toEqual([
       ['Speed (PvP)', 'true', ''],
       ['Critical Strike', 'false', ''],
     ]);
-    expect(page.subs()[5][3]).toBe('');
+    // Un rang seul : les builds ne repartent pas.
+    page.sub('fiche');
+    page.pick(page.cell('rank'), 'S');
+    await page.save();
     expect(page.posted()).toHaveLength(1);
+    expect(page.gearPosted()).toHaveLength(1);
   });
 
   it('Gear reco : Réacteur et Module Chaos — jetons ajoutés à l’ordre, effets de la classe dans l’ordre des clics', async () => {
@@ -4113,7 +3907,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     page.all('#g-tabs [role="tab"]')[1].click();
     mod('UO_MODULE_ATTACKER_01').click();
 
-    await page.gearSave();
+    await page.save();
     const [speed, crit] = gearDisk()[AER];
     // Les clés nouvelles à leur place, celle de G_KEYS (R-061).
     const sent = (page.gearPosted()[0] as { builds: Record<string, unknown>[] }).builds;
@@ -4176,13 +3970,13 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     expect(names()).toHaveLength(before.length - 1);
     page.all('[data-act="undo-remove"]')[0].click();
     expect(names()).toEqual(before);
-    expect(page.gearCount()).toBe('aucune modification');
+    expect(page.count()).toBe('aucune modification');
 
     page.type(page.note(), 'Crit first, then speed.');
-    page.act('translate', page.card()).click();
-    expect(page.el('g-save').disabled).toBe(true);
+    page.act('translate', page.el('g-tools')).click();
+    expect(page.el('c-save').disabled).toBe(true);
     for (let i = 0; i < 4; i++) await page.settle();
-    expect(page.el('g-save').disabled).toBe(false);
+    expect(page.el('c-save').disabled).toBe(false);
     expect(page.all('#g-list [data-stale]')[0].textContent).toBe('à retraduire');
     expect(page.el('log').textContent).toContain('kr (1 texte)');
   });
@@ -4197,8 +3991,8 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     await page.gear();
     page.all('#g-tabs [role="tab"]')[1].click();
     expect(page.all('#g-list [data-stale]')[0].textContent).toBe('à retraduire');
-    expect(page.gearCount()).toBe('aucune modification');
-    page.act('translate', page.card()).click();
+    expect(page.count()).toBe('aucune modification');
+    page.act('translate', page.el('g-tools')).click();
     for (let i = 0; i < 4; i++) await page.settle();
     expect(page.note('fr').value.replace(/^\n/, '')).toBe('fr:Crit first.');
     expect(page.all('#g-list [data-stale]')[0].textContent).toBe('');
@@ -4226,7 +4020,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     await page.gear();
     page.all('#g-tabs [role="tab"]')[1].click();
     page.type(page.note(), 'Crit first, then speed.');
-    await page.gearSave();
+    await page.save();
     expect(page.disk.gear[AER][1].note).toEqual({
       en: 'Crit first, then speed.',
       fr: 'Le crit d’abord.',
@@ -4235,19 +4029,19 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       kr: '치명 우선.',
       zh: '暴击优先。',
     });
-    expect(page.gearCount()).toBe('aucune modification');
+    expect(page.count()).toBe('aucune modification');
     const text = (lang: string) => page.note(lang).value.replace(/^\n/, '');
 
     // Le disque relu : son anglais fait foi, « Traduire » ne renvoie plus rien.
-    page.act('translate', page.card()).click();
+    page.act('translate', page.el('g-tools')).click();
     for (let i = 0; i < 4; i++) await page.settle();
     expect(page.gearTranslations()).toEqual([]);
     expect(page.el('log').textContent).toContain('Rien à traduire');
 
     // « Tout retraduire » : la note part, d'un appel, et ses cinq langues sont réécrites.
-    const again = page.act('retranslate', page.card());
+    const again = page.act('retranslate', page.el('g-tools'));
     expect(again.textContent).toBe('Tout retraduire');
-    expect(again.title).toContain('ÉCRASE les 5 langues');
+    expect(again.title).toContain('ÉCRASÉES');
     again.click();
     for (let i = 0; i < 4; i++) await page.settle();
     expect(page.gearTranslations()).toEqual([{ texts: ['Crit first, then speed.'] }]);
@@ -4256,10 +4050,10 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     );
     expect(text('en')).toBe('Crit first, then speed.');
     // Rien n'est écrit avant « Enregistrer » : le build compte, le disque n'a pas bougé.
-    expect(page.gearCount()).toBe('1 changement');
+    expect(page.count()).toBe('1 changement');
     expect(page.disk.gear[AER][1].note?.fr).toBe('Le crit d’abord.');
-    expect(page.act('translate', page.card()).disabled).toBe(false);
-    expect(page.act('retranslate', page.card()).disabled).toBe(false);
+    expect(page.act('translate', page.el('g-tools')).disabled).toBe(false);
+    expect(page.act('retranslate', page.el('g-tools')).disabled).toBe(false);
   });
 
   it('Gear reco : le disque a changé — la saisie reste, « Recharger » montre le disque', async () => {
@@ -4267,12 +4061,12 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       gearSaved: () => ({ ok: false, log: ['refusé'], written: false, stale: true, issues: [] }),
     });
     page.mention('pvp');
-    await page.gearSave();
-    expect(page.gearCount()).toBe('1 changement');
+    await page.save();
+    expect(page.count()).toBe('1 changement');
     expect(page.all('#g-bar .stale-note')).toHaveLength(1);
     page.all('#g-bar [data-act="stale-reload"]')[0].click();
     for (let i = 0; i < 4; i++) await page.settle();
-    expect(page.gearCount()).toBe('aucune modification');
+    expect(page.count()).toBe('aucune modification');
     expect(page.all('#g-bar .stale-note')).toEqual([]);
   });
 
@@ -4286,7 +4080,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       }),
     });
     page.mention('pvp');
-    await page.gearSave();
+    await page.save();
     expect(page.gearPosted()).toHaveLength(1);
     expect(page.gearStates()).toHaveLength(1);
     expect(page.el('journal').dataset.state).toBe('ko');
@@ -4295,7 +4089,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       ['Speed (PvP)', 'true', 'dot edit'],
       ['Critical Strike', 'false', 'dot ko'],
     ]);
-    expect(page.gearCount()).toContain('1 erreur');
+    expect(page.count()).toContain('1 erreur');
     page.all('#g-tabs [role="tab"]')[1].click();
     expect(page.card().classList.contains('ko')).toBe(true);
     expect(
@@ -4303,7 +4097,7 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
     ).toEqual(['tag inconnu {B/nope}']);
 
     // Tant qu'il en reste une, rien n'est envoyé : le journal dit laquelle.
-    await page.gearSave();
+    await page.save();
     expect(page.gearPosted()).toHaveLength(1);
     expect(page.el('log').textContent).toContain('Rien n’est envoyé tant qu’il reste des erreurs');
     expect(page.el('log').textContent).toContain(
@@ -4322,7 +4116,6 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       (page.window.onbeforeunload as unknown as (e: unknown) => void)(event);
       return event.defaultPrevented;
     };
-    const hero = (id: string) => page.all('#hp-results .hp-tile').find((t) => t.dataset.id === id)!;
     expect(unload()).toBe(false);
 
     page.mention('pvp');
@@ -4334,32 +4127,22 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       '1 changement non enregistré sur Aer. Quitter l’onglet ? Ils restent en attente tant que la page n’est pas rechargée.',
     );
 
-    // « Annuler » de la fiche relit la fiche, pas les builds.
     page.sub('fiche');
-    page.pick(page.cell('rank'), 'S');
-    page.el('c-reset').click();
-    await page.settle();
-    await page.settle();
-    expect(page.count()).toBe('aucune modification');
-    expect(page.subs()[5][3]).toBe('dot edit');
-    expect(unload()).toBe(true);
-
     // Un rang et un build : comptés ensemble avant de changer de perso.
     page.pick(page.cell('rank'), 'S');
-    page.el('c-pick').click();
     page.confirm.mockReturnValueOnce(false);
-    hero(AIS).click();
+    await page.hero(AIS);
     expect(page.confirm).toHaveBeenLastCalledWith(
       'Abandonner 2 changements non enregistrés sur Aer ?',
     );
-    expect(page.all('#c-who strong')[0].textContent).toBe('Aer');
+    expect(page.name()).toBe('Aer');
 
-    hero(AIS).click();
-    for (let i = 0; i < 6; i++) await page.settle();
-    expect(page.all('#c-who strong')[0].textContent).toBe('Ais Wallenstein');
+    await page.hero(AIS);
+    expect(page.name()).toBe('Ais Wallenstein');
     // Les builds d'Aer sont oubliés ; ceux d'Ais ne sont lus qu'en venant sur Gear reco.
     expect(unload()).toBe(false);
-    expect(page.subs()[5][3]).toBe('');
+    // Jaune : Ais n'a encore aucun build.
+    expect(page.subs()[5][3]).toBe('dot warn');
     expect(page.gearStates()).toHaveLength(1);
     await page.gear();
     expect(page.gearStates()).toEqual([
@@ -4367,14 +4150,10 @@ describe('Fiche perso — la page, sur le vrai markup', () => {
       `/api/gear-reco/state?id=${AIS}`,
     ]);
     expect(page.builds()).toEqual([]);
-    expect(page.all('#g-list .empty')[0].textContent).toBe(
-      'Aucun build pour ce perso : « ＋ build » en ajoute un.',
-    );
+    expect(page.all('#g-list .empty')[0].textContent).toBe('Aucun build pour ce héros.');
 
     // Retour à Aer, sur Gear reco : ses builds relus du disque, la saisie abandonnée.
-    page.el('c-pick').click();
-    hero(AER).click();
-    for (let i = 0; i < 6; i++) await page.settle();
+    await page.hero(AER);
     expect(page.gearStates()).toHaveLength(3);
     expect(page.builds()).toEqual([
       ['Speed', 'true', ''],

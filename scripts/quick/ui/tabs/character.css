@@ -1,28 +1,38 @@
-/* Onglet « Fiche perso » : le perso choisi, la savebar, les sous-onglets, le
-   sous-onglet « Fiche » (rangs, paliers, priorité de skills, tags, vidéos),
-   les deux sous-onglets de textes, « Pros / Cons » et « Synergies »,
-   « Skills » (les cartes de skills, leurs chips d'effets) et « EE » (la tuile
-   de l'équipement exclusif, ses rangs, ses passifs, ses chips). Le reste — carte,
-   `.form`, `.savebar`, `.btn`, `.badge`, `.chip`, `.tab` — vient de
-   `quick.css` ; le picker de héros, de `hero-picker.css`. Les ids `c-` voisinent
-   avec ceux de Codes promo (`c-code`, `c-list`…) : aucun n'est repris ici. Le
-   dernier sous-onglet, « Gear reco », est un module (`gear.js`) : sa feuille
-   se charge d'ici, et ne règle que ce qui vit sous son hôte, `#c-gear`. */
+/* Écran « Fiches héros » : la liste et la fiche (`.split-cols`, `quick.css`), l'en-tête du
+   héros, ses sous-onglets, et ce que chacun porte. Le reste — carte, `.form`, `.savebar`,
+   `.txt`, `.render`, `.btn`, `.badge`, `.chip`, `.tab` — vient de `quick.css` ; le picker de
+   héros, de `hero-picker.css`. Les ids `c-` voisinent avec ceux de Codes promo (`c-code`…) :
+   aucun n'est repris ici. « Gear reco » est un module (`gear.js`) : sa feuille se charge
+   d'ici, et ne règle que ce qui vit sous son hôte, `#c-gear`. */
 @import url('/ui/tabs/gear.css');
 
-/* ---------------------------------------------------------------- le perso */
-#tab-character .c-char {
-  flex-direction: row;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 14px 20px;
+/* ---------------------------------------------------------------- la liste */
+#tab-character #c-el {
+  align-self: flex-start;
 }
+#tab-character #c-el button {
+  padding: 0 9px;
+}
+#tab-character .c-ti {
+  flex: none;
+  object-fit: contain;
+}
+#tab-character #c-heroes .row-btn {
+  gap: 8px;
+}
+#tab-character #c-heroes .ht {
+  margin-right: 2px;
+}
+
+/* ---------------------------------------------------------------- le héros */
 #tab-character .c-who {
   display: flex;
   align-items: center;
-  gap: 16px;
-  min-width: 0;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+}
+#tab-character .c-who[hidden] {
+  display: none;
 }
 #tab-character .c-id {
   display: flex;
@@ -30,42 +40,29 @@
   gap: 4px;
   min-width: 0;
 }
-#tab-character .c-id strong {
-  font-size: 16px;
+#tab-character .c-id h2 {
+  margin: 0;
+  font-size: 22px;
 }
-#tab-character .c-traits {
+#tab-character .c-traits,
+#tab-character .c-traits > span {
   display: flex;
   align-items: center;
-  gap: 6px 14px;
+  gap: 4px 12px;
   flex-wrap: wrap;
   color: var(--content-muted);
-  font-size: 13px;
 }
-#tab-character .c-trait {
-  display: inline-flex;
-  align-items: center;
+#tab-character .c-traits > span {
+  gap: 5px;
+}
+#tab-character .c-links {
+  display: flex;
   gap: 6px;
-  text-transform: capitalize;
-}
-#tab-character .c-trait img {
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-}
-#tab-character .c-stars {
-  display: inline-flex;
-  align-items: center;
-}
-#tab-character .c-stars img {
-  width: 14px;
-  height: 14px;
-  object-fit: contain;
-}
-#tab-character #c-pick {
+  flex-wrap: wrap;
   margin-left: auto;
 }
 
-/* ---------------------------------------------------------------- savebar */
+/* ---------------------------------------------------------------- la barre */
 #tab-character .savebar[hidden] {
   display: none;
 }
@@ -73,12 +70,9 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  flex: 1 1 200px;
+  flex: 1 1 110px;
+  flex-wrap: wrap;
   min-width: 0;
-}
-/* `.savebar span` pousse à gauche : ici les badges se suivent. */
-#tab-character #c-count span {
-  margin-right: 0;
 }
 #tab-character .c-msg {
   min-width: 0;
@@ -86,53 +80,21 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* La langue de l'aperçu des textes, une pour toute la fiche : le groupe
-   segmenté de Gear reco (`.g-pv-lang`, `.g-seg`), aux mêmes mesures. */
-#tab-character .c-pv-lang {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+/* Les avis de chaque envoi, une ligne chacun, sous les boutons. */
+#tab-character .c-notes {
+  flex: 1 0 100%;
 }
-#tab-character .c-pv-lang[hidden] {
+#tab-character .c-notes:empty {
   display: none;
-}
-/* `.savebar span` pousse à gauche : ici le libellé suit son groupe. */
-#tab-character .c-pv-lang .lbl {
-  margin-right: 0;
-}
-#tab-character .c-seg {
-  display: inline-flex;
-  height: 34px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-}
-#tab-character .c-seg button {
-  padding: 0 10px;
-  border: 0;
-  background: transparent;
-  color: var(--content-muted);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-}
-#tab-character .c-seg button[aria-pressed='true'] {
-  background: var(--accent);
-  color: var(--accent-fg);
-}
-/* Le groupe rogne ce qui dépasse : l'anneau passe à l'intérieur. */
-#tab-character .c-seg button:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: -2px;
 }
 
 /* ------------------------------------------------------- les sous-onglets
    La rangée des onglets de builds de Gear reco (`.g-tabs`) : le `.tab` des
    sections de la coquille, en 32 px. Un sous-onglet pas encore porté est
-   éteint. Le point : accent, des changements en attente ; rouge, un refus. */
+   éteint. Le point : rouge, un refus ; accent, modifié ; jaune, encore vide. */
 #tab-character .c-tabs {
   display: flex;
+  flex: none;
   gap: 4px;
   border-bottom: 1px solid var(--line-subtle);
   overflow-x: auto;
@@ -159,6 +121,9 @@
 }
 #tab-character .c-tabs .dot.edit {
   background: var(--accent);
+}
+#tab-character .c-tabs .dot.warn {
+  background: var(--warn);
 }
 #tab-character #c-panel:empty {
   display: none;
@@ -212,9 +177,6 @@
 }
 #tab-character .c-err:empty {
   display: none;
-}
-#tab-character .c-note {
-  align-self: center;
 }
 
 /* Une cellule de rang ou de rôle, celle de l'onglet « Rangs » (`.cell`) : le
@@ -329,10 +291,6 @@
   gap: 8px;
 }
 
-/* Le lien de l'en-tête (« extraction »). */
-#tab-character .c-link {
-  margin-left: auto;
-}
 /* Les vidéos : une ligne par vidéo — sa miniature (120 px), son titre puis
    auteur et date, ✕ au bout. Une vidéo ajoutée porte le filet accent. Dessous,
    « Ajouter une vidéo » : le formulaire partagé (`video-add.css`). */
@@ -371,34 +329,31 @@
 }
 
 /* ------------------------------------------- « Pros / Cons » et « Synergies »
-   Des textes à tags inline, sur le modèle de la Note de Gear reco. Synergies :
-   une carte par groupe, l'anglais dans une textarea de deux lignes qui
-   grandit, dessous son aperçu, puis les traductions, repliées. Pros / Cons :
-   une carte par colonne de `.c-cols` — le rendu du site en tête (`.c-view`,
-   une puce `+` ou `−` par rang et l'aperçu de la ligne), UNE textarea
-   anglaise, une ligne par pro, puis les traductions repliées, une textarea par
-   langue, ligne à ligne. */
-/* Le texte d'un groupe de Synergies : l'anglais, l'aperçu, les traductions. */
-#tab-character .c-text {
+   Des textes à tags inline (`text-field.mjs`) : le rendu au-dessus, l'anglais, la langue
+   ouverte à côté. En tête de l'onglet, traduire, et les langues à droite. */
+#tab-character .c-stack {
   display: flex;
-  flex: 1 1 0;
   flex-direction: column;
-  gap: 8px;
-  min-width: 0;
+  gap: 18px;
 }
-#tab-character .c-text textarea {
-  width: 100%;
-  min-height: 0;
-  font-size: 13px;
+#tab-character .c-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#tab-character .c-tools[hidden] {
+  display: none;
+}
+#tab-character .c-tools .lang-bar,
+#tab-character .card-head .lang-bar {
+  margin-left: auto;
 }
 #tab-character textarea.refused {
   border-color: var(--danger);
 }
-#tab-character .c-wide.c-foot {
-  margin-top: -4px;
-}
 /* « Traduire » dit son refus à côté de lui, sur plusieurs lignes s'il le faut. */
-#tab-character .c-foot .badge {
+#tab-character .c-tools .badge {
   height: auto;
   min-height: 20px;
   padding-top: 2px;
@@ -413,19 +368,31 @@
 #tab-character .c-ko:empty {
   display: none;
 }
-
-/* Les traductions, repliées : une par langue, trois par rangée. */
-#tab-character .c-trs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+#tab-character .render.busy {
+  opacity: 0.6;
+  transition: opacity 0.12s;
+}
+/* Le numéro d'un point : vert pour un pro, rouge pour un con. Modifié, un filet accent. */
+#tab-character .render.pros li::marker {
+  color: #34d399;
+  font-weight: 700;
+}
+#tab-character .render.cons li::marker {
+  color: var(--debuff);
+  font-weight: 700;
+}
+#tab-character .render li.dirty,
+#tab-character .render li.ko {
+  box-shadow: 2px 0 0 var(--accent);
+}
+#tab-character .render li.ko {
+  box-shadow: 2px 0 0 var(--danger);
 }
 #tab-character summary {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  width: max-content;
   max-width: 100%;
   list-style: none;
   cursor: pointer;
@@ -433,32 +400,65 @@
 #tab-character summary::-webkit-details-marker {
   display: none;
 }
-#tab-character details[open] summary {
-  margin-bottom: 8px;
+#tab-character summary.card-head::after {
+  content: '▾';
+  margin-left: auto;
+  color: var(--content-muted);
+}
+#tab-character details:not([open]) > summary.card-head {
+  border-bottom: 0;
+}
+#tab-character details:not([open]) > summary.card-head::after {
+  content: '▸';
 }
 #tab-character summary:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 1px;
 }
-@media (max-width: 1300px) {
-  #tab-character .c-cols .c-trs {
-    grid-template-columns: minmax(0, 1fr);
-  }
+
+/* Le nom court : le nom complet et son verdict au-dessus, le champ, le sien à côté. */
+#tab-character .c-full {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
-@media (max-width: 900px) {
-  #tab-character .c-trs {
-    grid-template-columns: minmax(0, 1fr);
-  }
+#tab-character .c-short {
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#tab-character .c-short input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+#tab-character .c-fit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+#tab-character .c-alias {
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+#tab-character .c-alias input {
+  flex: 0 1 220px;
+}
+#tab-character .chip.alias.warn {
+  border-color: var(--warn);
+}
+#tab-character details > .chips {
+  margin-top: 8px;
+}
+#tab-character details > .chips .chip {
+  padding: 0 10px;
 }
 
-/* Synergies : la pile des groupes. En tête de carte, ✕ part à droite ; dans la
-   carte, la rangée des héros — la vignette du site en 44 px (`hero-tile.css`),
-   le nom dessous, ✕ — puis la raison. */
-#tab-character .c-syn {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
+/* Synergies : en tête de carte, ✕ part à droite ; dans la carte, la rangée des héros — la
+   vignette du site en 44 px (`hero-tile.css`), le nom dessous, ✕ — puis la raison. */
 #tab-character .c-group .card-head .btn.icon {
   margin-left: auto;
 }
@@ -479,102 +479,6 @@
 /* ✕ au coin de la tuile, à côté de la vignette. */
 #tab-character .c-hero .btn.icon {
   margin: -6px -6px 0 0;
-}
-
-/* L'aperçu d'un texte : ses segments, bâtis par `noteHtml` de `gear-view.mjs`,
-   sur le fond de la page — ce n'est plus l'éditeur. Les segments (`.pv-*`),
-   leurs couleurs et la tuile d'effet sont dans `pv.css`. */
-#tab-character .c-pv {
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: var(--surface-base);
-  color: var(--content);
-  font-size: 14px;
-  line-height: 1.65;
-  transition: opacity 0.12s;
-}
-#tab-character .c-pv:empty {
-  display: none;
-}
-/* Une requête court : le rendu précédent reste, atténué. */
-#tab-character .c-pv.busy {
-  opacity: 0.45;
-}
-
-/* Pros / Cons : le rendu du site en tête de la carte (`ProsConsSection`) — sur
-   le fond de la page, une ligne par rang : la puce `+` émeraude ou `−` rouge
-   du site (ses `emerald-400` et `red-400`, ce dernier `--debuff`), puis
-   l'aperçu, 13 px, la première lettre en capitale. Un rang modifié se borde
-   d'accent, un rang refusé de rouge. */
-#tab-character .c-view {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 0;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: var(--surface-base);
-  list-style: none;
-}
-#tab-character .c-vl {
-  display: grid;
-  grid-template-columns: 16px minmax(0, 1fr);
-  gap: 6px;
-  margin-left: -8px;
-  padding-left: 6px;
-  border-left: 2px solid transparent;
-}
-#tab-character .c-vl.dirty {
-  border-left-color: var(--accent);
-}
-#tab-character .c-vl.ko {
-  border-left-color: var(--danger);
-}
-#tab-character .c-sign {
-  font-family: var(--mono);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.5;
-}
-#tab-character .c-view.pros .c-sign {
-  color: #34d399;
-}
-#tab-character .c-view.cons .c-sign {
-  color: var(--debuff);
-}
-#tab-character .c-view .c-pv {
-  padding: 0;
-  background: none;
-  font-size: 13px;
-  line-height: 1.5;
-}
-#tab-character .c-view .c-pv::first-letter {
-  text-transform: uppercase;
-}
-/* Le texte d'une colonne : une ligne par pro, la hauteur de ses lignes (`rows`, puis `grow`). */
-#tab-character textarea[data-col] {
-  width: 100%;
-  min-height: 0;
-  font-size: 13px;
-  line-height: 1.5;
-}
-/* Sous l'anglais d'une colonne, en ambre : ce que l'enregistrement fera de ses
-   traductions (lignes nouvelles, traductions orphelines) ; vide, rien. */
-#tab-character .c-shift {
-  margin: 0;
-  color: var(--warn);
-  font-size: 12.5px;
-}
-#tab-character .c-shift:empty {
-  display: none;
-}
-/* Sous une traduction : ses rangs écrits « 4 / 5 », et en ambre ses lignes en trop. */
-#tab-character .c-tc {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  min-height: 20px;
 }
 
 /* ---------------------------------------------------------------- « Skills »
@@ -745,56 +649,36 @@
   color: var(--content);
 }
 
-/* ---------------------------------------------------------------- le récap
-   Sans perso : une carte, une ligne par champ curé — son libellé, son compte
-   (un badge : la charte n'a pas de barre), puis les persos à qui il manque, en
-   vignettes de 32 px. Sous 700 px, les vignettes passent sous le libellé. */
-#tab-character .c-cov-row {
-  display: grid;
-  grid-template-columns: 200px 76px minmax(0, 1fr);
-  align-items: start;
-  gap: 6px 14px;
-  padding: 10px 20px;
+/* ---------------------------------------------------------------- l'avancement
+   Sans héros : une ligne par champ — son nom, sa jauge, son compte. */
+#tab-character .c-recap {
+  max-width: 640px;
 }
-#tab-character .c-cov-row + .c-cov-row {
-  border-top: 1px solid var(--line-subtle);
+#tab-character .c-cov {
+  padding: 6px;
 }
-#tab-character .c-cov-row > strong {
-  font-size: 13px;
-  line-height: 32px;
+#tab-character .c-cov .row-btn:disabled {
+  opacity: 1;
+  cursor: default;
 }
-#tab-character .c-cov-row > .badge {
-  justify-self: start;
-  margin-top: 6px;
+#tab-character .c-cov progress {
+  flex: 0 1 180px;
+  min-width: 60px;
+  height: 6px;
+  accent-color: var(--accent);
 }
-#tab-character .c-cov-miss {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  min-height: 32px;
+#tab-character .c-cov .badge {
+  min-width: 78px;
+  justify-content: center;
 }
-/* Une vignette cliquable : le bouton n'ajoute rien à la case, sinon son anneau. */
-#tab-character .c-cov-hero {
-  padding: 0;
-  border: 0;
-  border-radius: 4px;
-  background: none;
-  cursor: pointer;
-}
-#tab-character .c-cov-hero:hover {
-  outline: 2px solid var(--line);
-  outline-offset: 1px;
-}
-#tab-character .c-cov-hero:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 1px;
-}
-@media (max-width: 700px) {
-  #tab-character .c-cov-row {
-    grid-template-columns: minmax(0, 1fr) auto;
+
+@media (max-width: 800px) {
+  #tab-character .c-tiers th,
+  #tab-character .c-tiers td {
+    padding-right: 8px;
   }
-  #tab-character .c-cov-miss {
-    grid-column: 1 / -1;
+  #tab-character .c-tiers .c-cell select,
+  #tab-character .c-step {
+    min-width: 66px;
   }
 }

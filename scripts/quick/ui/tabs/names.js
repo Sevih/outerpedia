@@ -484,6 +484,11 @@ sections.register('names', {
   // perso) : ce perso, comme au démarrage.
   open: () => {
     askHeroes();
+    // Un nom court se règle aussi dans la fiche du héros : relu, s'il n'y a rien en attente.
+    if (!edits.size && names.rows.length)
+      loadNames()
+        .then(() => edits.size || renderNames())
+        .catch((e) => log([`Noms illisibles : ${e}`], false));
     const [, id] = /^#names\/([^/]+)$/.exec(location.hash) ?? [];
     if (id) select(decodeURIComponent(id));
   },

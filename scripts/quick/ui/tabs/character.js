@@ -1,21 +1,13 @@
-// Onglet « Fiche perso » : un perso, choisi dans le picker de héros partagé, et
-// ce que le wiki sait de lui en sous-onglets. « Fiche » : rangs, rôle, paliers
-// par transcendance, priorité de skills, tags, et ses vidéos — la liste, ✕, et
-// l'ajout par la chaîne officielle ou par URL (`video-add.js`). « Pros / Cons » et
-// « Synergies » : des textes à tags inline, saisis en anglais, traduits par
-// « Traduire », avec leur aperçu tel que le site les rendra — Pros / Cons en
-// une carte par colonne : le rendu du site, puis UN texte anglais (une ligne
-// = un pro) et les traductions ligne à ligne. « Skills » : les
-// cartes de skills du perso et leurs chips d'effets — ✕ en masque une, « ＋ effet »
-// en ajoute une du glossaire. « EE » : l'équipement exclusif du perso, quand il en
-// a un — ses deux rangs (les cellules de Rangs), ses passifs en lecture, ses chips
-// comme une carte de Skills. Une seule savebar, un seul enregistrement, un seul
-// commit — sauf « Gear reco » : les builds du perso, un module (`gear.js`) monté
-// dans son hôte, avec SA savebar et SON commit ; la fiche ne fait que compter
-// ses builds en attente avant de quitter l'onglet ou de changer de perso.
-// Sans perso, le récap de la curation : par champ, ce qui est fait et les persos
-// à qui il manque — un clic en ouvre un là où le champ se règle. Le picker ne
-// s'ouvre qu'à son bouton.
+// Écran « Fiches héros » : la liste des héros à gauche — cherchée par nom ou alias, par
+// élément, par ce qui MANQUE (le récap de la curation) —, la fiche du héros ouvert à
+// droite, en sous-onglets. « Fiche » : rangs (ceux de l'EE compris), rôle, paliers par
+// transcendance, ordre des skills, tags, nom court et alias (`hero-names.js`), vidéos.
+// « Pros / Cons » : UN bloc par colonne, une ligne par point, le rendu numéroté au-dessus ;
+// « Synergies » : des groupes et leur raison. « Skills » et « EE » : les chips d'effets, à
+// masquer ou à ajouter, le reste en lecture. « Gear reco » : les builds, un module (`gear.js`).
+// Une seule barre : elle compte tout, et envoie d'un clic la fiche, le nom court et les
+// builds — trois envois, chacun gardé par le serveur ; un refusé laisse sa saisie, nommé.
+// Sans héros, l'avancement : par champ, ce qui est fait ; un clic liste ceux à qui il manque.
 import {
   $,
   canDiscard,
@@ -32,12 +24,36 @@ import {
   state,
   stateLoaded,
 } from '../lib.js';
+import { alignLines } from '../block-items.mjs';
+import { langBar, openLang, showLang } from '../langs.mjs';
 import { lateIn } from '../late.mjs';
+import { grow, markField, numbered, plain, textField } from '../text-field.mjs';
 import { effectTile, gameText, itemName, itemTile, noteHtml } from '../gear-view.mjs';
 import { heroFilters, openHeroPicker } from '../hero-picker.mjs';
 import { heroTile } from '../hero-tile.mjs';
 import { videoAdder, videoBadge, videoThumb } from '../video-add.js';
-import { gearChanges, gearReset, mountGear } from './gear.js';
+import {
+  gearBad,
+  gearBusy,
+  gearChanges,
+  gearReload,
+  gearReset,
+  gearSave,
+  mountGear,
+} from './gear.js';
+import {
+  namesChanges,
+  namesDrop,
+  namesHtml,
+  namesInput,
+  namesKey,
+  namesOpen,
+  namesRead,
+  namesRefused,
+  namesSave,
+  namesTools,
+  wordsOf,
+} from './hero-names.js';
 
 // Les sous-onglets, dans l'ordre de la fiche du site.
 const SUBS = [
@@ -56,8 +72,8 @@ const subsOn = () => SUBS.filter((s) => !subOff(s));
 // « Rangs » : même clé, même forme envoyée (`RankChange`), même refus par
 // cellule quand le disque a bougé.
 const MAIN = [
-  ['rank', 'Rang PvE'],
-  ['rankPvp', 'Rang PvP'],
+  ['rank', 'PvE'],
+  ['rankPvp', 'PvP'],
   ['role', 'Rôle'],
 ];
 const TABLES = [
@@ -73,8 +89,8 @@ const PRIOS = [
 // « EE +10 » dans Rangs — le champ de l'état (`sheet.ee`) qui porte chacune.
 const EE_FIELDS = { eeRank: 'rank', eeRank10: 'rank10' };
 const EE_RANKS = [
-  ['eeRank', 'Au déblocage'],
-  ['eeRank10', 'À +10'],
+  ['eeRank', 'EE'],
+  ['eeRank10', 'EE +10'],
 ];
 // Où se pose un refus : la carte de chaque champ hors cellules de rang.
 const KIT_KEYS = ['skillPriority', 'tags'];
@@ -84,6 +100,10 @@ const LISTS = ['pros', 'cons', 'synergies'];
 const TEXT_TABS = { 'pros-cons': ['pros', 'cons'], synergies: ['synergies'] };
 const TEXT_FIELDS = { 'pros-cons': 'prosCons', synergies: 'synergies' };
 const LIST_WORDS = { pros: 'pro', cons: 'con', synergies: 'groupe' };
+/** Ce qui manque à la plupart des héros sans que ce soit à faire : ni point, ni filtre. */
+const OPTIONAL = ['shortName', 'tags'];
+const TAG_LABELS = { free: 'Héros gratuit' };
+const ELEMENTS = ['fire', 'water', 'earth', 'light', 'dark'];
 // L'aperçu part ce délai après la dernière frappe, celui de Gear reco.
 const PV_DELAY = 400;
 
@@ -91,15 +111,13 @@ let roster = null; // les lignes du roster de la page (`readHeroRoster`, `lib.js
 let sheet = null; // l'état du perso ouvert (`/api/character/state`)
 let sub = 'fiche'; // le sous-onglet montré
 let wanted = null; // le perso que le hash demande, tant qu'il n'est pas chargé
-// Le récap de la curation (`/api/character/coverage`), montré sans perso : le
-// dernier lu, la dernière lecture partie, les champs dont « … et n autres » est
-// déplié, et combien de manquants un champ montre replié.
+// L'avancement de la curation (`/api/character/coverage`) : le dernier lu, la dernière
+// lecture partie. Il remplit « Il manque », les points des sous-onglets, et l'écran sans héros.
 let cover = null;
 let coverSeq = 0;
-const coverOpen = new Set();
-const COVER_SHOWN = 24;
+let elem = ''; // l'élément filtré dans la liste
 let loads = 0; // la dernière lecture de fiche partie : une réponse plus ancienne est ignorée
-let shut = 0; // les retours au récap : une fiche lue avant le dernier n'est plus posée
+let shut = 0; // les fermetures de la fiche : une fiche lue avant la dernière n'est plus posée
 // Cellules de rang modifiées, pas encore envoyées : clé → changement.
 const cells = new Map();
 // Priorité de skills et tags humains saisis ; `null` : ceux du disque.
@@ -111,34 +129,27 @@ let vids = null;
 const added = new Set();
 // Refus du dernier enregistrement : clé de cellule, de champ ou de ligne → la raison.
 let refused = new Map();
-// Les lignes de Pros / Cons et de Synergies. Une ligne : sa clé (`k`), son texte
-// par langue, l'anglais de sa dernière traduction (`at`), ce que le disque en
-// portait (`base`, `null` pour une ligne ajoutée — lu pour un groupe ; un pro
-// se compare au disque par son RANG). Un groupe de synergie est une ligne qui
-// porte en plus ses héros.
+// Les textes. Une colonne de Pros / Cons est une liste de TEXTES (langue → ligne), un par
+// point ; un groupe de synergie, une ligne : sa clé (`k`), ses héros, son texte, et ce que
+// le disque en portait (`base`, `null` pour un groupe ajouté).
 const lists = { pros: [], cons: [], synergies: [] };
-// Les traductions d'une colonne que plus aucune ligne anglaise ne reprend,
-// mises de côté par `colSettle` (`at`, `text`) : elles reviennent si leur
-// anglais est retapé, et sont retranchées à l'enregistrement.
-const spare = { pros: [], cons: [] };
+/** Un texte → l'anglais que ses traductions traduisent (`at`), et si le disque les sait en retard (`late`). */
+const born = new WeakMap();
+// Les lignes d'une traduction au-delà de celles de l'anglais, par colonne et par langue :
+// gardées et dites (`colOver`), jamais jetées en silence.
+const over = { pros: {}, cons: {} };
 // Les groupes du disque retirés : ils comptent dans la savebar (un pro retiré
 // compte par son rang).
-const gone = { pros: 0, cons: 0, synergies: 0 };
+let gone = 0;
 let seq = 0;
-const trOpen = new Set(); // les « Traductions » dépliées, par clé de ligne
+
 let tr = { busy: false, error: '' }; // « Traduire » : en cours, son dernier refus
-// L'aperçu des textes du sous-onglet montré, résolu par le serveur
-// (`POST /api/character/preview`) : UNE requête pour toutes ses lignes, UNE
-// langue pour toute la fiche.
-const pv = {
-  lang: '', // posée au premier perso chargé : la langue de repli
-  seq: 0, // la dernière requête partie : une réponse plus ancienne est ignorée
-  timer: 0, // le délai après la dernière frappe
-  sent: '', // ce que la dernière requête portait : la même ne repart pas
-  busy: false,
-  error: '', // le refus du serveur, ou l'échec réseau
-  segs: new Map(), // clé de ligne → ses segments
-};
+const texts = new Map(); // les textes du sous-onglet montré, par clé : une colonne, un groupe
+// Leur rendu (`POST /api/character/preview`) : UNE requête par langue vue — l'anglais, et
+// celle ouverte à côté. `segs` suit le TEXTE, pas son rang : une ligne insérée ne décale rien.
+const pv = { timer: 0, error: '', by: new Map(), segs: new WeakMap() };
+const pvOf = (lang) =>
+  pv.by.get(lang) ?? pv.by.set(lang, { seq: 0, sent: '', busy: false }).get(lang);
 // Les chips des skills : par carte, les refs masquées (`hide`) et les effets
 // ajoutés (`add`) tels qu'ils partiraient. Une carte absente : ce que le disque
 // porte. Les deux sections du curé, sous leurs noms.
@@ -150,6 +161,8 @@ const ee = { hide: null, add: null };
 const fxFilters = heroFilters(); // les filtres du picker d'effets, à lui
 let wantedPick = 0; // la carte dont le hash demande le picker d'effets (à partir de 1)
 let geared = null; // le perso dont Gear reco porte les builds : monté à sa première venue
+let saving = false; // un enregistrement est en cours
+const failed = new Set(); // ce que le dernier enregistrement n'a pas pu écrire, par son nom
 let wantedGear = {}; // ce que le hash demande à Gear reco : `build` (à partir de 1), `picker`
 let drawnBase = state.imgBase; // la base des images du dernier dessin (cf. `init`)
 
@@ -169,9 +182,7 @@ const baseOf = (field, step) =>
 const valueOf = (field, step) => cells.get(cellKey(field, step))?.to ?? baseOf(field, step);
 const listOf = (field) =>
   field in EE_FIELDS ? sheet.eeTiers : field.startsWith('role') ? sheet.roles : sheet.tiers;
-/** Les cellules modifiées de l'EE, et celles de la Fiche : chacune compte dans son sous-onglet. */
-const eeCells = () => Object.keys(EE_FIELDS).filter((k) => cells.has(k)).length;
-const ficheCells = () => cells.size - eeCells();
+
 const stepLabel = (key) => sheet.steps.find((s) => s.key === key)?.label ?? `Trans ${key}`;
 
 /** Pose la valeur d'une cellule : revenue à celle du disque, elle n'est plus modifiée. */
@@ -210,31 +221,23 @@ function setVids(list) {
   refused.delete('videos');
 }
 
-// Les textes à tags inline. L'anglais se saisit, les autres langues se
-// génèrent (« Traduire ») et se relisent ; le site replie une langue absente
-// sur l'anglais. Pros / Cons : une colonne est UN texte par langue, une ligne
-// par rang, et le rang est l'identité d'une ligne — la ligne i de chaque
-// langue traduit le pro i, ce que le disque porte au rang i est sa base. Les
-// traductions SUIVENT leur ligne quand l'anglais bouge (`colPlan`).
-// Synergies : une ligne = un groupe, qui garde sa clé et sa base.
+// Les textes à tags inline. L'anglais se saisit, les autres langues se génèrent
+// (« Traduire ») et se relisent ; le site replie une langue absente sur l'anglais.
 const def = () => sheet.langs.default;
 const others = () => sheet.langs.shown.filter((l) => l !== def());
 const byRank = (list) => list !== 'synergies';
-/** La clé d'un refus sur une ligne : son rang (pros / cons), ou sa clé (synergies). */
+/** La clé d'une ligne — son refus, son texte : son rang (pros / cons), ou celle du groupe. */
 const lineKey = (list, line) => `${list}:${byRank(list) ? lists[list].indexOf(line) : line.k}`;
-/** La clé de l'aperçu d'une ligne : la même. */
-const pvKey = (list, line, i) => (byRank(list) ? `${list}:${i}` : line.k);
 /** Un texte tel qu'il partirait : les langues écrites, dans leur ordre. */
 const textOut = (text) => Object.fromEntries(Object.entries(text).filter(([, v]) => v.trim()));
 /** Une ligne telle qu'elle partirait : un texte localisé, ou un groupe de synergie. */
 function lineOut(list, line) {
+  if (byRank(list)) return textOut(line);
   const text = textOut(line.text);
-  if (list !== 'synergies') return text;
   return { heroes: line.heroes, ...(Object.keys(text).length ? { reason: text } : {}) };
 }
-/** Ni texte ni héros : une ligne vide ne part pas, et ajoutée elle ne compte pas. */
-const blank = (list, line) =>
-  !Object.keys(textOut(line.text)).length && !(list === 'synergies' && line.heroes.length);
+/** Ni texte ni héros : un groupe vide ne part pas, et ajouté il ne compte pas. */
+const blank = (line) => !Object.keys(textOut(line.text)).length && !line.heroes.length;
 /** Ce que le disque porte d'une liste. */
 const diskList = (list) =>
   (list === 'synergies' ? sheet.curated.synergies : sheet.curated.prosCons?.[list]) ?? [];
@@ -244,248 +247,109 @@ const diskAt = (list, i) => {
   return item === undefined ? null : JSON.stringify(textOut(item));
 };
 /** Un groupe de synergie diffère-t-il de ce que le disque en portait ? */
-const lineMoved = (list, line) =>
-  line.base === null ? !blank(list, line) : JSON.stringify(lineOut(list, line)) !== line.base;
-/**
- * Le rang `i` d'une colonne diffère-t-il de ce que le disque y porte ? Comparé
- * à ce qui s'écrira (`colShown` : l'anglais du rang, les traductions de sa ligne).
- */
-const rankMoved = (list, i, shown = colShown(list)) => {
-  const now = JSON.stringify(textOut(shown[i] ?? {}));
-  return now !== (diskAt(list, i) ?? '{}');
-};
+const lineMoved = (line) =>
+  line.base === null ? !blank(line) : JSON.stringify(lineOut('synergies', line)) !== line.base;
+/** Le rang `i` d'une colonne diffère-t-il de ce que le disque y porte ? */
+const rankMoved = (list, i) =>
+  JSON.stringify(textOut(lists[list][i] ?? {})) !== (diskAt(list, i) ?? '{}');
 /**
  * Lignes ajoutées, modifiées, retirées. Pros / Cons : par rang — un rang que
  * le disque porte et que la page n'a plus compte aussi.
  */
 function listChanges(list) {
-  if (!byRank(list)) return gone[list] + lists[list].filter((l) => lineMoved(list, l)).length;
-  const shown = colShown(list);
-  const ranks = Math.max(shown.length, diskList(list).length);
-  return Array.from({ length: ranks }, (_, i) => i).filter((i) => rankMoved(list, i, shown)).length;
+  if (!byRank(list)) return gone + lists[list].filter(lineMoved).length;
+  const ranks = Math.max(lists[list].length, diskList(list).length);
+  return Array.from({ length: ranks }, (_, i) => i).filter((i) => rankMoved(list, i)).length;
 }
-/** Une liste de groupes telle qu'elle partirait : ses lignes non vides. */
-const listOut = (list) => lists[list].filter((l) => !blank(list, l));
+/** Une liste telle qu'elle partirait. */
+const listOut = (list) =>
+  lists[list].filter((l) => byRank(list) || !blank(l)).map((l) => lineOut(list, l));
 
-function newLine(list, item) {
-  const text = { ...((list === 'synergies' ? item?.reason : item) ?? {}) };
+/** Un texte du disque (ou neuf) : l'anglais que ses traductions traduisent est le sien. */
+function newText(item) {
+  const text = { ...(item ?? {}) };
+  born.set(text, { at: text[def()] ?? '', late: lateIn(sheet?.late)(text, def()) });
+  return text;
+}
+/** Un groupe de synergie, du disque ou neuf. */
+function newLine(item) {
   const line = {
     k: `t${++seq}`,
-    text,
-    at: text[def()] ?? '',
-    // Le disque sait ses traductions en retard (`at` reste : c'est lui qui les rattache).
-    late: lateIn(sheet?.late)(text, def()),
+    text: newText(item?.reason),
     base: null,
-    ...(list === 'synergies' ? { heroes: [...(item?.heroes ?? [])] } : {}),
+    heroes: [...(item?.heroes ?? [])],
   };
-  if (item) line.base = JSON.stringify(lineOut(list, line));
+  if (item) line.base = JSON.stringify(lineOut('synergies', line));
   return line;
 }
 /** Les listes relues du disque : la saisie en attente y est abandonnée. */
 function fromDisk(which = LISTS) {
   for (const list of which) {
-    lists[list] = diskList(list).map((item) => newLine(list, item));
-    gone[list] = 0;
-    if (byRank(list)) spare[list] = [];
+    lists[list] = diskList(list).map(byRank(list) ? newText : newLine);
+    if (byRank(list)) over[list] = {};
+    else gone = 0;
   }
-  const alive = new Set(LISTS.flatMap((list) => lists[list].map((l, i) => pvKey(list, l, i))));
-  for (const k of [...pv.segs.keys()]) if (!alive.has(k)) pv.segs.delete(k);
-  // Les « Traductions » d'une colonne (sa carte) restent dépliées.
-  const folds = new Set([...alive, ...TEXT_TABS['pros-cons']]);
-  for (const k of [...trOpen]) if (!folds.has(k)) trOpen.delete(k);
-  pv.sent = '';
 }
 /** Le disque porte-t-il déjà ce que la liste enverrait ? */
 const sameAsDisk = (list) =>
-  JSON.stringify(byRank(list) ? colOut(list) : listOut(list).map((l) => lineOut(list, l))) ===
-  JSON.stringify(diskList(list).map((item) => lineOut(list, newLine(list, item))));
+  JSON.stringify(listOut(list)) ===
+  JSON.stringify(
+    diskList(list).map((item) => lineOut(list, (byRank(list) ? newText : newLine)(item))),
+  );
 
-const en = (line) => (line.text[def()] ?? '').trim();
-/** Des traductions qui datent d'un autre anglais que celui saisi. */
-const stale = (line) =>
-  Boolean(en(line)) &&
-  (line.late || en(line) !== line.at.trim()) &&
-  others().some((l) => line.text[l]?.trim());
-const tally = (line) =>
-  `${others().filter((l) => line.text[l]?.trim()).length} / ${others().length}`;
-
-// Les colonnes de Pros / Cons : une langue = une textarea, une ligne par rang.
-/** Les lignes anglaises d'une colonne, sans les rangs vides de la fin : une par pro. */
-function enLines(list) {
-  const out = lists[list].map((l) => (l.text[def()] ?? '').trim());
-  while (out.length && !out.at(-1)) out.pop();
-  return out;
-}
-/** Les rangs que l'anglais porte : le nombre de pros. */
-const enCount = (list) => enLines(list).length;
+const en = (t) => (t[def()] ?? '').trim();
 /** Un texte porte-t-il une traduction ? */
-const hasTr = (text) => Object.entries(text).some(([l, v]) => l !== def() && v.trim());
-/** Les traductions d'un rang sous l'anglais d'une autre ligne : ses langues, dans leur ordre. */
-function underEn(text, en) {
-  const out = Object.fromEntries(Object.entries(text).map(([l, v]) => [l, l === def() ? en : v]));
-  return def() in out ? out : { [def()]: en, ...out };
+const hasTr = (t) => others().some((l) => t[l]?.trim());
+/** Des traductions qui datent d'un autre anglais que celui saisi. */
+const stale = (t) => {
+  const { at = '', late = false } = born.get(t) ?? {};
+  return Boolean(at.trim() && en(t)) && (late || en(t) !== at.trim()) && hasTr(t);
+};
+/** Il lui manque une langue. */
+const partial = (t) => Boolean(en(t)) && others().some((l) => !t[l]?.trim());
+/** Une traduction tapée à la main. La première d'un texte : elle traduit l'anglais d'aujourd'hui. */
+function writeTr(t, lang, value) {
+  const first = !hasTr(t);
+  t[lang] = value;
+  if (first && value.trim()) born.set(t, { at: en(t), late: false });
 }
-/**
- * À qui vont les traductions d'une colonne dont l'anglais a bougé. Le rang est
- * l'identité d'une ligne, mais ses traductions traduisent UN anglais (`at`,
- * celui du disque ou du dernier « Traduire ») : une ligne anglaise identique à
- * cet anglais les garde, où qu'elle soit maintenant ; les autres sont
- * nouvelles. `from` le dit par ligne anglaise — le rang, dans `pool` (les rangs
- * de la colonne puis les traductions mises de côté), qui porte ses
- * traductions, `null` pour une ligne nouvelle : c'est ce qui part au serveur,
- * qui réaligne. À son rang d'abord (un rang jamais traduit dont les
- * traductions sont tapées à la main y compte), puis au premier rang libre.
- * `fresh` : les lignes nouvelles ; `orphans` : les rangs dont plus aucune
- * ligne ne reprend les traductions, retranchées à l'enregistrement ; `stale` :
- * une ligne nouvelle a pris la place d'une ligne traduite, ou une ligne en
- * retard d'après le disque.
- */
-function colPlan(list) {
-  const rows = lists[list];
-  const pool = [...rows, ...spare[list]];
-  const ens = enLines(list);
-  const from = ens.map((en, i) => {
-    const at = rows[i].at.trim();
-    return at === en || (!at && hasTr(rows[i].text)) ? i : null;
-  });
-  const used = new Set(from.filter((n) => n !== null));
-  ens.forEach((en, i) => {
-    if (from[i] !== null) return;
-    const n = pool.findIndex((l, k) => !used.has(k) && l.at.trim() === en);
-    if (n < 0) return;
-    from[i] = n;
-    used.add(n);
-  });
-  const lost = (k) => !used.has(k) && Boolean(pool[k].at.trim()) && hasTr(pool[k].text);
-  return {
-    ens,
-    pool,
-    from,
-    used,
-    fresh: from.filter((n) => n === null).length,
-    orphans: pool.filter((_, k) => lost(k)).length,
-    stale: from.some((n, i) => (n === null ? lost(i) : pool[n].late && hasTr(pool[n].text))),
-  };
-}
-/** Les rangs d'une colonne laissés sans anglais dont les traductions n'ont jamais traduit de ligne : tapés en trop. */
-const colExtra = (list, { ens, used }) =>
-  lists[list].filter((l, k) => k >= ens.length && !used.has(k) && !l.at.trim());
-/**
- * Les textes d'une colonne tels que ses textarea les montrent : par ligne
- * anglaise, son anglais et les traductions de SA ligne (`colPlan`) ; puis les
- * rangs tapés en trop dans une traduction.
- */
-function colShown(list) {
-  const plan = colPlan(list);
-  const { ens, pool, from } = plan;
-  return [
-    ...ens.map((en, i) =>
-      from[i] === i
-        ? pool[i].text
-        : from[i] === null
-          ? { [def()]: en }
-          : underEn(pool[from[i]].text, en),
-    ),
-    ...colExtra(list, plan).map((l) => l.text),
-  ];
-}
-/** Une colonne telle qu'elle s'écrira : ses lignes anglaises, chacune avec ses traductions. */
-const colOut = (list) =>
-  colShown(list)
-    .slice(0, enCount(list))
-    .map((text) => textOut(text));
-/** Les textes d'une langue par rang, sans les vides de la fin : le contenu de sa textarea. */
+
+// Une colonne de Pros / Cons : un bloc par langue, une ligne par point.
+/** Le contenu d'un bloc : l'anglais, ou une traduction (ses lignes en trop comprises). */
 function colLines(list, lang) {
-  if (lang === def()) return enLines(list);
-  const out = colShown(list).map((text) => text[lang] ?? '');
+  const out = [...lists[list].map((t) => t[lang] ?? ''), ...(over[list][lang] ?? [])];
   while (out.length && !out.at(-1).trim()) out.pop();
   return out;
 }
 /**
- * Pose dans le modèle ce que les textarea montrent déjà : chaque ligne
- * anglaise à son rang avec ses traductions, les rangs tapés en trop derrière,
- * et les traductions orphelines de côté (`spare`). Avant toute écriture dans
- * une traduction — à la main ou par « Traduire » —, qui se fait par rang.
- */
-function colSettle(list) {
-  const plan = colPlan(list);
-  const { ens, pool, from, used } = plan;
-  const rows = ens.map((en, i) => {
-    const n = from[i];
-    if (n === i) return pool[i];
-    const line = newLine(list);
-    line.text = n === null ? { [def()]: en } : underEn(pool[n].text, en);
-    line.at = n === null ? '' : pool[n].at;
-    line.late = n !== null && pool[n].late;
-    return line;
-  });
-  const extra = colExtra(list, plan);
-  spare[list] = pool
-    .filter((l, k) => !used.has(k) && l.at.trim() && hasTr(l.text))
-    .map((l) => ({ at: l.at, late: l.late, text: underEn(l.text, '') }));
-  lists[list] = [...rows, ...extra];
-}
-/**
- * Pose une langue d'une colonne, ligne à ligne : la ligne i va au rang i, les
- * rangs au-delà perdent cette langue, et les rangs vides de la fin s'en vont
- * — sauf celui qui garde l'anglais d'une ligne (`at`) : elle peut revenir.
- * L'anglais s'écrit sans ses lignes vides (une ligne = un pro), et ne touche
- * pas aux traductions : `colPlan` dit à quelle ligne elles vont. Une
- * traduction garde ses lignes vides, qui disent « pas traduit » à ce rang ;
- * elle s'écrit sur la colonne posée (`colSettle`), et une ligne jamais
- * traduite qui en reçoit une la tient désormais de son anglais.
+ * Pose un bloc dans le modèle. L'anglais fait la structure : `alignLines` rend à chaque
+ * ligne ses traductions, où qu'elle soit maintenant, et une ligne vide n'est pas un point.
+ * Une traduction se pose ligne à ligne ; une ligne vide y dit « pas traduit », celles
+ * au-delà de l'anglais attendent dans `over` qu'une ligne anglaise les prenne.
  */
 function setCol(list, lang, raw) {
-  let value = raw.split('\n').map((s) => s.trim());
-  if (lang === def()) value = value.filter(Boolean);
-  else colSettle(list);
-  while (value.length && !value.at(-1)) value.pop();
   const rows = lists[list];
-  while (rows.length < value.length) rows.push(newLine(list));
-  rows.forEach((l, i) => {
-    l.text[lang] = value[i] ?? '';
-  });
-  while (rows.length && blank(list, rows.at(-1)) && !rows.at(-1).at.trim()) rows.pop();
-  if (lang !== def())
-    for (const l of rows) if (!l.at.trim() && en(l) && hasTr(l.text)) l.at = en(l);
+  const lines = raw.split('\n').map((s) => s.trim());
+  while (lines.length && !lines.at(-1)) lines.pop();
+  if (lang !== def()) {
+    rows.forEach((t, i) => writeTr(t, lang, lines[i] ?? ''));
+    over[list][lang] = lines.slice(rows.length);
+    return;
+  }
+  const had = rows.length;
+  alignLines(rows, lines.filter(Boolean), def());
+  for (const [l, more] of Object.entries(over[list]))
+    for (let i = had; i < rows.length && more.length; i++)
+      if (!rows[i][l]?.trim()) writeTr(rows[i], l, more.shift());
 }
-/** Une traduction : ses rangs écrits sur ceux de l'anglais — « 4 / 5 ». */
-const colTally = (list, lang) =>
-  `${colLines(list, lang).filter((s, i) => i < enCount(list) && s.trim()).length} / ${enCount(list)}`;
 /** Une traduction qui a PLUS de lignes que l'anglais : rien ne part tant qu'elle en a. */
 function colOver(list, lang) {
-  const n = colLines(list, lang).length;
-  const m = enCount(list);
-  return n > m ? `${plural(n, 'ligne')}, l’anglais en a ${m}` : '';
-}
-/** « à retraduire » : une ligne nouvelle a pris la place d'une ligne traduite. */
-const colStale = (list) => colPlan(list).stale;
-/** Les langues traduites à chaque rang de l'anglais — « 3 / 5 ». */
-const colDone = (list) =>
-  `${
-    enCount(list)
-      ? others().filter((lang) => colOut(list).every((text) => text[lang]?.trim())).length
-      : 0
-  } / ${others().length}`;
-/**
- * Ce que l'enregistrement fera des traductions d'une colonne dont l'anglais a
- * bougé, dit sous sa textarea : ses lignes nouvelles, qui n'en ont pas, et les
- * traductions que plus aucune ligne ne reprend, retranchées.
- */
-function colShift(list) {
-  const { fresh, orphans } = colPlan(list);
-  const s = (n) => (n > 1 ? 's' : '');
-  return [
-    fresh ? `${fresh} ligne${s(fresh)} nouvelle${s(fresh)} sans traduction` : '',
-    orphans
-      ? `${orphans} traduction${s(orphans)} orpheline${s(orphans)} retranchée${s(orphans)}`
-      : '',
-  ]
-    .filter(Boolean)
-    .join(', ');
+  const more = over[list][lang]?.length ?? 0;
+  const m = lists[list].length;
+  return more ? `${plural(m + more, 'ligne')}, l’anglais en a ${m}` : '';
 }
 /** Un rang de la colonne refusé par le serveur. */
-const colRefused = (list) => lists[list].some((l) => refused.has(lineKey(list, l)));
+const colRefused = (list) => lists[list].some((_, i) => refused.has(`${list}:${i}`));
 
 // Les chips des skills. Une carte porte les chips que le kit lui pose (`chips`),
 // dont le curé masque certaines, et les effets que le curé lui ajoute.
@@ -566,7 +430,7 @@ function eeOut() {
 
 /** Le sous-onglet d'un refus, d'après sa clé. */
 const subOf = (key) =>
-  key === 'ee' || key in EE_FIELDS
+  key === 'ee'
     ? 'ee'
     : key === 'kit' || key.startsWith('kit:')
       ? 'skills'
@@ -578,26 +442,22 @@ const refusedIn = (id) => [...refused.keys()].filter((k) => subOf(k) === id);
 /** Ce qu'un sous-onglet a en attente. */
 const subChanges = (id) =>
   id === 'fiche'
-    ? ficheCells() + Number(prioMoved()) + Number(tagsMoved()) + vidChanges()
+    ? cells.size + Number(prioMoved()) + Number(tagsMoved()) + vidChanges() + namesChanges()
     : id === 'skills'
       ? kitChanges()
       : id === 'ee'
-        ? eeCells() + eeChipChanges()
+        ? eeChipChanges()
         : id === 'gear'
           ? gearChanges()
           : (TEXT_TABS[id] ?? []).reduce((n, list) => n + listChanges(list), 0);
 
 /**
- * Ce que compte la savebar : une cellule de rang (les deux de l'EE comprises), la
- * priorité, les tags, chaque vidéo ajoutée ou retirée, chaque ligne de pros, de
- * cons ou de synergie ajoutée, modifiée ou retirée, et chaque chip de skill ou
- * d'EE masquée, rétablie, ajoutée ou retirée. Pas les builds de Gear reco : ils ont leur barre, et
- * « Enregistrer » d'ici ne les envoie pas.
+ * Ce que compte la barre : tout ce que la page a en attente pour ce héros — cellules de
+ * rang, ordre des skills, tags, vidéos, nom court, lignes de textes, chips, builds.
  */
-const changes = () =>
-  sheet ? SUBS.reduce((n, s) => n + (s.id === 'gear' ? 0 : subChanges(s.id)), 0) : 0;
-/** Tout ce qui attend, builds compris : ce que quitter l'onglet ou changer de perso abandonne. */
-const allChanges = () => changes() + gearChanges();
+const changes = () => (sheet ? SUBS.reduce((n, s) => n + subChanges(s.id), 0) : 0);
+/** La part de la fiche seule : ce que `POST /api/character` enverrait. */
+const sheetChanges = () => changes() - gearChanges() - namesChanges();
 
 /**
  * Les erreurs que la page voit seule : tant qu'il en reste, rien n'est envoyé.
@@ -610,7 +470,7 @@ const issues = () =>
         ...PRIOS.filter(([k]) => prioIssue(k)).map(([k, label]) => ({
           sub: 'fiche',
           card: 'kit',
-          said: `Priorité de skills · ${label} : ${prioIssue(k)}`,
+          said: `Ordre des skills · ${label} : ${prioIssue(k)}`,
         })),
         ...TEXT_TABS['pros-cons'].flatMap((list) =>
           others()
@@ -645,93 +505,92 @@ const legacy = () =>
 const cardKeys = {
   ranks: () =>
     [...new Set([...cells.keys(), ...refusedIn('fiche')])].filter(
-      (k) => subOf(k) === 'fiche' && !KIT_KEYS.includes(k) && k !== 'videos',
+      (k) => !KIT_KEYS.includes(k) && k !== 'videos',
     ),
   kit: () => KIT_KEYS,
   videos: () => ['videos'],
-  pros: () => lists.pros.map((l) => lineKey('pros', l)),
-  cons: () => lists.cons.map((l) => lineKey('cons', l)),
-  'ee-ranks': () => Object.keys(EE_FIELDS),
+  names: () => [],
+  pros: () => lists.pros.map((_, i) => `pros:${i}`),
+  cons: () => lists.cons.map((_, i) => `cons:${i}`),
   'ee-chips': () => ['ee'],
 };
 const cardMoved = (card) =>
-  card === 'ranks'
-    ? ficheCells() > 0
-    : card === 'kit'
-      ? prioMoved() || tagsMoved()
-      : card === 'videos'
-        ? vidChanges() > 0
-        : card === 'ee-ranks'
-          ? eeCells() > 0
-          : card === 'ee-chips'
-            ? eeChipChanges() > 0
-            : card in lists
-              ? listChanges(card) > 0
-              : false;
-const cardBad = (card) => cardKeys[card]().some((k) => refused.has(k)) || issuesIn(card).length > 0;
+  ({
+    ranks: () => cells.size > 0,
+    kit: () => prioMoved() || tagsMoved(),
+    videos: () => vidChanges() > 0,
+    names: () => namesChanges() > 0,
+    'ee-chips': () => eeChipChanges() > 0,
+  })[card]?.() ?? listChanges(card) > 0;
+const cardBad = (card) =>
+  cardKeys[card]().some((k) => refused.has(k)) ||
+  issuesIn(card).length > 0 ||
+  (card === 'names' && Boolean(namesRefused()));
 
-// ------------------------------------------------------ l'en-tête
-/** Le perso choisi : sa vignette, nom, élément, classe, sous-classe, rareté, chaîne. */
+/** Un sprite de l'élément, de la classe ou de la sous-classe d'un héros. */
+const trait = (file, slug) =>
+  `<img class="c-ti" src="${src(`ui/${file}${cap(esc(slug))}`)}" alt="${esc(slug)}" title="${esc(cap(slug))}" width="20" height="20" />`;
+const elemIcon = (slug) => trait('elem/IG_Turn_Element_', slug);
+const classIcon = (slug) => trait('class/IG_Turn_Class_', slug);
+
+/** L'en-tête : la vignette, le nom, ce qu'il est, et ses liens. */
 function who() {
   const c = sheet?.char;
-  const trait = (file, slug) =>
-    `<span class="c-trait"><img src="${src(`ui/${file}${cap(esc(slug))}`)}" alt="" aria-hidden="true" />${esc(slug)}</span>`;
   drawnBase = state.imgBase;
+  $('c-who').hidden = !c;
   $('c-who').innerHTML = c
-    ? `<button class="btn ghost sm" type="button" data-act="recap" title="Fermer la fiche : le récap de la curation">← Récap</button>${heroTile(state, c, { px: 56 })}
-      <div class="c-id"><strong>${esc(c.name)}</strong>
-        <span class="c-traits">${trait('elem/IG_Turn_Element_', c.element)}${trait('class/IG_Turn_Class_', c.class)}${
-          c.subClass ? trait('class/CM_Sub_Class_', c.subClass) : ''
-        }<span class="c-stars" title="${c.rarity}★">${`<img src="${src('ui/star/CM_icon_star_y')}" alt="" aria-hidden="true" />`.repeat(c.rarity)}</span>${
-          c.chain ? `<span class="badge off">chaîne ${esc(c.chain)}</span>` : ''
-        }</span>
-        <span class="lbl">Ce que le jeu en extrait, et son intégration : <a class="c-link" href="#extractor/character/${esc(c.id)}" data-go="extractor/character/${esc(c.id)}">extraction</a></span>
-      </div>`
-    : '<span class="lbl">Aucun perso choisi.</span>';
-  $('c-pick-label').textContent = c ? 'Changer de perso' : 'Choisir un perso';
+    ? `${heroTile(state, c, { px: 56 })}
+      <div class="c-id"><h2>${esc(c.name)}</h2>
+        <span class="c-traits"><span>${elemIcon(c.element)}${esc(cap(c.element))}</span><span>${classIcon(c.class)}${esc(cap(c.class))}</span>${
+          c.subClass
+            ? `<span>${trait('class/CM_Sub_Class_', c.subClass)}${esc(cap(c.subClass))}</span>`
+            : ''
+        }<span>${esc(c.rarity)}★</span>${c.chain ? `<span>chaîne ${esc(c.chain)}</span>` : ''}</span>
+      </div>
+      <span class="c-links"><button class="btn ghost sm" type="button" data-act="recap" title="Fermer la fiche : ce qui est rempli, champ par champ, pour tous les héros">Avancement</button><a class="btn ghost sm" href="#extractor/character/${esc(c.id)}" data-go="extractor/character/${esc(c.id)}" title="Ce que le jeu en extrait, et son intégration">Extraction</a>${
+        c.site
+          ? `<a class="btn ghost sm" href="${esc(c.site)}" target="_blank" rel="noopener">Voir sur le site ↗</a>`
+          : ''
+      }</span>`
+    : '';
 }
+
+/** Les erreurs que la page voit seule, builds compris : la barre les nomme et n'envoie rien. */
+const blockers = () => [...issues().map((x) => x.said), ...(gearChanges() ? gearBad() : [])];
 
 function bar() {
   const n = changes();
-  const no = refused.size;
-  const bad = issues().map((x) => x.said);
+  const no = refused.size + (namesRefused() ? 1 : 0);
+  const bad = sheet ? blockers() : [];
+  // Tout est au disque, ou abandonné : l'ancien refus n'a plus rien à nommer.
+  if (!n && !no) failed.clear();
   $('c-bar').hidden = !sheet;
   $('c-count').innerHTML =
     `${n ? `<span class="badge edit">${plural(n, 'changement')}</span>` : ''}${
       no ? `<span class="badge ko">${no} refus</span>` : ''
-    }${bad.length ? `<span class="badge error">${plural(bad.length, 'erreur')}</span>` : ''}<span class="c-msg" title="${esc(bad.join('\n'))}">${esc(
-      bad[0] ?? (n || no ? '' : 'aucune modification'),
+    }${bad.length ? `<span class="badge error">${plural(bad.length, 'erreur')}</span>` : ''}${
+      failed.size
+        ? `<span class="badge ko" data-failed>pas enregistré : ${esc([...failed].join(', '))}</span>`
+        : ''
+    }<span class="c-msg" title="${esc(bad.join('\n'))}">${esc(
+      bad[0] ?? (failed.size ? 'la saisie est gardée ici' : n || no ? '' : 'aucune modification'),
     )}</span>`;
   // Pendant une traduction, enregistrer relirait le disque sous elle : elle serait perdue.
-  $('c-save').disabled = $('c-reset').disabled = !n || tr.busy;
+  $('c-save').disabled = $('c-reset').disabled = !n || saving || tr.busy || gearBusy();
 }
 
-/** Le groupe des langues de l'aperçu, dans la savebar : là où il y a des textes. */
-function pvLangs() {
-  const at = $('c-pv-lang');
-  at.hidden = !sheet || !TEXT_TABS[sub];
-  at.innerHTML = at.hidden
-    ? ''
-    : `<span class="lbl">Aperçu</span><div class="c-seg" role="group" aria-label="Langue de l’aperçu">${sheet.langs.shown
-        .map(
-          (l) =>
-            `<button type="button" data-lang="${esc(l)}" aria-pressed="${l === pv.lang}">${esc(l)}</button>`,
-        )
-        .join('')}</div>`;
-}
-$('c-pv-lang').onclick = (e) => {
-  const el = e.target.closest('button[data-lang]');
-  if (!el || el.dataset.lang === pv.lang) return;
-  pv.lang = el.dataset.lang;
-  for (const b of el.parentElement.children) b.setAttribute('aria-pressed', String(b === el));
-  pvAsk();
-};
+/** Les champs encore vides du héros ouvert, pour un sous-onglet : leurs noms. */
+const emptyIn = (id) =>
+  (cover?.fields ?? [])
+    .filter(
+      (f) =>
+        f.sub === id && !OPTIONAL.includes(f.key) && f.missing.some((m) => m.id === sheet.char.id),
+    )
+    .map((f) => f.label);
 
 /**
- * La rangée des sous-onglets, entière dès maintenant : ceux qui ne sont pas
- * portés sont éteints, « EE » aussi pour un perso qui n'en a pas. Un point dit
- * ce que l'onglet porte : accent, des
- * changements pas encore enregistrés ; rouge, un refus ou une erreur.
+ * La rangée des sous-onglets, « EE » éteint pour un héros qui n'en a pas. Un point :
+ * rouge, un refus ou une erreur ; accent, modifié ; jaune, un champ encore vide au disque.
  */
 function subTabs() {
   const row = $('c-tabs');
@@ -741,85 +600,168 @@ function subTabs() {
     ? ''
     : SUBS.map((s) => {
         const on = s.id === sub;
+        const empty = emptyIn(s.id);
         const dot =
-          refusedIn(s.id).length || issues().some((x) => x.sub === s.id)
+          refusedIn(s.id).length ||
+          issues().some((x) => x.sub === s.id) ||
+          (s.id === 'fiche' && namesRefused())
             ? ['ko', 'refusé ou en erreur']
             : subChanges(s.id)
               ? ['edit', 'modifié, pas encore enregistré']
-              : null;
+              : empty.length
+                ? ['warn', `encore vide : ${empty.join(', ')}`]
+                : null;
         const off = subOff(s);
         return `<button class="tab" type="button" role="tab" id="c-tab-${s.id}" data-sub="${s.id}" aria-selected="${on}" aria-controls="${s.id === 'gear' ? 'c-gear' : 'c-panel'}" tabindex="${on ? 0 : -1}"${
           off ? ` disabled title="${off}"` : ''
-        }>${s.label}${dot ? `<span class="dot ${dot[0]}" role="img" aria-label="${dot[1]}" title="${dot[1]}"></span>` : ''}</button>`;
+        }>${s.label}${dot ? `<span class="dot ${dot[0]}" role="img" aria-label="${esc(dot[1])}" title="${esc(dot[1])}"></span>` : ''}</button>`;
       }).join('');
-  // Sans perso, le panneau porte le récap : il n'est celui d'aucun sous-onglet.
+  // Sans héros, le panneau porte l'avancement : il n'est celui d'aucun sous-onglet.
   if (!sheet) $('c-panel').removeAttribute('aria-labelledby');
   else if (sub !== 'gear') $('c-panel').setAttribute('aria-labelledby', `c-tab-${sub}`);
-  if (focused) $(`c-tab-${sub}`)?.focus();
+  // Au téléphone la rangée défile : l'onglet montré y reste en vue.
+  const shown = $(`c-tab-${sub}`);
+  if (shown && shown.offsetLeft + shown.offsetWidth > row.offsetLeft + row.clientWidth)
+    row.scrollLeft = shown.offsetLeft - row.offsetLeft;
+  if (focused) shown?.focus();
 }
 
-// ------------------------------------------------------ le récap
-/**
- * Une ligne du récap : le champ, son compte, puis les persos à qui il manque,
- * en vignettes — les `COVER_SHOWN` premiers, le reste derrière « … et n autres ».
- * Le compte se lit sur ceux que le champ concerne (`done` + les manquants) :
- * l'EE ne compte que les persos qui en ont un, le Rang PvP que ceux que le PvP
- * admet. `hint`, quand le serveur en donne un, se lit au survol du libellé.
- */
-function coverRow(f, rows) {
-  const all = coverOpen.has(f.key) || f.missing.length <= COVER_SHOWN;
-  const hero = (m) =>
-    `<button class="c-cov-hero" type="button" data-cov-id="${esc(m.id)}" data-cov-sub="${esc(f.sub)}" title="${esc(m.name)}" aria-label="${esc(`${m.name} — ${f.label}`)}">${heroTile(state, rows.get(m.id) ?? m, { px: 32 })}</button>`;
-  return `<div class="c-cov-row" data-cov="${esc(f.key)}">
-      <strong${f.hint ? ` title="${esc(f.hint)}"` : ''}>${esc(f.label)}</strong>
-      <span class="badge ${f.missing.length ? 'off' : 'ok'}">${f.done} / ${f.done + f.missing.length}</span>
-      <div class="c-cov-miss">${(all ? f.missing : f.missing.slice(0, COVER_SHOWN)).map(hero).join('')}${
-        all
-          ? ''
-          : `<button class="btn ghost sm" type="button" data-cov-more="${esc(f.key)}">… et ${plural(f.missing.length - COVER_SHOWN, 'autre')}</button>`
-      }${f.missing.length ? '' : '<span class="lbl">complet</span>'}</div>
-    </div>`;
+// ------------------------------------------------------ la liste
+const plainText = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const fieldOf = (key) => cover?.fields.find((f) => f.key === key);
+
+/** « Il manque » et les éléments : les filtres, sans perdre leur choix. */
+function drawFilters() {
+  const cur = $('c-miss').value;
+  const open = (cover?.fields ?? []).filter((f) => f.missing.length && !OPTIONAL.includes(f.key));
+  // Le champ choisi reste au menu, même complété ou facultatif.
+  const kept = fieldOf(cur);
+  if (kept && !open.includes(kept)) open.push(kept);
+  $('c-miss').innerHTML = [
+    '<option value="">Tous les héros</option>',
+    ...open.map(
+      (f) =>
+        `<option value="${esc(f.key)}"${f === kept ? ' selected' : ''}>Sans ${esc(f.label)} (${f.missing.length})</option>`,
+    ),
+  ].join('');
+  if (kept) $('c-miss').value = cur;
+  $('c-el').innerHTML = ['', ...ELEMENTS]
+    .map(
+      (e) =>
+        `<button type="button" data-elem="${e}" aria-pressed="${e === elem}"${e ? ` aria-label="${cap(e)}"` : ''}>${e ? elemIcon(e) : 'Tous'}</button>`,
+    )
+    .join('');
 }
 
-/** Le récap de la curation, tel que lu la dernière fois ; rien tant qu'il n'est pas arrivé. */
+const rowBtn = (id) =>
+  [...$('c-heroes').querySelectorAll('[data-hero-id]')].find((b) => b.dataset.heroId === id);
+
+/** Les héros qui passent les filtres. */
+function drawList() {
+  if (!roster) return;
+  const focused = document.activeElement?.closest?.('#c-heroes [data-hero-id]')?.dataset.heroId;
+  const q = plainText($('c-q').value.trim());
+  const miss = fieldOf($('c-miss').value);
+  const lacks = miss && new Set(miss.missing.map((m) => m.id));
+  const rows = roster.filter(
+    (c) =>
+      (!elem || c.element === elem) &&
+      (!lacks || lacks.has(c.id)) &&
+      (!q || [c.name, ...wordsOf(c.id)].some((w) => plainText(w).includes(q))),
+  );
+  $('c-heroes').innerHTML = rows.length
+    ? rows
+        .map(
+          (c) =>
+            `<button class="row-btn" type="button" data-hero-id="${esc(c.id)}"${
+              c.id === (wanted ?? sheet?.char.id) ? ' aria-current="true"' : ''
+            }>${heroTile({ imgBase: state.imgBase }, { id: c.id, rarity: c.rarity }, { px: 36 })}<span class="row-txt"><span>${esc(c.name)}</span></span>${elemIcon(c.element)}${classIcon(c.class)}</button>`,
+        )
+        .join('')
+    : '<div class="empty">Aucun héros ne correspond.</div>';
+  if (focused) rowBtn(focused)?.focus();
+}
+function listMarks() {
+  for (const b of $('c-heroes').querySelectorAll('[data-hero-id]'))
+    if (b.dataset.heroId === sheet?.char.id) b.setAttribute('aria-current', 'true');
+    else b.removeAttribute('aria-current');
+}
+$('c-q').oninput = drawList;
+$('c-miss').onchange = drawList;
+$('c-el').onclick = (e) => {
+  const b = e.target.closest('[data-elem]');
+  if (!b) return;
+  elem = b.dataset.elem;
+  drawFilters();
+  drawList();
+  $('c-el').querySelector('[aria-pressed="true"]').focus();
+};
+$('c-heroes').onclick = (e) => {
+  const id = e.target.closest('[data-hero-id]')?.dataset.heroId;
+  if (!id) return;
+  // Filtrée par ce qui manque, la liste ouvre là où le champ se règle.
+  const to = fieldOf($('c-miss').value)?.sub;
+  if (id === sheet?.char.id) {
+    if (to) showSub(to);
+    return $('c-split').classList.add('open');
+  }
+  if (to && !SUBS.some((s) => s.id === to)) return sections.go(`${to}/${encodeURIComponent(id)}`);
+  choose(id, to);
+};
+$('c-back').onclick = () => {
+  $('c-split').classList.remove('open');
+  rowBtn(sheet?.char.id)?.focus();
+};
+
+// ------------------------------------------------------ l'avancement
+/** Sans héros : une ligne par champ — ce qui est fait ; un clic liste ceux à qui il manque. */
 function recapHtml() {
   if (!cover) return '';
-  const rows = new Map((roster ?? []).map((c) => [c.id, c]));
-  return `<div class="card c-recap" role="group" aria-label="Récap de la curation">
-      <div class="card-head"><strong>Curation — ${plural(cover.total, 'perso')}</strong><span class="lbl">Par champ : ce qui est fait, puis les persos à qui il manque — un clic en ouvre un là où le champ se règle.</span></div>
-      <div class="c-cov">${cover.fields.map((f) => coverRow(f, rows)).join('')}</div>
+  const row = (f) => {
+    const all = f.done + f.missing.length;
+    return `<button class="row-btn" type="button" data-cov="${esc(f.key)}"${f.hint ? ` title="${esc(f.hint)}"` : ''}${
+      f.missing.length ? '' : ' disabled'
+    }><span class="row-txt"><span>${esc(f.label)}</span></span><progress max="${all}" value="${f.done}" aria-hidden="true"></progress><span class="badge ${f.missing.length ? 'off' : 'ok'}">${f.done} / ${all}</span></button>`;
+  };
+  return `<div class="card c-recap" role="group" aria-label="Avancement">
+      <div class="card-head"><strong>Ce qui est rempli</strong><span class="lbl">${cover.total} héros — un champ liste ceux à qui il manque</span></div>
+      <div class="c-cov">${cover.fields.map(row).join('')}</div>
     </div>`;
 }
 
 /**
- * Sans perso, le récap, relu du serveur à chaque venue : un enregistrement a
- * pu bouger les comptes. Le dernier lu reste à l'écran pendant la lecture ; une
- * réponse arrivée après une lecture plus récente n'est pas gardée, et rien
- * n'est dessiné par-dessus une fiche ouverte entre-temps.
+ * L'avancement, relu du serveur à chaque venue et après un enregistrement. Le dernier lu
+ * reste à l'écran pendant la lecture ; une réponse plus ancienne n'est pas gardée.
  */
-async function showRecap() {
-  if (!roster || sheet || wanted || $('tab-character').hidden) return;
+async function readCover() {
+  if (!roster) return;
   const mine = ++coverSeq;
-  render();
   try {
     const c = await getJson('/api/character/coverage');
     if (mine !== coverSeq) return;
     if (!Array.isArray(c.fields)) throw new Error('réponse sans champs');
     cover = c;
-    if (!sheet && !wanted) render();
+    drawFilters();
+    drawList();
+    if (sheet) subTabs();
+    else if (!wanted) render();
   } catch (e) {
-    log([`Récap illisible : ${e}`], false);
+    log([`Avancement illisible : ${e}`], false);
   }
 }
+/** Les noms et les alias, pour la recherche et la carte « Nom court ». */
+const readNames = () =>
+  namesRead()
+    .then(() => {
+      drawList();
+      if (sheet && sub === 'fiche' && !namesChanges()) namesDraw();
+    })
+    .catch((e) => log([`Noms illisibles : ${e}`], false));
 
-/**
- * Un manquant du récap : sa fiche sur le sous-onglet où le champ se règle, ou
- * la section qui le porte (`names`, `extractor/character`), ouverte sur lui.
- */
-function openMissing(id, to) {
-  if (!SUBS.some((s) => s.id === to)) return sections.go(`${to}/${encodeURIComponent(id)}`);
-  sub = to;
-  load(id).catch((e) => log([`Fiche illisible : ${e}`], false));
+/** La fiche fermée : l'avancement. */
+function showRecap() {
+  render();
+  return readCover();
 }
 
 // ------------------------------------------------------ le sous-onglet « Fiche »
@@ -896,15 +838,17 @@ function tiersHtml() {
     .join('');
   return `${
     shown.length
-      ? `<table class="c-tiers"><thead><tr><th>Transcendance</th><th>Rang PvE</th><th>Rôle</th><th><span class="sr">Retirer</span></th></tr></thead><tbody>${rows}</tbody></table>`
-      : '<p class="lbl">Aucun palier : le rang et le rôle valent à toute transcendance.</p>'
+      ? `<table class="c-tiers"><thead><tr><th>Transcendance</th><th>PvE</th><th>Rôle</th><th><span class="sr">Retirer</span></th></tr></thead><tbody>${rows}</tbody></table>`
+      : '<p class="lbl">Le rang et le rôle valent à toute transcendance.</p>'
   }
     ${err('tiers', tiersSaid())}
     <div class="c-foot"><button class="btn ghost sm" type="button" data-act="add-step"${
       free.length ? '' : ' disabled title="Tous les paliers sont là."'
-    }>＋ palier</button><span class="lbl">Vide = palier non noté : il hérite du palier noté en dessous, sinon de la ligne.${
-      old.length ? ` Hérité hors paliers pleins, conservé tel quel : ${esc(old.join(', '))}.` : ''
-    }</span></div>`;
+    } title="Un palier vide hérite du palier noté en dessous, sinon du rang de tête">＋ Palier</button>${
+      old.length
+        ? `<span class="lbl">Hors paliers pleins, conservé tel quel : ${esc(old.join(', '))}.</span>`
+        : ''
+    }</div>`;
 }
 
 /** Une vidéo curée : sa miniature (YouTube) ou le badge de sa plateforme, son titre, son auteur, sa date, ✕. */
@@ -941,6 +885,9 @@ const vidAdd = videoAdder({
   },
 });
 
+/** Les cellules de tête : les rangs, ceux de l'EE s'il en a un, le rôle. */
+const mainCells = () => (sheet.ee ? [...MAIN.slice(0, 2), ...EE_RANKS, MAIN[2]] : MAIN);
+
 /** L'en-tête d'une carte : son titre, « modifié », « refusé ». */
 const cardHead = (card, title, more = '') =>
   `<div class="card-head"><strong>${title}</strong><span class="badge edit" data-mod="${card}">${
@@ -956,18 +903,20 @@ function ficheHtml() {
     <div class="card c-card${cardBad('ranks') ? ' ko' : ''}" data-card="ranks">
       ${cardHead('ranks', 'Rangs')}
       <div class="c-body">
-        <div class="form">${MAIN.map(
-          ([f, label]) =>
-            `<div class="field"><label for="c-f-${f}">${label}</label>${cell(f, undefined, `id="c-f-${f}"`)}${err(f)}</div>`,
-        ).join('')}</div>
+        <div class="form">${mainCells()
+          .map(
+            ([f, label]) =>
+              `<div class="field"><label for="c-f-${f}">${label}</label>${cell(f, undefined, `id="c-f-${f}"`)}${err(f)}</div>`,
+          )
+          .join('')}</div>
         <h3>Par transcendance</h3>
         <div id="c-tiers">${tiersHtml()}</div>
       </div>
     </div>
     <div class="card c-card${cardBad('kit') ? ' ko' : ''}" data-card="kit">
-      ${cardHead('kit', 'Kit')}
+      ${cardHead('kit', 'Skills et tags')}
       <div class="c-body">
-        <h3>Priorité de skills</h3>
+        <h3>Ordre des skills</h3>
         ${
           noPrio()
             ? '<p class="lbl">Une Core Fusion monte tous ses skills en même temps : pas d’ordre à saisir.</p>'
@@ -975,31 +924,34 @@ function ficheHtml() {
                 ([k, label]) =>
                   `<div class="field"><label for="c-p-${k}">${label}</label><input id="c-p-${k}" class="w-qty${
                     p[k] !== prioBase()[k] ? ' dirty' : ''
-                  }${prioIssue(k) || refused.has('skillPriority') ? ' refused' : ''}" type="number" min="1" max="3" step="1" inputmode="numeric" data-prio="${k}" value="${esc(p[k])}" /></div>`,
-              ).join('')}<span class="lbl c-note">1 à 3 ; vide = non renseigné.</span></div>`
+                  }${prioIssue(k) || refused.has('skillPriority') ? ' refused' : ''}" type="number" min="1" max="3" step="1" inputmode="numeric" data-prio="${k}" value="${esc(p[k])}" title="De 1 à 3 ; vide : non renseigné" /></div>`,
+              ).join('')}</div>`
         }
         ${err('skillPriority', refused.get('skillPriority') ?? issuesIn('kit')[0]?.said ?? '')}
         <h3>Tags</h3>
         <div class="c-tags">${sheet.humanTags
           .map(
             (t) =>
-              `<label class="check"><input type="checkbox" data-tag="${esc(t)}"${now.includes(t) ? ' checked' : ''} /> ${esc(t)}</label>`,
+              `<label class="check"><input type="checkbox" data-tag="${esc(t)}"${now.includes(t) ? ' checked' : ''} /> ${esc(TAG_LABELS[t] ?? t)}</label>`,
           )
           .join('')}</div>
         ${err('tags')}
-        <div class="c-derived"><span class="lbl">déduits des données</span>${
+        ${
           derived.length
-            ? derived.map((t) => `<span class="badge off">${esc(t)}</span>`).join('')
-            : '<span class="lbl">— aucun</span>'
-        }</div>
+            ? `<div class="c-derived"><span class="lbl">Donnés par le jeu</span>${derived
+                .map((t) => `<span class="badge off">${esc(t)}</span>`)
+                .join('')}</div>`
+            : ''
+        }
       </div>
     </div>
+    <div class="card c-card c-wide" data-card="names"></div>
     <div class="card c-card c-wide${cardBad('videos') ? ' ko' : ''}" data-card="videos">
       ${cardHead('videos', 'Vidéos', `<span class="badge off">${videos.length}</span>`)}
       <div class="c-body">${
         videos.length
           ? `<ul class="c-videos">${videos.map(videoRow).join('')}</ul>`
-          : '<p class="lbl">aucune vidéo</p>'
+          : '<p class="lbl">Aucune vidéo.</p>'
       }${err('videos')}
         <h3>Ajouter une vidéo</h3>
         ${vidAdd.html()}
@@ -1008,183 +960,153 @@ function ficheHtml() {
   </div>`;
 }
 
+/** La carte « Nom court et recherche », dessinée seule : ses noms arrivent après la fiche. */
+function namesDraw() {
+  const card = $('c-panel').querySelector('[data-card="names"]');
+  if (!card) return;
+  card.classList.toggle('ko', cardBad('names'));
+  card.innerHTML = `${cardHead('names', 'Nom court et recherche', namesTools())}<div class="c-body">${namesHtml()}</div>`;
+}
+
 // ------------------------------------- « Pros / Cons » et « Synergies »
 const viewEnv = () => ({ imgBase: state.imgBase, esc });
-/**
- * L'aperçu d'une ligne : ses segments, tels que le site les rend ; `raw`, le
- * texte brut tant qu'ils ne sont pas arrivés (Pros / Cons ; une synergie n'en
- * montre rien).
- */
-const pvBody = (key, raw) => {
-  const segs = pv.segs.get(key);
-  return segs ? noteHtml(viewEnv(), segs) : esc(raw ?? '');
+/** Le rendu d'un texte dans une langue : ses segments ; en attendant, son texte brut. */
+const pvBody = (t, lang) => {
+  if (!t[lang]?.trim()) return '';
+  const segs = pv.segs.get(t)?.[lang];
+  return segs ? noteHtml(viewEnv(), segs) : esc(t[lang]);
 };
-/** Le texte d'une ligne dans la langue de l'aperçu : le sien, sinon l'anglais — le repli du site. */
-const pvText = (line) =>
-  line.text[pv.lang]?.trim() ? line.text[pv.lang] : (line.text[def()] ?? '');
 const where = (list, i) => `${cap(LIST_WORDS[list])} ${i + 1}`;
+/** Le bloc de rendu d'un texte ; du texte nu : la feuille le cache, le champ le dit déjà. */
+const pvBox = (key, t, lang) =>
+  `<p class="pv-note render${plain(pv.segs.get(t)?.[lang] ?? []) ? ' plain' : ''}" data-pv="${esc(key)}" data-pv-lang="${esc(lang)}">${pvBody(t, lang)}</p>`;
+/** Les lignes d'une colonne, numérotées ; une traduction manquante laisse la sienne vide. */
+const pvLines = (list, lang) =>
+  numbered(
+    lists[list].map((t, i) => {
+      const cls = [
+        lang === def() && rankMoved(list, i) && 'dirty',
+        lang === def() && refused.has(`${list}:${i}`) && 'ko',
+      ].filter(Boolean);
+      return `<li data-rank="${i}"${cls.length ? ` class="${cls.join(' ')}"` : ''}>${pvBody(t, lang)}</li>`;
+    }),
+  );
 
-/**
- * Le texte d'une ligne de Synergies : l'anglais (une textarea de deux lignes,
- * qui grandit), son aperçu, son refus, puis les traductions, repliées. Le saut
- * de ligne après `<textarea>` est mangé par le navigateur : sans lui, c'est
- * celui d'un texte qui commence par une ligne vide qui le serait.
- */
-function textHtml(list, line, i) {
-  const key = lineKey(list, line);
-  const what = list === 'synergies' ? `Raison du groupe ${i + 1}` : where(list, i);
-  const area = (lang, attrs) =>
-    `<textarea rows="2" data-lang="${esc(lang)}" data-inline ${attrs}${
-      lang === def() && refused.has(key) ? ' class="refused"' : ''
-    }>\n${esc(line.text[lang] ?? '')}</textarea>`;
-  return `${area(def(), `aria-label="${what}, en anglais"`)}
-    <p class="c-pv pv-note${pv.busy ? ' busy' : ''}" data-pv="${line.k}">${pvBody(line.k)}</p>
-    ${err(key)}
-    <details data-fold="${line.k}"${trOpen.has(line.k) ? ' open' : ''}>
-      <summary><span class="btn ghost sm">Traductions (${others().length})</span><span class="badge warn" data-stale>${
-        stale(line) ? 'à retraduire' : ''
-      }</span><span class="lbl" data-tally>${tally(line)}</span></summary>
-      <div class="c-trs">${others()
-        .map(
-          (lang) =>
-            `<div class="field"><label for="c-${line.k}-${esc(lang)}">${esc(lang)}</label>${area(
-              lang,
-              `id="c-${line.k}-${esc(lang)}" placeholder="${esc(line.text[def()] ?? '')}"`,
-            )}</div>`,
-        )
-        .join('')}</div>
-    </details>`;
-}
+/** L'état d'un texte, ou d'une colonne, pour son étiquette. */
+const markOf = (t) =>
+  Array.isArray(t)
+    ? {
+        stale: t.some(stale),
+        partial: t.some(partial),
+        tally: t.length
+          ? `${t.filter((x) => others().every((l) => x[l]?.trim())).length} / ${t.length} entières`
+          : '—',
+      }
+    : {
+        stale: stale(t),
+        partial: partial(t),
+        tally: `${others().filter((l) => t[l]?.trim()).length} / ${others().length}`,
+      };
+/** Un texte de l'onglet (`text-field.mjs`) : le rendu au-dessus, l'anglais, la langue ouverte à côté. */
+const field = (key, t, opts) => {
+  texts.set(key, t);
+  return textField({
+    esc,
+    def: def(),
+    others: others(),
+    attrs: `data-text="${esc(key)}"`,
+    act: `data-act="translate-one" data-for="${esc(key)}"`,
+    busy: tr.busy,
+    ...markOf(t),
+    ...opts,
+  });
+};
 
-/**
- * « Traduire », le même dans les deux sous-onglets : il vaut pour tout
- * l'onglet — dans Pros / Cons, pour les lignes périmées ou pas encore traduites.
- */
-const translateHtml = () =>
-  `<button class="btn ghost${tr.busy ? ' busy' : ''}" type="button" data-act="translate"${
+/** La tête d'un onglet de textes : traduire, et les langues à droite. */
+const toolsHtml = () =>
+  `<div class="c-tools"><button class="btn ghost${tr.busy ? ' busy' : ''}" type="button" data-act="translate"${
     tr.busy ? ' disabled' : ''
-  } title="Traduit ${
-    sub === 'pros-cons'
-      ? 'les lignes périmées ou pas encore traduites'
-      : 'les textes anglais de l’onglet'
-  } vers ${others().join(', ')} et ÉCRASE leurs traductions en place : l’anglais fait foi (DeepL, puis Claude Haiku). À relire ; rien ne s’écrit avant « Enregistrer ».">Traduire</button><span class="badge error" data-tr-error>${esc(tr.error)}</span><p class="c-ko" data-pv-error>${esc(pv.error)}</p>`;
+  } title="Traduit les textes anglais de l’onglet vers ${others().join(', ')} — seulement ceux dont l’anglais a bougé (leurs traductions sont alors ÉCRASÉES) ou à qui il manque une langue ; les autres restent (DeepL, puis Claude Haiku). À relire ; rien ne s’écrit avant « Enregistrer ».">Traduire</button><button class="btn ghost sm" type="button" data-act="translate-all"${
+    tr.busy ? ' disabled' : ''
+  } title="Retraduit TOUS les textes anglais de l’onglet, sur confirmation : les traductions corrigées à la main sont ÉCRASÉES.">Tout retraduire</button><span class="badge error" data-tr-error>${esc(tr.error)}</span><p class="c-ko" data-pv-error>${esc(pv.error)}</p>${langBar(others())}</div>`;
 
-// Pros / Cons : une colonne = UNE carte.
-const SIGNS = { pros: '+', cons: '−' };
-/**
- * Le rendu du site d'une colonne (`ProsConsSection`) : une puce `+` verte ou
- * `−` rouge par rang, et l'aperçu de la ligne dans la langue de la savebar —
- * le texte brut tant qu'il n'est pas arrivé. Un rang modifié se borde
- * d'accent, un rang refusé de rouge.
- */
-function viewHtml(list) {
-  const all = colShown(list);
-  const shown = all.slice(0, enCount(list));
-  if (!shown.length) return `<p class="lbl">Aucun ${LIST_WORDS[list]}.</p>`;
-  return `<ul class="c-view ${list}" aria-label="${cap(LIST_WORDS[list])}s, tels que le site les rend">${shown
-    .map((text, i) => {
-      const key = `${list}:${i}`;
-      return `<li class="c-vl${rankMoved(list, i, all) ? ' dirty' : ''}${
-        refused.has(key) ? ' ko' : ''
-      }" data-rank="${i}"><span class="c-sign" aria-hidden="true">${SIGNS[list]}</span><span class="c-pv pv-note${
-        pv.busy ? ' busy' : ''
-      }" data-pv="${key}">${pvBody(key, pvText({ text }))}</span></li>`;
-    })
-    .join('')}</ul>`;
-}
-
-/** Les refus d'une colonne, sous sa textarea : ceux de la page, puis ceux du serveur par rang. */
+/** Les refus d'une colonne : ceux de la page, puis ceux du serveur par rang. */
 const colSaid = (list) =>
   [
     ...issuesIn(list).map((x) => x.said),
-    ...lists[list].flatMap((line, i) =>
-      refused.has(lineKey(list, line))
-        ? [`${where(list, i)} : ${refused.get(lineKey(list, line))}`]
-        : [],
+    ...lists[list].flatMap((_, i) =>
+      refused.has(`${list}:${i}`) ? [`${where(list, i)} : ${refused.get(`${list}:${i}`)}`] : [],
     ),
   ].join(' — ');
 
-/**
- * Une colonne de Pros / Cons : le rendu du site, puis l'anglais en UNE
- * textarea — une ligne = un pro —, ce que l'enregistrement fera de ses
- * traductions si l'anglais a bougé (`colShift`), ses refus, puis les
- * traductions repliées, une textarea par langue, elle aussi une ligne par
- * rang : la ligne i traduit le pro i, l'anglais ligne à ligne en placeholder ;
- * sous chacune, ses rangs écrits « 4 / 5 » et, en ambre, les lignes en trop.
- * Le saut de ligne après `<textarea>` : cf. `textHtml`.
- */
+/** Une colonne de Pros / Cons : son rendu numéroté, puis UN bloc, une ligne par point. */
 function colHtml(list, title) {
   const word = LIST_WORDS[list];
-  const en = colLines(list, def()).join('\n');
-  const area = (lang, attrs) =>
-    `<textarea rows="${Math.max(3, enCount(list) + 1)}" data-col="${list}" data-lang="${esc(lang)}" data-inline ${attrs}>\n${esc(
-      colLines(list, lang).join('\n'),
-    )}</textarea>`;
+  const english = colLines(list, def()).join('\n');
+  // Le saut de ligne après `<textarea>` est mangé par le navigateur : sans lui, c'est
+  // celui d'un texte qui commence par une ligne vide qui le serait.
+  const area = (lang) => {
+    const on = lang === def();
+    return `<textarea rows="3" data-col="${list}" data-lang="${esc(lang)}" data-block data-inline aria-label="${title}, ${on ? 'en anglais' : esc(lang)}" placeholder="${on ? `Un ${word} par ligne…` : esc(english)}"${
+      on && colRefused(list) ? ' class="refused"' : ''
+    }>\n${esc(colLines(list, lang).join('\n'))}</textarea>`;
+  };
   return `<div class="card c-card${cardBad(list) ? ' ko' : ''}" data-card="${list}">
-    ${cardHead(
-      list,
-      title,
-      `<span class="badge off" data-n>${enCount(list)}</span><span class="lbl">une ligne par ${word} ; dans chaque langue, la ligne i traduit le ${word} i</span>`,
-    )}
-    <div class="c-body">
-      <div data-view="${list}">${viewHtml(list)}</div>
-      ${area(
-        def(),
-        `aria-label="${title}, en anglais — une ligne par ${word}" placeholder="Un ${word} par ligne"${
-          colRefused(list) ? ' class="refused"' : ''
-        }`,
-      )}
-      <p class="c-shift" data-shift>${esc(colShift(list))}</p>
-      ${err(list, colSaid(list))}
-      <details data-fold="${list}"${trOpen.has(list) ? ' open' : ''}>
-        <summary><span class="btn ghost sm">Traductions (${others().length})</span><span class="badge warn" data-stale>${
-          colStale(list) ? 'à retraduire' : ''
-        }</span><span class="lbl" data-tally>${colDone(list)}</span></summary>
-        <div class="c-trs">${others()
-          .map(
-            (lang) =>
-              `<div class="field"><label for="c-${list}-${esc(lang)}">${esc(lang)}</label>${area(
-                lang,
-                `id="c-${list}-${esc(lang)}" placeholder="${esc(en)}"`,
-              )}<span class="c-tc"><span class="lbl" data-tc="${esc(lang)}">${colTally(list, lang)}</span><span class="badge warn" data-over="${esc(lang)}">${esc(colOver(list, lang))}</span></span></div>`,
-          )
-          .join('')}</div>
-      </details>
-    </div>
+    ${cardHead(list, title, `<span class="badge off" data-n>${lists[list].length}</span>`)}
+    <div class="c-body">${field(list, lists[list], {
+      label: `Un ${word} par ligne`,
+      area,
+      render: (lang) =>
+        `<div class="pv-note render ${list}" data-pv-list="${list}" data-pv-lang="${esc(lang)}">${pvLines(list, lang)}</div>`,
+      after: err(list, colSaid(list)),
+    })}</div>
   </div>`;
 }
 
 const prosConsHtml = () =>
-  `<div class="c-cols">${colHtml('pros', 'Pros')}${colHtml('cons', 'Cons')}
-    <div class="c-wide c-foot">${translateHtml()}${err('prosCons')}</div>
-  </div>`;
+  `<div class="c-stack">${toolsHtml()}${err('prosCons')}${colHtml('pros', 'Pros')}${colHtml('cons', 'Cons')}</div>`;
+
+/** La raison d'un groupe de synergie. */
+const reasonHtml = (line, i) => {
+  const key = lineKey('synergies', line);
+  const area = (lang) =>
+    `<textarea rows="2" data-lang="${esc(lang)}" data-inline aria-label="Raison du groupe ${i + 1}, ${lang === def() ? 'en anglais' : esc(lang)}" placeholder="${esc(lang === def() ? '' : (line.text[def()] ?? ''))}"${
+      lang === def() && refused.has(key) ? ' class="refused"' : ''
+    }>\n${esc(line.text[lang] ?? '')}</textarea>`;
+  return field(key, line.text, {
+    label: 'Raison',
+    area,
+    render: (lang) => pvBox(key, line.text, lang),
+    after: err(key),
+  });
+};
 
 const heroName = (id) => roster?.find((c) => c.id === id)?.name ?? id;
 /** Une tuile de héros : sa vignette, son nom dessous, ✕. Le roster pas encore lu : son id, le fond neutre. */
 const heroHtml = (id) =>
   `<span class="c-hero">${heroTile(state, roster?.find((c) => c.id === id) ?? { id, name: id }, { name: true })}<button class="btn icon" type="button" data-act="del-hero" data-hero="${esc(id)}" title="Retirer" aria-label="Retirer ${esc(heroName(id))}">✕</button></span>`;
 
-/** Une carte par groupe : ses héros, « ＋ héros », puis la raison. */
+/** Une carte par groupe : ses héros, « ＋ Héros », puis la raison. */
 const synHtml = () =>
-  `<div class="c-syn">${
+  `<div class="c-stack">${lists.synergies.length ? toolsHtml() : ''}${err('synergies')}${
     lists.synergies.length
       ? lists.synergies
           .map((line, i) => {
             const bad = refused.has(lineKey('synergies', line));
             return `<div class="card c-card c-group${bad ? ' ko' : ''}" data-list="synergies" data-k="${line.k}">
         <div class="card-head"><strong>Groupe ${i + 1}</strong><span class="badge edit" data-mod-line>${
-          lineMoved('synergies', line) ? 'modifié' : ''
+          lineMoved(line) ? 'modifié' : ''
         }</span><span class="badge ko" data-ko-line>${bad ? 'refusé' : ''}</span><button class="btn icon" type="button" data-act="del-line" title="Retirer le groupe" aria-label="Retirer le groupe ${i + 1}">✕</button></div>
         <div class="c-body">
-          <div class="c-heroes">${line.heroes.map(heroHtml).join('')}<button class="btn ghost sm" type="button" data-act="add-hero" aria-haspopup="dialog">＋ héros</button></div>
-          <div class="c-text">${textHtml('synergies', line, i)}</div>
+          <div class="c-heroes">${line.heroes.map(heroHtml).join('')}<button class="btn ghost sm" type="button" data-act="add-hero" aria-haspopup="dialog">＋ Héros</button></div>
+          ${reasonHtml(line, i)}
         </div>
       </div>`;
           })
           .join('')
-      : '<p class="lbl">Aucune synergie.</p>'
+      : '<p class="lbl">Aucune synergie pour ce héros.</p>'
   }
-    <div class="c-foot"><button class="btn ghost sm" type="button" data-act="add-line" data-list="synergies">＋ groupe</button>${translateHtml()}${err('synergies')}</div>
+    <div class="c-foot"><button class="btn ghost" type="button" data-act="add-line" data-list="synergies">＋ Groupe</button></div>
   </div>`;
 
 // ------------------------------------------------------ le sous-onglet « Skills »
@@ -1218,7 +1140,7 @@ function chipHtml(at, c, kind) {
   const now = at.now(add ? 'add' : 'hide').includes(c.ref);
   const off = !add && now;
   const moved = now !== at.base(add ? 'add' : 'hide').includes(c.ref);
-  return `<span class="chip c-chip${off ? ' off' : ''}${moved ? ' dirty' : ''}" data-kind="${kind}" data-ref="${esc(c.ref)}" title="${esc(c.ref)}">${fxTile(c.icon, c.isDebuff)}<span class="c-chn">${esc(c.name)}</span>${
+  return `<span class="chip c-chip${off ? ' off' : ''}${moved ? ' dirty' : ''}" data-kind="${kind}" data-ref="${esc(c.ref)}" title="${esc(c.ref)}">${fxTile(c.icon, c.isDebuff)}<span class="c-chn text-${c.isDebuff ? 'debuff' : 'buff'}">${esc(c.name)}</span>${
     c.via?.length ? `<span class="badge off c-via">via burst ${esc(c.via.join(', '))}</span>` : ''
   }${add ? '<span class="badge edit">ajoutée</span>' : ''}${
     off
@@ -1244,7 +1166,7 @@ function skillInner(card) {
     cardChanges(card.id) ? 'modifié' : ''
   }</span><span class="badge ko">${refused.has(key) ? 'refusé' : ''}</span></div>
     <div class="c-body">
-      ${card.desc ? `<p class="c-desc">${gameText(viewEnv(), skillDesc(card.desc))}</p>` : ''}
+      ${card.desc ? `<p class="render">${gameText(viewEnv(), skillDesc(card.desc))}</p>` : ''}
       <div class="c-chips">${card.chips.map((c) => chipHtml(at, c, 'auto')).join('')}${kitNow(
         'add',
         card.id,
@@ -1252,7 +1174,7 @@ function skillInner(card) {
         .map((ref) => chipHtml(at, addedChip(ref), 'add'))
         .join(
           '',
-        )}<button class="btn ghost sm" type="button" data-act="add-chip" aria-haspopup="dialog">＋ effet</button></div>
+        )}<button class="btn ghost sm" type="button" data-act="add-chip" aria-haspopup="dialog">＋ Effet</button></div>
       ${err(key)}
     </div>`;
 }
@@ -1269,8 +1191,8 @@ const pct = (n) => esc(String(n).replace('.', ','));
 function burstsHtml() {
   const bursts = sheet.kit.bursts ?? [];
   if (!bursts.length) return '';
-  return `<div class="card c-card c-wide" data-read="bursts">
-      <div class="card-head"><strong>Bursts</strong><span class="lbl">en lecture — sur la carte du skill, « via burst n » marque les chips qu’ils lui apportent</span></div>
+  return `<details class="card c-card c-wide" data-read="bursts">
+      <summary class="card-head"><strong>Bursts</strong><span class="lbl">en lecture</span></summary>
       <div class="c-body c-bursts">${bursts
         .map(
           (b) => `<div class="c-burst">
@@ -1279,13 +1201,13 @@ function burstsHtml() {
           <div class="c-chips">${b.chips
             .map(
               (c) =>
-                `<span class="chip c-chip" title="${esc(c.ref)}">${fxTile(c.icon, c.isDebuff)}<span class="c-chn">${esc(c.name)}</span></span>`,
+                `<span class="chip c-chip" title="${esc(c.ref)}">${fxTile(c.icon, c.isDebuff)}<span class="c-chn text-${c.isDebuff ? 'debuff' : 'buff'}">${esc(c.name)}</span></span>`,
             )
             .join('')}</div>
         </div>`,
         )
         .join('')}</div>
-    </div>`;
+    </details>`;
 }
 
 /**
@@ -1296,8 +1218,8 @@ function burstsHtml() {
 function transcendHtml() {
   const tiers = sheet.kit.transcend ?? [];
   if (!tiers.length) return '';
-  return `<div class="card c-card c-wide" data-read="transcend">
-      <div class="card-head"><strong>Transcendance</strong><span class="lbl">en lecture — bonus cumulés à chaque palier</span></div>
+  return `<details class="card c-card c-wide" data-read="transcend">
+      <summary class="card-head"><strong>Transcendance</strong><span class="lbl">en lecture, bonus cumulés</span></summary>
       <div class="c-body"><div class="scroll"><table class="c-trans">
         <thead><tr><th>Palier</th><th>Bonus</th><th>Passif</th></tr></thead>
         <tbody>${tiers
@@ -1314,7 +1236,7 @@ function transcendHtml() {
           )
           .join('')}</tbody>
       </table></div></div>
-    </div>`;
+    </details>`;
 }
 
 /**
@@ -1455,15 +1377,15 @@ function eeChipsInner() {
   const memo = [...chips.filter((c) => !eeNow('hide').includes(c.ref)), ...added].filter(
     (c) => c.desc,
   );
-  return `${cardHead('ee-chips', 'Chips')}
+  return `${cardHead('ee-chips', 'Effets')}
     <div class="c-body">
       <div class="c-chips">${
-        chips.length || added.length ? '' : '<span class="lbl">aucune chip</span>'
+        chips.length || added.length ? '' : '<span class="lbl">Aucun effet.</span>'
       }${chips.map((c) => chipHtml(eeAt, c, 'auto')).join('')}${added
         .map((c) => chipHtml(eeAt, c, 'add'))
         .join(
           '',
-        )}<button class="btn ghost sm" type="button" data-act="add-chip" aria-haspopup="dialog">＋ effet</button></div>
+        )}<button class="btn ghost sm" type="button" data-act="add-chip" aria-haspopup="dialog">＋ Effet</button></div>
       ${err('ee')}
       ${
         memo.length
@@ -1480,8 +1402,7 @@ function eeChipsInner() {
 
 /**
  * L'EE du perso : sa tuile d'item et son nom — et son second porteur, quand le
- * site en montre un —, ses deux rangs (les cellules « EE base » et « EE +10 » de
- * Rangs), ses passifs en lecture, ses chips.
+ * site en montre un —, ses passifs en lecture, ses chips. Ses deux rangs sont dans « Fiche ».
  */
 function eeHtml() {
   const e = sheet.ee;
@@ -1493,17 +1414,7 @@ function eeHtml() {
         e.companion ? `<span class="lbl">porté aussi par ${esc(e.companion.name)}</span>` : ''
       }</div>
     </div>
-    <div class="card c-card${cardBad('ee-ranks') ? ' ko' : ''}" data-card="ee-ranks">
-      ${cardHead('ee-ranks', 'Rangs')}
-      <div class="c-body">
-        <div class="form">${EE_RANKS.map(
-          ([f, label]) =>
-            `<div class="field"><label for="c-f-${f}">${label}</label>${cell(f, undefined, `id="c-f-${f}"`)}${err(f)}</div>`,
-        ).join('')}</div>
-        <span class="lbl">Les colonnes « EE base » et « EE +10 » de la grille Rangs.</span>
-      </div>
-    </div>
-    <div class="card c-card" data-card="ee-passives">
+    <div class="card c-card c-wide" data-card="ee-passives">
       <div class="card-head"><strong>Passifs</strong><span class="lbl">en lecture</span></div>
       <div class="c-body">${
         e.passives.length
@@ -1513,7 +1424,7 @@ function eeHtml() {
                   `<div class="c-passive"><div><span class="badge off">${
                     p.level <= 1 ? 'Déblocage' : `+${esc(p.level)}`
                   }</span><strong>${esc(p.name)}</strong></div>${p.texts
-                    .map((t) => `<p class="c-desc">${gameText(viewEnv(), skillDesc(t))}</p>`)
+                    .map((t) => `<p class="render">${gameText(viewEnv(), skillDesc(t))}</p>`)
                     .join('')}</div>`,
               )
               .join('')
@@ -1573,44 +1484,31 @@ function lineAt(target) {
   return line ? { el, list, line } : null;
 }
 
-/** Une textarea prend la hauteur de son texte (deux lignes au moins, par `rows`). */
-function grow(area) {
-  if (!area.scrollHeight) return;
-  area.style.height = 'auto';
-  area.style.height = `${area.scrollHeight + 2}px`;
-}
 const growAll = (root) => root.querySelectorAll('textarea[data-lang]').forEach(grow);
 
-/**
- * Les lignes à l'aperçu du sous-onglet montré : leur clé, leur texte dans la
- * langue de la savebar — et, pour Pros / Cons, le brut à montrer en attendant.
- * Un rang de colonne sans anglais (une traduction en trop) n'y est pas.
- */
-const pvItems = () =>
-  (TEXT_TABS[sub] ?? []).flatMap((list) =>
-    byRank(list)
-      ? colShown(list)
-          .slice(0, enCount(list))
-          .map((text, i) => ({
-            key: `${list}:${i}`,
-            text: pvText({ text }),
-            raw: pvText({ text }),
-          }))
-      : lists[list].map((line) => ({ key: line.k, text: pvText(line), raw: undefined })),
-  );
-
-/** L'aperçu des lignes en place : son atténuation, et `redraw` son contenu. */
-function pvPaint(redraw) {
+/** L'aperçu en place, dans une langue : son atténuation, et `redraw` son contenu. */
+function pvPaint(lang, redraw) {
   const panel = $('c-panel');
-  const items = redraw ? new Map(pvItems().map((x) => [x.key, x])) : null;
-  for (const at of panel.querySelectorAll('[data-pv]')) {
-    at.classList.toggle('busy', pv.busy);
-    const item = items?.get(at.dataset.pv);
-    if (item) at.innerHTML = pvBody(item.key, item.raw);
+  for (const el of panel.querySelectorAll('[data-pv], [data-pv-list]')) {
+    if (el.dataset.pvLang !== lang) continue;
+    el.classList.toggle('busy', pvOf(lang).busy);
+    if (!redraw) continue;
+    if (el.dataset.pvList) el.innerHTML = pvLines(el.dataset.pvList, lang);
+    else {
+      const t = texts.get(el.dataset.pv);
+      if (!t) continue;
+      el.innerHTML = pvBody(t, lang);
+      el.classList.toggle('plain', plain(pv.segs.get(t)?.[lang] ?? []));
+    }
   }
-  for (const at of panel.querySelectorAll('[data-pv-error]')) at.textContent = pv.error;
+  for (const el of panel.querySelectorAll('[data-pv-error]')) el.textContent = pv.error;
 }
 
+/**
+ * Demande l'aperçu de TOUS les textes du sous-onglet montré, dans une langue. Pendant
+ * la requête le rendu précédent reste, atténué ; une réponse arrivée après une requête
+ * plus récente est ignorée ; un refus est dit en tête, et se retente au prochain changement.
+ */
 /**
  * Demande l'aperçu de TOUTES les lignes du sous-onglet montré, dans la langue
  * de la savebar — une langue qu'une ligne ne porte pas se replie sur l'anglais,
@@ -1619,19 +1517,19 @@ function pvPaint(redraw) {
  * un échec réseau est dit près de « Traduire », et se retente au prochain
  * changement.
  */
-async function pvFetch() {
+async function pvFetch(lang) {
   if (!sheet || !TEXT_TABS[sub]) return;
-  const shown = pvItems();
+  const shown = [...texts.values()].flat();
   if (!shown.length) return;
-  const keys = shown.map((x) => x.key);
-  const body = JSON.stringify({ texts: shown.map((x) => x.text), lang: pv.lang });
-  // Les clés comptent : un perso relu du disque a les mêmes textes sous d'autres clés.
-  const sent = `${keys.join()} ${body}`;
-  if (sent === pv.sent) return;
-  pv.sent = sent;
-  const mine = ++pv.seq;
-  pv.busy = true;
-  pvPaint(false);
+  const mine = pvOf(lang);
+  const body = JSON.stringify({ texts: shown.map((t) => t[lang] ?? ''), lang });
+  // Le héros compte : un autre peut avoir les mêmes textes, pas les mêmes objets.
+  const sent = `${loads} ${sub} ${body}`;
+  if (sent === mine.sent) return;
+  mine.sent = sent;
+  const n = ++mine.seq;
+  mine.busy = true;
+  pvPaint(lang, false);
   let error = '';
   try {
     const res = await fetch('/api/character/preview', {
@@ -1640,33 +1538,34 @@ async function pvFetch() {
       body,
     });
     const r = await res.json();
-    if (mine !== pv.seq) return;
+    if (n !== mine.seq) return;
     if (!res.ok || !r.segments) throw new Error(r.error ?? r.log?.[0] ?? `réponse ${res.status}`);
-    keys.forEach((k, i) => pv.segs.set(k, r.segments[i] ?? []));
+    shown.forEach((t, i) => pv.segs.set(t, { ...pv.segs.get(t), [lang]: r.segments[i] ?? [] }));
   } catch (e) {
-    if (mine !== pv.seq) return;
+    if (n !== mine.seq) return;
     error = `Aperçu indisponible : ${e instanceof Error ? e.message : String(e)}`;
-    pv.sent = '';
+    mine.sent = '';
   }
   pv.error = error;
-  pv.busy = false;
-  pvPaint(true);
+  mine.busy = false;
+  pvPaint(lang, true);
 }
-
+const pvAll = () => {
+  if (!sheet) return;
+  pvFetch(def());
+  if (others().includes(openLang())) pvFetch(openLang());
+};
 /** L'aperçu suit un changement : aussitôt, ou `delay` ms après la dernière frappe. */
 function pvAsk(delay = 0) {
   clearTimeout(pv.timer);
-  if (delay) pv.timer = setTimeout(pvFetch, delay);
-  else pvFetch();
+  if (delay) pv.timer = setTimeout(pvAll, delay);
+  else pvAll();
 }
-
-/** Les « Traductions » dépliées à l'écran (une colonne, un groupe) : un redessin les rouvre. */
-function keepOpen() {
-  for (const d of $('c-panel').querySelectorAll('details[data-fold]')) {
-    if (d.open) trOpen.add(d.dataset.fold);
-    else trOpen.delete(d.dataset.fold);
-  }
-}
+document.addEventListener('quick:langs', () => {
+  if (!sheet || $('tab-character').hidden) return;
+  growAll($('c-panel'));
+  pvAll();
+});
 
 /**
  * Gear reco, monté dans son hôte pour le perso de la fiche — une fois par
@@ -1680,7 +1579,13 @@ function showGear() {
   geared = id;
   const at = wantedGear;
   wantedGear = {};
-  mountGear($('c-gear'), sheet.char, { ...at, onChange: subTabs })
+  mountGear($('c-gear'), sheet.char, {
+    ...at,
+    onChange: () => {
+      subTabs();
+      bar();
+    },
+  })
     .then((ok) => {
       if (!ok && geared === id) geared = null;
     })
@@ -1692,13 +1597,13 @@ function showGear() {
 
 /**
  * Le sous-onglet montré, redessiné en entier : un autre perso, « Annuler »,
- * l'état relu — et, sans perso, le récap de la curation.
+ * l'état relu — et, sans héros, l'avancement.
  */
 function render() {
   const panel = $('c-panel');
   // Gear reco vit dans son hôte, à côté : il garde son DOM d'une venue à l'autre.
   const gearOn = Boolean(sheet) && sub === 'gear';
-  keepOpen();
+  texts.clear();
   panel.hidden = gearOn;
   $('c-gear').hidden = !gearOn;
   panel.innerHTML = !sheet
@@ -1715,51 +1620,28 @@ function render() {
               ? eeHtml()
               : skillsHtml();
   growAll(panel);
+  if (sheet && sub === 'fiche') namesDraw();
   subTabs();
   bar();
-  pvLangs();
   pvAsk();
   if (gearOn) showGear();
 }
 
-/**
- * Ce qui suit la saisie dans une colonne de Pros / Cons, sans la redessiner :
- * son compte, ce que l'enregistrement fera de ses traductions, « à
- * retraduire », les langues complètes, sous chaque traduction ses rangs écrits
- * et ses lignes en trop, le bord de l'anglais refusé, et dans le rendu les
- * rangs modifiés ou refusés.
- */
+/** Ce qui suit la saisie dans une colonne, sans la redessiner : son compte, son bord refusé. */
 function colMarks(card, list) {
   card
     .querySelector(`textarea[data-col][data-lang="${def()}"]`)
     .classList.toggle('refused', colRefused(list));
-  card.querySelector('[data-n]').textContent = String(enCount(list));
-  card.querySelector('[data-shift]').textContent = colShift(list);
-  card.querySelector('[data-stale]').textContent = colStale(list) ? 'à retraduire' : '';
-  card.querySelector('[data-tally]').textContent = colDone(list);
-  for (const lang of others()) {
-    card.querySelector(`[data-tc="${lang}"]`).textContent = colTally(list, lang);
-    card.querySelector(`[data-over="${lang}"]`).textContent = colOver(list, lang);
-  }
-  const shown = colShown(list);
-  for (const li of card.querySelectorAll('[data-rank]')) {
-    const i = Number(li.dataset.rank);
-    li.classList.toggle('dirty', rankMoved(list, i, shown));
-    li.classList.toggle('ko', refused.has(`${list}:${i}`));
-  }
+  card.querySelector('[data-n]').textContent = String(lists[list].length);
 }
 
-/** Ce qui suit la saisie dans une ligne de Synergies, sans la redessiner. */
+/** Ce qui suit la saisie dans un groupe de Synergies, sans le redessiner. */
 function lineMarks({ el, list, line }) {
-  const key = lineKey(list, line);
-  el.classList.toggle('dirty', lineMoved(list, line));
-  el.querySelector(`textarea[data-lang="${def()}"]`).classList.toggle('refused', refused.has(key));
-  el.querySelector('[data-stale]').textContent = stale(line) ? 'à retraduire' : '';
-  el.querySelector('[data-tally]').textContent = tally(line);
-  if (list !== 'synergies') return;
-  el.classList.toggle('ko', refused.has(key));
-  el.querySelector('[data-mod-line]').textContent = lineMoved(list, line) ? 'modifié' : '';
-  el.querySelector('[data-ko-line]').textContent = refused.has(key) ? 'refusé' : '';
+  const bad = refused.has(lineKey(list, line));
+  el.querySelector(`textarea[data-lang="${def()}"]`).classList.toggle('refused', bad);
+  el.classList.toggle('ko', bad);
+  el.querySelector('[data-mod-line]').textContent = lineMoved(line) ? 'modifié' : '';
+  el.querySelector('[data-ko-line]').textContent = bad ? 'refusé' : '';
 }
 
 /**
@@ -1775,21 +1657,28 @@ function marks() {
     card.classList.toggle('ko', cardBad(id));
     card.querySelector(`[data-mod="${id}"]`).textContent = cardMoved(id) ? 'modifié' : '';
     card.querySelector(`[data-ko="${id}"]`).textContent = cardBad(id) ? 'refusé' : '';
-    if (id in SIGNS) colMarks(card, id);
+    if (id === 'pros' || id === 'cons') colMarks(card, id);
   }
   for (const at of panel.querySelectorAll('[data-err]')) {
     const key = at.dataset.err;
     at.textContent =
       key === 'tiers'
         ? tiersSaid()
-        : key in SIGNS
+        : key === 'pros' || key === 'cons'
           ? colSaid(key)
-          : (refused.get(key) ?? (key === 'skillPriority' ? (issuesIn('kit')[0]?.said ?? '') : ''));
+          : key === 'names'
+            ? namesRefused()
+            : (refused.get(key) ??
+              (key === 'skillPriority' ? (issuesIn('kit')[0]?.said ?? '') : ''));
   }
   for (const input of panel.querySelectorAll('[data-prio]')) {
     const k = input.dataset.prio;
     input.classList.toggle('dirty', prioNow()[k] !== prioBase()[k]);
     input.classList.toggle('refused', Boolean(prioIssue(k)) || refused.has('skillPriority'));
+  }
+  for (const el of panel.querySelectorAll('[data-text]')) {
+    const t = texts.get(el.dataset.text);
+    if (t) markField(el, markOf(t));
   }
   for (const el of panel.querySelectorAll('[data-k]')) {
     const found = lineAt(el);
@@ -1850,32 +1739,29 @@ $('c-panel').onchange = (e) => {
   }
 };
 
-// Frappe dans une priorité ou dans un texte : l'état suit, rien n'est redessiné
-// — sauf le rendu d'une colonne de Pros / Cons, qui suit l'anglais ligne à ligne.
+// Frappe : l'état suit, le champ n'est jamais redessiné (le curseur y resterait perdu).
 $('c-panel').oninput = (e) => {
   if (!sheet) return;
   const col = e.target.closest('textarea[data-col]');
   if (col) {
-    const list = col.dataset.col;
-    const { lang } = col.dataset;
+    const { col: list, lang } = col.dataset;
     setCol(list, lang, col.value);
     // Un refus de la colonne vise un rang qui vient peut-être de bouger : levés.
     for (const k of [...refused.keys()]) if (k.startsWith(`${list}:`)) refused.delete(k);
     refused.delete(TEXT_FIELDS[sub]);
     grow(col);
     const card = col.closest('[data-card]');
-    card.querySelector('[data-view]').innerHTML = viewHtml(list);
-    // Les traductions suivent leur ligne : chaque textarea montre celles de la
-    // ligne anglaise de son rang (`colShown`) — et, pas encore écrite, l'anglais
-    // qu'elle remplacera, ligne à ligne.
+    // Les traductions suivent leur ligne : les autres blocs se remettent en face.
     if (lang === def()) {
-      const en = colLines(list, def()).join('\n');
-      for (const other of card.querySelectorAll('.c-trs textarea')) {
-        other.placeholder = en;
+      const english = colLines(list, def()).join('\n');
+      for (const other of card.querySelectorAll('.tr textarea')) {
+        other.placeholder = english;
         other.value = colLines(list, other.dataset.lang).join('\n');
         grow(other);
       }
     }
+    for (const el of card.querySelectorAll('[data-pv-list]'))
+      el.innerHTML = pvLines(list, el.dataset.pvLang);
     marks();
     return pvAsk(PV_DELAY);
   }
@@ -1884,16 +1770,18 @@ $('c-panel').oninput = (e) => {
   if (found) {
     const { el, list, line } = found;
     const { lang } = area.dataset;
-    line.text[lang] = area.value;
+    if (lang === def()) line.text[lang] = area.value;
+    else writeTr(line.text, lang, area.value);
     refused.delete(lineKey(list, line));
     refused.delete(TEXT_FIELDS[sub]);
     grow(area);
     // Une traduction pas encore écrite montre l'anglais qu'elle remplacera.
     if (lang === def())
-      for (const other of el.querySelectorAll('.c-trs textarea')) other.placeholder = area.value;
+      for (const other of el.querySelectorAll('.tr textarea')) other.placeholder = area.value;
     marks();
     return pvAsk(PV_DELAY);
   }
+  if (namesInput(e.target)) return marks();
   const input = e.target.closest('input[data-prio]');
   if (!input) return;
   const next = { ...prioNow(), [input.dataset.prio]: input.value.trim() };
@@ -1902,16 +1790,22 @@ $('c-panel').oninput = (e) => {
   marks();
 };
 
+$('c-panel').onkeydown = (e) => {
+  if (sheet && namesKey(e)) marks();
+};
+
 $('c-panel').onclick = (e) => {
-  // Le récap : « … et n autres » déplie les manquants d'un champ, une vignette ouvre son perso.
-  const more = e.target.closest('[data-cov-more]')?.dataset.covMore;
-  if (more) {
-    coverOpen.add(more);
-    render();
-    return $('c-panel').querySelectorAll(`[data-cov="${more}"] .c-cov-hero`)[COVER_SHOWN]?.focus();
+  // L'avancement : un champ liste, à gauche, les héros à qui il manque.
+  const field = e.target.closest('[data-cov]')?.dataset.cov;
+  if (field) {
+    if (![...$('c-miss').options].some((o) => o.value === field))
+      $('c-miss').insertAdjacentHTML('beforeend', `<option value="${esc(field)}"></option>`);
+    $('c-miss').value = field;
+    drawFilters();
+    drawList();
+    $('c-split').classList.remove('open');
+    return $('c-heroes').querySelector('[data-hero-id]')?.focus();
   }
-  const miss = e.target.closest('[data-cov-id]');
-  if (miss) return openMissing(miss.dataset.covId, miss.dataset.covSub);
   const el = e.target.closest('[data-act]');
   if (!el || !sheet) return;
   const { act, step } = el.dataset;
@@ -1929,10 +1823,15 @@ $('c-panel').onclick = (e) => {
     added.delete(step);
     return tiersDraw('[data-act="add-step"]');
   }
-  if (act === 'translate') return translate();
+  if (act === 'translate' || act === 'translate-all') return translate(act === 'translate-all');
+  if (act === 'translate-one') return translate(false, texts.get(el.dataset.for));
+  if (act === 'del-alias') {
+    namesDrop(Number(el.dataset.i));
+    return marks();
+  }
   if (act === 'add-line') {
     const { list } = el.dataset;
-    const line = newLine(list);
+    const line = newLine();
     lists[list].push(line);
     render();
     return $('c-panel').querySelector(`[data-k="${line.k}"] textarea`)?.focus();
@@ -1941,7 +1840,7 @@ $('c-panel').onclick = (e) => {
   if (found && act === 'del-line') {
     const { list, line } = found;
     lists[list] = lists[list].filter((l) => l !== line);
-    if (line.base !== null) gone[list]++;
+    if (line.base !== null) gone++;
     refused.delete(lineKey(list, line));
     refused.delete(TEXT_FIELDS[sub]);
     render();
@@ -1976,57 +1875,48 @@ $('c-panel').onclick = (e) => {
   }
 };
 
-// Des « Traductions » dépliées : leurs textarea prennent leur hauteur (repliées,
-// elles n'en avaient pas). `toggle` ne remonte pas : écouté à la descente.
-$('c-panel').addEventListener(
-  'toggle',
-  (e) => {
-    if (e.target.open) growAll(e.target);
-  },
-  true,
-);
-
 /**
- * « Traduire » : les textes anglais du sous-onglet montré, d'un seul appel
- * (`POST /api/translate`), posés dans les autres langues — celles en place
- * sont ÉCRASÉES, l'anglais fait foi, comme dans l'admin. Le résultat se pose
- * dans le modèle de la page : il compte dans la savebar et ne part au disque
- * qu'à « Enregistrer », où le serveur contrôle les tags des traductions comme
- * ceux de l'anglais. Un refus (pas de clé, le moteur) va au journal : rien ne
- * bouge.
+ * « Traduire » : les textes anglais de l'onglet, d'un seul appel — ceux dont l'anglais a
+ * bougé (toutes leurs langues sont refaites) et ceux à qui il manque une langue (elle
+ * seule est remplie). `whole` (« Tout retraduire ») : tous, sur confirmation ; `only` : un
+ * texte, ou une colonne. Le résultat se pose dans la page : il ne part au disque qu'à
+ * « Enregistrer », où le serveur contrôle les tags des traductions comme ceux de l'anglais.
  */
-async function translate() {
-  const of = TEXT_TABS[sub];
-  if (tr.busy || !of) return;
-  // Pros / Cons : par ligne, celles qui sont périmées ou qu'une langue n'a pas ;
-  // une ligne traduite partout et à jour ne repart pas — sur la colonne posée
-  // (`colSettle`) : une ligne déplacée a ses traductions, une ligne nouvelle
-  // n'en a pas. Synergies : toutes.
-  for (const list of of) if (byRank(list)) colSettle(list);
-  const needs = (list, line) =>
-    !byRank(list) || stale(line) || others().some((l) => !line.text[l]?.trim());
-  const typed = of.flatMap((list) =>
-    lists[list].map((line) => ({ list, line, en: (line.text[def()] ?? '').trim() })),
-  );
-  const todo = typed.filter((x) => x.en && needs(x.list, x.line));
+async function translate(whole = false, only = null) {
+  if (tr.busy || !TEXT_TABS[sub]) return;
+  const todo = [...(only ? [only] : texts.values())]
+    .flat()
+    .filter((t) => en(t) && (whole || stale(t) || partial(t)))
+    .map((t) => ({ t, en: en(t), all: whole || stale(t) }));
   if (!todo.length)
     return log(
       [
-        typed.some((x) => x.en)
-          ? 'Rien à traduire : chaque ligne est traduite partout, et à jour.'
-          : 'Rien à traduire : aucun texte anglais dans cet onglet.',
+        whole
+          ? 'Rien à traduire : aucun texte anglais dans cet onglet.'
+          : 'Rien à traduire : les textes anglais de cet onglet sont déjà traduits (« Tout retraduire » les refait).',
       ],
       true,
     );
+  const placed = todo.filter((x) => hasTr(x.t)).length;
+  if (
+    whole &&
+    placed &&
+    !confirm(
+      `Retraduire tout l’onglet ? Les traductions en place de ${plural(placed, 'texte')} seront remplacées, y compris celles corrigées à la main.`,
+    )
+  )
+    return;
   tr = { busy: true, error: '' };
-  for (const el of $('c-panel').querySelectorAll('[data-act="translate"]')) {
+  for (const el of $('c-panel').querySelectorAll('[data-act^="translate"]')) {
     el.disabled = true;
-    el.classList.add('busy');
+    el.classList.toggle('busy', el.dataset.act === 'translate');
   }
   for (const el of $('c-panel').querySelectorAll('[data-tr-error]')) el.textContent = '';
   bar();
   log([], undefined, `traduction de ${plural(todo.length, 'texte')}`);
-  const done = [];
+  const alive = (t) =>
+    LISTS.some((list) => lists[list].some((x) => (byRank(list) ? x : x.text) === t));
+  let filled = 0;
   const lost = [];
   try {
     const res = await fetch('/api/translate', {
@@ -2037,33 +1927,29 @@ async function translate() {
     const r = await res.json();
     if (!r.results) throw new Error(r.error ?? r.log?.[0] ?? `réponse ${res.status}`);
     if (r.provider === 'none') throw new Error('le traducteur n’a rien rendu');
-    let filled = 0;
     todo.forEach((x, i) => {
       // Une ligne retirée pendant l'appel n'attend plus rien.
-      if (!lists[x.list].includes(x.line)) return;
+      if (!alive(x.t)) return;
       const out = r.results[i] ?? {};
-      // Dans l'ordre du moteur, celui des langues du site : une langue nouvelle
-      // se range dans le fichier comme dans les textes voisins.
-      const got = Object.keys(out).filter((l) => others().includes(l) && out[l]?.trim());
+      const got = Object.keys(out).filter(
+        (l) => others().includes(l) && out[l]?.trim() && (x.all || !x.t[l]?.trim()),
+      );
       if (!got.length) return;
-      for (const l of got) x.line.text[l] = out[l].trim();
-      // L'anglais ENVOYÉ fait référence : retouché pendant l'appel, il reste « à retraduire ».
-      // Une langue refusée garde sa vieille traduction : la ligne reste « à retraduire ».
-      const fresh = !x.line.late && x.line.at.trim() === x.en;
-      const kept = fresh ? [] : refusedLangs(others(), out, x.line.text);
+      for (const l of got) x.t[l] = out[l].trim();
+      // Une langue refusée garde sa vieille traduction : le texte reste « à retraduire ».
+      // L'anglais ENVOYÉ fait référence : retouché pendant l'appel, il l'est aussi.
+      const kept = x.all && stale(x.t) ? refusedLangs(others(), out, x.t) : [];
       if (kept.length) lost.push(...kept);
-      else {
-        x.line.at = x.en;
-        x.line.late = false;
-      }
-      refused.delete(lineKey(x.list, x.line));
+      else born.set(x.t, { at: x.en, late: false });
       filled += got.length;
-      done.push(x.line);
     });
+    if (filled)
+      for (const k of [...refused.keys()])
+        if (texts.has(k.replace(/^(pros|cons):.*/, '$1'))) refused.delete(k);
     log(
       [
         filled
-          ? `${plural(done.length, 'texte')} : ${plural(filled, 'traduction')} posée${filled > 1 ? 's' : ''} par ${
+          ? `${plural(todo.length, 'texte')} : ${plural(filled, 'traduction')} posée${filled > 1 ? 's' : ''} par ${
               r.provider === 'haiku' ? 'Claude Haiku (quota DeepL vide)' : 'DeepL'
             } — à relire, puis « Enregistrer ».`
           : 'Le traducteur n’a rien rendu.',
@@ -2078,13 +1964,8 @@ async function translate() {
     log([`Traduction refusée : ${tr.error}`], false);
   } finally {
     tr.busy = false;
-    // Ce qui vient d'être traduit s'ouvre — la colonne, le groupe : c'est à
-    // relire (`render` reprend les « Traductions » dépliées à l'écran).
-    for (const line of done) {
-      const list = LISTS.find((l) => lists[l].includes(line));
-      const d = $('c-panel').querySelector(`details[data-fold="${byRank(list) ? list : line.k}"]`);
-      if (d) d.open = true;
-    }
+    // Ce qui vient d'être traduit se montre : c'est à relire.
+    if (filled) showLang(openLang() || others()[0]);
     render();
   }
 }
@@ -2138,23 +2019,24 @@ async function load(id, keep = false, idle = false) {
   const s = await getJson(`/api/character/state?id=${encodeURIComponent(id)}`);
   // Deux persos choisis coup sur coup : la réponse du premier, arrivée en dernier, est ignorée.
   if (mine !== loads) return;
-  if (idle && (changes() || tr.busy)) return;
-  // « ← Récap » pendant la lecture : la fiche fermée ne revient pas.
+  if (idle && (changes() || tr.busy || saving)) return;
+  // « Avancement » pendant la lecture : la fiche fermée ne revient pas.
   if (at !== shut) return;
   // Un serveur plus vieux que cette page ne sert ni les langues des textes, ni le kit, ni l'EE.
   if (!s.langs || !s.kit || s.ee === undefined)
     throw new Error('quick lancé avant ce code : Ctrl-C puis `pnpm quick`');
-  staleNote($('c-bar'));
+  staleNote($('c-note'));
   // Un autre perso : les builds du précédent ne sont plus ceux de la fiche,
   // ni ce qui était saisi pour lui dans « Ajouter une vidéo ».
   if (sheet?.char.id !== s.char.id) {
     gearReset();
     geared = null;
+    namesOpen(s.char.id);
     vidAdd.reset();
+    failed.clear();
   }
   sheet = s;
   wanted = null;
-  pv.lang ||= s.langs.default;
   if (!keep) {
     cells.clear();
     prio = tags = vids = null;
@@ -2172,23 +2054,24 @@ async function load(id, keep = false, idle = false) {
   added.clear();
   who();
   render();
+  listMarks();
+  $('c-split').classList.add('open');
   // L'adresse n'est celle de la fiche que si c'est elle qui est à l'écran.
   if (!$('tab-character').hidden) writeHash();
 }
 
-/**
- * Un perso choisi dans le picker. Rend `false` pour le garder ouvert : des
- * changements en attente, et l'abandon refusé.
- */
-function choose(id) {
-  if (id === sheet?.char.id) return;
-  if (!canDrop()) return false;
-  load(id).catch((e) => log([`Fiche illisible : ${e}`], false));
+/** Un héros choisi dans la liste, sur le sous-onglet `to` ; des changements en attente : sur confirmation. */
+function choose(id, to) {
+  if (saving || !canDrop()) return;
+  if (to) sub = to;
+  load(id)
+    .then(readNames)
+    .catch((e) => log([`Fiche illisible : ${e}`], false));
 }
 
-/** Lâcher le perso ouvert — pour un autre, pour le récap : sur confirmation s'il porte des changements. */
+/** Lâcher le perso ouvert — pour un autre, pour l'avancement : sur confirmation s'il porte des changements. */
 function canDrop() {
-  const n = allChanges();
+  const n = changes();
   if (sheet && tr.busy && !confirm('Une traduction est en cours : l’abandonner ?')) return false;
   return (
     !n ||
@@ -2198,33 +2081,20 @@ function canDrop() {
   );
 }
 
-/**
- * « ← Récap » : la fiche se ferme, le récap revient, relu — le garde de
- * `choose` d'abord. Pas pendant un enregistrement : sa réponse se pose sur la
- * fiche.
- */
+/** « Avancement » : la fiche se ferme. Pas pendant un enregistrement : sa réponse s'y pose. */
 function toRecap() {
-  if (!sheet || $('c-save').classList.contains('busy') || !canDrop()) return;
+  if (!sheet || saving || !canDrop()) return;
   shut++;
   gearReset();
   geared = null;
+  namesOpen(null);
   sheet = null;
   who();
   writeHash();
+  listMarks();
   showRecap();
-  $('c-pick').focus();
+  $('c-panel').querySelector('[data-cov]')?.focus();
 }
-
-const pickChar = () =>
-  openHeroPicker({
-    title: 'Choisir un perso',
-    roster: roster ?? [],
-    imgBase: state.imgBase,
-    chosen: sheet?.char.id,
-    opener: () => $('c-pick'),
-    onPick: choose,
-  });
-$('c-pick').onclick = pickChar;
 // « extraction » de l'en-tête : la fiche du perso dans la section Extraction
 // (`sections.go` par chemin ; des changements en attente peuvent retenir ici).
 $('c-who').addEventListener('click', (e) => {
@@ -2235,14 +2105,69 @@ $('c-who').addEventListener('click', (e) => {
   sections.go(to);
 });
 
-$('c-reset').onclick = () =>
-  canDiscard(changes()) && load(sheet.char.id).catch((e) => log([`Fiche illisible : ${e}`], false));
+$('c-reset').onclick = async () => {
+  if (!canDiscard(changes())) return;
+  namesOpen(sheet.char.id);
+  failed.clear();
+  try {
+    await Promise.all([load(sheet.char.id), gearChanges() ? gearReload() : null]);
+  } catch (e) {
+    log([`Fiche illisible : ${e}`], false);
+  }
+};
 
+/**
+ * « Enregistrer » : trois envois, l'un après l'autre, chacun avec sa garde et son commit
+ * — la fiche, le nom court et les alias, les builds. Seul part ce qui a bougé. Un envoi
+ * refusé n'arrête pas les autres : sa saisie reste dans la page, et la barre le nomme.
+ */
 $('c-save').onclick = async () => {
-  if (!sheet || !changes() || tr.busy) return;
-  const bad = issues().map((x) => x.said);
+  if (!sheet || !changes() || saving || tr.busy || gearBusy()) return;
+  const bad = blockers();
   if (bad.length) return log(['Rien n’est envoyé tant qu’il reste des erreurs :', ...bad], false);
+  const parts = [
+    ['la fiche', sheetChanges(), saveSheet],
+    ['le nom court et les alias', namesChanges(), () => namesSave(namesDraw)],
+    ['Gear reco', gearChanges(), gearSave],
+  ].filter(([, n]) => n);
+  saving = true;
+  failed.clear();
+  bar();
+  $('c-save').classList.add('busy');
+  const release = hold('character');
+  // Chaque envoi repart d'un journal vide : un refus serait effacé par le succès du suivant.
+  const said = [];
+  try {
+    for (const [name, , send] of parts) {
+      let ok = false;
+      try {
+        ok = await send();
+      } catch (e) {
+        log([`Enregistrement interrompu : ${e}`], false);
+      }
+      if (!ok) failed.add(name);
+      if (!ok || $('journal').dataset.state === 'ko')
+        said.push(`À revoir, ${name} :`, ...[...$('log').children].map((x) => x.textContent));
+    }
+    if (said.length && parts.length > 1)
+      log(
+        [
+          ...parts.filter(([name]) => !failed.has(name)).map(([name]) => `Enregistré : ${name}.`),
+          ...said,
+        ],
+        false,
+      );
+  } finally {
+    saving = false;
+    $('c-save').classList.remove('busy');
+    release();
+    render();
+    readCover();
+  }
+};
 
+/** Envoie la fiche (`POST /api/character`) ; rend `true` si tout est au disque. */
+async function saveSheet() {
   const id = sheet.char.id;
   const curated = {};
   // Chaque champ part ENTIER, et seulement s'il a bougé.
@@ -2252,40 +2177,15 @@ $('c-save').onclick = async () => {
     );
   if (tagsMoved()) curated.tags = tagsNow();
   if (vidChanges()) curated.videos = vidsNow();
-  // Les lignes envoyées, par liste : le serveur situe un refus par son rang
-  // dans l'envoi — ici le rang de la colonne, ou la clé du groupe.
-  const sentKeys = {};
-  const send = (list) => {
-    const kept = listOut(list);
-    sentKeys[list] = kept.map((l) => l.k);
-    return kept.map((l) => lineOut(list, l));
-  };
-  // Une colonne part PAR RANG, avec les traductions mises de côté ; `from` dit
-  // au serveur, par ligne anglaise, quel rang de l'envoi porte ses traductions
-  // (`colPlan`) — il réaligne, et retranche celles que plus rien ne reprend.
-  // Une colonne que le réalignement laisserait telle quelle part sans `from`.
-  const from = {};
-  const sendCol = (list) => {
-    const plan = colPlan(list);
-    const texts = plan.pool.map((l) => textOut(l.text));
-    sentKeys[list] = texts.map((_, i) => i);
-    const asIs = texts.filter((text) => Object.keys(text).length);
-    if (JSON.stringify(asIs) === JSON.stringify(colOut(list))) return asIs;
-    from[list] = plan.from;
-    return texts;
-  };
-  if (subChanges('pros-cons')) {
-    curated.prosCons = { pros: sendCol('pros'), cons: sendCol('cons') };
-    if (Object.keys(from).length) curated.prosCons.from = from;
-  }
-  if (subChanges('synergies')) curated.synergies = send('synergies');
+  // Une colonne part ligne par ligne, chacune avec ses traductions (`alignLines` les a déjà
+  // rendues à la leur) : le serveur situe un refus par son rang. Un groupe, par sa clé.
+  if (subChanges('pros-cons')) curated.prosCons = { pros: listOut('pros'), cons: listOut('cons') };
+  const groups = lists.synergies.filter((l) => !blank(l)).map((l) => l.k);
+  if (subChanges('synergies')) curated.synergies = listOut('synergies');
   const chips = kitOut();
   const eeChips = eeOut();
 
-  $('c-save').disabled = $('c-reset').disabled = true;
-  $('c-save').classList.add('busy');
-  const release = hold('character');
-  staleNote($('c-bar'));
+  staleNote($('c-note'));
   log([], undefined, 'envoi de la fiche au serveur');
   const typedIn = {
     ranks: [...cells.values()],
@@ -2293,66 +2193,59 @@ $('c-save').onclick = async () => {
     ...(chips ? { kit: chips } : {}),
     ...(eeChips ? { ee: eeChips } : {}),
   };
-  try {
-    const r = await post('/api/character', { id, changes: { ...typedIn, was: sheet.curated } });
-    const said = new Map();
-    for (const x of r.refused ?? []) {
-      const key =
-        x.field === 'ee'
-          ? 'ee'
-          : x.field === 'kit'
-            ? `kit${x.card ? `:${x.card}` : ''}`
-            : x.list
-              ? `${x.list}:${sentKeys[x.list]?.[x.index]}`
-              : cellKey(x.field, x.step);
-      said.set(key, said.has(key) ? `${said.get(key)} ; ${x.reason}` : x.reason);
-    }
-    // Le disque avait changé sous un champ : rien n'est écrit, et rien n'est
-    // relu — la saisie reste entière, recharger est un choix (`staleNote`).
-    if (r.stale) {
-      refused = said;
-      staleNote($('c-bar'), {
-        copy: () => typedIn,
-        reload: () => load(id).catch((e) => log([`Fiche illisible : ${e}`], false)),
-      });
-      return;
-    }
-    // Le disque fait foi, que tout soit passé ou non : on le relit, puis la
-    // saisie s'y repose. Une cellule enregistrée ou refusée n'est plus
-    // « modifiée » (la refusée montre la valeur du disque, cerclée), comme dans
-    // Rangs ; celle qui n'a pas été traitée reste en attente. Un champ hors
-    // rangs refusé garde sa saisie (les vidéos comprises). Les listes de textes
-    // de même :
-    // une liste que le disque porte maintenant telle quelle est relue de lui,
-    // une liste refusée garde ses lignes, le refus sur la sienne. Les chips :
-    // une carte que le disque porte maintenant comme saisie n'est plus
-    // modifiée (`kitPrune`, au chargement), une carte refusée garde sa saisie ;
-    // celles de l'EE de même (`eePrune`).
-    const pending = [...cells.values()];
-    const typed = { prio, tags, vids };
-    await load(id, true);
-    cells.clear();
-    for (const c of pending)
-      if (!said.has(cellKey(c.field, c.step))) setCell(c.field, c.step, c.to);
-    prio = tags = vids = null;
-    if (typed.prio && PRIOS.some(([k]) => typed.prio[k] !== prioBase()[k])) prio = typed.prio;
-    if (typed.tags && typed.tags.join('|') !== tagsBase().join('|')) tags = typed.tags;
-    // Les vidéos : une liste que le disque porte maintenant n'est plus en attente.
-    if (typed.vids) setVids(typed.vids);
-    for (const list of LISTS) if (sameAsDisk(list)) fromDisk([list]);
-    refused = said;
-  } catch (e) {
-    log([`Enregistrement interrompu : ${e}`], false);
-  } finally {
-    $('c-save').classList.remove('busy');
-    release();
-    render();
+  const r = await post('/api/character', { id, changes: { ...typedIn, was: sheet.curated } });
+  const said = new Map();
+  for (const x of r.refused ?? []) {
+    const key =
+      x.field === 'ee'
+        ? 'ee'
+        : x.field === 'kit'
+          ? `kit${x.card ? `:${x.card}` : ''}`
+          : x.list
+            ? `${x.list}:${byRank(x.list) ? x.index : groups[x.index]}`
+            : cellKey(x.field, x.step);
+    said.set(key, said.has(key) ? `${said.get(key)} ; ${x.reason}` : x.reason);
   }
-};
+  // Le disque avait changé sous un champ : rien n'est écrit, et rien n'est
+  // relu — la saisie reste entière, recharger est un choix (`staleNote`).
+  if (r.stale) {
+    refused = said;
+    staleNote($('c-note'), {
+      copy: () => typedIn,
+      reload: () => load(id).catch((e) => log([`Fiche illisible : ${e}`], false)),
+    });
+    return false;
+  }
+  // Le disque fait foi, que tout soit passé ou non : on le relit, puis la
+  // saisie s'y repose. Une cellule enregistrée ou refusée n'est plus
+  // « modifiée » (la refusée montre la valeur du disque, cerclée), comme dans
+  // Rangs ; celle qui n'a pas été traitée reste en attente. Un champ hors
+  // rangs refusé garde sa saisie (les vidéos comprises). Les listes de textes
+  // de même :
+  // une liste que le disque porte maintenant telle quelle est relue de lui,
+  // une liste refusée garde ses lignes, le refus sur la sienne. Les chips :
+  // une carte que le disque porte maintenant comme saisie n'est plus
+  // modifiée (`kitPrune`, au chargement), une carte refusée garde sa saisie ;
+  // celles de l'EE de même (`eePrune`).
+  const pending = [...cells.values()];
+  const typed = { prio, tags, vids };
+  await load(id, true);
+  cells.clear();
+  for (const c of pending) if (!said.has(cellKey(c.field, c.step))) setCell(c.field, c.step, c.to);
+  prio = tags = vids = null;
+  if (typed.prio && PRIOS.some(([k]) => typed.prio[k] !== prioBase()[k])) prio = typed.prio;
+  if (typed.tags && typed.tags.join('|') !== tagsBase().join('|')) tags = typed.tags;
+  // Les vidéos : une liste que le disque porte maintenant n'est plus en attente.
+  if (typed.vids) setVids(typed.vids);
+  for (const list of LISTS) if (sameAsDisk(list)) fromDisk([list]);
+  refused = said;
+  // Écrit, commit raté : le journal le dit, la saisie est au disque.
+  return !said.size && Boolean(r.ok || r.written);
+}
 
 /** Quitter l'onglet avec des changements en attente : sur confirmation. */
 function leave() {
-  const n = allChanges();
+  const n = changes();
   return (
     !n ||
     confirm(
@@ -2392,11 +2285,14 @@ sections.register('character', {
       document.querySelector('#tabs [data-tab="character"]')?.click();
     who();
     bar();
+    drawFilters();
     // Les images sont sous `imgBase`, connu avec `/api/state` : reposées si
     // l'état en annonce une autre.
     stateLoaded.then(() => {
       if (state.imgBase === drawnBase) return;
       who();
+      drawFilters();
+      drawList();
       render();
     });
     // Le roster de la page, celui des vignettes des autres sections : une
@@ -2404,8 +2300,10 @@ sections.register('character', {
     return readHeroRoster()
       .then((map) => {
         roster = [...map.values()];
-        $('c-pick').disabled = false;
+        drawList();
+        readNames();
         if (!wanted) return showRecap();
+        readCover();
         return load(wanted).then(() => {
           const card = sheet.kit.cards[wantedPick - 1];
           wantedPick = 0;
@@ -2415,11 +2313,11 @@ sections.register('character', {
       .catch((e) => {
         wanted = null;
         log([`Fiche perso illisible : ${e}`], false);
-        // Le perso demandé ne s'ouvre pas : la page reste sur le récap.
+        // Le perso demandé ne s'ouvre pas : la page reste sur l'avancement.
         showRecap();
       });
   },
-  // Chaque venue à l'écran : sans perso, le récap relu ; avec, l'adresse — et,
+  // Chaque venue à l'écran : sans héros, l'avancement relu ; avec, l'adresse — et,
   // s'il n'y a rien en attente, la fiche relue (un rang a pu changer dans Rangs).
   open: () => {
     if (!sheet) {
@@ -2427,11 +2325,12 @@ sections.register('character', {
       return;
     }
     writeHash();
-    if (!changes() && !tr.busy)
+    readCover();
+    if (!changes() && !tr.busy && !saving)
       load(sheet.char.id, false, true).catch((e) => log([`Fiche illisible : ${e}`], false));
   },
   // Des changements en attente, builds de Gear reco compris, ne survivent pas à
   // un rechargement de la page.
-  dirty: allChanges,
+  dirty: changes,
   canLeave: leave,
 });

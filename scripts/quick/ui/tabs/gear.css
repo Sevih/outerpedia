@@ -85,34 +85,19 @@
   gap: 4px;
 }
 
-/* ---------------------------------------------------------------- savebar */
-#c-gear #g-count {
+/* ------------------------------------------------- les onglets de builds
+   Un onglet par build, « ＋ Build » au bout. Le point : accent, nouveau ou modifié ; rouge
+   (`.dot.ko`), en erreur. */
+#c-gear .g-tabrow {
   display: flex;
   align-items: center;
   gap: 10px;
-  flex: 1 1 200px;
-  min-width: 0;
+  border-bottom: 1px solid var(--line-subtle);
 }
-/* `.savebar span` pousse à gauche : ici les badges se suivent. */
-#c-gear #g-count span {
-  margin-right: 0;
-}
-#c-gear .g-msg {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* ------------------------------------------------- les onglets de builds
-   Un onglet par build, entre la savebar et la carte du build montré : le
-   `.tab` des sections de la coquille (`quick.css` — filet accent sous l'actif,
-   texte atténué ailleurs), en 32 px. Le point d'un onglet : accent, build
-   nouveau ou modifié, pas encore enregistré ; rouge (`.dot.ko`), en erreur. */
 #c-gear .g-tabs {
   display: flex;
   gap: 4px;
-  border-bottom: 1px solid var(--line-subtle);
+  min-width: 0;
   overflow-x: auto;
 }
 #c-gear .g-tabs[hidden] {
@@ -457,35 +442,6 @@
   white-space: normal;
 }
 
-/* La note : l'anglais sur toute la largeur, « Traduire » et le compte de
-   caractères dessous, puis les traductions, repliées, trois par rangée. */
-#c-gear .g-tr {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-#c-gear .g-tr .badge {
-  height: auto;
-  min-height: 20px;
-  padding-top: 2px;
-  padding-bottom: 2px;
-  white-space: normal;
-}
-#c-gear .g-notes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-#c-gear .g-slot > textarea,
-#c-gear .g-notes textarea {
-  width: 100%;
-  font-size: 13px;
-}
-#c-gear details {
-  margin-top: 4px;
-}
-
 #c-gear input.dirty,
 #c-gear textarea.dirty {
   border-color: var(--accent);
@@ -500,8 +456,7 @@
 }
 
 @media (max-width: 900px) {
-  #c-gear .g-grid,
-  #c-gear .g-notes {
+  #c-gear .g-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -757,24 +712,6 @@
    `.pv-*`. Les couleurs sont celles du site : ses jetons et ses classes de
    couleur (`text-buff`, `text-item-legendary`…), que les segments de note
    portent telles quelles — posés par `pv.css` pour toutes les sections. */
-/* La langue de l'aperçu, dans la savebar : une pour toutes les cartes. */
-#c-gear .g-pv-lang {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-/* `.savebar span` pousse à gauche : ici le libellé suit son groupe. */
-#c-gear .g-pv-lang .lbl {
-  margin-right: 0;
-}
-#c-gear .g-pv-lang .g-seg {
-  height: 34px;
-  margin-left: 0;
-}
-#c-gear .g-pv-lang .g-seg button {
-  padding: 0 10px;
-}
-
 /* Le bloc : sa tête (un bouton qui replie), puis le rendu sur le fond de la
    page — ce n'est plus l'éditeur. */
 #c-gear .g-pv {

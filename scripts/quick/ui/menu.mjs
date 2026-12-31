@@ -46,13 +46,15 @@ export const GROUPS = [
         id: 'character',
         label: 'Fiches héros',
         wide: true,
+        split: true,
         sub: 'Rangs, textes, skills et builds de chaque héros',
         help: [
           'Rien ne part avant « Enregistrer » ; le site change après « Pousser ».',
-          'Les textes s’écrivent en anglais ; « Traduire » remplit les autres langues, à relire.',
-          'Pros et cons : une ligne par point. Un tag que le site ne connaît pas sort en rouge dans le rendu.',
+          '« Enregistrer » envoie d’un coup la fiche, le nom court et les builds. Si l’un est refusé, sa saisie reste et la barre le nomme.',
+          'Pros et cons : une ligne par point. Les traductions suivent leur ligne ; « Traduire » remplit celles qui manquent.',
+          'Un tag que le site ne connaît pas sort en rouge dans le rendu.',
           'Retirer un effet d’un skill ne change que l’affichage du site, jamais la donnée du jeu.',
-          'Les rangs et le rôle se règlent aussi dans la grille Rangs.',
+          'Un point jaune sur un onglet : un champ encore vide. « Il manque » liste les héros concernés.',
         ],
       },
       {

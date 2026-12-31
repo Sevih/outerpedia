@@ -749,8 +749,8 @@ describe('characterCoverage — le récap de la curation, stores factices', () =
       ['rank', 'Rang PvE', 'fiche'],
       ['rankPvp', 'Rang PvP', 'fiche'],
       ['gear', 'Gear reco', 'gear'],
-      ['ee', 'EE', 'ee'],
-      ['shortName', 'Nom court', 'names'],
+      ['ee', 'Rang de l’EE', 'fiche'],
+      ['shortName', 'Nom court', 'fiche'],
       ['release', 'Date de sortie', 'extractor/character'],
       ['videos', 'Vidéos', 'fiche'],
     ]);
@@ -934,6 +934,7 @@ describe('characterRoster, characterSheetState — la fiche lue, disque injecté
       rarity: aer.rarity,
       chain: aer.chainType ?? '',
       tags: aer.tags ?? [],
+      site: expect.stringMatching(/\/en\/characters\/aer$/),
     });
     // Entier : les sous-onglets suivants y liront `prosCons` et `synergies`.
     expect(state.curated).toEqual(DIANNE);

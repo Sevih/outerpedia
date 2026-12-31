@@ -1,3 +1,9 @@
+// Le sous-onglet « Gear reco » des Fiches héros : un module, pas une section.
+// `character.js` le monte dans son hôte (`mountGear`) pour le héros de la fiche, compte ses
+// builds en attente dans SA barre (`gearChanges`, `gearBad`), les envoie avec le reste
+// (`gearSave`, un commit à eux) et les abandonne quand la fiche change de héros
+// (`gearReset`). Ici : les onglets de builds, la carte du build montré, ses pickers. Les
+// avis (« Remettre », le disque a changé) vont dans `#g-bar`, une ligne de la barre.
 // Le sous-onglet « Gear reco » de la « Fiche perso » : un module, pas une
 // section. `character.js` le monte dans son hôte (`mountGear`) pour le perso de
 // la fiche, compte ses builds en attente (`gearChanges`) et les abandonne quand
@@ -5,9 +11,7 @@
 // les builds s'enregistrent ICI, par leur savebar, dans leur commit à eux.
 import {
   $,
-  canDiscard,
   esc,
-  hold,
   log,
   post,
   refusedLangs,
@@ -17,12 +21,14 @@ import {
   stateLoaded,
   undoNote,
 } from '../lib.js';
+import { langBar, openLang, showLang } from '../langs.mjs';
 import { LATE, lateIn } from '../late.mjs';
 // Le mix de sets (un principal, des secondaires) : le module que les tests couvrent.
 import { composeSetCombos, splitSetCombos } from '../gear-sets.mjs';
 // La tuile d'item « comme /equipment » : idem, un module pur et testé.
 import { buildName } from '../build-name.mjs';
-import { itemName, itemTile, previewHtml, setGrid, setRow } from '../gear-view.mjs';
+import { itemName, itemTile, noteHtml, previewHtml, setGrid, setRow } from '../gear-view.mjs';
+import { markField, plain, textField } from '../text-field.mjs';
 
 // Les builds d'UN perso, édités ici puis envoyés d'un bloc : la liste
 // complète remplace celle du disque (contrat de `upsertGearReco`).
@@ -50,22 +56,23 @@ let gDisk = []; // la liste du disque, telle que lue : le serveur y compare la s
 let gOrder = []; // les clés dans l'ordre du disque
 let gServer = []; // erreurs du dernier enregistrement, par clé de build
 let gTr = { busy: false, error: '' }; // « Traduire » / « Tout retraduire » : en cours, son dernier refus
-const gTrOpen = new Set(); // les « Traductions » dépliées, par clé de build
 let gSeq = 0;
 // L'aperçu : ce que la fiche perso fera des builds, résolu par le serveur
-// (`POST /api/gear-reco/preview`) et rendu par `previewHtml`. UNE requête pour
-// tous les builds du perso, UNE langue pour tout le sous-onglet.
+// (`POST /api/gear-reco/preview`) et rendu par `previewHtml`. UNE requête pour tous les
+// builds, par langue vue : l'anglais, et celle que « Voir les traductions » ouvre.
 const gPv = {
-  lang: gear.langs.default,
-  seq: 0, // la dernière requête partie : une réponse plus ancienne est ignorée
   timer: 0, // le délai après la dernière frappe
-  sent: '', // ce que la dernière requête portait : la même ne repart pas
-  busy: false,
   error: '', // le refus du serveur, ou l'échec réseau
-  labels: null, // les libellés de la fiche, dans la langue de l'aperçu
-  builds: new Map(), // clé de build → son build résolu
+  // Par langue : sa dernière requête partie (`seq`, ce qu'elle portait), les libellés de
+  // la fiche, et par clé de build son build résolu.
+  by: new Map(),
   shut: new Set(), // les aperçus repliés : le temps de la page, rien n'est retenu
 };
+const gPvOf = (lang) =>
+  gPv.by.get(lang) ??
+  gPv.by.set(lang, { seq: 0, sent: '', busy: false, labels: null, builds: new Map() }).get(lang);
+/** La langue de l'aperçu : celle ouverte à côté de l'anglais, sinon l'anglais. */
+const gPvLang = () => (gTrLangs().includes(openLang()) ? openLang() : gear.langs.default);
 const G_PV_DELAY = 400;
 const G_KEYS = [
   'tags',
@@ -239,11 +246,9 @@ const gStale = (b) => Boolean(gEn(b)) && gMoved(b) && gTrLangs().some((l) => b.n
  * anglais retouché depuis la dernière traduction, ou une langue qui manque.
  * Le reste est à jour — le renvoyer brûlerait du quota pour le même texte.
  */
-const gToTranslate = (b) =>
-  Boolean(gEn(b)) && (gMoved(b) || gTrLangs().some((l) => !b.note[l]?.trim()));
-const gLen = (b) => gPlural((b.note[gear.langs.default] ?? '').length, 'caractère');
-const gTally = (b) =>
-  `${gTrLangs().filter((l) => b.note[l]).length} / ${gTrLangs().length} — une langue absente se replie sur l’anglais au rendu`;
+const gToTranslate = (b) => Boolean(gEn(b)) && (gMoved(b) || gPartial(b));
+const gTally = (b) => `${gTrLangs().filter((l) => b.note[l]).length} / ${gTrLangs().length}`;
+const gPartial = (b) => Boolean(gEn(b)) && gTrLangs().some((l) => !b.note[l]?.trim());
 
 /**
  * Pose une traduction reçue pour l'anglais `sent`. Anglais retouché : il fait
@@ -410,7 +415,7 @@ const gIssueBadges = (b, issues, key) =>
 const gCardClass = (b, issues) =>
   `card g-build${issues.length ? ' ko' : gStatus(b) ? ' dirty' : ''}`;
 /** Les erreurs qui retiennent l'envoi, une ligne chacune. */
-const gBad = () =>
+export const gearBad = () =>
   gBuilds.flatMap((b, i) =>
     gIssues(b).map(
       (x) => `build ${i + 1}${gBuildName(b) ? ` « ${gBuildName(b)} »` : ''} · ${gIssueText(x)}`,
@@ -498,7 +503,7 @@ function gCard(b) {
   // Les substats sous preset : leur `$slug`, et le bouton qui rend le texte.
   const slug = (preset) => `<span class="badge preset">$${esc(preset)}</span>`;
   const free = (data) =>
-    `<button class="btn ghost sm g-push" data-act="free" ${data}>régler à la pièce</button>`;
+    `<button class="btn ghost sm g-push" data-act="free" ${data}>Régler à la pièce</button>`;
   const at = gBuilds.indexOf(b);
 
   // Une pièce : sa tuile (un clic ouvre le picker du slot) puis, à côté, ses stats.
@@ -517,7 +522,7 @@ function gCard(b) {
       })
       .join(
         '',
-      )}<div class="g-foot"><button class="btn ghost sm" type="button" data-act="pick" data-slot="${slot}" data-i="-1" aria-haspopup="dialog">＋ ${one}</button></div></div>`;
+      )}<div class="g-foot"><button class="btn ghost sm" type="button" data-act="pick" data-slot="${slot}" data-i="-1" aria-haspopup="dialog">＋ ${one[0].toUpperCase()}${one.slice(1)}</button></div></div>`;
 
   // Les talismans : leurs tuiles, et le `$slug` sous lequel la liste s'écrit —
   // celui que le disque cite tant qu'elle n'a pas bougé, sinon celui du preset
@@ -537,7 +542,7 @@ function gCard(b) {
     })
     .join(
       '',
-    )}</div><div class="g-foot"><button class="btn ghost sm" type="button" data-act="pick" data-slot="talismans" aria-haspopup="dialog">＋ talisman</button></div></div>`;
+    )}</div><div class="g-foot"><button class="btn ghost sm" type="button" data-act="pick" data-slot="talismans" aria-haspopup="dialog">＋ Talisman</button></div></div>`;
 
   // Un combo : une rangée de tuiles (`ComboLineView`, fiche perso) — les pièces
   // que chaque set y occupe, son nom, son nombre — puis le `$slug` sous lequel
@@ -599,10 +604,9 @@ function gCard(b) {
     <div class="g-stats" role="group" aria-label="Ajouter une ligne au Réacteur">${gear.chaos.reactor
       .map(
         (tok) =>
-          `<button class="g-stat" type="button" data-act="reactor-add" data-tok="${esc(tok)}" title="Ajouter à la fin de l’ordre">${esc(tok)}</button>`,
+          `<button class="g-stat" type="button" data-act="reactor-add" data-tok="${esc(tok)}" title="Ajouter à la fin de l’ordre${tok.startsWith('ELEM') ? ' ; ELEM : la ligne de l’élément de l’ennemi visé' : ''}">${esc(tok)}</button>`,
       )
-      .join('')}</div>
-    <p class="g-ro">ELEM : la ligne de l’élément de l’ennemi visé (bonus contre une cible de cet élément).</p></div>`;
+      .join('')}</div></div>`;
   const own = gear.chaos.modules.filter((o) => !gChar || o.class === gChar.class);
   const modTog = (id, label, out) => {
     const rank = b.module.indexOf(id);
@@ -615,28 +619,32 @@ function gCard(b) {
     .map((id) => modTog(id, gModule(id)?.label ?? 'effet inconnu', true))
     .join('')}${own.map((o) => modTog(o.id, o.label, false)).join('')}</div></div>`;
 
+  // La note : son rendu, l'anglais, la langue ouverte (`text-field.mjs`).
   // Le saut de ligne après `<textarea>` est mangé par le navigateur : sans
   // lui, c'est celui d'une note qui commence par une ligne vide qui le serait.
   const def = gear.langs.default;
-  const area = (lang, attrs) =>
-    `<textarea id="${b.k}-${lang}" data-t="note" data-lang="${lang}" data-inline ${attrs} class="${cls(
+  const area = (lang, attrs = '') =>
+    `<textarea id="${b.k}-${lang}" data-t="note" data-lang="${lang}" data-inline aria-label="Note, ${lang === def ? 'en anglais' : lang}"${attrs} class="${cls(
       'note',
       lang,
       lang === def && badSlot('note'),
     )}">\n${esc(b.note[lang] ?? '')}</textarea>`;
-  // L'anglais seul se saisit ; « Traduire » vaut pour TOUS les builds du perso.
-  const note = `<div class="${slotClass('note', true)}"><h3>${G_SLOTS.note}<span class="badge off">${def}</span>${iss('note')}</h3>
-    ${area(def, 'aria-label="Note, en anglais"')}
-    <div class="g-tr"><button class="btn ghost${gTr.busy ? ' busy' : ''}" data-act="translate"${gTr.busy ? ' disabled' : ''} title="Traduit les notes de tous les builds du perso : les langues qui manquent, ou toutes quand l’anglais a changé (DeepL, puis Claude Haiku). Rien ne s’écrit avant « Enregistrer ».">Traduire</button><button class="btn ghost${gTr.busy ? ' busy' : ''}" data-act="retranslate"${gTr.busy ? ' disabled' : ''} title="ÉCRASE les ${gTrLangs().length} langues de toutes les notes du perso qui ont un anglais, remplies ou non, à jour ou non : les corrections faites à la main sont perdues (DeepL, puis Claude Haiku). Rien ne s’écrit avant « Enregistrer ».">Tout retraduire</button><span class="badge error" data-tr-error>${esc(gTr.error)}</span><span class="lbl g-push" data-len>${gLen(b)}</span></div>
-    <details${gTrOpen.has(b.k) ? ' open' : ''}>
-      <summary><span class="btn ghost sm">Traductions (${gTrLangs().length})</span><span class="badge warn" data-stale>${gStale(b) ? 'à retraduire' : ''}</span><span class="lbl" data-tally>${gTally(b)}</span></summary>
-      <div class="g-notes">${gTrLangs()
-        .map(
-          (lang) =>
-            `<div class="field"><label for="${b.k}-${lang}">${lang}</label>${area(lang, 'placeholder="— (repli sur l’anglais au rendu)"')}</div>`,
-        )
-        .join('')}</div>
-    </details></div>`;
+  const note = `<div class="${slotClass('note', true)}"><h3>${G_SLOTS.note}${iss('note')}</h3>${textField(
+    {
+      esc,
+      def,
+      others: gTrLangs(),
+      label: 'Une phrase, pas une liste',
+      attrs: 'data-note',
+      act: 'data-act="translate-one"',
+      busy: gTr.busy,
+      stale: gStale(b),
+      partial: gPartial(b),
+      tally: gTally(b),
+      area,
+      render: (lang) => gNoteBox(b, lang),
+    },
+  )}</div>`;
 
   return `<div class="${gCardClass(b, issues)}" data-k="${b.k}">
     <div class="card-head">
@@ -668,13 +676,22 @@ function gCard(b) {
   </div>`;
 }
 
+/** Le rendu de la note dans une langue ; en attendant, son texte brut ; du texte nu se cache. */
+function gNoteBox(b, lang) {
+  const segs = b.note[lang]?.trim() ? gPvOf(lang).builds.get(b.k)?.noteSegments : [];
+  return `<p class="pv-note render${segs && plain(segs) ? ' plain' : ''}" data-note-pv="${esc(lang)}">${
+    segs ? noteHtml(gEnv(), segs) : esc(b.note[lang])
+  }</p>`;
+}
+
 /** Le contenu d'un aperçu : le refus, sinon le dernier rendu reçu pour ce build. */
 function gPvBody(b) {
   if (gPv.error) return `<p class="g-pv-ko">Aperçu refusé : ${esc(gPv.error)}</p>`;
-  const view = gPv.builds.get(b.k);
+  const { builds, labels } = gPvOf(gPvLang());
+  const view = builds.get(b.k);
   if (!view) return '<p class="lbl">Aperçu en cours…</p>';
   return (
-    previewHtml(gEnv(), view, gPv.labels, gear.statIcons ?? {}, gear.chaos.reactorIcons ?? {}) ||
+    previewHtml(gEnv(), view, labels, gear.statIcons ?? {}, gear.chaos.reactorIcons ?? {}) ||
     '<p class="lbl">Rien à montrer : ni pièce, ni set, ni substats, ni note.</p>'
   );
 }
@@ -686,39 +703,42 @@ function gPvBody(b) {
  */
 function gPvBlock(b) {
   const open = !gPv.shut.has(b.k);
-  return `<div class="g-pv"><button class="g-pv-head" type="button" data-act="pv" aria-expanded="${open}"><span class="g-pv-caret" aria-hidden="true">▾</span>Aperçu<span class="lbl">ce que la fiche perso montrera</span></button><div class="g-pv-body pv${
-    gPv.busy ? ' busy' : ''
+  return `<div class="g-pv"><button class="g-pv-head" type="button" data-act="pv" aria-expanded="${open}"><span class="g-pv-caret" aria-hidden="true">▾</span>Sur le site</button><div class="g-pv-body pv${
+    gPvOf(gPvLang()).busy ? ' busy' : ''
   }" data-pv${open ? '' : ' hidden'}>${gPvBody(b)}</div></div>`;
 }
 
 /** L'aperçu de la carte en place (le build montré) : son atténuation, et `redraw` son contenu. */
 function gPvPaint(redraw) {
-  for (const b of gBuilds) {
-    const at = gCardEl(b)?.querySelector('[data-pv]');
-    if (!at) continue;
-    at.classList.toggle('busy', gPv.busy);
-    if (redraw) at.innerHTML = gPvBody(b);
-  }
+  const b = gBuilds[gActive];
+  const card = b && gCardEl(b);
+  if (!card) return;
+  const at = card.querySelector('[data-pv]');
+  at.classList.toggle('busy', gPvOf(gPvLang()).busy);
+  for (const el of card.querySelectorAll('[data-note-pv]'))
+    if (redraw) el.outerHTML = gNoteBox(b, el.dataset.notePv);
+    else el.classList.toggle('busy', gPvOf(el.dataset.notePv).busy);
+  if (redraw) at.innerHTML = gPvBody(b);
 }
 
 /**
- * Demande l'aperçu de TOUS les builds du perso, tels qu'ils partiraient à
- * l'enregistrement — montrés ou non : la réponse est gardée par clé de build,
- * et changer d'onglet redessine depuis elle, sans requête. Pendant la requête
- * le bloc garde son rendu, atténué ; une réponse arrivée après une requête plus
- * récente est ignorée ; un refus (400) ou un échec réseau s'affiche dans le
- * bloc, et se retente au prochain changement.
+ * Demande l'aperçu de TOUS les builds du héros, tels qu'ils partiraient à
+ * l'enregistrement, dans une langue : la réponse est gardée par clé de build, et changer
+ * d'onglet redessine depuis elle, sans requête. Pendant la requête le bloc garde son rendu,
+ * atténué ; une réponse arrivée après une requête plus récente est ignorée ; un refus (400)
+ * ou un échec réseau s'affiche dans le bloc, et se retente au prochain changement.
  */
-async function gPvFetch() {
+async function gPvFetch(lang) {
   if (!gChar || !gBuilds.length) return;
+  const mine = gPvOf(lang);
   const keys = gBuilds.map((b) => b.k);
-  const body = JSON.stringify({ builds: gBuilds.map(gToBuild), lang: gPv.lang });
-  // Les clés comptent : un perso relu du disque a les mêmes builds sous d'autres clés.
+  const body = JSON.stringify({ builds: gBuilds.map(gToBuild), lang });
+  // Les clés comptent : un héros relu du disque a les mêmes builds sous d'autres clés.
   const sent = `${keys.join()} ${body}`;
-  if (sent === gPv.sent) return;
-  gPv.sent = sent;
-  const seq = ++gPv.seq;
-  gPv.busy = true;
+  if (sent === mine.sent) return;
+  mine.sent = sent;
+  const seq = ++mine.seq;
+  mine.busy = true;
   gPvPaint(false);
   let error = '';
   try {
@@ -728,68 +748,46 @@ async function gPvFetch() {
       body,
     });
     const r = await res.json();
-    if (seq !== gPv.seq) return;
+    if (seq !== mine.seq) return;
     if (!res.ok || !r.builds) throw new Error(r.error ?? r.log?.[0] ?? `réponse ${res.status}`);
-    gPv.builds = new Map(keys.map((k, i) => [k, r.builds[i]]));
-    gPv.labels = r.labels;
+    mine.builds = new Map(keys.map((k, i) => [k, r.builds[i]]));
+    mine.labels = r.labels;
   } catch (e) {
-    if (seq !== gPv.seq) return;
+    if (seq !== mine.seq) return;
     error = e instanceof Error ? e.message : String(e);
-    gPv.sent = '';
+    mine.sent = '';
   }
   gPv.error = error;
-  gPv.busy = false;
+  mine.busy = false;
   gPvPaint(true);
 }
+const gPvAll = () => {
+  gPvFetch(gear.langs.default);
+  if (gPvLang() !== gear.langs.default) gPvFetch(gPvLang());
+};
 
 /** L'aperçu suit un changement : aussitôt, ou `delay` ms après la dernière frappe. */
 function gPvAsk(delay = 0) {
   clearTimeout(gPv.timer);
-  if (delay) gPv.timer = setTimeout(gPvFetch, delay);
-  else gPvFetch();
+  if (delay) gPv.timer = setTimeout(gPvAll, delay);
+  else gPvAll();
 }
+document.addEventListener('quick:langs', () => {
+  if (!gChar) return;
+  gPvPaint(true);
+  gPvAll();
+});
 
-/** Le groupe des langues de l'aperçu, dans la barre : les langues du site. */
-function gPvLangs() {
-  $('g-pv-lang').innerHTML = `<span class="lbl">Aperçu</span>${gSeg(
-    'Langue de l’aperçu',
-    'lang',
-    gPv.lang,
-    gLangs().map((l) => [l, l]),
-  )}`;
-}
-function gOnPvLang(e) {
-  const el = e.target.closest('button[data-lang]');
-  if (!el || el.dataset.lang === gPv.lang) return;
-  gPv.lang = el.dataset.lang;
-  gSegPress(el);
-  gPvAsk();
-}
-
+/** Ce que la fiche montre des builds suit : le point du sous-onglet, sa barre. */
 function gBar() {
-  const n = gearChanges();
-  const bad = gBad();
-  $('g-bar').hidden = !gChar;
-  $('g-count').innerHTML =
-    `${n ? `<span class="badge edit">${gPlural(n, 'changement')}</span>` : ''}${
-      bad.length ? `<span class="badge error">${gPlural(bad.length, 'erreur')}</span>` : ''
-    }<span class="g-msg" title="${esc(bad.join('\n'))}">${esc(bad[0] ?? (n ? '' : 'aucune modification'))}</span>`;
-  $('g-add').disabled = !gChar;
-  // Pendant une traduction, enregistrer relirait le disque sous elle : elle serait perdue.
-  $('g-save').disabled = $('g-reset').disabled = !n || gTr.busy;
+  $('g-tools').hidden = !gChar;
   gOnChange?.();
 }
+/** Une traduction est en cours : enregistrer relirait le disque sous elle. */
+export const gearBusy = () => gTr.busy;
 
 /** La carte d'un build — `null` s'il n'est pas le build montré. */
 const gCardEl = (b) => $('g-list').querySelector(`[data-k="${b.k}"]`);
-
-/** Retient, avant de redessiner ou de remplacer la carte en place, si ses « Traductions » sont dépliées. */
-function gTrKeep() {
-  const card = $('g-list').querySelector('[data-k]');
-  if (!card) return;
-  if (card.querySelector('details').open) gTrOpen.add(card.dataset.k);
-  else gTrOpen.delete(card.dataset.k);
-}
 
 /**
  * La rangée d'onglets : un par build, dans leur ordre — son nom, ou « Build n ».
@@ -833,18 +831,26 @@ function gTabs() {
  * retiré ou déplacé, un autre onglet, un autre perso.
  */
 function gRender() {
-  gTrKeep();
   gActive = Math.max(0, Math.min(gActive, gBuilds.length - 1));
   const b = gBuilds[gActive];
   $('g-list').innerHTML = !gChar
     ? ''
     : b
       ? gCard(b)
-      : '<div class="empty">Aucun build pour ce perso : « ＋ build » en ajoute un.</div>';
+      : '<div class="empty">Aucun build pour ce héros.</div>';
+  $('g-tools').innerHTML = gBuilds.length ? gToolsHtml() : '';
   gTabs();
   gBar();
   gPvAsk();
 }
+
+/** La tête : traduire les notes de tous les builds, et les langues à droite. */
+const gToolsHtml = () =>
+  `<button class="btn ghost${gTr.busy ? ' busy' : ''}" type="button" data-act="translate"${
+    gTr.busy ? ' disabled' : ''
+  } title="Traduit les notes de tous les builds du héros : les langues qui manquent, ou toutes quand l’anglais a changé (DeepL, puis Claude Haiku). À relire ; rien ne s’écrit avant « Enregistrer ».">Traduire</button><button class="btn ghost sm" type="button" data-act="retranslate"${
+    gTr.busy ? ' disabled' : ''
+  } title="Retraduit les notes de tous les builds, sur confirmation : les traductions corrigées à la main sont ÉCRASÉES.">Tout retraduire</button><span class="badge error" data-tr-error>${esc(gTr.error)}</span>${langBar(gTrLangs())}`;
 
 /**
  * La carte d'un build : un menu a changé, une pièce est ajoutée ou retirée.
@@ -853,7 +859,6 @@ function gRender() {
  */
 function gRedraw(b) {
   if (gCardEl(b)) {
-    gTrKeep();
     gCardEl(b).outerHTML = gCard(b);
   }
   gTabs();
@@ -939,9 +944,11 @@ function gOnInput(e) {
   for (const at of card.querySelectorAll('[data-iss]'))
     at.innerHTML = gIssueBadges(b, issues, at.dataset.iss);
   if (t === 'note') {
-    card.querySelector('[data-len]').textContent = gLen(b);
-    card.querySelector('[data-stale]').textContent = gStale(b) ? 'à retraduire' : '';
-    card.querySelector('[data-tally]').textContent = gTally(b);
+    markField(card.querySelector('[data-note]'), {
+      stale: gStale(b),
+      partial: gPartial(b),
+      tally: gTally(b),
+    });
   }
   gTabs();
   gBar();
@@ -953,21 +960,32 @@ function gOnInput(e) {
  * appel. Le résultat se pose dans le modèle de la page — il compte dans la
  * savebar et ne part au disque qu'à « Enregistrer », où le serveur contrôle
  * les tags des traductions comme ceux de l'anglais. `force` (« Tout
- * retraduire ») envoie toute note anglaise non vide et réécrit ses langues.
+ * retraduire ») envoie toute note anglaise non vide et réécrit ses langues, sur
+ * confirmation ; `only` : le seul build dont la note le demande.
  */
-async function gTranslate(force = false) {
+async function gTranslate(force = false, only = null) {
   if (gTr.busy) return;
-  const todo = gBuilds
+  const todo = (only ? [only] : gBuilds)
     .filter(force ? (b) => Boolean(gEn(b)) : gToTranslate)
     .map((b) => ({ k: b.k, en: b.note[gear.langs.default] }));
+  const placed = todo.filter((x) => {
+    const b = gBuilds.find((y) => y.k === x.k);
+    return gTrLangs().some((l) => b.note[l]?.trim());
+  }).length;
+  if (
+    force &&
+    placed &&
+    !confirm(
+      `Retraduire toutes les notes ? Les traductions en place de ${gPlural(placed, 'note')} seront remplacées, y compris celles corrigées à la main.`,
+    )
+  )
+    return;
   gTr = { busy: Boolean(todo.length), error: '' };
-  for (const el of $('g-list').querySelectorAll(
-    '[data-act="translate"], [data-act="retranslate"]',
-  )) {
+  for (const el of $('c-gear').querySelectorAll('[data-act*="translate"]')) {
     el.disabled = gTr.busy;
-    el.classList.toggle('busy', gTr.busy);
+    el.classList.toggle('busy', gTr.busy && el.dataset.act === 'translate');
   }
-  for (const el of $('g-list').querySelectorAll('[data-tr-error]')) el.textContent = '';
+  $('g-tools').querySelector('[data-tr-error]').textContent = '';
   if (!todo.length)
     return log(
       [
@@ -1020,14 +1038,9 @@ async function gTranslate(force = false) {
     log([`Traduction refusée : ${gTr.error}`], false);
   } finally {
     gTr.busy = false;
+    // Ce qui vient d'être traduit se montre : c'est à relire.
+    if (done.length) showLang(openLang() || gTrLangs()[0]);
     gRender();
-    // Ce qui vient d'être traduit s'ouvre : c'est à relire — la carte en
-    // place aussitôt, les autres quand leur onglet les montrera.
-    for (const b of done) {
-      gTrOpen.add(b.k);
-      const d = gCardEl(b)?.querySelector('details');
-      if (d) d.open = true;
-    }
   }
 }
 
@@ -1051,8 +1064,7 @@ function gOnClick(e) {
   const i = Number(el.dataset.i);
   const at = gBuilds.indexOf(b);
 
-  if (act === 'translate') return gTranslate();
-  if (act === 'retranslate') return gTranslate(true);
+  if (act === 'translate-one') return gTranslate(false, b);
   // « Aperçu » : replie ou déplie le bloc, sans toucher au build.
   if (act === 'pv') {
     const open = gPv.shut.delete(b.k);
@@ -1182,11 +1194,9 @@ async function gLoad(char, at = 0) {
   gServer = [];
   undoNote($('g-bar'));
   gTr.error = '';
-  gPv.builds = new Map();
+  gPv.by.clear();
   gPv.shut.clear();
-  gTrOpen.clear();
   gActive = at;
-  gPvLangs();
   gRender();
   return true;
 }
@@ -1539,22 +1549,18 @@ function gPickSlot(b, slot, i) {
 }
 
 // ------------------------------------------------------------- le module
-// Ce que `mountGear` pose dans l'hôte, une fois : la savebar des builds, leurs
-// onglets, la carte du build montré, et LE picker de pièces — une modale pour
+// Ce que `mountGear` pose dans l'hôte, une fois : la tête (traduire, les langues), les
+// onglets de builds, la carte du build montré, et LE picker de pièces — une modale pour
 // les armes ou les amulettes, les talismans et les sets, que `gPkOpen` remplit
 // (Échap et un clic sur le voile ferment ; Entrée dans la recherche valide).
 const G_SEARCH = (size) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>`;
 const G_HTML = `
-  <p class="hint">Les builds ont leur barre et leur commit à eux : « Enregistrer » de la fiche, au-dessus, ne les envoie pas. La note se saisit en anglais ; les presets (<code>$slug</code>) se règlent dans <code>data/curated/gear-presets.json</code>.</p>
-  <div class="savebar" id="g-bar" role="toolbar" aria-label="Enregistrement des builds" hidden>
-    <span id="g-count"></span>
-    <div class="g-pv-lang" id="g-pv-lang"></div>
-    <button class="btn ghost" id="g-add" disabled>＋ build</button>
-    <button class="btn ghost" id="g-reset" disabled>Annuler</button>
-    <button class="btn primary" id="g-save" disabled>Enregistrer</button>
+  <div class="c-tools" id="g-tools" hidden></div>
+  <div class="g-tabrow">
+    <div class="g-tabs" id="g-tabs" role="tablist" aria-label="Builds du héros" hidden></div>
+    <button class="btn ghost sm" id="g-add" type="button">＋ Build</button>
   </div>
-  <div class="g-tabs" id="g-tabs" role="tablist" aria-label="Builds du perso" hidden></div>
   <div id="g-list"></div>
   <div class="g-modal" id="g-modal" hidden>
     <div class="g-panel" role="dialog" aria-modal="true" aria-labelledby="g-modal-title">
@@ -1583,46 +1589,47 @@ function gOnAdd() {
   gCardEl(b).querySelector('[data-act="tag"]')?.focus();
 }
 
-async function gOnSave() {
-  if (!gChar || !gearChanges() || gTr.busy) return;
-  const bad = gBad();
-  if (bad.length) return log(['Rien n’est envoyé tant qu’il reste des erreurs :', ...bad], false);
-  // Une liste vide retire le perso du fichier, sans rien demander : un commit
-  // local se défait, et le journal le dit (« gear-reco : … retiré du fichier »).
-
-  $('g-save').disabled = $('g-reset').disabled = true;
-  $('g-save').classList.add('busy');
-  const release = hold('character');
-  log([], undefined, 'envoi des builds au serveur');
+/**
+ * Envoie les builds, dans leur commit à eux ; rend `true` s'ils sont au disque. La fiche
+ * l'appelle depuis sa barre, une fois ses erreurs levées (`gearBad`), et redessine ensuite.
+ * Une liste vide retire le héros du fichier, sans rien demander : un commit local se
+ * défait, et le journal le dit (« gear-reco : … retiré du fichier »).
+ */
+export async function gearSave() {
   const char = gChar;
+  log([], undefined, 'envoi des builds au serveur');
   const sent = gBuilds.map((b) => b.k);
   const builds = gBuilds.map(gToBuild);
   staleNote($('g-bar'));
   try {
     const r = await post('/api/gear-reco', { id: char.id, builds, was: gDisk });
-    // La fiche a changé de perso pendant l'envoi : ces builds ne sont plus là.
-    if (gChar !== char) return;
     // Écrit (même si le commit a échoué ensuite) : le disque fait foi, on le
     // relit. Refusé : rien n'a bougé, les builds restent en attente et les
     // erreurs du serveur se posent sur les leurs.
-    if (r.written) await gLoad(char, gActive);
-    else if (r.stale)
-      staleNote($('g-bar'), { copy: () => builds, reload: () => gLoad(char, gActive) });
+    if (r.written) {
+      await gLoad(char, gActive);
+      return true;
+    }
+    if (r.stale) staleNote($('g-bar'), { copy: () => builds, reload: () => gLoad(char, gActive) });
     else
       gServer = (r.issues ?? [])
         .filter((x) => x.build !== null && sent[x.build])
         .map((x) => ({ ...x, k: sent[x.build] }));
+    return Boolean(r.ok);
   } finally {
-    $('g-save').classList.remove('busy');
-    release();
     gRender();
   }
 }
+/** « Annuler » de la fiche : les builds du disque. */
+export const gearReload = () => gLoad(gChar, gActive);
 
 /** Le markup dans l'hôte, et ses écouteurs : une fois, à la première venue. */
 function gWire(host) {
   host.innerHTML = G_HTML;
-  $('g-pv-lang').onclick = gOnPvLang;
+  $('g-tools').onclick = (e) => {
+    const act = e.target.closest('[data-act]')?.dataset.act;
+    if (act) gTranslate(act === 'retranslate');
+  };
   $('g-tabs').onclick = gOnTabsClick;
   $('g-tabs').onkeydown = gOnTabsKey;
   $('g-list').oninput = gOnInput;
@@ -1636,8 +1643,6 @@ function gWire(host) {
     if (e.key === 'Escape') gPkClose();
   });
   $('g-add').onclick = gOnAdd;
-  $('g-reset').onclick = () => canDiscard(gearChanges()) && gLoad(gChar, gActive);
-  $('g-save').onclick = gOnSave;
 }
 
 /**
@@ -1648,9 +1653,8 @@ function gWire(host) {
 export function gearReset() {
   gLoads++;
   clearTimeout(gPv.timer);
-  gPv.seq++;
-  gPv.sent = '';
-  gPv.busy = false;
+  // Une réponse encore en vol se posera sur une langue oubliée.
+  gPv.by.clear();
   gPv.error = '';
   gChar = null;
   gBuilds = [];
