@@ -1222,6 +1222,37 @@ export function replacedPassives<T extends Pick<BossPassiveEntry, 'buffId' | 'si
   return out;
 }
 
+/** Tours au plus d'un buff standard posé par un héros (lignes de `buffs.json`
+ *  aux infobulles des chips) : ce que vaut une chip, qui n'a pas de durée. */
+const CHIP_MAX_TURNS = 3;
+
+/**
+ * Une chip et un passif du boss sur le même porteur : lequel le jeu garde ;
+ * `undefined`, les deux. Même infobulle : le même effet, la chip le dit. Sinon la
+ * règle sans groupe de `CBuff` (`IsTypeOverlap` à faux, même type, même stat,
+ * même polarité). À valeurs égales, la chip : le montant est le même. À valeurs
+ * différentes, le passif s'il est permanent (posé le premier, il refuse la chip)
+ * ou plus long qu'une chip ; aucun autre cas en donnée (gardé par un test). Un
+ * passif à groupe d'une autre infobulle : ordre inconnu, les deux.
+ */
+export function chipVersusPassive(
+  chip: ActiveBuff,
+  passive: BuffRow,
+): 'chip' | 'passive' | undefined {
+  if (chip.type !== 'BT_STAT' || passive.type !== 'BT_STAT' || passive.isTypeOverlap)
+    return undefined;
+  if (chip.tooltipId !== undefined && chip.tooltipId === passive.tooltipId) return 'chip';
+  if (
+    passive.priorityGroup ||
+    chip.stat !== passive.stat ||
+    (chip.debuff === true) !== isDebuffType(passive.buffDebuffType)
+  )
+    return undefined;
+  if (chip.value === passive.value && chip.applyingType === passive.applyingType) return 'chip';
+  const turns = passive.turnDuration ?? 0;
+  return turns === -1 || turns > CHIP_MAX_TURNS ? 'passive' : undefined;
+}
+
 /** Entrées statiques → entrées évaluées contre le scénario. */
 export function evaluateBossPassives(
   stat: BossPassivesStatic,

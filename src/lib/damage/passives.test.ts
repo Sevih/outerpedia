@@ -25,6 +25,7 @@ import {
   type TargetBuildInput,
 } from './inputs';
 import {
+  chipVersusPassive,
   elementConditionMet,
   passiveAffectsDamageAmount,
   resolveBossPassives,
@@ -550,6 +551,7 @@ describe('passifs du boss dont le jeu ne garde qu’un (`CBuff`)', () => {
       def: r.targetStats.def,
       dmgRed: r.targetStats.dmgRed,
       critRate: r.combatStats.critical_rate,
+      unresolvedFx: r.unresolvedFx,
       damage: r.slots
         .filter((l) => /^S[123]$/.test(l.slot) && l.burst === undefined)
         .map((l) => l.report.states[0].branches[0].totalDamage),
@@ -700,6 +702,75 @@ describe('passifs du boss dont le jeu ne garde qu’un (`CBuff`)', () => {
       }
     expect(pairs).toBeGreaterThan(0);
     expect([...uneven]).toEqual([]);
+  });
+
+  it.each([
+    // `ti`, case du boss, DEF, dégâts : même effet que la chip, autre infobulle.
+    ['Tower of Darkness 100F', '40242100:5050150', 'tower_element_52797', 6396, [4535, 4816, 7531]],
+    ['Weekly Conquest Ksai', '70600015:51000028', 'licence_week_62', 6826, undefined],
+  ])(
+    '%s : la chip DEF +50 %% et un passif égal sans la même infobulle',
+    (_, ti, own, def, damage) => {
+      const both = run({ ti, d: ['t_def'], cs: [own] });
+      expect(both.replaced).toEqual([[own, 't_def']]);
+      expect(both.def).toBe(def);
+      expect(both.damage).toEqual(run({ ti, d: ['t_def'] }).damage);
+      if (damage) expect(both.damage).toEqual(damage);
+    },
+  );
+
+  it('Skyward Tower: Hard 35F : la DEF +99999 permanente refuse la chip', () => {
+    const ti = '40102035:5203502';
+    const chip = run({ ti, d: ['t_def'] });
+    expect(chip.def).toBe(run({ ti }).def);
+    expect(chip.damage).toEqual(run({ ti }).damage);
+    expect(chip.unresolvedFx).toEqual(['t_def — remplacée par tower_hard_mob_35_03']);
+  });
+
+  describe('chip contre passif du boss', () => {
+    const chip = FX_CATALOG.t_def!;
+    const row = (more: object) =>
+      ({
+        level: 1,
+        type: 'BT_STAT',
+        stat: 'ST_DEF',
+        applyingType: 'OAT_RATE',
+        buffDebuffType: 'BUFF',
+        value: 500,
+        turnDuration: 2,
+        ...more,
+      }) as Parameters<typeof chipVersusPassive>[1];
+    it.each([
+      ['même effet', {}, 'chip'],
+      ['même infobulle, avec un groupe', { tooltipId: 6, priorityGroup: 1 }, 'chip'],
+      ['autre infobulle, avec un groupe', { priorityGroup: 1 }, undefined],
+      ['cumulable', { tooltipId: 6, isTypeOverlap: true }, undefined],
+      ['autre stat', { stat: 'ST_ATK' }, undefined],
+      ['débuff', { buffDebuffType: 'DEBUFF', value: -500 }, undefined],
+      ['premium', { type: 'BT_STAT_PREMIUM' }, undefined],
+      ['autre valeur, permanent', { value: 200, turnDuration: -1 }, 'passive'],
+      ['autre valeur, 4 tours', { value: 200, turnDuration: 4 }, 'passive'],
+    ])('%s', (_, more, kept) => {
+      expect(chipVersusPassive(chip, row(more))).toBe(kept);
+    });
+
+    // Rouge = un passif court d'une autre valeur : la durée ne tranche plus.
+    it('en donnée, toute paire qui se remplace est tranchée', () => {
+      const open = new Set<string>();
+      for (const id of Object.keys(data.targets!.targets))
+        for (const e of staticBossPassives(id, data.targets!, data.buffs)?.entries ?? []) {
+          const r = data.buffs.buffs[e.buffId]?.[0];
+          if (r?.type !== 'BT_STAT' || r.isTypeOverlap || r.priorityGroup) continue;
+          for (const [key, fx] of Object.entries(FX_CATALOG)) {
+            if (fx?.type !== 'BT_STAT' || key.startsWith('t_') !== (e.side === 'defender'))
+              continue;
+            if (fx.stat !== r.stat) continue;
+            if ((fx.debuff === true) !== (e.buff.debuff === true)) continue;
+            if (chipVersusPassive(fx, r) === undefined) open.add(`${e.buffId} / ${key}`);
+          }
+        }
+      expect([...open]).toEqual([]);
+    });
   });
 
   describe('règle de remplacement', () => {

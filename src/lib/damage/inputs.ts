@@ -77,6 +77,7 @@ import {
   addedBossPassives,
   COMMON_BREAK_BUFFS,
   evaluateBossPassives,
+  chipVersusPassive,
   replacedPassives,
   type GeasBuffs,
   type BossAddedBuffs,
@@ -1953,23 +1954,23 @@ export function buildDamageReport(
   ];
   // Deux passifs du boss actifs ensemble dont le jeu ne garde qu'un (les deux
   // enrages d'Amadeus) : l'autre reste affiché et déclaré, contribution 0. Même
-  // sort pour un passif posé sur la cible quand la chip du même effet est
-  // cochée : une seule « DEF augmentée » en jeu. Comme dans `gatedBuffs`, c'est
-  // l'infobulle qui dit que c'est le même effet ; un passif cumulable
-  // (`IsTypeOverlap`) s'ajoute toujours.
-  const tgtChipOf = new Map(
-    tgtFx.buffs.flatMap((b) =>
-      b.type === 'BT_STAT' && b.tooltipId !== undefined ? [[b.tooltipId, b] as const] : [],
-    ),
-  );
+  // sort entre un passif du boss et la chip cochée sur le même porteur :
+  // `chipVersusPassive` dit lequel reste (`chipRefusedBy` : chip refusée →
+  // buffId du passif qui l'en empêche).
+  const chipRefusedBy = new Map<ActiveBuff, string>();
   const chipReplacing = (e: BossPassivesInfo['entries'][number]): string | undefined => {
     if (e.side !== 'defender' || !e.active || e.callers || e.buff.type !== 'BT_STAT') return;
     const row = pickBuffRow(data.buffs.buffs[e.buffId] ?? [], 1);
-    if (row?.type !== 'BT_STAT' || row.isTypeOverlap) return;
-    const chip = tgtChipOf.get(e.buff.tooltipId ?? -1);
-    return chip && target.fx?.find((key) => FX_CATALOG[key] === chip);
+    if (!row) return;
+    for (const chip of tgtFx.buffs) {
+      const kept = chipVersusPassive(chip, row);
+      if (kept === 'passive') chipRefusedBy.set(chip, e.buffId);
+      if (kept === 'chip') return target.fx?.find((key) => FX_CATALOG[key] === chip);
+    }
+    return;
   };
   const markReplaced = (): void => {
+    chipRefusedBy.clear();
     const entries = bossPassives?.entries ?? [];
     const replaced = replacedPassives(
       entries.filter((e) => e.active),
@@ -2032,7 +2033,7 @@ export function buildDamageReport(
     attackerBuffs = buildAttackerBuffs();
   }
   const defenderBuffs = [
-    ...tgtFx.buffs,
+    ...tgtFx.buffs.filter((b) => !chipRefusedBy.has(b)),
     ...passiveBuffs('defender'),
     ...gearBuffs('defender'),
     ...kitBuffs('defender'),
@@ -2050,7 +2051,7 @@ export function buildDamageReport(
   // son canal PERMANENT : passif de fiche du preset et quirks « boss » du
   // compte (`bossQuirkRates`), mêmes taux sommés.
   const defenderStatBuffs = [
-    ...tgtFx.buffs.filter((b) => b.type === 'BT_STAT'),
+    ...tgtFx.buffs.filter((b) => b.type === 'BT_STAT' && !chipRefusedBy.has(b)),
     ...(bossPassives?.entries ?? [])
       .filter(
         (e) =>
@@ -3128,7 +3129,14 @@ export function buildDamageReport(
     combatStats,
     targetStats: tgtStats,
     slots,
-    unresolvedFx: [...atkFx.unresolved, ...tgtFx.unresolved],
+    unresolvedFx: [
+      ...atkFx.unresolved,
+      ...tgtFx.unresolved,
+      ...[...(attacker.fx ?? []), ...(target.fx ?? [])].flatMap((key) => {
+        const by = chipRefusedBy.get(FX_CATALOG[key] as ActiveBuff);
+        return by !== undefined ? [`${key} — remplacée par ${by}`] : [];
+      }),
+    ],
     ...(maxHpBuff ? { maxHpBuff } : {}),
     ...(bossPassives ? { bossPassives } : {}),
     attackerAmountStats: [...attackerAmountStats],

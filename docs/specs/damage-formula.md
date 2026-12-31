@@ -1174,10 +1174,18 @@ actifs ensemble (`replacedPassives`, passives.ts) : les deux enrages d'Amadeus, 
 DEF +50 % de `very_hard_ep1_2_4_3`/`_4`. L'ordre de pose n'est pas simulé. Le moteur garde
 le plus long, le permanent face à un temporaire, puis le dernier de la liste ; entre un
 buff à groupe et un buff sans groupe, les deux (une paire en donnée, vitesse du boss). Les
-paires qu'il départage ont la même valeur : aucun montant n'en dépend. Une chip de
-cible (DEF, RES, en hausse ou en baisse) remplace de même le passif du boss qui porte la
-même infobulle, sauf s'il est cumulable (`IsTypeOverlap`). Non traité : un passif du même
-effet sans infobulle, et les chips du héros face aux passifs que le boss lui pose.
+paires qu'il départage ont la même valeur : aucun montant n'en dépend.
+
+**Chip cochée et passif du boss** sur le même porteur (`chipVersusPassive`, passives.ts) :
+même infobulle, c'est le même effet et il ne compte qu'une fois, sauf passif cumulable
+(`IsTypeOverlap`). Autre infobulle ou aucune : règle sans groupe ci-dessus
+(`CCharacterBattle.FindBuffByTypeNotOverlap` : même type, même stat, même polarité, et
+`CBuff.CheckCreateBuffRemainTurnCountDisable` pour la durée). À valeurs égales, un seul
+compte. À valeurs différentes, un passif permanent, posé le premier, refuse la chip, et un
+passif plus long que les 3 tours d'un buff standard aussi : la DEF +99999 de Skyward
+Tower: Hard 35F ne prend pas le +50 % en plus. Un passif à groupe d'une autre infobulle
+s'ajoute (ordre inconnu). Vaut pour les chips de la cible.
+Aucun relevé en jeu ne porte sur ces cas.
 
 **« A le buff X »** (`CCharacterBattle.IsCheckHasBuff`) : la condition lit tous les buffs
 du porteur, par infobulle, dans le groupe X de `ToolTipGroupTemplet` (6 = 6 et 1006). Un
