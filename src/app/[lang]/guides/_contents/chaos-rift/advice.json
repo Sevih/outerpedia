@@ -1,0 +1,44 @@
+{
+  "title": {
+    "en": "Advice for every Chaos Rift boss",
+    "jp": "カオスリフトの全ボス共通アドバイス",
+    "kr": "카오스 리프트 모든 보스 공통 조언",
+    "zh": "混沌裂隙所有首领的通用建议",
+    "fr": "Conseils valables pour tous les boss de la Faille du chaos",
+    "es": "Consejos para todos los jefes de la Grieta del Caos"
+  },
+  "tips": [
+    {
+      "en": "The boss gains 5% Attack every turn until it is broken: the longer you wait to break it, the harder it hits.",
+      "jp": "ボスはブレイクされるまで毎ターン攻撃力が5%上昇する。ブレイクが遅れるほど攻撃が重くなる。",
+      "kr": "보스는 브레이크될 때까지 매 턴 공격력이 5%씩 증가합니다. 브레이크가 늦어질수록 공격이 강해집니다.",
+      "zh": "首领在力竭之前每回合攻击力提高5%：越晚使其力竭，它的攻击就越强。",
+      "fr": "Le boss gagne 5 % d'Attaque à chaque tour tant qu'il n'est pas brisé : plus vous tardez à le briser, plus il frappe fort.",
+      "es": "El jefe gana un 5 % de Ataque cada turno hasta que sufre la Ruptura: cuanto más tardes en provocarla, más fuerte golpea."
+    },
+    {
+      "en": "Except for Leo, every 3 turns the boss's Enraged Ultimate inflicts {D/BUFF_REMOVAL} then {D/BT_SEALED_IR}, which can't be cleansed: break it before it lands.",
+      "jp": "レオを除き、ボスは3ターンごとに狂暴化必殺スキルで{D/BUFF_REMOVAL}のあと{D/BT_SEALED_IR}を付与する。これは解除できないので、発動前にブレイクしよう。",
+      "kr": "레오를 제외한 보스는 3턴마다 광폭화 필살기로 {D/BUFF_REMOVAL} 후 {D/BT_SEALED_IR}를 부여하며, 이 효과는 해제할 수 없습니다. 발동하기 전에 브레이크하세요.",
+      "zh": "除雷欧外，首领每3回合的狂暴化必杀技会施加{D/BUFF_REMOVAL}，随后施加{D/BT_SEALED_IR}，且无法被解除：务必在其发动前使其力竭。",
+      "fr": "Sauf pour Leo, tous les 3 tours, l'ultime en Rage du boss inflige {D/BUFF_REMOVAL}, puis {D/BT_SEALED_IR}, qui ne peut pas être dissipé : brisez-le avant qu'il ne le lance.",
+      "es": "Salvo en el caso de Leo, cada 3 turnos la habilidad definitiva en Furia del jefe inflige {D/BUFF_REMOVAL} y después {D/BT_SEALED_IR}, que no se puede eliminar: provoca su Ruptura antes de que la lance."
+    },
+    {
+      "en": "Don't rely on counterattacks to break the boss: they deal at least 50% less {D/BT_WG_DMG}, and at 40% Health or less its attacks no longer trigger them.",
+      "jp": "反撃でのブレイクには頼らないこと。反撃の{D/BT_WG_DMG}は50%以上減少し、ボスのHPが40%以下になると、その攻撃では反撃が発動しなくなる。",
+      "kr": "반격으로 보스를 브레이크하려 하지 마세요. 반격의 {D/BT_WG_DMG}는 50% 이상 감소하며, 보스의 체력이 40% 이하가 되면 보스의 공격에 반격이 발동하지 않습니다.",
+      "zh": "不要指望靠反击使首领力竭：反击造成的{D/BT_WG_DMG}至少降低50%，且首领生命值不高于40%时，其攻击不再触发反击。",
+      "fr": "Ne comptez pas sur les contre-attaques pour briser le boss : elles infligent au moins 50 % de {D/BT_WG_DMG} en moins, et à 40 % de PV ou moins, ses attaques ne les déclenchent plus.",
+      "es": "No confíes en los contraataques para provocar la Ruptura del jefe: infligen al menos un 50 % menos de {D/BT_WG_DMG} y, con un 40 % de Vida o menos, sus ataques ya no los activan."
+    },
+    {
+      "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on characters with an elemental advantage. The extra {D/BT_WG_DMG} should help.",
+      "jp": "ダメージは足りているのにボスをブレイクできない場合は、属性有利のキャラクターに{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を装備させてみよう。追加の{D/BT_WG_DMG}が役立つはずだ。",
+      "kr": "피해량은 충분한데 보스를 브레이크하기 어렵다면, 속성이 유리한 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가 {D/BT_WG_DMG}가 도움이 될 것입니다.",
+      "zh": "如果伤害足够但难以使首领力竭，可以尝试为属性克制的角色装备{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有所帮助。",
+      "fr": "Si les dégâts ne posent pas problème mais que briser le boss en est un, essayez {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur les personnages ayant l'avantage élémentaire. Les {D/BT_WG_DMG} supplémentaires devraient aider.",
+      "es": "Si el daño no es un problema pero provocar la Ruptura del jefe sí, prueba {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en los personajes con ventaja elemental. El {D/BT_WG_DMG} adicional debería ayudar."
+    }
+  ]
+}
