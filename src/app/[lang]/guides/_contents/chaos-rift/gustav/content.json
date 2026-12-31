@@ -6,5 +6,83 @@
     "zh": "普通技能欲望火花攻击最前方的敌人，每次使用后都会变强；目标若不是{C/Defender}则使贪食冷却缩短1回合，若不是{E/Water}再缩短1回合。贪食攻击所有敌人，对非{E/Water}目标造成100%额外伤害，击败敌人时冷却重置。每回合对攻击力最高的敌人施加{D/BT_DOT_BURN}。免疫持续伤害。崩塌的次元：每回合攻击力提高5%（力竭时重置），所有敌人的行动值提升效率降低40%，敌人行动结束后自身行动值提高5%。自身生命值不高于40%时，其攻击不会触发反击、复仇或迅速应对。诅咒和固定伤害造成的伤害分别不超过20000。与所有混沌裂隙首领一样，它免疫速度降低。若目标处于无敌状态，普通技能攻击前会解除其2个强化效果；必杀技会立即击杀生命值不高于1%的目标（无视不死）；受到反击时的WG伤害降低50%。每3回合进入狂暴化，狂暴化必杀技会解除所有敌人的全部强化效果并施加{D/BT_SEALED}（无视效果抵抗）。",
     "fr": "Son attaque de base, Flamme du désir, frappe l'ennemi le plus en avant et se renforce à chaque utilisation ; elle réduit la recharge de Gluttony d'1 tour si la cible n'est pas {C/Defender}, et d'1 de plus si elle n'est pas {E/Water}. Gluttony frappe tous les ennemis, inflige 100 % de dégâts en plus aux cibles non {E/Water} et se réinitialise quand il élimine un ennemi. À chaque tour, il inflige {D/BT_DOT_BURN} à l'ennemi qui a la plus haute ATQ. Il est immunisé aux dégâts sur la durée. Dimension en train de s'effondrer : son ATQ augmente de 5 % à chaque tour (remise à zéro quand il est Brisé), tous les ennemis gagnent leur Priorité 40 % moins vite, et il gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus ni Contre-ATQ, ni Vengeance, ni Réponse agile. Les dégâts de malédiction et les dégâts fixes qu'il subit sont plafonnés à 20000 chacun. Comme tous les Boss de la Faille du chaos, sa Vitesse ne peut pas être réduite. Avant une attaque de base, il dissipe 2 buffs d'une cible sous Invulnérabilité, sa compétence ultime élimine sur le coup les cibles à 1 % de PV ou moins (en ignorant Immortalité), et les contre-attaques lui infligent 50 % de dégâts de jauge de faiblesse en moins. Tous les 3 tours, il entre en Rage : sa compétence ultime en rage dissipe tous les buffs et inflige {D/BT_SEALED} à tous les ennemis, en ignorant la Résilience.",
     "es": "Su ataque básico, Llama del Deseo, golpea al enemigo más adelantado y se refuerza con cada uso; reduce el enfriamiento de Glotonería en 1 turno si el objetivo no es {C/Defender}, y en 1 más si no es {E/Water}. Glotonería golpea a todos los enemigos, inflige un 100% más de daño a los objetivos que no son {E/Water} y se reinicia al derrotar a un enemigo. Cada turno aplica {D/BT_DOT_BURN} al enemigo con mayor Ataque. Es inmune al daño en el tiempo. Dimensión en colapso: su Ataque aumenta un 5% cada turno (se reinicia con la Ruptura), todos los enemigos ganan Prioridad un 40% menos eficazmente, y gana un 5% de Prioridad tras cada acción enemiga. Con un 40% de Vida o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta Ágil. El daño que recibe de Maldición y de Daño fijo no supera 20000 en cada caso. Como todos los jefes de la Grieta del Caos, su Velocidad no se puede reducir. Antes de un ataque básico disipa 2 buffs de un objetivo con Invulnerabilidad, su habilidad definitiva elimina al instante a los objetivos con un 1% de Vida o menos (ignorando Inmortal), y los contraataques le infligen un 50% menos de daño al medidor de debilidad. Cada 3 turnos entra en Furia: su habilidad definitiva en Furia disipa todos los buffs y aplica {D/BT_SEALED} a todos los enemigos, ignorando la RES."
-  }
+  },
+  "tips": [
+    {
+      "en": "His S3 deals 100% additional damage to targets that are not {E/Water}, so a mono {E/Water} team is recommended.",
+      "jp": "S3は{E/Water}以外の対象に100%の追加ダメージを与えるため、{E/Water}の単一属性チームが推奨されます。",
+      "kr": "그의 S3는 {E/Water}가 아닌 대상에게 100%의 추가 피해를 주므로, {E/Water}로만 구성된 팀을 추천합니다.",
+      "zh": "他的S3会对非{E/Water}目标造成100%的额外伤害，因此建议组建纯{E/Water}队伍。",
+      "fr": "Sa S3 inflige 100 % de dégâts supplémentaires aux cibles qui ne sont pas {E/Water} : une équipe entièrement {E/Water} est donc recommandée.",
+      "es": "Su S3 inflige un 100 % de daño adicional a los objetivos que no son de {E/Water}, por lo que se recomienda un equipo compuesto exclusivamente por personajes de {E/Water}."
+    },
+    {
+      "en": "Having a {E/Water} {C/Defender} as frontline will prevent the boss from {B/BT_COOL_CHARGE} its ult.",
+      "jp": "{E/Water}の{C/Defender}を最前列に置けば、ボスが自身の必殺スキルに{B/BT_COOL_CHARGE}を得るのを防げる。",
+      "kr": "{E/Water} {C/Defender}을 최전방에 배치하면 보스가 필살기에 {B/BT_COOL_CHARGE}를 얻지 못합니다.",
+      "zh": "让{E/Water}{C/Defender}站在最前排，可以防止首领为自己的必杀技获得{B/BT_COOL_CHARGE}。",
+      "fr": "Placer un {C/Defender} {E/Water} en première ligne empêche le boss d'obtenir une {B/BT_COOL_CHARGE} sur son ultime.",
+      "es": "Tener un {C/Defender} de {E/Water} en primera línea impide que el jefe obtenga {B/BT_COOL_CHARGE} en su habilidad definitiva."
+    },
+    {
+      "en": "At the start of each of his turns, he inflicts {D/BURNED} for 4 turns on your character with the highest Attack: bring some {B/DEBUFF_REMOVAL}.",
+      "jp": "自身のターン開始時、攻撃力が最も高い味方に{D/BURNED}を4ターン付与する。{B/DEBUFF_REMOVAL}の手段を用意しておこう。",
+      "kr": "자신의 턴이 시작될 때마다 공격력이 가장 높은 아군에게 4턴 동안 {D/BURNED}을 부여하므로, {B/DEBUFF_REMOVAL}를 챙기세요.",
+      "zh": "他在自身每个回合开始时，会对我方攻击力最高的角色施加4回合的{D/BURNED}：请带上能{B/DEBUFF_REMOVAL}的角色。",
+      "fr": "Au début de chacun de ses tours, il inflige {D/BURNED} pendant 4 tours à votre personnage ayant l'Attaque la plus élevée : prévoyez du {B/DEBUFF_REMOVAL}.",
+      "es": "Al comienzo de cada uno de sus turnos, inflige {D/BURNED} durante 4 turnos a tu personaje con el Ataque más alto: lleva algo de {B/DEBUFF_REMOVAL}."
+    }
+  ],
+  "recommended": [
+    {
+      "characters": ["Primine", "Mene"],
+      "reason": {
+        "en": "With {B/DEBUFF_REMOVAL}, {B/IMMUNITY} and bonus {D/BT_WG_DMG} on her Skill Chain, {P/Primine} is the best {C/Healer} option here.",
+        "jp": "チェーンスキルで{B/DEBUFF_REMOVAL}、{B/IMMUNITY}、追加の{D/BT_WG_DMG}を与える{P/Primine}が、ここでは最適な{C/Healer}だ。",
+        "kr": "{B/DEBUFF_REMOVAL}, {B/IMMUNITY}, 그리고 {D/BT_WG_DMG}가 스킬 체인에 적용되는 {P/Primine}는 이곳에서 최고의 {C/Healer} 선택지입니다.",
+        "zh": "凭借{B/DEBUFF_REMOVAL}、{B/IMMUNITY}以及连携技能带来的额外{D/BT_WG_DMG}加成，{P/Primine}是此处最佳的{C/Healer}选择。",
+        "fr": "Avec {B/DEBUFF_REMOVAL}, {B/IMMUNITY} et le bonus de {D/BT_WG_DMG} de sa chaîne de compétences, {P/Primine} est la meilleure option de {C/Healer} ici.",
+        "es": "Con {B/DEBUFF_REMOVAL}, {B/IMMUNITY} y el {D/BT_WG_DMG} adicional en su cadena de habilidades, {P/Primine} es la mejor opción como {C/Healer} en este caso."
+      }
+    },
+    {
+      "characters": [
+        "Core Fusion Veronica",
+        "Aisla",
+        "Luna",
+        "Summer Knight's Dream Ember",
+        "Veronica"
+      ],
+      "reason": {
+        "en": "{E/Water} {C/Defender} options. {P/Aisla} is recommended because she reduces the boss's {S/PEN} with {EE/Aisla}, deals {D/FIXED_DAMAGE} on Skill Chains and Dual Attacks and provides a team-wide {B/COUNTERATTACK} buff.",
+        "jp": "{E/Water}の{C/Defender}の選択肢。{P/Aisla}がおすすめ：{EE/Aisla}でボスの{S/PEN}を下げ、チェーンスキルと連携で{D/FIXED_DAMAGE}を与え、チーム全体に{B/COUNTERATTACK}を付与する。",
+        "kr": "{E/Water} {C/Defender} 선택지. {P/Aisla}를 추천합니다: {EE/Aisla}로 보스의 {S/PEN}을 낮추고, 스킬 체인과 협공으로 {D/FIXED_DAMAGE}를 입히며, 팀 전체에 {B/COUNTERATTACK}을 부여합니다.",
+        "zh": "{E/Water}{C/Defender}的选择。推荐{P/Aisla}：她能通过{EE/Aisla}降低首领的{S/PEN}，在连携技能和夹攻中造成{D/FIXED_DAMAGE}，并为全队提供{B/COUNTERATTACK}。",
+        "fr": "Options de {C/Defender} {E/Water}. {P/Aisla} est recommandée : elle réduit la {S/PEN} du boss grâce à {EE/Aisla}, inflige des {D/FIXED_DAMAGE} lors des chaînes de compétences et des ATQ doubles, et confère {B/COUNTERATTACK} à toute l'équipe.",
+        "es": "Opciones de {C/Defender} de {E/Water}. Se recomienda {P/Aisla}, ya que reduce la {S/PEN} del jefe con {EE/Aisla}, inflige {D/FIXED_DAMAGE} en las Cadenas de Habilidades y los Ataques Duales, y otorga {B/COUNTERATTACK} a todo el equipo."
+      }
+    },
+    {
+      "characters": ["Caren", "Resonance Rin", "Poolside Trickster Regina", "Lambda", "Laplace"],
+      "reason": {
+        "en": "{E/Water} DPS options: {P/Resonance Rin} is recommended because she deals bonus {D/BT_WG_DMG} on her Skill Chain.",
+        "jp": "{E/Water}のDPS候補：{P/Resonance Rin}は、チェーンスキルで{D/BT_WG_DMG}の追加ダメージを与えるため、おすすめだ。",
+        "kr": "{E/Water} DPS 옵션: {P/Resonance Rin}을 추천합니다. {D/BT_WG_DMG}를 스킬 체인 시 추가로 입히기 때문입니다.",
+        "zh": "{E/Water}输出角色推荐：建议选择{P/Resonance Rin}，因为她的连携技能能造成额外的{D/BT_WG_DMG}。",
+        "fr": "Options de DPS {E/Water} : {P/Resonance Rin} est recommandée car elle inflige des {D/BT_WG_DMG} supplémentaires lors de sa chaîne de compétences.",
+        "es": "Opciones de DPS de {E/Water}: Se recomienda {P/Resonance Rin}, ya que inflige {D/BT_WG_DMG} adicional en su cadena de habilidades."
+      }
+    },
+    {
+      "characters": ["Tamara"],
+      "reason": {
+        "en": "{E/Water} support. Thanks to her {SK/Tamara|S3}, she can inflict {D/BT_COOL_CHARGE} and reduce the number of times the boss uses its ultimate.",
+        "jp": "{E/Water}のサポーター。{SK/Tamara|S3}でボスに{D/BT_COOL_CHARGE}を付与し、ボスが必殺スキルを使う回数を減らせる。",
+        "kr": "{E/Water} 서포터. {SK/Tamara|S3}으로 보스에게 {D/BT_COOL_CHARGE}를 부여하여, 보스가 필살기를 사용하는 횟수를 줄일 수 있습니다.",
+        "zh": "{E/Water}辅助。她的{SK/Tamara|S3}可对首领施加{D/BT_COOL_CHARGE}，减少首领使用必杀技的次数。",
+        "fr": "Soutien {E/Water}. Grâce à sa compétence {SK/Tamara|S3}, elle peut infliger {D/BT_COOL_CHARGE} et réduire le nombre de fois où le boss utilise son ultime.",
+        "es": "Apoyo de {E/Water}. Gracias a su habilidad {SK/Tamara|S3}, puede infligir {D/BT_COOL_CHARGE} y reducir el número de veces que el jefe utiliza su habilidad definitiva."
+      }
+    }
+  ]
 }
