@@ -6,5 +6,88 @@
     "zh": "我要消失了对所有敌人施加4回合的{D/BT_DOT_POISON}（无法解除），并对中毒的敌人造成100%额外伤害、无视其40%的防御力。技能会恢复自身生命值，击败敌人时好痒，真好吃冷却重置。免疫持续伤害。崩塌的次元：每回合攻击力提高5%（力竭时重置），所有敌人的行动值提升效率降低40%，敌人行动结束后自身行动值提高5%。自身生命值不高于40%时，其攻击不会触发反击、复仇或迅速应对。诅咒和固定伤害造成的伤害分别不超过20000。与所有混沌裂隙首领一样，它免疫速度降低。若目标处于无敌状态，普通技能攻击前会解除其2个强化效果；必杀技会立即击杀生命值不高于1%的目标（无视不死）；受到反击时的WG伤害降低50%。每3回合进入狂暴化，狂暴化必杀技会解除所有敌人的全部强化效果并施加{D/BT_SEALED}（无视效果抵抗）。",
     "fr": "Je suis Fading inflige {D/BT_DOT_POISON} à tous les ennemis pendant 4 tours (indissipable), et elle inflige 100 % de dégâts en plus aux ennemis empoisonnés en ignorant 40 % de leur Défense. Ses compétences lui rendent des PV, et éliminer un ennemi réinitialise - Démangeaisons. Elle est immunisée aux dégâts sur la durée. Dimension en train de s'effondrer : son ATQ augmente de 5 % à chaque tour (remise à zéro quand elle est Brisée), tous les ennemis gagnent leur Priorité 40 % moins vite, et elle gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus ni Contre-ATQ, ni Vengeance, ni Réponse agile. Les dégâts de malédiction et les dégâts fixes qu'elle subit sont plafonnés à 20000 chacun. Comme tous les Boss de la Faille du chaos, sa Vitesse ne peut pas être réduite. Avant une attaque de base, elle dissipe 2 buffs d'une cible sous Invulnérabilité, sa compétence ultime élimine sur le coup les cibles à 1 % de PV ou moins (en ignorant Immortalité), et les contre-attaques lui infligent 50 % de dégâts de jauge de faiblesse en moins. Tous les 3 tours, elle entre en Rage : sa compétence ultime en rage dissipe tous les buffs et inflige {D/BT_SEALED} à tous les ennemis, en ignorant la Résilience.",
     "es": "Me desvanezco aplica {D/BT_DOT_POISON} a todos los enemigos durante 4 turnos (no se puede disipar), e inflige un 100% más de daño a los enemigos envenenados ignorando el 40% de su Defensa. Sus habilidades le restauran Vida, y derrotar a un enemigo reinicia Picazón Sabrosa. Es inmune al daño en el tiempo. Dimensión en colapso: su Ataque aumenta un 5% cada turno (se reinicia con la Ruptura), todos los enemigos ganan Prioridad un 40% menos eficazmente, y gana un 5% de Prioridad tras cada acción enemiga. Con un 40% de Vida o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta Ágil. El daño que recibe de Maldición y de Daño fijo no supera 20000 en cada caso. Como todos los jefes de la Grieta del Caos, su Velocidad no se puede reducir. Antes de un ataque básico disipa 2 buffs de un objetivo con Invulnerabilidad, su habilidad definitiva elimina al instante a los objetivos con un 1% de Vida o menos (ignorando Inmortal), y los contraataques le infligen un 50% menos de daño al medidor de debilidad. Cada 3 turnos entra en Furia: su habilidad definitiva en Furia disipa todos los buffs y aplica {D/BT_SEALED} a todos los enemigos, ignorando la RES."
-  }
+  },
+  "tips": [
+    {
+      "en": "His S2 inflicts {D/BT_DOT_POISON_IR} on all your characters for 4 turns, and he deals 100% more damage to Poisoned enemies while ignoring 40% of their Defense: use {B/BT_IMMUNE} to keep it off your team.",
+      "jp": "彼のS2は味方全員に4ターンの{D/BT_DOT_POISON_IR}を付与し、中毒状態の敵には与えるダメージが100%UPし、防御力を40%無視する。{B/BT_IMMUNE}で付与を防ごう。",
+      "kr": "보스의 S2는 아군 전원에게 4턴 동안 {D/BT_DOT_POISON_IR}을 부여하며, 중독 상태인 적에게 100% 추가 피해를 주고 방어력을 40% 무시합니다. {B/BT_IMMUNE}으로 이 효과를 막으세요.",
+      "zh": "他的S2会对你方所有角色施加{D/BT_DOT_POISON_IR}，持续4回合，且他对中毒的敌人造成的伤害增加100%，同时无视其40%的防御力：使用{B/BT_IMMUNE}防止我方中招。",
+      "fr": "Sa compétence S2 inflige l'effet {D/BT_DOT_POISON_IR} à tous vos personnages pendant 4 tours, et il inflige 100 % de dégâts supplémentaires aux ennemis empoisonnés tout en ignorant 40 % de leur Défense : utilisez {B/BT_IMMUNE} pour protéger votre équipe de cet effet.",
+      "es": "Su S2 inflige {D/BT_DOT_POISON_IR} a todos tus personajes durante 4 turnos, y causa un 100 % más de daño a los enemigos envenenados, al tiempo que ignora el 40 % de su defensa: utiliza {B/BT_IMMUNE} para evitar que afecte a tu equipo."
+    },
+    {
+      "en": "His S2 and S3 restore his Health: {D/BT_SEALED_RECEIVE_HEAL} stops it.",
+      "jp": "彼のS2とS3はHPを回復させるが、{D/BT_SEALED_RECEIVE_HEAL}の効果により、その回復は阻止される。",
+      "kr": "그의 S2와 S3는 체력을 회복시키지만, {D/BT_SEALED_RECEIVE_HEAL}로 막을 수 있습니다.",
+      "zh": "他的S2和S3技能可以恢复生命值：{D/BT_SEALED_RECEIVE_HEAL}效果会阻止这一效果。",
+      "fr": "Ses compétences S2 et S3 lui rendent des PV : {D/BT_SEALED_RECEIVE_HEAL} l'en empêche.",
+      "es": "Sus habilidades S2 y S3 le restauran la salud: {D/BT_SEALED_RECEIVE_HEAL} lo impide."
+    },
+    {
+      "en": "Each time one of your characters dies, the cooldown of his S3 is reset and he heals again right away: keep everyone alive.",
+      "jp": "味方のキャラクターが1人倒れるたびに、ボスのS3のスキルターンがリセットされ、すぐにまた回復する。全員を生存させよう。",
+      "kr": "아군 캐릭터가 한 명 쓰러질 때마다 보스의 S3 쿨타임이 초기화되어 곧바로 다시 회복합니다. 모두를 살려 두세요.",
+      "zh": "每当你的一名角色阵亡，首领的S3冷却时间就会重置，并立即再次恢复生命值：务必让所有人存活。",
+      "fr": "Chaque fois qu'un de vos personnages meurt, le temps de recharge de la S3 du boss est réinitialisé et il se soigne aussitôt : gardez tout le monde en vie.",
+      "es": "Cada vez que muere uno de tus personajes, el tiempo de recarga de la S3 del jefe se reinicia y vuelve a curarse al instante: mantén a todos con vida."
+    }
+  ],
+  "recommended": [
+    {
+      "characters": ["Astei"],
+      "reason": {
+        "en": "The best {E/Fire} {C/Healer} option here: her {SK/Astei|S3} heals the whole team and grants {B/BT_IMMUNE}, which keeps the boss's {D/BT_DOT_POISON_IR} away.",
+        "jp": "ここで最適な{E/Fire}の{C/Healer}。{SK/Astei|S3}はチーム全体を回復し、{B/BT_IMMUNE}を付与するため、ボスの{D/BT_DOT_POISON_IR}を防げる。",
+        "kr": "이곳에서 가장 좋은 {E/Fire} {C/Healer} 선택지: 그녀의 {SK/Astei|S3}는 팀 전체를 치유하고 {B/BT_IMMUNE}을 부여하여, 보스의 {D/BT_DOT_POISON_IR}을 막아 줍니다.",
+        "zh": "这里最强的{E/Fire}{C/Healer}选择：她的{SK/Astei|S3}技能能为全队恢复生命值并提供{B/BT_IMMUNE}效果，从而避免受到首领的{D/BT_DOT_POISON_IR}影响。",
+        "fr": "La meilleure option de {C/Healer} {E/Fire} ici : sa {SK/Astei|S3} soigne toute l'équipe et confère {B/BT_IMMUNE}, ce qui protège de l'effet {D/BT_DOT_POISON_IR} du boss.",
+        "es": "La mejor opción de {C/Healer} de {E/Fire} aquí: su habilidad {SK/Astei|S3} cura a todo el equipo y otorga {B/BT_IMMUNE}, lo que mantiene a raya el {D/BT_DOT_POISON_IR} del jefe."
+      }
+    },
+    {
+      "characters": ["Dianne", "Viella"],
+      "reason": {
+        "en": "{C/Healer} options outside {E/Fire}: both remove debuffs from all allies and grant them {B/BT_IMMUNE} for 3 turns.",
+        "jp": "{E/Fire}以外の{C/Healer}の選択肢：どちらも味方全体のデバフを解除し、{B/BT_IMMUNE}を3ターン付与する。",
+        "kr": "{E/Fire} 이외의 {C/Healer} 선택지: 둘 다 아군 전체의 디버프를 해제하고 3턴 동안 {B/BT_IMMUNE}을 부여합니다.",
+        "zh": "{E/Fire}以外的{C/Healer}选择：两者都能解除全体友军的减益效果，并提供3回合的{B/BT_IMMUNE}。",
+        "fr": "Options de {C/Healer} hors {E/Fire} : toutes deux dissipent les débuffs de tous les alliés et leur confèrent {B/BT_IMMUNE} pendant 3 tours.",
+        "es": "Opciones de {C/Healer} que no son de {E/Fire}: ambas eliminan los debuffs de todos los aliados y les otorgan {B/BT_IMMUNE} durante 3 turnos."
+      }
+    },
+    {
+      "characters": ["Core Fusion Eternal", "Eternal"],
+      "reason": {
+        "en": "Their {SK/Core Fusion Eternal|S3} and {SK/Eternal|S3} can inflict {D/BT_SEALED_RECEIVE_HEAL} on all enemies, which stops the boss from healing, along with {D/BT_STAT|ST_DEF}.",
+        "jp": "{SK/Core Fusion Eternal|S3}と{SK/Eternal|S3}は、敵全体に{D/BT_SEALED_RECEIVE_HEAL}を付与してボスの回復を防ぎ、さらに{D/BT_STAT|ST_DEF}も付与できる。",
+        "kr": "{SK/Core Fusion Eternal|S3}와 {SK/Eternal|S3}는 적 전체에게 {D/BT_SEALED_RECEIVE_HEAL}를 부여해 보스의 회복을 막고, {D/BT_STAT|ST_DEF}도 부여할 수 있습니다.",
+        "zh": "{SK/Core Fusion Eternal|S3}和{SK/Eternal|S3}可对所有敌人施加{D/BT_SEALED_RECEIVE_HEAL}，阻止首领回复生命值，同时还能施加{D/BT_STAT|ST_DEF}。",
+        "fr": "Leurs {SK/Core Fusion Eternal|S3} et {SK/Eternal|S3} peuvent infliger {D/BT_SEALED_RECEIVE_HEAL} à tous les ennemis, ce qui empêche le boss de se soigner, ainsi que {D/BT_STAT|ST_DEF}.",
+        "es": "Sus {SK/Core Fusion Eternal|S3} y {SK/Eternal|S3} pueden infligir {D/BT_SEALED_RECEIVE_HEAL} a todos los enemigos, lo que impide que el jefe se cure, además de {D/BT_STAT|ST_DEF}."
+      }
+    },
+    {
+      "characters": ["Holy Night's Blessing Dianne", "Valentine"],
+      "reason": {
+        "en": "Team-wide buffs to boost your damage: {B/GIFT_OF_BUFFS} from {P/Holy Night's Blessing Dianne}, {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} and {B/BT_STAT|ST_ATK} from {P/Valentine}.",
+        "jp": "チーム全体のダメージをアップさせるバフ：{B/GIFT_OF_BUFFS}（{P/Holy Night's Blessing Dianne}）、{B/BT_STAT|ST_CRITICAL_RATE}、{B/BT_STAT|ST_CRITICAL_DMG_RATE}、そして{B/BT_STAT|ST_ATK}（{P/Valentine}）。",
+        "kr": "팀 전체의 피해를 높여주는 버프: {B/GIFT_OF_BUFFS} ({P/Holy Night's Blessing Dianne} 제공), {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE}, {B/BT_STAT|ST_ATK} ({P/Valentine} 제공).",
+        "zh": "全队增益效果，助你提升伤害：来自{P/Holy Night's Blessing Dianne}的{B/GIFT_OF_BUFFS}，以及来自{P/Valentine}的{B/BT_STAT|ST_CRITICAL_RATE}、{B/BT_STAT|ST_CRITICAL_DMG_RATE}和{B/BT_STAT|ST_ATK}。",
+        "fr": "Des buffs pour toute l'équipe qui augmentent vos dégâts : {B/GIFT_OF_BUFFS} de {P/Holy Night's Blessing Dianne}, {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} et {B/BT_STAT|ST_ATK} de {P/Valentine}.",
+        "es": "Mejoras para todo el equipo que aumentan tu daño: {B/GIFT_OF_BUFFS} de {P/Holy Night's Blessing Dianne}, {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} y {B/BT_STAT|ST_ATK} de {P/Valentine}."
+      }
+    },
+    {
+      "characters": ["Midnight Rush Skadi", "Titia", "Eris", "Aer", "Bryn"],
+      "reason": {
+        "en": "{E/Fire} DPS options.",
+        "jp": "{E/Fire}のDPS選択肢。",
+        "kr": "{E/Fire} DPS 선택지.",
+        "zh": "{E/Fire}的输出职业选择。",
+        "fr": "Options de DPS {E/Fire}.",
+        "es": "Opciones de DPS de {E/Fire}."
+      }
+    }
+  ]
 }
