@@ -1458,6 +1458,7 @@ export function buildDamageReport(
     buffStacks: attacker.buffStacks,
     attackerTooltips: fxTooltips(attacker.fx),
     defenderTooltips: fxTooltips(target.fx),
+    ...(data.buffs.tooltipGroups ? { tooltipGroups: data.buffs.tooltipGroups } : {}),
     skillRanges,
     killCount: attacker.killCount ?? 0,
   };

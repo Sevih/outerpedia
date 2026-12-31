@@ -623,8 +623,8 @@ describe('passifs du boss dont le jeu ne garde qu’un (`CBuff`)', () => {
   });
 
   // Giant Ruins Guardian : la chip « DEF augmentée » et le passif du boss sont
-  // le même effet. Elle allume aussi `very_hard_ep1_2_4_1` (il réduit les coups
-  // quand il la porte), que la case du passif seule n'allume pas.
+  // le même effet. L'une comme l'autre allume `very_hard_ep1_2_4_1` (il réduit
+  // les coups quand il porte « DEF augmentée »).
   it('Rift 76000102 : la chip DEF +50 % et le passif du boss ne comptent qu’une fois', () => {
     const ti = '76000102:724044001';
     const high = 'very_hard_ep1_2_4_4';
@@ -636,6 +636,35 @@ describe('passifs du boss dont le jeu ne garde qu’un (`CBuff`)', () => {
     expect([both.def, both.damage]).toEqual([chip.def, chip.damage]);
     const all = run({ ti, d: ['t_def'], cs: ['very_hard_ep1_2_4_3', high] });
     expect([all.def, all.damage]).toEqual([chip.def, chip.damage]);
+  });
+
+  // `CASTER_HAS_BUFF` 6 lit tous les buffs du boss, pas les seules chips.
+  it.each([
+    ['Rift 76000102', '76000102:724044001', 'very_hard_ep1_2_4_4', [426, 980, 1509]],
+    ['A Knight’s Pride 410205', '410205:84044001', 'very_hard_ep1_2_4_4', [441, 1015, 1556]],
+    [
+      'Planetary Control Unit Epsilon stage 1',
+      '70701001:440700070',
+      'guild_raid_03_1_5_3',
+      [603, 1389, 2105],
+    ],
+  ])('%s : la case « DEF augmentée » du boss vaut la chip', (_, ti, own, damage) => {
+    const byCase = run({ ti, cs: [own] });
+    expect(byCase.damage).toEqual(damage);
+    expect(run({ ti, d: ['t_def'] }).damage).toEqual(damage);
+    // Rien de coché : la réduction du boss ne joue pas.
+    const cond = /_4_4$/.test(own) ? 'very_hard_ep1_2_4_1' : 'guild_raid_03_1_5_2';
+    expect(byCase.active).toContain(cond);
+    expect(run({ ti }).active).not.toContain(cond);
+  });
+
+  // Le break pose des débuffs sur le boss : « n'a aucun débuff » tombe.
+  it('Three Cries en break : sa protection « aucun débuff » ne joue plus', () => {
+    const ti = '140113:4014006';
+    expect(run({ ti }).active).toContain('4500350_4_1');
+    const broken = run({ ti, bk: 1 });
+    expect(broken.active).not.toContain('4500350_4_1');
+    expect(broken.damage).toEqual([2569, 2917, 5419]);
   });
 
   it('une chip d’un autre effet, ou un passif cumulable : les deux comptent', () => {

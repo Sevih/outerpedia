@@ -1179,6 +1179,13 @@ cible (DEF, RES, en hausse ou en baisse) remplace de même le passif du boss qui
 même infobulle, sauf s'il est cumulable (`IsTypeOverlap`). Non traité : un passif du même
 effet sans infobulle, et les chips du héros face aux passifs que le boss lui pose.
 
+**« A le buff X »** (`CCharacterBattle.IsCheckHasBuff`) : la condition lit tous les buffs
+du porteur, par infobulle, dans le groupe X de `ToolTipGroupTemplet` (6 = 6 et 1006). Un
+passif du boss en place compte donc comme une chip (`withWornPassives`, passives.ts) :
+la case « DEF augmentée » du Giant Ruins Guardian allume sa réduction de dégâts
+`very_hard_ep1_2_4_1`. Ne sont pas comptés les passifs qui attendent eux-mêmes un buff,
+hors effets temporaires déclarés. Aucun relevé en jeu ne porte sur ce cas.
+
 ### 14.2 Soins directs (BT 14 HEAL_BASED_CASTER / 15 HEAL_BASED_TARGET)
 
 ```text

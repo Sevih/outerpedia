@@ -984,6 +984,9 @@ export interface BossPassiveContext extends ElementConditionContext {
   /** Buffs (`ToolTipID`) que les chips posent sur chaque combattant. */
   attackerTooltips?: ReadonlySet<number>;
   defenderTooltips?: ReadonlySet<number>;
+  /** Groupes d'infobulles que lisent les conditions « a le buff X »
+   *  (`tooltipGroups` de buffs.json) — absent : X seul. */
+  tooltipGroups?: Readonly<Record<string, readonly number[]>>;
   /** Tours finis par une victime — `BT_DMG_KILL_COUNT_STACK`. */
   killCount?: number;
   /** Portée (`SINGLE`, `ALL`…) des skills de l'attaquant, par type `SKT_*`. */
@@ -999,6 +1002,37 @@ function membersLike(ctx: BossPassiveContext, who: { element?: Element; class?: 
   return teamOf(ctx).filter((m) =>
     who.element !== undefined ? m.element === who.element : m.class === who.class,
   ).length;
+}
+
+/** Un combattant porte-t-il un buff du groupe `value` (`IsCheckHasBuff`) ? */
+function wears(ctx: BossPassiveContext, attacker: boolean, value: number): boolean {
+  const worn = attacker ? ctx.attackerTooltips : ctx.defenderTooltips;
+  if (!worn?.size) return false;
+  return worn.has(value) || (ctx.tooltipGroups?.[String(value)] ?? []).some((t) => worn.has(t));
+}
+
+/**
+ * Le contexte, les infobulles des passifs du boss EN PLACE ajoutées à celles des
+ * chips : la case « DEF augmentée » du boss vaut la chip pour les conditions
+ * « a le buff X ». Un passif qui attend lui-même un buff n'y compte pas, sauf
+ * s'il est temporaire (sa condition est celle de la pose, le joueur l'a
+ * déclaré) : une seule passe, sans boucle entre deux conditions.
+ */
+function withWornPassives(
+  entries: readonly BossPassiveEntry[],
+  ctx: BossPassiveContext,
+): BossPassiveContext {
+  const worn = {
+    attacker: new Set(ctx.attackerTooltips),
+    defender: new Set(ctx.defenderTooltips),
+  };
+  for (const e of entries) {
+    if (e.buff.tooltipId === undefined) continue;
+    if (e.turns === undefined && /_HAS_(NOT_)?BUFF$/.test(e.condition ?? '')) continue;
+    if (callersOf(e, ctx) !== undefined || !bossPassiveActive(e, ctx, entries)) continue;
+    worn[e.side].add(e.buff.tooltipId);
+  }
+  return { ...ctx, attackerTooltips: worn.attacker, defenderTooltips: worn.defender };
 }
 
 /** La condition est-elle remplie, la déclaration du joueur mise à part ?
@@ -1024,12 +1058,10 @@ function conditionMet(e: BossPassiveEntry, ctx: BossPassiveContext): boolean | u
     return membersLike(ctx, count) === value;
   }
   if (condition.endsWith('_HAS_BUFF')) {
-    const worn = attacker ? ctx.attackerTooltips : ctx.defenderTooltips;
-    return worn?.has(value) === true ? true : undefined;
+    return wears(ctx, attacker, value) ? true : undefined;
   }
   if (condition.endsWith('_HAS_NOT_BUFF')) {
-    const worn = attacker ? ctx.attackerTooltips : ctx.defenderTooltips;
-    return worn?.has(value) === true ? false : undefined;
+    return wears(ctx, attacker, value) ? false : undefined;
   }
   if (condition.endsWith('_ELEMENT'))
     return (attacker ? ctx.attackerElement : ctx.defenderElement) === (value as Element);
@@ -1193,8 +1225,9 @@ export function replacedPassives<T extends Pick<BossPassiveEntry, 'buffId' | 'si
 /** Entrées statiques → entrées évaluées contre le scénario. */
 export function evaluateBossPassives(
   stat: BossPassivesStatic,
-  ctx: BossPassiveContext,
+  scenario: BossPassiveContext,
 ): BossPassivesInfo {
+  const ctx = withWornPassives(stat.entries, scenario);
   return {
     entries: stat.entries.map((e) => {
       const n = stacksOf(e, ctx);
