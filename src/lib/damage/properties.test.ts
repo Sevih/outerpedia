@@ -19,7 +19,6 @@
  * alors avec lui.
  */
 import * as fc from 'fast-check';
-import LZString from 'lz-string';
 import { describe, expect, it } from 'vitest';
 import buffsData from '../../../data/generated/damage/buffs.json';
 import charactersData from '../../../data/generated/damage/characters.json';
@@ -29,6 +28,7 @@ import targetsData from '../../../data/generated/damage/targets.json';
 import encountersData from '../../../data/generated/encounters.json';
 import setsData from '../../../data/generated/equipment/sets.json';
 import { getAmuletFamilies, getWeaponFamilies } from '@/lib/data/equipment';
+import { LEGACY_STAT_SLUGS } from '@/lib/stats';
 import type { ActiveBuff } from './aggregate';
 import {
   adjustLastHitDamage,
@@ -50,9 +50,16 @@ const SEED = Number(process.env.PBT_SEED ?? 20261231);
 /** Un tirage par défaut tient en quelques secondes ; une recherche, non. */
 const TIMEOUT = 15_000 + RUNS * 200;
 
-const params = { numRuns: RUNS, seed: SEED };
+/** Chaque règle a SA graine, fixe (tirée de son nom) : une graine commune
+ *  rejouerait les mêmes scénarios partout. */
+const ruleSeed = () =>
+  [...(expect.getState().currentTestName ?? '')].reduce(
+    (h, c) => (Math.imul(h, 31) + c.codePointAt(0)!) | 0,
+    SEED,
+  );
+const params = () => ({ numRuns: RUNS, seed: ruleSeed() });
 /** Les règles sur une seule fonction ne coûtent presque rien. */
-const pureParams = { numRuns: RUNS * 10, seed: SEED };
+const pureParams = () => ({ numRuns: RUNS * 10, seed: ruleSeed() });
 
 // ── Données gelées : un calcul qui les modifierait lèverait ─────────────────
 
@@ -235,6 +242,19 @@ function linesOf(r: DamageReportResult): Map<string, number> {
   return out;
 }
 
+/** Chance de critique par ligne : le taux critique joue sur elle et sur la
+ *  moyenne, jamais sur les dégâts d'une branche. */
+function critChancesOf(r: DamageReportResult): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const s of r.slots)
+    for (const st of s.report.states)
+      out.set(
+        `${s.slot}b${s.burst ?? 0}#${st.chain}`,
+        st.branches.find((b) => b.branch === 'critical')?.probability ?? 0,
+      );
+  return out;
+}
+
 /** Chaque ligne de `low` existe dans `high` et n'y fait pas moins de dégâts. */
 function expectNeverLower(low: DamageReportResult, high: DamageReportResult, what: string): void {
   const h = linesOf(high);
@@ -277,11 +297,6 @@ const activeEntries = (r: DamageReportResult): Entry[] =>
     r.bossPassives,
   ].flatMap((i) => ((i?.entries ?? []) as Entry[]).filter((e) => e.active));
 
-/** Un effet du scénario lit-il le taux critique ? (écart ouvert « plafond du
- *  critique », en fin de fichier) */
-const readsCritRate = (r: DamageReportResult): boolean =>
-  r.attackerAmountStats.includes('ST_CRITICAL_RATE');
-
 // ── Règles sur le calcul complet ────────────────────────────────────────────
 
 describe('propriétés du calcul complet', { timeout: TIMEOUT }, () => {
@@ -310,24 +325,34 @@ describe('propriétés du calcul complet', { timeout: TIMEOUT }, () => {
             expect(st.expectedDamage).toBeLessThanOrEqual(Math.max(...totals) * (1 + 1e-9));
           }
       }),
-      params,
+      params(),
     );
   });
 
-  // Entrées et tables sont gelées (`deepFreeze`) : les modifier lèverait.
-  it('un lien partagé rend le même rapport, sans toucher aux entrées', async () => {
+  // Entrées et tables sont gelées (`deepFreeze`) : les modifier lèverait. La
+  // page met le lien à niveau avant de le lire (`applyZ`), le pont aussi : un
+  // lien d'avant C27 (anciens slugs de stat) rend le rapport d'un lien neuf.
+  it('un lien mis à niveau, ancien ou neuf, rend le même rapport', async () => {
+    const legacy = Object.fromEntries(
+      Object.entries(LEGACY_STAT_SLUGS).map(([old, slug]) => [slug, old]),
+    );
+    const toLegacy = (slug: string) => legacy[slug] ?? slug;
     await fc.assert(
       fc.property(anyScenario, (s) => {
-        const link = LZString.compressToEncodedURIComponent(JSON.stringify(s.z));
-        const z = JSON.parse(
-          LZString.decompressFromEncodedURIComponent(link)!,
-        ) as CalculatorUrlState;
-        expect(z).toEqual(s.z);
-        expect(report({ ...s, z })).toEqual(report(s));
-        const up = upgradeUrlState(z);
-        expect(upgradeUrlState(up)).toEqual(up);
+        const { v = {}, tm, al = [] } = s.z;
+        const old: CalculatorUrlState = {
+          ...s.z,
+          v: Object.fromEntries(Object.entries(v).map(([slug, value]) => [toLegacy(slug), value])),
+          ...(tm !== undefined ? { tm: toLegacy(tm) } : {}),
+          al: al.map(([id, x, main, ...rest]) => [id, x, toLegacy(main), ...rest]) as typeof al,
+        };
+        expect(old.v).toHaveProperty('dmg_boost');
+        const expected = report(s);
+        expect(upgradeUrlState(old)).toEqual(s.z);
+        for (const z of [old, upgradeUrlState(old), upgradeUrlState(s.z)])
+          expect(report({ ...s, z })).toEqual(expected);
       }),
-      params,
+      params(),
     );
   });
 
@@ -349,9 +374,15 @@ describe('propriétés du calcul complet', { timeout: TIMEOUT }, () => {
       fc.property(anyScenario, (drawn) => {
         const s = slug === 'hp' ? { ...drawn, z: { ...drawn.z, h: '100' } } : drawn;
         const more = Math.round((Number(s.z.v![slug]) + step) * 10) / 10;
-        expectNeverLower(report(s), report(withSheet(s, slug, more)), `${slug} +${step}`);
+        const [low, high] = [report(s), report(withSheet(s, slug, more))];
+        expectNeverLower(low, high, `${slug} +${step}`);
+        const chances = critChancesOf(high);
+        for (const [key, chance] of critChancesOf(low)) {
+          if (slug === 'critical_rate') expect(chances.get(key)).toBeGreaterThanOrEqual(chance);
+          else expect(chances.get(key)).toBe(chance);
+        }
       }),
-      params,
+      params(),
     );
   });
 
@@ -365,7 +396,7 @@ describe('propriétés du calcul complet', { timeout: TIMEOUT }, () => {
         const more = Math.round((Number(s.z.tv![key]) + step) * 10) / 10;
         expectNeverLower(report(withTarget(s, key, more)), report(s), `cible ${key} +${step}`);
       }),
-      params,
+      params(),
     );
   });
 
@@ -377,7 +408,7 @@ describe('propriétés du calcul complet', { timeout: TIMEOUT }, () => {
         if (RAISES.includes(chip)) expectNeverLower(off, on, `chip ${chip}`);
         else expectNeverLower(on, off, `chip ${chip}`);
       }),
-      params,
+      params(),
     );
   });
 
@@ -401,7 +432,7 @@ describe('propriétés du calcul complet', { timeout: TIMEOUT }, () => {
         );
         if (!reversed) expectNeverLower(on, off, 'chip t_def');
       }),
-      params,
+      params(),
     );
   });
 
@@ -426,7 +457,7 @@ describe('propriétés du calcul complet', { timeout: TIMEOUT }, () => {
             expect(crit, key).toBeGreaterThanOrEqual(damage);
         }
       }),
-      params,
+      params(),
     );
   });
 
@@ -440,12 +471,16 @@ describe('propriétés du calcul complet', { timeout: TIMEOUT }, () => {
           // Sans le débuff de Pénétration, qui ferait repasser sous 100 %.
           const s = withoutChip(drawn, 'b', 'pen_down');
           const capped = report(withSheet(s, slug, 100));
-          if (slug === 'critical_rate' && readsCritRate(capped)) return;
-          const over = linesOf(report(withSheet(s, slug, 100 + extra)));
+          // Écart ouvert « plafond du critique », en fin de fichier.
+          if (slug === 'critical_rate' && capped.attackerAmountStats.includes('ST_CRITICAL_RATE'))
+            return;
+          const overReport = report(withSheet(s, slug, 100 + extra));
+          const over = linesOf(overReport);
           for (const [key, damage] of linesOf(capped)) expect(over.get(key)).toBe(damage);
+          expect(critChancesOf(overReport)).toEqual(critChancesOf(capped));
         },
       ),
-      params,
+      params(),
     );
   });
 });
@@ -484,7 +519,7 @@ describe('propriétés de la formule', () => {
         expect(damage).toBeGreaterThanOrEqual(1);
         expect(dir * (moved - damage)).toBeGreaterThanOrEqual(0);
       }),
-      pureParams,
+      pureParams(),
     );
   });
 
@@ -495,7 +530,7 @@ describe('propriétés de la formule', () => {
           calcDamageCore({ ...input, piercePowerRate, defense: def });
         expect(at(1000 + over, defense)).toBe(at(1000, input.defense));
       }),
-      pureParams,
+      pureParams(),
     );
   });
 
@@ -511,7 +546,7 @@ describe('propriétés de la formule', () => {
         expect(branches.reduce((p, b) => p + b.probability, 0)).toBeCloseTo(1, 9);
         expect(branches.some((b) => b.branch === 'critical')).toBe(!cannotCrit);
       }),
-      pureParams,
+      pureParams(),
     );
   });
 
@@ -522,7 +557,7 @@ describe('propriétés de la formule', () => {
         expect(last).toBeGreaterThanOrEqual(hit);
         expect(before + last).toBe(Math.max(total, before + hit));
       }),
-      pureParams,
+      pureParams(),
     );
   });
 
@@ -538,7 +573,7 @@ describe('propriétés de la formule', () => {
         expect(tick(reduce, c.defense, c.attackStat + step)).toBeGreaterThanOrEqual(base);
         expect(tick(900 + step)).toBe(tick(900));
       }),
-      pureParams,
+      pureParams(),
     );
   });
 
@@ -551,7 +586,7 @@ describe('propriétés de la formule', () => {
         expect(checkResistThreshold(eff, res + step)).toBeGreaterThanOrEqual(t);
         expect(checkResistThreshold(eff + step, res)).toBeLessThanOrEqual(t);
       }),
-      pureParams,
+      pureParams(),
     );
   });
 
@@ -568,7 +603,7 @@ describe('propriétés de la formule', () => {
           expect(r.remaining + shared).toBe(damage);
         },
       ),
-      pureParams,
+      pureParams(),
     );
   });
 
@@ -596,7 +631,7 @@ describe('propriétés de la formule', () => {
           expect(combat).toBe(sheetValue);
         },
       ),
-      pureParams,
+      pureParams(),
     );
   });
 });
