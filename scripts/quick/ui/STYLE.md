@@ -828,39 +828,50 @@ sa fin, sa sortie n'est pas rejouée.
 
 ## Publication — croquis
 
-### Bannières (1200 px, fait — B35)
-
-Les fenêtres de recrutement de la home (`banner.json`), et ce que la table du
-jeu en sait de plus. Croquis du rendu :
+### Codes promo (refait le 31/12)
 
 ```
-.head  Bannières — Les fenêtres de recrutement que montre la home. Rien ne s'écrit à la saisie…
-.savebar   2 changements · 1 refus   [Annuler] [Enregistrer]   (la liste entière part : fichier, R2, commit)
-.card « Dans le jeu »  card-head : titre · badge edit « 2 à insérer » · badge warn « 1 à aligner » … [Tout insérer] (absent sans rien d'insérable)
-   une ligne par fenêtre (.b-win), les manquantes puis les dérives de fin :
-     vignette 32 px · nom EN du roster · badge du type (pickup, seasonal, fes, « seasonal · sélection »…) · « 2026-10-20 → 2026-11-17 » · badge de statut … [Insérer]
-     un perso hors du roster du site : son id, badge ko « hors roster », [Insérer] éteint
-     vignette · nom · badge du type · « 2026-09-08 → fin curée 2026-10-05, jeu 2026-10-06 » … [Aligner sur le jeu]
-   rien à proposer : « Les bannières du jeu sont toutes dans la liste. » ; sans table du jeu : le message du serveur, en texte atténué (pas en rouge)
-   insérer et aligner sont des changements EN ATTENTE : la ligne quitte la carte et entre dans la liste, rien ne s'écrit avant « Enregistrer »
-.card  card-head : « 52 bannières » · badges « 2 actives » · « 1 à venir » · « 1 brouillon » · « 49 expirées » … [☑ masquer les expirées] [＋ bannière]
-   table, récent → ancien :  vignette 32 px + [nom affiché 30ch] | [début, date] | [fin, date] | statut | ✕
-     statut : badge ok « active · 12 j restants » (« dernier jour » à zéro) · badge upcoming « à venir · dans 5 j » · badge expired « expirée » (ligne à 50 %) · badge warn « brouillon » (sans dates)
-              puis badge edit « nouvelle » ou « modifiée », et badge ko « refusée » (`title` = le refus ; les champs de la ligne bordés de rouge)
-     « masquer les expirées » est coché d'office ; une ligne expirée qui porte un changement ou un refus reste à l'écran
-     « ＋ bannière » pose une ligne en tête : [Chercher un perso…] et sa liste de suggestions du roster (.picker + .results, à partir de deux lettres, ceux qui commencent par la saisie d'abord ; Entrée prend la première) ; le perso choisi, la ligne montre sa vignette et son nom prérempli, sans dates = brouillon
-   .empty « Aucune bannière active ou à venir — 50 expirées masquées. »
+.card.pad « Ajouter un code », une ligne : [Code] [Début : aujourd'hui] [Fin] [Récompense, recherche] [Quantité] [＋ Récompense] [Ajouter]
+   une seule récompense choisie part avec « Ajouter » ; « ＋ Récompense » la pose en .chip et laisse en choisir une autre
+table : Code · Récompenses (icône, nom, ×n) · Période · État · ✕ (confirmé : le code quitte le site aussitôt)
+   l'état en clair, SANS couleur : « jusqu'à ce soir », « jusqu'à demain », « encore 31 jours », « dans 2 jours », « expiré »
+[Voir les 106 codes expirés]   repliés d'office
 ```
 
-Le diff vient du serveur (`/api/banners/state` : `missing`, `drift`), la page
-n'y retire que ce que la liste en cours porte déjà. Le statut se lit au jour
-UTC du serveur (`today`), la règle de la home. Une frappe ne redessine pas la
-ligne (le champ garde le curseur) : son statut, le résumé, la carte du jeu et
-la savebar suivent. La table ne défile en largeur que sous 760 px — au-dessus,
-la liste de suggestions sort de la table au lieu d'y être rognée. La cellule
-du ✕ est `td.b-del`, pas `td.actions` : `.actions` est une rangée flex, et une
-cellule qui n'en est plus une décale son filet. Quitter l'onglet avec des
-changements en attente demande confirmation (`canLeave`).
+Pas de savebar : chaque geste part sur R2, conditionnel au jeton lu (`couponsEtag`). Un
+refus relit la liste et garde la saisie.
+
+### Bannières (refait le 31/12)
+
+```
+.savebar   2 changements · 1 refus   [Annuler] [Enregistrer]
+.b-top   ● Toutes les bannières du jeu sont dans la liste.   …   [＋ Bannière]
+   ambre « Le jeu annonce autre chose que notre liste. » ; sans données du jeu, le message du serveur, sans point
+.card « Annoncées par le jeu » — seulement s'il manque quelque chose : badges « 2 à ajouter », « 1 à corriger » … [Tout ajouter]
+   une ligne par fenêtre : vignette · nom · type · dates · [Ajouter] (éteint : « pas encore sur le site ») ; une fin qui diffère : [Prendre la fin du jeu]
+table, récent → ancien : vignette + [nom affiché] · [début] · [fin] · état · ✕
+   état : « encore 12 jours », « dernier jour », « dans 5 jours », « terminée », « sans dates » ; puis nouvelle, modifiée, refusée
+   « ＋ Bannière » : une ligne en tête, qui cherche son héros dans le roster
+[Voir les 61 bannières terminées]   repliées ; une terminée qui porte un changement ou un refus reste à l'écran
+```
+
+`GET /api/banners/state` donne la liste, le jour UTC, le roster et l'écart au jeu
+(`missing`, `drift`), moins ce que la liste en cours porte déjà. La fin est EXCLUSIVE,
+comme sur l'accueil du site. Ajouter et corriger sont des changements en attente : rien
+ne part avant « Enregistrer », qui envoie la liste entière et l'état lu (`was`).
+
+### 4-comics (refait le 31/12)
+
+```
+.drop   Glisser les planches ici, ou cliquer
+#k-box, seulement avec des planches :
+   « Langue des fichiers qui ne la disent pas » [EN ▾]   seulement s'il y en a
+   table groupée par BD (« 4comic_112  sans KR ») : image · nom du fichier · [langue ▾] « lue dans le nom » / « à vérifier » (bord ambre) · ✕
+   [Publier 3 planches]
+```
+
+Le rangement est `groupByStem` (`comics-group.mjs`), celui du serveur. Un envoi trop
+lourd est refusé avant de partir.
 
 ### Événements (`wide`, fait — F23)
 

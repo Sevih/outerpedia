@@ -8,7 +8,7 @@ import { groupByStem, splitComicName } from '../comics-group.mjs';
 // `select` « langue par défaut ».
 let files = [];
 
-/** Les BD à l'écran : une ligne par radical, une case par langue. */
+/** Les BD à l'écran : un groupe par radical, une planche par langue. */
 const groups = () => groupByStem(files, state.langs, $('k-lang').value);
 
 /** Ce qui part : les planches de chaque langue, sans ce qui ne sert qu'à l'écran. */
@@ -23,58 +23,57 @@ const batchesOf = (rows) =>
     }))
     .filter((b) => b.files.length);
 
-const slot = (f, lang) => {
-  // Une case vide n'est pas une erreur : une BD ne sort pas toujours partout.
-  if (!f) return `<div class="k-slot"><div class="k-thumb empty">${lang} — manquant</div></div>`;
+/** Le nom ne porte pas de langue, et personne ne l'a choisie : c'est celle par défaut. */
+const guessed = (f) => !f.lang && !splitComicName(f.name, state.langs).lang;
+
+const line = (f, lang) => {
   const i = files.indexOf(f);
   const name = esc(f.name);
-  // Ni suffixe ni correction : la langue n'est que celle par défaut, à vérifier.
-  const guess = !f.lang && !splitComicName(f.name, state.langs).lang;
   const options = state.langs
     .map((l) => `<option${l === lang ? ' selected' : ''}>${l}</option>`)
     .join('');
-  return `<div class="k-slot">
-    <div class="k-thumb">
-      <img data-i="${i}" alt="" />
-      <button class="btn icon" data-rm="${i}" title="Retirer cette planche" aria-label="Retirer ${name}">✕</button>
-    </div>
-    <select data-i="${i}" aria-label="Langue de ${name}"${
-      guess ? ' class="guess" title="Langue par défaut : le nom ne porte pas de suffixe"' : ''
-    }>${options}</select>
-    <span class="k-name" title="${name}">${name}</span>
-  </div>`;
+  return `<tr>
+    <td class="k-thumb"><img data-i="${i}" alt="" /></td>
+    <td class="mono k-name">${name}</td>
+    <td class="k-lang"><select data-i="${i}" aria-label="Langue de ${name}"${guessed(f) ? ' class="guess"' : ''}>${options}</select>
+      <span class="lbl">${guessed(f) ? 'à vérifier' : f.lang ? '' : 'lue dans le nom'}</span></td>
+    <td class="k-del"><button class="btn icon" data-rm="${i}" title="Retirer" aria-label="Retirer ${name}">✕</button></td>
+  </tr>`;
 };
 
+const table = $('k-box').querySelector('table');
 const renderFiles = () => {
   const rows = groups();
-  $('k-empty').hidden = files.length > 0;
-  $('k-rows').innerHTML = rows
-    .map(
-      (g) => `<div class="k-row">
-        <strong class="k-stem">${esc(g.stem)}</strong>
-        ${state.langs.map((l) => slot(g.slots[l], l)).join('')}
-      </div>`,
-    )
-    .join('');
+  $('k-box').hidden = !files.length;
+  $('k-default').hidden = !files.some(guessed);
+  for (const body of [...table.tBodies]) body.remove();
+  table.insertAdjacentHTML(
+    'beforeend',
+    rows
+      .map((g) => {
+        const missing = state.langs.filter((l) => !g.slots[l]);
+        return `<tbody><tr class="k-group"><th colspan="4" scope="rowgroup">${esc(g.stem)}${
+          missing.length ? `<span class="lbl">sans ${missing.join(' ni ')}</span>` : ''
+        }</th></tr>${state.langs.flatMap((l) => (g.slots[l] ? [line(g.slots[l], l)] : [])).join('')}</tbody>`;
+      })
+      .join(''),
+  );
   // La vignette est l'image déjà lue : posée par propriété, pour ne pas faire
   // transiter des mégaoctets de base64 par le HTML de la liste.
-  for (const img of $('k-rows').querySelectorAll('img')) {
+  for (const img of table.querySelectorAll('img')) {
     const f = files[Number(img.dataset.i)];
     img.src = `data:${f.type};base64,${f.data}`;
   }
-  const langs = state.langs.filter((l) => rows.some((g) => g.slots[l]));
-  $('k-send').textContent = files.length
-    ? `Publier ${files.length} planche${files.length > 1 ? 's' : ''} — ${rows.length} BD (${langs.join(', ')})`
-    : 'Publier les planches';
+  $('k-send').textContent = `Publier ${files.length} planche${files.length > 1 ? 's' : ''}`;
 };
 
-$('k-rows').onclick = (e) => {
+table.onclick = (e) => {
   const b = e.target.closest('button[data-rm]');
   if (!b) return;
   files.splice(Number(b.dataset.rm), 1);
   renderFiles();
 };
-$('k-rows').onchange = (e) => {
+table.onchange = (e) => {
   const s = e.target.closest('select[data-i]');
   if (!s) return;
   files[Number(s.dataset.i)].lang = s.value;

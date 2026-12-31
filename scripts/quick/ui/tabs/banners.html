@@ -5,35 +5,34 @@
     <button class="btn primary" id="b-save" disabled>Enregistrer</button>
   </div>
 
-  <div class="card" aria-label="Dans le jeu">
+  <div class="b-top">
+    <span id="b-say" role="status">Lecture…</span>
+    <button class="btn ghost" id="b-add">＋ Bannière</button>
+  </div>
+
+  <div class="card" id="b-game-card" aria-labelledby="b-game-t" hidden>
     <div class="card-head">
-      <strong>Dans le jeu</strong>
+      <strong id="b-game-t">Annoncées par le jeu</strong>
       <span id="b-game-count"></span>
-      <button class="btn ghost sm" id="b-insert-all" hidden>Tout insérer</button>
+      <button class="btn ghost sm" id="b-insert-all" hidden>Tout ajouter</button>
     </div>
     <div class="b-game" id="b-game"></div>
   </div>
 
-  <div class="card" aria-label="Bannières curées">
-    <div class="card-head">
-      <span id="b-summary"></span>
-      <label class="check"><input type="checkbox" id="b-hide" checked />masquer les expirées</label>
-      <button class="btn ghost sm" id="b-add">＋ bannière</button>
-    </div>
-    <div class="scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>Perso et nom affiché</th>
-            <th>Début</th>
-            <th>Fin</th>
-            <th>Statut</th>
-            <th><span class="sr">Actions</span></th>
-          </tr>
-        </thead>
-        <tbody id="b-list"></tbody>
-      </table>
-    </div>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Héros et nom affiché</th>
+          <th>Début</th>
+          <th>Fin</th>
+          <th>État</th>
+          <th><span class="sr">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody id="b-list"></tbody>
+    </table>
     <div class="empty" id="b-empty" hidden></div>
   </div>
+  <button class="btn quiet b-old" id="b-old" hidden></button>
 </section>

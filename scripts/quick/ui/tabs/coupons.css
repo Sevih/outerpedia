@@ -1,21 +1,25 @@
-/* Onglet « Codes promo » : le formulaire en grille, la table des codes. */
+/* Onglet « Codes promo » : l'ajout sur une ligne, la table des codes. */
 #tab-coupons .picker .results div span {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-#tab-coupons td.period {
+#tab-coupons td.period,
+#tab-coupons tr.expired td {
   color: var(--content-muted);
+}
+#tab-coupons td.period,
+#tab-coupons td.state {
   white-space: nowrap;
 }
-#tab-coupons td.actions {
+#tab-coupons td.c-del {
   width: 48px;
   text-align: right;
   padding-top: 4px;
   padding-bottom: 4px;
 }
-#tab-coupons tr.expired td {
-  color: var(--content-muted);
-}
 #tab-coupons tr.expired .ico {
   opacity: 0.6;
+}
+#tab-coupons .c-old {
+  align-self: flex-start;
 }

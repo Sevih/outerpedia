@@ -31,7 +31,7 @@ let heroes = new Map();
 let rows = [];
 let removed = []; // bannières du disque retirées, pas encore enregistrées
 let issues = new Map(); // clé de ligne → le refus du dernier enregistrement
-let offered = { missing: [], drift: [] }; // ce que la carte « Dans le jeu » propose
+let offered = { missing: [], drift: [] }; // ce que la carte « Annoncées par le jeu » propose
 let seq = 0;
 let drawnBase = state.imgBase; // la base du dernier dessin (cf. `init`)
 
@@ -85,30 +85,30 @@ function statusOf(b) {
 function statusBadge(b) {
   const status = statusOf(b);
   if (status === 'draft')
-    return '<span class="badge warn" title="Sans dates : refusée à l’enregistrement">brouillon</span>';
+    return '<span class="badge warn" title="Refusée à l’enregistrement">sans dates</span>';
   if (status === 'upcoming')
-    return `<span class="badge upcoming">à venir · dans ${days(data.today, b.start)} j</span>`;
-  if (status === 'expired') return '<span class="badge expired">expirée</span>';
+    return `<span class="badge upcoming">dans ${plural(days(data.today, b.start), 'jour')}</span>`;
+  if (status === 'expired') return '<span class="badge expired">terminée</span>';
   const left = days(data.today, b.end);
-  return `<span class="badge active">active · ${left > 1 ? `${left} j restants` : 'dernier jour'}</span>`;
+  return `<span class="badge active">${left > 1 ? `encore ${left} jours` : 'dernier jour'}</span>`;
 }
 
 /** La vignette d'un perso : complète s'il est du roster, neutre sinon. */
 const tile = (id, px) => heroTile(state, heroes.get(id) ?? { id }, { px });
 
-// ------------------------------------------------------ la carte « Dans le jeu »
+// ------------------------------------------------------ la carte « Annoncées par le jeu »
 const typeBadge = (type) => `<span class="badge">${esc(TYPES[type] ?? type)}</span>`;
 
 // Un perso de la table que le site n'a pas intégré se montre, sans s'insérer :
 // la home ne saurait pas l'afficher.
 const OFF_ROSTER =
-  '<span class="badge ko" title="Ce perso n’est pas dans le roster du site : la home ne saurait pas l’afficher.">hors roster</span>';
+  '<span class="badge ko" title="Ce héros n’est pas encore sur le site : l’accueil ne saurait pas l’afficher.">pas encore sur le site</span>';
 
 const missingLine = (w, i) =>
-  `<li class="b-win">${tile(w.characterId, 32)}<span class="b-name">${esc(names.get(w.characterId) ?? w.characterId)}</span>${w.unknown ? OFF_ROSTER : ''}${typeBadge(w.type)}<span class="b-period">${esc(w.start)} → ${esc(w.end)}</span>${statusBadge(w)}<button class="btn ghost sm" data-insert="${i}"${w.unknown ? ' disabled' : ''}>Insérer</button></li>`;
+  `<li class="b-win">${tile(w.characterId, 32)}<span class="b-name">${esc(names.get(w.characterId) ?? w.characterId)}</span>${w.unknown ? OFF_ROSTER : ''}${typeBadge(w.type)}<span class="b-period">${esc(w.start)} → ${esc(w.end)}</span>${statusBadge(w)}<button class="btn ghost sm" data-insert="${i}"${w.unknown ? ' disabled' : ''}>Ajouter</button></li>`;
 
 const driftLine = (d, i) =>
-  `<li class="b-win">${tile(d.id, 32)}<span class="b-name">${esc(d.row.name || d.name)}</span>${typeBadge(d.type)}<span class="b-period">${esc(d.start)} → fin curée <strong>${esc(d.row.end || 'vide')}</strong>, jeu <strong>${esc(d.game)}</strong></span><button class="btn ghost sm" data-align="${i}">Aligner sur le jeu</button></li>`;
+  `<li class="b-win">${tile(d.id, 32)}<span class="b-name">${esc(d.row.name || d.name)}</span>${typeBadge(d.type)}<span class="b-period">${esc(d.start)} → fin chez nous <strong>${esc(d.row.end || 'vide')}</strong>, dans le jeu <strong>${esc(d.game)}</strong></span><button class="btn ghost sm" data-align="${i}">Prendre la fin du jeu</button></li>`;
 
 /**
  * Ce que le serveur propose, moins ce que la liste en cours porte déjà : une
@@ -121,7 +121,9 @@ function renderGame() {
     offered = { missing: [], drift: [] };
     $('b-game-count').innerHTML = '';
     $('b-insert-all').hidden = true;
-    box.innerHTML = `<p class="b-note">${esc(data.gameError ?? 'Pas de données du jeu.')}</p>`;
+    box.innerHTML = '';
+    $('b-game-card').hidden = true;
+    say('', data.gameError ?? 'Pas de données du jeu.');
     return;
   }
   offered = {
@@ -136,14 +138,21 @@ function renderGame() {
   };
   const { missing, drift } = offered;
   $('b-game-count').innerHTML =
-    (missing.length ? `<span class="badge edit">${missing.length} à insérer</span>` : '') +
-    (drift.length ? `<span class="badge warn">${drift.length} à aligner</span>` : '');
+    (missing.length ? `<span class="badge edit">${missing.length} à ajouter</span>` : '') +
+    (drift.length ? `<span class="badge warn">${drift.length} à corriger</span>` : '');
   $('b-insert-all').hidden = !missing.some((w) => !w.unknown);
-  box.innerHTML =
-    missing.length || drift.length
-      ? `<ul class="b-wins">${missing.map(missingLine).join('')}${drift.map(driftLine).join('')}</ul>`
-      : '<p class="b-note">Les bannières du jeu sont toutes dans la liste.</p>';
+  const todo = missing.length + drift.length;
+  $('b-game-card').hidden = !todo;
+  box.innerHTML = todo
+    ? `<ul class="b-wins">${missing.map(missingLine).join('')}${drift.map(driftLine).join('')}</ul>`
+    : '';
+  if (todo) say('warn', 'Le jeu annonce autre chose que notre liste.');
+  else say('ok', 'Toutes les bannières du jeu sont dans la liste.');
 }
+
+/** L'état de la liste face au jeu, en une phrase. */
+const say = (dot, text) =>
+  ($('b-say').innerHTML = `<i class="dot ${dot}" aria-hidden="true"></i>${esc(text)}`);
 
 /** Ajoute à la liste curée des fenêtres du jeu : le nom du roster, leurs dates. */
 function insert(windows) {
@@ -177,13 +186,13 @@ $('b-game').onclick = (e) => {
 $('b-insert-all').onclick = () => insert(offered.missing);
 
 // ------------------------------------------------------ la liste curée
+let old = false; // les terminées, montrées
 /**
  * Une ligne expirée se masque, sauf si elle porte un changement ou un refus :
  * une fenêtre insérée ou alignée qui vient de finir ne disparaît pas sous le
  * clic.
  */
-const shown = (r) =>
-  !$('b-hide').checked || statusOf(r) !== 'expired' || changed(r) || issues.has(r.key);
+const shown = (r) => old || statusOf(r) !== 'expired' || changed(r) || issues.has(r.key);
 
 const statusCell = (r) =>
   `<span class="b-badges">${statusBadge(r)}${
@@ -204,7 +213,7 @@ const rowClass = (r) =>
 const who = (r) =>
   r.id
     ? `<div class="b-who">${tile(r.id, 32)}<input class="w-search" data-f="name" value="${esc(r.name)}" aria-label="Nom affiché" autocomplete="off" /></div>`
-    : `<div class="b-who picker"><input class="w-search" data-pick placeholder="Chercher un perso…" aria-label="Perso de la bannière" autocomplete="off" /><div class="results" hidden></div></div>`;
+    : `<div class="b-who picker"><input class="w-search" data-pick placeholder="Chercher un héros…" aria-label="Héros de la bannière" autocomplete="off" /><div class="results" hidden></div></div>`;
 
 const rowHtml = (r) => `<tr data-key="${r.key}" class="${rowClass(r)}">
     <td>${who(r)}</td>
@@ -214,29 +223,17 @@ const rowHtml = (r) => `<tr data-key="${r.key}" class="${rowClass(r)}">
     <td class="b-del"><button class="btn icon" data-del title="Retirer" aria-label="Retirer ${esc(r.name || 'la ligne')}">✕</button></td>
   </tr>`;
 
-function renderSummary() {
-  const count = (status) => rows.filter((r) => statusOf(r) === status).length;
-  const badge = (status, cls, one, many) => {
-    const n = count(status);
-    return n ? `<span class="badge ${cls}">${n} ${n > 1 ? many : one}</span>` : '';
-  };
-  $('b-summary').innerHTML =
-    `<strong>${plural(rows.length, 'bannière')}</strong>` +
-    badge('active', 'active', 'active', 'actives') +
-    badge('upcoming', 'upcoming', 'à venir', 'à venir') +
-    badge('draft', 'warn', 'brouillon', 'brouillons') +
-    badge('expired', 'expired', 'expirée', 'expirées');
-}
-
 function renderList() {
   const visible = rows.filter(shown);
   drawnBase = state.imgBase;
   $('b-list').innerHTML = visible.map(rowHtml).join('');
-  renderSummary();
-  const hidden = rows.length - visible.length;
+  const over = rows.filter((x) => statusOf(x) === 'expired').length;
+  $('b-old').hidden = !over;
+  $('b-old').textContent =
+    `${old ? 'Masquer' : 'Voir'} ${over > 1 ? `les ${over} bannières terminées` : 'la bannière terminée'}`;
   $('b-empty').hidden = visible.length > 0;
-  $('b-empty').textContent = hidden
-    ? `Aucune bannière active ou à venir — ${plural(hidden, 'expirée')} masquée${hidden > 1 ? 's' : ''}.`
+  $('b-empty').textContent = rows.length
+    ? 'Aucune bannière en cours ni à venir.'
     : 'Aucune bannière.';
 }
 
@@ -295,7 +292,6 @@ $('b-list').oninput = (e) => {
   const tr = el.closest('tr');
   tr.className = rowClass(row);
   tr.querySelector('.b-status').innerHTML = statusCell(row);
-  renderSummary();
   renderGame();
   refreshBar();
 };
@@ -331,7 +327,10 @@ $('b-add').onclick = () => {
   $('b-list').querySelector('[data-pick]')?.focus();
 };
 
-$('b-hide').onchange = renderList;
+$('b-old').onclick = () => {
+  old = !old;
+  renderList();
+};
 
 $('b-reset').onclick = () => {
   if (!canDiscard(pending())) return;

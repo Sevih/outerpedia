@@ -6,29 +6,33 @@ let pending = []; // récompenses du code en cours de saisie
 const rewardName = (id) => state.rewards.find((r) => r.id === id)?.name ?? id;
 const rewardIcon = (id) => itemIcon(state.rewards.find((r) => r.id === id)?.icon);
 
+/** Le jour, en UTC : la règle du site. */
+const today = () => new Date().toISOString().slice(0, 10);
+const days = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
+const fr = (iso) => iso.split('-').reverse().join('/');
+const plural = (n) => `${n} jour${n > 1 ? 's' : ''}`;
+
+/** À venir, actif, expiré — et ce qu'il en reste. Un code qui se termine, c'est normal : pas de couleur. */
 function status(c) {
-  const today = new Date().toISOString().slice(0, 10);
-  if (today < c.start) return ['upcoming', 'à venir'];
-  if (today > c.end) return ['expired', 'expiré'];
-  return ['active', 'actif'];
+  const now = today();
+  if (now < c.start) return ['upcoming', `dans ${plural(days(now, c.start))}`];
+  if (now > c.end) return ['expired', 'expiré'];
+  const left = days(now, c.end);
+  return ['active', ['jusqu’à ce soir', 'jusqu’à demain'][left] ?? `encore ${plural(left)}`];
 }
+
+let old = false; // les codes expirés, montrés
 
 function renderCoupons() {
   const order = { active: 0, upcoming: 1, expired: 2 };
-  const rows = [...state.coupons].sort(
+  const all = [...state.coupons].sort(
     (a, b) => order[status(a)[0]] - order[status(b)[0]] || b.start.localeCompare(a.start),
   );
-  const count = (k) => rows.filter((c) => status(c)[0] === k).length;
-  const plural = (n, one, many) => `${n} ${n > 1 ? many : one}`;
-  $('c-summary').innerHTML =
-    `<strong>${plural(rows.length, 'code', 'codes')}</strong>` +
-    (count('active')
-      ? `<span class="badge active">${plural(count('active'), 'actif', 'actifs')}</span>`
-      : '') +
-    (count('upcoming') ? `<span class="badge upcoming">${count('upcoming')} à venir</span>` : '') +
-    (count('expired')
-      ? `<span class="badge expired">${plural(count('expired'), 'expiré', 'expirés')}</span>`
-      : '');
+  const over = all.filter((c) => status(c)[0] === 'expired').length;
+  const rows = old ? all : all.slice(0, all.length - over);
+  $('c-old').hidden = !over;
+  $('c-old').textContent =
+    `${old ? 'Masquer' : 'Voir'} ${over > 1 ? `les ${over} codes expirés` : 'le code expiré'}`;
   $('c-empty').hidden = rows.length > 0;
   $('c-list').innerHTML = rows
     .map((c) => {
@@ -38,10 +42,10 @@ function renderCoupons() {
         .join(' ');
       return `<tr class="${cls}">
         <td class="code">${c.code}</td>
-        <td class="period">${c.start} → ${c.end}</td>
         <td><div class="rws">${rewards}</div></td>
-        <td><span class="badge ${cls}">${label}</span></td>
-        <td class="actions"><button class="btn icon" data-del="${c.code}" title="Supprimer" aria-label="Supprimer ${c.code}">✕</button></td>
+        <td class="period">${fr(c.start)} au ${fr(c.end)}</td>
+        <td class="state">${label}</td>
+        <td class="c-del"><button class="btn icon" data-del="${c.code}" title="Supprimer" aria-label="Supprimer ${c.code}">✕</button></td>
       </tr>`;
     })
     .join('');
@@ -52,6 +56,10 @@ function renderCoupons() {
         save(state.coupons.filter((c) => c.code !== b.dataset.del));
     };
 }
+$('c-old').onclick = () => {
+  old = !old;
+  renderCoupons();
+};
 
 function renderChips() {
   $('c-chips').innerHTML = pending
@@ -95,12 +103,17 @@ $('c-reward').oninput = async () => {
     };
 };
 
-$('c-add-reward').onclick = () => {
-  if (!chosen) return log(['Choisir une récompense dans la liste.'], false);
+/** La récompense choisie passe dans celles du code. */
+function takeReward() {
+  if (!chosen) return false;
   pending.push({ id: chosen, qty: $('c-qty').value.trim() || '1' });
   chosen = null;
   $('c-reward').value = '';
   renderChips();
+  return true;
+}
+$('c-add-reward').onclick = () => {
+  if (!takeReward()) log(['Choisir une récompense dans la liste.'], false);
 };
 
 /**
@@ -137,6 +150,9 @@ $('c-add').onclick = async () => {
   const code = $('c-code').value.trim().toUpperCase();
   if (!code || !$('c-start').value || !$('c-end').value)
     return log(['Code, début et fin sont requis.'], false);
+  // Une seule récompense : pas besoin de « ＋ Récompense ». Un nom tapé sans choisir n'est pas perdu en silence.
+  if (!takeReward() && $('c-reward').value.trim())
+    return log(['Choisir la récompense dans la liste.'], false);
   if (!pending.length) return log(['Au moins une récompense est requise.'], false);
   const added = {
     code,
@@ -152,9 +168,10 @@ $('c-add').onclick = async () => {
 
 sections.register('coupons', {
   async init() {
+    $('c-start').value = today();
     await stateLoaded;
     if (state.couponsError) {
-      log([`${state.couponsError} — instantané local affiché, enregistrement bloqué.`], false);
+      log([`${state.couponsError} : copie de ce poste affichée, ajout bloqué.`], false);
       $('c-add').disabled = true;
     } else if (state.couponsRefreshed)
       log(

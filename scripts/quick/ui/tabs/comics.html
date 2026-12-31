@@ -1,39 +1,41 @@
 <section id="tab-comics" hidden>
-  <div class="card pad" aria-label="Déposer">
-    <div class="form">
-      <div class="drop grow" id="k-drop">
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 16V4M6 10l6-6 6 6M4 20h16" />
-        </svg>
-        <span
-          >Glisser les planches ici (ou cliquer) — png, jpg, webp · plusieurs BD et plusieurs
-          langues à la fois</span
-        >
-      </div>
-      <div class="field">
-        <label for="k-lang">Langue par défaut (sans suffixe)</label>
-        <select id="k-lang"></select>
-      </div>
-    </div>
-  </div>
+  <button class="drop" type="button" id="k-drop">
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 16V4M6 10l6-6 6 6M4 20h16" />
+    </svg>
+    <span>Glisser les planches ici, ou cliquer</span>
+    <span class="lbl">png, jpg ou webp, plusieurs à la fois</span>
+  </button>
   <input type="file" id="k-file" accept="image/png,image/jpeg,image/webp" multiple hidden />
 
-  <div class="card" aria-label="Planches choisies">
-    <!-- Une ligne par BD (son radical), une case par langue : posé par `comics.js`. -->
-    <div id="k-rows"></div>
-    <div class="empty" id="k-empty">Aucune planche choisie.</div>
-    <div class="card-foot">
-      <button class="btn primary" id="k-send">Publier les planches</button>
+  <div class="k-list" id="k-box" hidden>
+    <div class="k-default" id="k-default">
+      <label for="k-lang">Langue des fichiers qui ne la disent pas</label>
+      <select id="k-lang"></select>
     </div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="sr">Image</span></th>
+            <th>Fichier</th>
+            <th>Langue</th>
+            <th><span class="sr">Actions</span></th>
+          </tr>
+        </thead>
+        <!-- Un tbody par BD (son radical) : posé par `comics.js`. -->
+      </table>
+    </div>
+    <button class="btn primary" id="k-send">Publier</button>
   </div>
 </section>

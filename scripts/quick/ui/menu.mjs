@@ -122,6 +122,7 @@ export const GROUPS = [
         sub: 'En ligne moins de 10 minutes après l’ajout',
         help: [
           'Un code ajouté part tout de suite en ligne, puis s’enregistre. « Pousser » reconstruit aussi le site.',
+          'Plusieurs récompenses : « ＋ Récompense » après chacune.',
         ],
       },
       {

@@ -31,7 +31,7 @@ afterEach(async () => {
   for (const w of windows.splice(0)) await w.happyDOM.close();
 });
 
-async function coupons(saved: (list: Code[], etag: string) => unknown) {
+async function coupons(saved: (list: Code[], etag: string) => unknown, list = [OLD]) {
   vi.resetModules();
   const window = new Window({ url: 'http://localhost:4747/#coupons' });
   windows.push(window);
@@ -41,7 +41,7 @@ async function coupons(saved: (list: Code[], etag: string) => unknown) {
     /<script[\s\S]*?<\/script>/g,
     '',
   );
-  const live = { list: [OLD], etag: 'e1' };
+  const live = { list, etag: 'e1' };
   const sent: { list: Code[]; etag: string }[] = [];
   const answer = (data: unknown) => {
     const bytes = new TextEncoder().encode(JSON.stringify(data));
@@ -103,6 +103,10 @@ async function coupons(saved: (list: Code[], etag: string) => unknown) {
     confirm,
     settle,
     window,
+    all: (q: string) => [...document.querySelectorAll(q)],
+    /** Le code, sa période, son état. */
+    cells: (row: { querySelector: (q: string) => { textContent: string } | null }) =>
+      ['.code', '.period', '.state'].map((c) => row.querySelector(c)?.textContent),
     codes: () => [...document.querySelectorAll('#c-list .code')].map((c) => c.textContent),
     search: async (q: string) => {
       el('c-reward').value = q;
@@ -191,6 +195,51 @@ describe('Codes promo — la page, sur le vrai markup', () => {
     const gone = await coupons(() => ({ ok: false, log: ['git a échoué'], etag: 'e2' }));
     await gone.remove('OLD');
     expect(gone.codes()).toEqual([]);
+  });
+});
+
+describe('Codes promo — la liste', () => {
+  it('les expirés sont repliés, l’état se dit en clair et sans couleur', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.parse('2026-12-31T12:00:00Z') });
+    try {
+      const page = await coupons(refused, [
+        { ...OLD, code: 'GONE', end: '2026-12-30' },
+        { ...OLD, code: 'TODAY', end: '2026-12-31' },
+        { ...OLD, code: 'TOMORROW', end: '2027-01-01' },
+        { ...OLD, code: 'LONG', end: '2027-01-31' },
+        { ...OLD, code: 'NEXT', start: '2027-01-02', end: '2027-01-31' },
+      ]);
+      const states = () => page.all('#c-list tr').map((r) => page.cells(r));
+      expect(states()).toEqual([
+        ['TODAY', '01/12/2026 au 31/12/2026', 'jusqu’à ce soir'],
+        ['TOMORROW', '01/12/2026 au 01/01/2027', 'jusqu’à demain'],
+        ['LONG', '01/12/2026 au 31/01/2027', 'encore 31 jours'],
+        ['NEXT', '02/01/2027 au 31/01/2027', 'dans 2 jours'],
+      ]);
+      expect(page.all('#c-list .badge')).toEqual([]);
+      expect(page.el('c-start').value).toBe('2026-12-31');
+      expect(page.el('c-old').textContent).toBe('Voir le code expiré');
+      page.el('c-old').click();
+      expect(states().at(-1)).toEqual(['GONE', '01/12/2026 au 30/12/2026', 'expiré']);
+      expect(page.el('c-old').textContent).toBe('Masquer le code expiré');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('une seule récompense part sans « ＋ Récompense » ; un nom non choisi est refusé', async () => {
+    const page = await coupons(() => ({ ok: true, log: ['fait'], etag: 'e2' }));
+    page.el('c-code').value = 'one';
+    page.el('c-end').value = '2099-01-01';
+    await page.search('gold');
+    page.el('c-add').click();
+    await page.settle();
+    expect(page.sent).toEqual([]);
+    (page.el('c-results').children[0] as unknown as HTMLElement).click();
+    page.el('c-qty').value = '30';
+    page.el('c-add').click();
+    await page.settle();
+    expect(page.sent[0].list[0]).toMatchObject({ code: 'ONE', description: { g: '30' } });
   });
 });
 

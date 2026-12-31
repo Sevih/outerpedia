@@ -870,7 +870,7 @@ body:not([data-tr]) [data-tally] {
 .card .empty {
   margin: 14px 20px;
 }
-.card .scroll {
+.scroll {
   overflow-x: auto;
 }
 
