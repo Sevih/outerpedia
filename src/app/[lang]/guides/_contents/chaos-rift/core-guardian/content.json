@@ -23,99 +23,107 @@
       "zh": "请避免使用{E/Light}和{E/Dark}角色，否则会刷新首领的{B/BT_STAT|ST_DEF}增益效果。",
       "fr": "Évitez les personnages {E/Light} et {E/Dark} : chacune de leurs actions renouvelle le buff {B/BT_STAT|ST_DEF} du boss.",
       "es": "Evita utilizar personajes de {E/Light} y {E/Dark}, ya que, de lo contrario, renovarán el efecto de {B/BT_STAT|ST_DEF} del jefe."
+    },
+    {
+      "en": "A {C/Defender} isn't mandatory: his S1 hits 2 characters and his other skills hit the whole team.",
+      "jp": "{C/Defender}は必須ではない。S1は2人、その他のスキルは全体を攻撃する。",
+      "kr": "{C/Defender} 캐릭터가 필수는 아닙니다. 보스의 S1은 2명을, 다른 스킬은 아군 전체를 공격합니다.",
+      "zh": "{C/Defender}并非必需：他的S1攻击2名角色，其他技能则攻击我方全体。",
+      "fr": "Un {C/Defender} n'est pas obligatoire : sa S1 frappe 2 personnages et ses autres compétences frappent toute l'équipe.",
+      "es": "No es obligatorio llevar un {C/Defender}: su S1 golpea a 2 personajes y sus demás habilidades, a todo el equipo."
     }
   ],
   "recommended": [
     {
       "characters": ["Primine", "Mene"],
       "reason": {
-        "en": "{P/Primine} is the best {C/Healer} option here thanks to the bonus {D/BT_WG_DMG} on her Skill Chain.",
-        "jp": "{P/Primine}は、チェーンスキルに{D/BT_WG_DMG}のボーナスが付いているため、ここでは{C/Healer}として最適な選択肢です。",
-        "kr": "{P/Primine}는 스킬 체인에 {D/BT_WG_DMG} 보너스가 적용되기 때문에, 이곳에서 최고의 {C/Healer} 선택지입니다.",
-        "zh": "{P/Primine}是这里最优秀的{C/Healer}选择，这得益于她连携技能所提供的额外{D/BT_WG_DMG}加成。",
-        "fr": "{P/Primine} est la meilleure option de {C/Healer} ici grâce au bonus de {D/BT_WG_DMG} de sa chaîne de compétences.",
-        "es": "{P/Primine} es la mejor opción de {C/Healer} aquí gracias a la bonificación de {D/BT_WG_DMG} que aporta su cadena de habilidades."
+        "en": "{E/Water} {C/Healer} options. {P/Primine} is recommended for the bonus {D/BT_WG_DMG} on her Skill Chain.",
+        "jp": "{E/Water}の{C/Healer}候補。チェーンスキルで追加の{D/BT_WG_DMG}を与える{P/Primine}がおすすめだ。",
+        "kr": "{E/Water} {C/Healer} 선택지. 추천 캐릭터: {P/Primine} (스킬 체인에 추가 {D/BT_WG_DMG}).",
+        "zh": "{E/Water}{C/Healer}选择。推荐{P/Primine}，她的连携技能附带额外的{D/BT_WG_DMG}。",
+        "fr": "Options de {C/Healer} {E/Water}. {P/Primine} est recommandée pour le bonus de {D/BT_WG_DMG} de sa chaîne de compétences.",
+        "es": "Opciones de {C/Healer} de {E/Water}. Se recomienda {P/Primine} por el {D/BT_WG_DMG} adicional de su Cadena de Habilidades."
       }
     },
     {
-      "characters": ["Aisla"],
+      "characters": ["Aisla", "Fran"],
       "reason": {
-        "en": "The boss often hits your whole team, so her team-wide {B/COUNTERATTACK} pays off here, and her {SK/Aisla|S3} inflicts {D/BT_STAT|ST_DEF}, which makes his S2 less of a threat.",
-        "jp": "ボスは頻繁に全体攻撃をしてくるため、チーム全体への{B/COUNTERATTACK}が活きる。{SK/Aisla|S3}で{D/BT_STAT|ST_DEF}も付与するので、ボスのS2の脅威が下がる。",
-        "kr": "보스가 아군 전체를 자주 공격하므로 팀 전체 {B/COUNTERATTACK} 효과가 유용합니다. 그녀의 {SK/Aisla|S3}은 {D/BT_STAT|ST_DEF}를 부여하여 보스의 S2 위협을 낮춥니다.",
-        "zh": "首领经常攻击我方全体，因此她的全队{B/COUNTERATTACK}在这里很有用；她的{SK/Aisla|S3}还会施加{D/BT_STAT|ST_DEF}，从而降低首领的S2的威胁。",
-        "fr": "Le boss frappe souvent toute l'équipe, son {B/COUNTERATTACK} pour tout le monde est donc très utile ici, et sa {SK/Aisla|S3} inflige {D/BT_STAT|ST_DEF}, ce qui rend la S2 du boss moins dangereuse.",
-        "es": "El jefe golpea a menudo a todo el equipo, así que su {B/COUNTERATTACK} para todos es muy útil aquí, y su habilidad {SK/Aisla|S3} inflige {D/BT_STAT|ST_DEF}, lo que hace que la S2 del jefe sea menos peligrosa."
+        "en": "Team-wide {B/COUNTERATTACK}: bring one of them. {P/Aisla} also inflicts {D/BT_STAT|ST_DEF}.",
+        "jp": "チーム全体に{B/COUNTERATTACK}を付与する：どちらか1人を編成しよう。{P/Aisla}は{D/BT_STAT|ST_DEF}も付与する。",
+        "kr": "팀 전체에 {B/COUNTERATTACK} 효과를 부여합니다. 둘 중 한 명을 편성하세요. {P/Aisla}: 추가로 {D/BT_STAT|ST_DEF} 부여.",
+        "zh": "为全队提供{B/COUNTERATTACK}：带上其中一名即可。{P/Aisla}还会施加{D/BT_STAT|ST_DEF}。",
+        "fr": "{B/COUNTERATTACK} pour toute l'équipe : prenez l'une des deux. {P/Aisla} inflige aussi {D/BT_STAT|ST_DEF}.",
+        "es": "{B/COUNTERATTACK} para todo el equipo: lleva a una de las dos. {P/Aisla} también inflige {D/BT_STAT|ST_DEF}."
       }
     },
     {
       "characters": ["Luna"],
       "reason": {
-        "en": "Her {SK/Luna|S3} inflicts {D/BT_SEALED} on the boss, which stops him from getting his {B/BT_STAT|ST_DEF} back.",
-        "jp": "彼女の{SK/Luna|S3}はボスに{D/BT_SEALED}の効果を与え、ボスが{B/BT_STAT|ST_DEF}の効果を取り戻せなくする。",
-        "kr": "그녀의 {SK/Luna|S3} 스킬은 보스에게 {D/BT_SEALED} 효과를 부여하여, 보스가 {B/BT_STAT|ST_DEF} 효과를 다시 얻지 못하게 합니다.",
-        "zh": "她的{SK/Luna|S3}技能会对首领施加{D/BT_SEALED}效果，使其无法恢复{B/BT_STAT|ST_DEF}。",
-        "fr": "Sa compétence {SK/Luna|S3} inflige {D/BT_SEALED} au boss, ce qui l'empêche de récupérer sa {B/BT_STAT|ST_DEF}.",
-        "es": "Su habilidad {SK/Luna|S3} inflige {D/BT_SEALED} al jefe, lo que le impide recuperar su {B/BT_STAT|ST_DEF}."
+        "en": "Her {SK/Luna|S3} inflicts {D/BT_SEALED}, so he can't get his {B/BT_STAT|ST_DEF} back.",
+        "jp": "{SK/Luna|S3}で{D/BT_SEALED}を付与し、ボスの{B/BT_STAT|ST_DEF}を防ぐ。",
+        "kr": "{SK/Luna|S3} 사용 시 {D/BT_SEALED} 효과를 부여하여 보스의 {B/BT_STAT|ST_DEF} 버프를 막습니다.",
+        "zh": "她的{SK/Luna|S3}能施加{D/BT_SEALED}，阻止首领再次获得{B/BT_STAT|ST_DEF}。",
+        "fr": "Sa {SK/Luna|S3} inflige {D/BT_SEALED}, ce qui l'empêche de récupérer {B/BT_STAT|ST_DEF}.",
+        "es": "Su {SK/Luna|S3} inflige {D/BT_SEALED}, así que no puede recuperar {B/BT_STAT|ST_DEF}."
       }
     },
     {
       "characters": ["Poolside Trickster Regina", "Caren"],
       "reason": {
-        "en": "{E/Water} DPS options who can take the boss's {B/BT_STAT|ST_DEF} with {D/BT_STEAL_BUFF} ({SK/Poolside Trickster Regina|S2}, {SK/Caren|S2}). {P/Poolside Trickster Regina} is recommended for the bonus {D/BT_WG_DMG} on her Skill Chain.",
-        "jp": "{D/BT_STEAL_BUFF}でボスの{B/BT_STAT|ST_DEF}を奪える{E/Water}のDPS候補（{SK/Poolside Trickster Regina|S2}、{SK/Caren|S2}）。チェーンスキルで追加の{D/BT_WG_DMG}を与える{P/Poolside Trickster Regina}がおすすめだ。",
-        "kr": "{D/BT_STEAL_BUFF} 효과로 보스의 {B/BT_STAT|ST_DEF} 버프를 빼앗을 수 있는 {E/Water} DPS 선택지({SK/Poolside Trickster Regina|S2}, {SK/Caren|S2}). 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 {P/Poolside Trickster Regina} 캐릭터를 추천합니다.",
-        "zh": "能通过{D/BT_STEAL_BUFF}夺走首领{B/BT_STAT|ST_DEF}的{E/Water}输出选择（{SK/Poolside Trickster Regina|S2}、{SK/Caren|S2}）。推荐{P/Poolside Trickster Regina}，她的连携技能附带额外的{D/BT_WG_DMG}。",
-        "fr": "Options de DPS {E/Water} capables de prendre {B/BT_STAT|ST_DEF} au boss avec {D/BT_STEAL_BUFF} ({SK/Poolside Trickster Regina|S2}, {SK/Caren|S2}). {P/Poolside Trickster Regina} est recommandée pour le bonus de {D/BT_WG_DMG} de sa chaîne de compétences.",
-        "es": "Opciones de DPS de {E/Water} que pueden quitarle {B/BT_STAT|ST_DEF} al jefe con {D/BT_STEAL_BUFF} ({SK/Poolside Trickster Regina|S2}, {SK/Caren|S2}). Se recomienda {P/Poolside Trickster Regina} por el {D/BT_WG_DMG} adicional de su Cadena de Habilidades."
+        "en": "{E/Water} DPS options with {D/BT_STEAL_BUFF}. {P/Poolside Trickster Regina} is recommended for the bonus {D/BT_WG_DMG} on her Skill Chain.",
+        "jp": "{D/BT_STEAL_BUFF}を持つ{E/Water}のDPS候補。チェーンスキルで追加の{D/BT_WG_DMG}を与える{P/Poolside Trickster Regina}がおすすめだ。",
+        "kr": "{D/BT_STEAL_BUFF} 효과가 있는 {E/Water} DPS 선택지. 추천 캐릭터: {P/Poolside Trickster Regina} (스킬 체인에 추가 {D/BT_WG_DMG}).",
+        "zh": "拥有{D/BT_STEAL_BUFF}的{E/Water}输出选择。推荐{P/Poolside Trickster Regina}，她的连携技能附带额外的{D/BT_WG_DMG}。",
+        "fr": "Options de DPS {E/Water} avec {D/BT_STEAL_BUFF}. {P/Poolside Trickster Regina} est recommandée pour le bonus de {D/BT_WG_DMG} de sa chaîne de compétences.",
+        "es": "Opciones de DPS de {E/Water} con {D/BT_STEAL_BUFF}. Se recomienda {P/Poolside Trickster Regina} por el {D/BT_WG_DMG} adicional de su Cadena de Habilidades."
       }
     },
     {
       "characters": ["Core Fusion Veronica", "Dahlia", "Edelweiss"],
       "reason": {
-        "en": "Other ways to get rid of his {B/BT_STAT|ST_DEF}: {SK/Core Fusion Veronica|S3} and {SK/Dahlia|S2} remove 2 buffs, and {SK/Edelweiss|S3} steals them all.",
-        "jp": "{B/BT_STAT|ST_DEF}を取り除く別の手段：{SK/Core Fusion Veronica|S3}と{SK/Dahlia|S2}はバフを2つ解除し、{SK/Edelweiss|S3}はすべてのバフを奪う。",
-        "kr": "{B/BT_STAT|ST_DEF}를 없애는 다른 방법: {SK/Core Fusion Veronica|S3}과 {SK/Dahlia|S2}는 버프를 2개 해제하고, {SK/Edelweiss|S3}은 버프를 모두 훔칩니다.",
-        "zh": "移除其{B/BT_STAT|ST_DEF}的其他方法：{SK/Core Fusion Veronica|S3}和{SK/Dahlia|S2}可解除2个增益效果，{SK/Edelweiss|S3}则会夺取全部增益效果。",
-        "fr": "Autres moyens de lui retirer sa {B/BT_STAT|ST_DEF} : {SK/Core Fusion Veronica|S3} et {SK/Dahlia|S2} retirent 2 buffs, et {SK/Edelweiss|S3} les vole tous.",
-        "es": "Otras formas de quitarle su {B/BT_STAT|ST_DEF}: {SK/Core Fusion Veronica|S3} y {SK/Dahlia|S2} eliminan 2 buffs, y {SK/Edelweiss|S3} los roba todos."
+        "en": "Other ways to get rid of his {B/BT_STAT|ST_DEF}.",
+        "jp": "ボスの{B/BT_STAT|ST_DEF}を取り除く別の手段。",
+        "kr": "보스의 {B/BT_STAT|ST_DEF} 버프를 없애는 다른 방법.",
+        "zh": "移除首领{B/BT_STAT|ST_DEF}的其他选择。",
+        "fr": "Autres moyens de lui retirer {B/BT_STAT|ST_DEF}.",
+        "es": "Otras formas de quitarle {B/BT_STAT|ST_DEF}."
       }
     },
     {
       "characters": ["Tamara"],
       "reason": {
-        "en": "Her {SK/Tamara|S3} can inflict {D/BT_COOL_CHARGE} on the boss, so he uses his skills less often, and the Dual Attacks from her {SK/Tamara|S1} generate a lot of Chain Points.",
-        "jp": "{SK/Tamara|S3}でボスに{D/BT_COOL_CHARGE}を付与できるため、ボスのスキル使用頻度が下がる。また{SK/Tamara|S1}による連携で大量のチェーンポイントを獲得できる。",
-        "kr": "그녀의 {SK/Tamara|S3}은 보스에게 {D/BT_COOL_CHARGE}를 부여할 수 있어 보스가 스킬을 덜 사용하게 되며, {SK/Tamara|S1}의 협공은 많은 체인 포인트를 생성합니다.",
-        "zh": "她的{SK/Tamara|S3}可对首领施加{D/BT_COOL_CHARGE}，从而降低其技能使用频率；她{SK/Tamara|S1}触发的夹攻还能产生大量连携点数。",
-        "fr": "Sa {SK/Tamara|S3} peut infliger {D/BT_COOL_CHARGE} au boss, qui utilise donc ses compétences moins souvent, et les ATQ doubles déclenchées par sa {SK/Tamara|S1} génèrent beaucoup de points de chaîne.",
-        "es": "Su habilidad {SK/Tamara|S3} puede infligir {D/BT_COOL_CHARGE} al jefe, por lo que este usa sus habilidades con menos frecuencia, y los Ataques Duales de su {SK/Tamara|S1} generan muchos puntos de cadena."
+        "en": "{E/Water} support: her {SK/Tamara|S3} can inflict {D/BT_COOL_CHARGE}.",
+        "jp": "{E/Water}のサポーター：{SK/Tamara|S3}で{D/BT_COOL_CHARGE}を付与できる。",
+        "kr": "{E/Water} 서포터: {SK/Tamara|S3} 사용 시 {D/BT_COOL_CHARGE} 부여 가능.",
+        "zh": "{E/Water}辅助：她的{SK/Tamara|S3}可施加{D/BT_COOL_CHARGE}。",
+        "fr": "Soutien {E/Water} : sa {SK/Tamara|S3} peut infliger {D/BT_COOL_CHARGE}.",
+        "es": "Apoyo de {E/Water}: su {SK/Tamara|S3} puede infligir {D/BT_COOL_CHARGE}."
       }
     },
     {
       "characters": ["Resonance Rin", "Lambda", "Laplace"],
       "reason": {
-        "en": "Other {E/Water} DPS options: {P/Resonance Rin} is recommended because she deals bonus {D/BT_WG_DMG} on her Skill Chain.",
-        "jp": "その他の{E/Water}DPSの選択肢：{P/Resonance Rin}は、チェーンスキルで{D/BT_WG_DMG}の追加ダメージを与えるため、おすすめだ。",
-        "kr": "기타 {E/Water} DPS 옵션: {P/Resonance Rin}은 스킬 체인 시 {D/BT_WG_DMG}를 추가로 입히기 때문에 추천합니다.",
-        "zh": "其他{E/Water}输出选择：推荐{P/Resonance Rin}，因为她的连携技能能造成额外的{D/BT_WG_DMG}。",
-        "fr": "Autres options de DPS {E/Water} : {P/Resonance Rin} est recommandée car elle inflige des {D/BT_WG_DMG} supplémentaires lors de sa chaîne de compétences.",
-        "es": "Otras opciones de DPS de {E/Water}: se recomienda {P/Resonance Rin}, ya que inflige {D/BT_WG_DMG} adicional en su cadena de habilidades."
+        "en": "Other {E/Water} DPS options. {P/Resonance Rin} is recommended for the bonus {D/BT_WG_DMG} on her Skill Chain.",
+        "jp": "その他の{E/Water}のDPS候補。チェーンスキルで追加の{D/BT_WG_DMG}を与える{P/Resonance Rin}がおすすめだ。",
+        "kr": "기타 {E/Water} DPS 선택지. 추천 캐릭터: {P/Resonance Rin} (스킬 체인에 추가 {D/BT_WG_DMG}).",
+        "zh": "其他{E/Water}输出选择。推荐{P/Resonance Rin}，她的连携技能附带额外的{D/BT_WG_DMG}。",
+        "fr": "Autres options de DPS {E/Water}. {P/Resonance Rin} est recommandée pour le bonus de {D/BT_WG_DMG} de sa chaîne de compétences.",
+        "es": "Otras opciones de DPS de {E/Water}. Se recomienda {P/Resonance Rin} por el {D/BT_WG_DMG} adicional de su Cadena de Habilidades."
       }
     },
     {
       "characters": ["Resonance Hanbyul Lee", "Christina"],
       "reason": {
-        "en": "Support options outside {E/Water}: {SK/Resonance Hanbyul Lee|S3} steals 2 buffs, {SK/Christina|S3} removes 1, and both inflict {D/BT_SEALED}.",
-        "jp": "{E/Water}以外のサポート候補：{SK/Resonance Hanbyul Lee|S3}はバフを2つ奪い、{SK/Christina|S3}は1つ解除する。どちらも{D/BT_SEALED}を付与する。",
-        "kr": "{E/Water} 이외의 서포트 선택지: {SK/Resonance Hanbyul Lee|S3} 사용 시 버프 2개 강탈, {SK/Christina|S3} 사용 시 버프 1개 제거. 둘 다 {D/BT_SEALED} 효과를 부여합니다.",
-        "zh": "{E/Water}以外的辅助选择：{SK/Resonance Hanbyul Lee|S3}可偷取2个增益效果，{SK/Christina|S3}可移除1个，且两者都能施加{D/BT_SEALED}。",
-        "fr": "Options de soutien hors {E/Water} : {SK/Resonance Hanbyul Lee|S3} vole 2 buffs, {SK/Christina|S3} en retire 1, et les deux infligent {D/BT_SEALED}.",
-        "es": "Opciones de apoyo que no son de {E/Water}: {SK/Resonance Hanbyul Lee|S3} roba 2 buffs, {SK/Christina|S3} elimina 1, y ambas infligen {D/BT_SEALED}."
+        "en": "Support options outside {E/Water} who take his buffs away and inflict {D/BT_SEALED}.",
+        "jp": "{E/Water}以外のサポート候補：ボスのバフを取り除き、{D/BT_SEALED}を付与する。",
+        "kr": "{E/Water} 이외의 서포트 선택지: 보스의 버프를 없애고 {D/BT_SEALED} 효과를 부여합니다.",
+        "zh": "{E/Water}以外的辅助选择：能移除首领的增益效果，并施加{D/BT_SEALED}。",
+        "fr": "Options de soutien hors {E/Water} : elles lui retirent ses buffs et infligent {D/BT_SEALED}.",
+        "es": "Opciones de apoyo que no son de {E/Water}: le quitan los buffs e infligen {D/BT_SEALED}."
       }
     },
     {
-      "characters": ["Santa Sweetheart Luna", "Heatwave Cop Delta"],
+      "characters": ["Santa Sweetheart Luna", "Heatwave Cop Delta", "Kanon"],
       "reason": {
         "en": "DPS options outside {E/Water}.",
         "jp": "{E/Water}以外のDPS候補。",
@@ -125,5 +133,17 @@
         "es": "Opciones de DPS que no son de {E/Water}."
       }
     }
-  ]
+  ],
+  "teams": {
+    "sections": [
+      {
+        "slots": [
+          ["Aisla", "Fran"],
+          ["Primine", "Mene"],
+          ["Tamara", "Resonance Hanbyul Lee", "Luna", "Core Fusion Veronica", "Caren"],
+          ["Poolside Trickster Regina", "Resonance Rin", "Santa Sweetheart Luna", "Kanon"]
+        ]
+      }
+    ]
+  }
 }
