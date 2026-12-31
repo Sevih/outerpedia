@@ -6,5 +6,77 @@
     "zh": "破灭的吐息对所有敌人施加{D/REDUCED_SPEED}（无法解除），随后绝望的地鸣对速度降低的目标施加{D/BT_FREEZE}；对冰冻的目标造成100%额外伤害。受到速度低于自身的英雄造成的伤害降低100%。崩塌的次元：每回合攻击力提高5%（力竭时重置），所有敌人的行动值提升效率降低40%，敌人行动结束后自身行动值提高5%。自身生命值不高于40%时，其攻击不会触发反击、复仇或迅速应对。诅咒和固定伤害造成的伤害分别不超过20000。与所有混沌裂隙首领一样，它免疫速度降低。若目标处于无敌状态，普通技能攻击前会解除其2个强化效果；必杀技会立即击杀生命值不高于1%的目标（无视不死）；受到反击时的WG伤害降低50%。每3回合进入狂暴化，狂暴化必杀技会解除所有敌人的全部强化效果并施加{D/BT_SEALED}（无视效果抵抗）。",
     "fr": "Respiration de destruction inflige {D/REDUCED_SPEED} à tous les ennemis (indissipable), puis Tremor of Despair inflige {D/BT_FREEZE} aux cibles ralenties ; il inflige 100 % de dégâts en plus aux cibles gelées. Il subit 100 % de dégâts en moins de la part des Héros plus lents que lui. Dimension en train de s'effondrer : son ATQ augmente de 5 % à chaque tour (remise à zéro quand il est Brisé), tous les ennemis gagnent leur Priorité 40 % moins vite, et il gagne 5 % de Priorité après chaque action ennemie. À 40 % de PV ou moins, ses attaques ne déclenchent plus ni Contre-ATQ, ni Vengeance, ni Réponse agile. Les dégâts de malédiction et les dégâts fixes qu'il subit sont plafonnés à 20000 chacun. Comme tous les Boss de la Faille du chaos, sa Vitesse ne peut pas être réduite. Avant une attaque de base, il dissipe 2 buffs d'une cible sous Invulnérabilité, sa compétence ultime élimine sur le coup les cibles à 1 % de PV ou moins (en ignorant Immortalité), et les contre-attaques lui infligent 50 % de dégâts de jauge de faiblesse en moins. Tous les 3 tours, il entre en Rage : sa compétence ultime en rage dissipe tous les buffs et inflige {D/BT_SEALED} à tous les ennemis, en ignorant la Résilience.",
     "es": "Aliento de la Destrucción aplica {D/REDUCED_SPEED} a todos los enemigos (no se puede disipar), y luego Temblor de la Desesperación aplica {D/BT_FREEZE} a los objetivos ralentizados; inflige un 100% más de daño a los objetivos congelados. Recibe un 100% menos de daño de los héroes más lentos que él. Dimensión en colapso: su Ataque aumenta un 5% cada turno (se reinicia con la Ruptura), todos los enemigos ganan Prioridad un 40% menos eficazmente, y gana un 5% de Prioridad tras cada acción enemiga. Con un 40% de Vida o menos, sus ataques ya no activan Contraataque, Venganza ni Respuesta Ágil. El daño que recibe de Maldición y de Daño fijo no supera 20000 en cada caso. Como todos los jefes de la Grieta del Caos, su Velocidad no se puede reducir. Antes de un ataque básico disipa 2 buffs de un objetivo con Invulnerabilidad, su habilidad definitiva elimina al instante a los objetivos con un 1% de Vida o menos (ignorando Inmortal), y los contraataques le infligen un 50% menos de daño al medidor de debilidad. Cada 3 turnos entra en Furia: su habilidad definitiva en Furia disipa todos los buffs y aplica {D/BT_SEALED} a todos los enemigos, ignorando la RES."
-  }
+  },
+  "tips": [
+    {
+      "en": "He takes 100% less damage from characters slower than him, so Speed is everything here: compare your Speed with his in the boss stats panel, and remember that Enrage gives him 30% more Speed for 3 turns.",
+      "jp": "自分よりスピードが遅いキャラクターからのダメージを100%軽減するため、ここではスピードがすべて。ボスのステータス画面で味方とボスのスピードを比べよう。狂暴化中は3ターンの間、ボスのスピードが30%UPすることも忘れずに。",
+      "kr": "자신보다 속도가 느린 캐릭터에게 받는 피해가 100% 감소하므로, 여기서는 속도가 전부입니다. 보스 정보 창에서 아군과 보스의 속도를 비교하고, 광폭화 시 3턴 동안 보스의 속도가 30% 증가한다는 점을 기억하세요.",
+      "zh": "他受到速度比他慢的角色造成的伤害降低100%，因此速度在这里至关重要：请在首领属性面板中对比你与他的速度，并记住狂暴化会使他的速度在3回合内提升30%。",
+      "fr": "Il subit 100 % de dégâts en moins de la part des personnages plus lents que lui : la Vitesse est donc primordiale ici. Comparez votre Vitesse à la sienne dans la fenêtre des statistiques du boss, et n'oubliez pas que la Rage lui donne 30 % de Vitesse en plus pendant 3 tours.",
+      "es": "Recibe un 100 % menos de daño de los personajes más lentos que él, así que la Velocidad lo es todo aquí: compara tu Velocidad con la suya en el panel de estadísticas del jefe y recuerda que la Furia le otorga un 30 % más de Velocidad durante 3 turnos."
+    },
+    {
+      "en": "His S3 inflicts {D/REDUCED_SPEED_IR} on all your characters for 3 turns, then his S2 inflicts {D/BT_FREEZE_IR} on every slowed character, and he deals 100% more damage to Frozen targets. Neither can be cleansed: grant {B/IMMUNITY} before his S3 lands.",
+      "jp": "彼のS3は味方全員に3ターンの{D/REDUCED_SPEED_IR}を付与し、続くS2はスピードが下がった全キャラクターに{D/BT_FREEZE_IR}を付与する。さらに凍結状態の対象には100%の追加ダメージを与える。どちらも解除できないので、S3の前に{B/IMMUNITY}を付与しよう。",
+      "kr": "그의 S3는 아군 전원에게 3턴 동안 {D/REDUCED_SPEED_IR}를 부여하고, 이어서 S2는 속도가 감소한 모든 캐릭터에게 {D/BT_FREEZE_IR}을 부여하며, 빙결 상태인 대상에게 100% 추가 피해를 입힙니다. 두 효과 모두 해제할 수 없으므로, S3 전에 {B/IMMUNITY}을 부여하세요.",
+      "zh": "他的S3会对你方所有角色施加{D/REDUCED_SPEED_IR}，持续3回合；随后他的S2会对每个被减速的角色施加{D/BT_FREEZE_IR}，且他对冰冻目标造成的伤害增加100%。这两种效果都无法解除：请在他的S3命中前提供{B/IMMUNITY}。",
+      "fr": "Sa S3 inflige {D/REDUCED_SPEED_IR} à tous vos personnages pendant 3 tours, puis sa S2 inflige {D/BT_FREEZE_IR} à chaque personnage ralenti, et il inflige 100 % de dégâts supplémentaires aux cibles gelées. Aucun de ces effets ne peut être dissipé : accordez {B/IMMUNITY} avant que sa S3 ne frappe.",
+      "es": "Su S3 inflige {D/REDUCED_SPEED_IR} a todos tus personajes durante 3 turnos; a continuación, su S2 inflige {D/BT_FREEZE_IR} a todos los personajes ralentizados, y causa un 100 % más de daño a los objetivos congelados. Ninguno de los dos efectos puede eliminarse: otorga {B/IMMUNITY} antes de que su S3 impacte."
+    },
+    {
+      "en": "Speed reductions don't work on him, so rely on {B/BT_STAT|ST_SPEED} on your team to stay faster than him.",
+      "jp": "ボスのスピードは減少させられないため、味方の{B/BT_STAT|ST_SPEED}でボスより速い状態を保とう。",
+      "kr": "보스의 속도는 감소시킬 수 없으므로, 아군의 {B/BT_STAT|ST_SPEED}로 보스보다 빠른 상태를 유지하세요.",
+      "zh": "他的速度无法被降低，因此要依靠我方的{B/BT_STAT|ST_SPEED}来保持比他更快。",
+      "fr": "Sa Vitesse ne peut pas être réduite : comptez sur {B/BT_STAT|ST_SPEED} pour que votre équipe reste plus rapide que lui.",
+      "es": "Su Velocidad no se puede reducir, así que confía en {B/BT_STAT|ST_SPEED} para que tu equipo siga siendo más rápido que él."
+    }
+  ],
+  "recommended": [
+    {
+      "characters": ["Viella"],
+      "reason": {
+        "en": "The best {C/Healer} option here: her {SK/Viella|S3} grants {B/IMMUNITY} to all allies.",
+        "jp": "ここで最適な{C/Healer}の選択肢。彼女の{SK/Viella|S3}は味方全体に{B/IMMUNITY}を付与する。",
+        "kr": "이곳에서 가장 좋은 {C/Healer} 선택지: 그녀의 {SK/Viella|S3}은 모든 아군에게 {B/IMMUNITY}을 부여합니다.",
+        "zh": "这里最好的{C/Healer}选择是：她的{SK/Viella|S3}技能能为所有队友提供{B/IMMUNITY}。",
+        "fr": "La meilleure option de {C/Healer} ici : sa {SK/Viella|S3} confère {B/IMMUNITY} à tous les alliés.",
+        "es": "La mejor opción de {C/Healer} aquí: su habilidad {SK/Viella|S3} otorga {B/IMMUNITY} a todos los aliados."
+      }
+    },
+    {
+      "characters": ["Resonance Hanbyul Lee"],
+      "reason": {
+        "en": "Her {SK/Resonance Hanbyul Lee|S2} grants {B/IMMUNITY} to all allies, which prevents the boss's {D/REDUCED_SPEED_IR} and {D/BT_FREEZE_IR}.",
+        "jp": "彼女の{SK/Resonance Hanbyul Lee|S2}は、すべての味方に{B/IMMUNITY}効果を与え、ボスの{D/REDUCED_SPEED_IR}や{D/BT_FREEZE_IR}を防ぐ。",
+        "kr": "그녀의 {SK/Resonance Hanbyul Lee|S2}은 모든 아군에게 {B/IMMUNITY} 효과를 부여하여, 보스의 {D/REDUCED_SPEED_IR} 및 {D/BT_FREEZE_IR}을 막아줍니다.",
+        "zh": "她的{SK/Resonance Hanbyul Lee|S2}技能能使所有队友获得{B/IMMUNITY}，从而避免受到首领的{D/REDUCED_SPEED_IR}和{D/BT_FREEZE_IR}效果。",
+        "fr": "Son {SK/Resonance Hanbyul Lee|S2} confère l'{B/IMMUNITY} à tous les alliés, ce qui les protège contre les effets {D/REDUCED_SPEED_IR} et {D/BT_FREEZE_IR} du boss.",
+        "es": "Su {SK/Resonance Hanbyul Lee|S2} otorga {B/IMMUNITY} a todos los aliados, lo que evita que el jefe aplique {D/REDUCED_SPEED_IR} y {D/BT_FREEZE_IR}."
+      }
+    },
+    {
+      "characters": ["Fran", "Heatwave Cop Delta", "Ryu Lion"],
+      "reason": {
+        "en": "They grant {B/BT_STAT|ST_SPEED} to all allies ({SK/Fran|S2}, {SK/Heatwave Cop Delta|S2}, {SK/Ryu Lion|S2}), and the last two deal more damage the faster they are. Special mention to {P/Fran}, who also brings {D/BT_STAT|ST_DEF}, a team-wide {B/COUNTERATTACK} and {B/BARRIER}.",
+        "jp": "味方全体に{B/BT_STAT|ST_SPEED}を付与する（{SK/Fran|S2}、{SK/Heatwave Cop Delta|S2}、{SK/Ryu Lion|S2}）。後の2人はスピードが高いほど与えるダメージが増加する。特に{P/Fran}は{D/BT_STAT|ST_DEF}に加え、味方全体に{B/COUNTERATTACK}と{B/BARRIER}も付与する。",
+        "kr": "아군 전체에 {B/BT_STAT|ST_SPEED}를 부여합니다({SK/Fran|S2}, {SK/Heatwave Cop Delta|S2}, {SK/Ryu Lion|S2}). 뒤의 두 캐릭터는 속도가 높을수록 더 많은 피해를 입힙니다. 특히 {P/Fran}은 {D/BT_STAT|ST_DEF}와 함께 아군 전체에 {B/COUNTERATTACK}과 {B/BARRIER}도 부여합니다.",
+        "zh": "为全体友方提供{B/BT_STAT|ST_SPEED}（{SK/Fran|S2}、{SK/Heatwave Cop Delta|S2}、{SK/Ryu Lion|S2}），后两者速度越快，造成的伤害越高。特别值得一提的是{P/Fran}，她还能施加{D/BT_STAT|ST_DEF}，并为全队提供{B/COUNTERATTACK}和{B/BARRIER}。",
+        "fr": "Elles confèrent {B/BT_STAT|ST_SPEED} à tous les alliés ({SK/Fran|S2}, {SK/Heatwave Cop Delta|S2}, {SK/Ryu Lion|S2}), et les deux dernières infligent d'autant plus de dégâts qu'elles sont rapides. Mention spéciale à {P/Fran}, qui apporte aussi {D/BT_STAT|ST_DEF}, {B/COUNTERATTACK} pour toute l'équipe et {B/BARRIER}.",
+        "es": "Otorgan {B/BT_STAT|ST_SPEED} a todos los aliados ({SK/Fran|S2}, {SK/Heatwave Cop Delta|S2}, {SK/Ryu Lion|S2}), y las dos últimas infligen más daño cuanto más rápidas son. Mención especial para {P/Fran}, que también aporta {D/BT_STAT|ST_DEF}, un {B/COUNTERATTACK} para todo el equipo y {B/BARRIER}."
+      }
+    },
+    {
+      "characters": ["Ame", "Santa Sweetheart Luna", "Rey", "Kitsune of Eternity Tamamo-no-Mae"],
+      "reason": {
+        "en": "Other {E/Earth} DPS options.",
+        "jp": "その他の{E/Earth}のDPS選択肢。",
+        "kr": "그 밖의 {E/Earth} DPS 선택지.",
+        "zh": "其他{E/Earth}的输出职业选择。",
+        "fr": "Autres options de DPS {E/Earth}.",
+        "es": "Otras opciones de DPS de {E/Earth}."
+      }
+    }
+  ]
 }
