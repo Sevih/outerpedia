@@ -43,7 +43,7 @@
   ],
   "recommended": [
     {
-      "characters": ["Viella", "Dianne", "Primine"],
+      "characters": ["Primine", "Viella", "Dianne"],
       "reason": {
         "en": "{C/Healer} options: all three provide {B/DEBUFF_REMOVAL} and {B/IMMUNITY} to the whole team.",
         "jp": "{C/Healer}の候補：3人ともチーム全体に{B/DEBUFF_REMOVAL}と{B/IMMUNITY}をもたらす。",
@@ -174,7 +174,7 @@
       {
         "slots": [
           ["Anarky", "Fran", "Resonance Hanbyul Lee", "Aisla", "Omega Nadja"],
-          ["Viella", "Monad Eva", "Nella", "Dianne", "Primine"],
+          ["Primine", "Viella", "Monad Eva", "Nella", "Dianne"],
           ["Monad Iota", "Eliza", "Demiurge Vlada", "Tamara", "Akari"],
           [
             "Resonance Eliza",
