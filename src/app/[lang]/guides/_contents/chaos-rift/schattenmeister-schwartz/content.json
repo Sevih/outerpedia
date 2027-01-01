@@ -17,12 +17,28 @@
       "es": "Inflige un 20 % más de daño por cada buff que tenga, y cada golpe crítico que recibe le otorga {B/BT_STAT|ST_PIERCE_POWER_RATE}: elimina sus buffs con {D/BT_REMOVE_BUFF} o {D/BT_STEAL_BUFF}, o evítalos con {D/BT_SEALED}."
     },
     {
+      "en": "Your fastest character should be the one who inflicts {D/BT_SEALED}, so that he never gets {B/BT_STAT|ST_PIERCE_POWER_RATE}.",
+      "jp": "{D/BT_SEALED}を付与するキャラクターの速度をチーム内で最も速くし、ボスに{B/BT_STAT|ST_PIERCE_POWER_RATE}を獲得させないようにしよう。",
+      "kr": "{D/BT_SEALED} 효과를 부여하는 캐릭터의 속도를 팀에서 가장 빠르게 맞춰, 보스가 {B/BT_STAT|ST_PIERCE_POWER_RATE} 효과를 얻지 못하게 하세요.",
+      "zh": "让施加{D/BT_SEALED}的角色成为队伍中速度最快的一名，这样他就无法获得{B/BT_STAT|ST_PIERCE_POWER_RATE}。",
+      "fr": "Votre personnage le plus rapide doit être celui qui inflige {D/BT_SEALED}, pour que le boss n'obtienne jamais {B/BT_STAT|ST_PIERCE_POWER_RATE}.",
+      "es": "Tu personaje más rápido debe ser quien inflija {D/BT_SEALED}, para que el jefe nunca obtenga {B/BT_STAT|ST_PIERCE_POWER_RATE}."
+    },
+    {
       "en": "He takes 50% more damage while affected by {D/BT_DOT_CURSE}.",
       "jp": "{D/BT_DOT_CURSE}の効果を受けている間、受けるダメージが50％増加する。",
       "kr": "{D/BT_DOT_CURSE} 효과가 지속되는 동안 그는 받는 피해가 50% 증가합니다.",
       "zh": "在受到{D/BT_DOT_CURSE}影响期间，他所受的伤害增加50%。",
       "fr": "Il subit 50 % de dégâts supplémentaires lorsqu'il est sous l'effet de {D/BT_DOT_CURSE}.",
       "es": "Recibe un 50 % más de daño mientras está bajo el efecto de {D/BT_DOT_CURSE}."
+    },
+    {
+      "en": "He opens with his S1, then his S2, not his S3: if you use {B/COUNTERATTACK}, wait at least 1 turn before granting it.",
+      "jp": "ボスはS3ではなく、S1、S2の順に行動を始める。{B/COUNTERATTACK}を使う場合は、少なくとも1ターン待ってから付与しよう。",
+      "kr": "보스는 S3가 아니라 S1, S2 순서로 전투를 시작합니다. {B/COUNTERATTACK} 효과를 활용한다면 최소 1턴 기다린 뒤 부여하세요.",
+      "zh": "他开场先使用S1，再使用S2，而不是S3：如果要使用{B/COUNTERATTACK}，请至少等待1回合再施加。",
+      "fr": "Il commence par sa S1, puis sa S2, et non par sa S3 : si vous jouez {B/COUNTERATTACK}, attendez au moins 1 tour avant de le poser.",
+      "es": "Empieza con su S1 y luego su S2, no con su S3: si usas {B/COUNTERATTACK}, espera al menos 1 turno antes de otorgarlo."
     }
   ],
   "recommended": [
@@ -94,11 +110,11 @@
     },
     {
       "characters": [
+        "Rey",
+        "Ame",
         "Santa Sweetheart Luna",
         "Ryu Lion",
         "Heatwave Cop Delta",
-        "Ame",
-        "Rey",
         "Rhona"
       ],
       "reason": {
@@ -150,14 +166,13 @@
         "slots": [
           ["Anarky", "Fran", "Resonance Hanbyul Lee", "Kappa"],
           ["Monad Eva", "Viella", "Saeran", "Dianne"],
-          ["Alice", "Gnosis Nella", "Akari"],
+          ["Kitsune of Eternity Tamamo-no-Mae", "Alice", "Gnosis Nella", "Akari"],
           [
-            "Kitsune of Eternity Tamamo-no-Mae",
+            "Rey",
+            "Ame",
             "Santa Sweetheart Luna",
             "Ryu Lion",
             "Heatwave Cop Delta",
-            "Ame",
-            "Rey",
             "Rhona",
             "Drakhan"
           ]
