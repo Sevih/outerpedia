@@ -14,7 +14,7 @@
       "kr": "디버프가 걸린 캐릭터로부터 받는 피해가 50% 감소하며, 그의 S2와 S3는 아군 전 캐릭터에게 {D/BT_STAT|ST_DEF}, {D/BT_STAT|ST_ATK}, {D/BT_STAT|ST_CRITICAL_RATE}를 부여하므로, {B/DEBUFF_REMOVAL}와 {B/IMMUNITY} 스킬을 준비하세요.",
       "zh": "他受到带有减益效果的角色造成的伤害降低50%，且他的S2和S3技能会对我方所有角色造成{D/BT_STAT|ST_DEF}、{D/BT_STAT|ST_ATK}和{D/BT_STAT|ST_CRITICAL_RATE}：请携带{B/DEBUFF_REMOVAL}和{B/IMMUNITY}技能。",
       "fr": "Il subit 50 % de dégâts en moins de la part des personnages affectés par des debuffs, et ses compétences S2 et S3 infligent {D/BT_STAT|ST_DEF}, {D/BT_STAT|ST_ATK} et {D/BT_STAT|ST_CRITICAL_RATE} à tous vos personnages : prévoyez {B/DEBUFF_REMOVAL} et {B/IMMUNITY}.",
-      "es": "Recibe un 50 % menos de daño de los personajes con efectos negativos, y sus habilidades S2 y S3 infligen {D/BT_STAT|ST_DEF}, {D/BT_STAT|ST_ATK} y {D/BT_STAT|ST_CRITICAL_RATE} a todos tus personajes: lleva {B/DEBUFF_REMOVAL} e {B/IMMUNITY}."
+      "es": "Recibe un 50 % menos de daño de los personajes con debuffs, y sus habilidades S2 y S3 infligen {D/BT_STAT|ST_DEF}, {D/BT_STAT|ST_ATK} y {D/BT_STAT|ST_CRITICAL_RATE} a todos tus personajes: lleva {B/DEBUFF_REMOVAL} e {B/IMMUNITY}."
     },
     {
       "en": "His S1 reduces all his cooldowns by 1 turn, so his S2 and S3 come back quickly: {D/BT_COOL_CHARGE} helps keep them away.",

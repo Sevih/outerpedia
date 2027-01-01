@@ -10,7 +10,7 @@
   "tips": [
     {
       "en": "He grants himself a {B/BT_SHIELD_BASED_CASTER} every turn and ignores 30% of your Defense while it holds: remove it with {D/BUFF_REMOVAL} or {D/BT_STEAL_BUFF}, or prevent it with {D/BT_SEALED}.",
-      "jp": "彼は毎ターン、自身に{B/BT_SHIELD_BASED_CASTER}を付与し、それが持続している間は相手の防御力の30％を無視する。{D/BUFF_REMOVAL}や{D/BT_STEAL_BUFF}でこれを解除するか、{D/BT_SEALED}でこれを防ぐことができる。",
+      "jp": "彼は毎ターン、自身に{B/BT_SHIELD_BASED_CASTER}を付与し、それが持続している間は相手の防御力の30%を無視する。{D/BUFF_REMOVAL}や{D/BT_STEAL_BUFF}でこれを解除するか、{D/BT_SEALED}でこれを防ぐことができる。",
       "kr": "그는 매 턴 자신에게 {B/BT_SHIELD_BASED_CASTER}를 부여하며, 유지되는 동안 아군의 방어력을 30% 무시합니다. {D/BUFF_REMOVAL}나 {D/BT_STEAL_BUFF}로 제거하거나, {D/BT_SEALED}로 막으세요.",
       "zh": "他每回合都会为自己提供{B/BT_SHIELD_BASED_CASTER}，生效期间无视你30%的防御力：可通过{D/BUFF_REMOVAL}或{D/BT_STEAL_BUFF}将其移除，或通过{D/BT_SEALED}阻止其生效。",
       "fr": "À chaque tour, il s'octroie un {B/BT_SHIELD_BASED_CASTER} et ignore 30 % de votre Défense tant qu'il tient : retirez-le avec {D/BUFF_REMOVAL} ou {D/BT_STEAL_BUFF}, ou empêchez-le avec {D/BT_SEALED}.",
@@ -46,7 +46,7 @@
       "characters": ["Monad Eva", "Dianne"],
       "reason": {
         "en": "{E/Light} {C/Healer} options: keep everyone above 30% Health to avoid his {D/BT_STUN_IR}.",
-        "jp": "{E/Light}の{C/Healer}候補：全員のHPを30％より高く保ち、{D/BT_STUN_IR}を防ごう。",
+        "jp": "{E/Light}の{C/Healer}候補：全員のHPを30%より高く保ち、{D/BT_STUN_IR}を防ごう。",
         "kr": "{E/Light} {C/Healer} 선택지: 모두의 체력을 30%보다 높게 유지해 {D/BT_STUN_IR} 효과를 피하세요.",
         "zh": "{E/Light}{C/Healer}选择：让全员生命值保持在30%以上，以避免他的{D/BT_STUN_IR}。",
         "fr": "Options de {C/Healer} {E/Light} : gardez tout le monde au-dessus de 30 % de PV pour éviter son {D/BT_STUN_IR}.",

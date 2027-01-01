@@ -10,7 +10,7 @@
   "tips": [
     {
       "en": "His S2 inflicts {D/BT_DOT_POISON_IR} on your whole team for 4 turns, and he deals 100% more damage to Poisoned enemies while ignoring 40% of their Defense. It can't be removed: have {B/BT_IMMUNE} up before it lands.",
-      "jp": "S2で味方全体に4ターンの{D/BT_DOT_POISON_IR}を付与し、毒状態の敵には防御力を40％無視して100％増加したダメージを与える。この毒は解除できないため、受ける前に{B/BT_IMMUNE}を付与しておこう。",
+      "jp": "S2で味方全体に4ターンの{D/BT_DOT_POISON_IR}を付与し、毒状態の敵には防御力を40%無視して100%増加したダメージを与える。この毒は解除できないため、受ける前に{B/BT_IMMUNE}を付与しておこう。",
       "kr": "S2로 아군 전체에 4턴 동안 {D/BT_DOT_POISON_IR} 효과를 부여하며, 중독된 적에게는 방어력을 40% 무시하고 100% 증가한 피해를 줍니다. 이 중독은 해제할 수 없으니, 맞기 전에 {B/BT_IMMUNE} 효과를 걸어 두세요.",
       "zh": "他的S2会对你的全队施加{D/BT_DOT_POISON_IR}，持续4回合，并且他对中毒的敌人造成的伤害提高100%，同时无视其40%的防御力。该中毒无法解除：务必在其命中前获得{B/BT_IMMUNE}。",
       "fr": "Sa S2 inflige {D/BT_DOT_POISON_IR} à toute votre équipe pendant 4 tours, et il inflige 100 % de dégâts en plus aux ennemis empoisonnés en ignorant 40 % de leur Défense. Ce poison ne peut pas être retiré : ayez {B/BT_IMMUNE} avant qu'il ne tombe.",

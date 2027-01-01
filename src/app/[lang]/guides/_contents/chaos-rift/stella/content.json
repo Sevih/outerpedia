@@ -13,7 +13,7 @@
       "jp": "彼女のS1は味方の全キャラクターに{D/BT_DOT_CURSE}を付与し、彼女のターン開始ごとに効果が更新され、S3でそれを起爆させる。{B/IMMUNITY}でこれを防ぐか、{B/DEBUFF_REMOVAL}で解除しよう。",
       "kr": "그녀의 S1은 아군 모든 캐릭터에게 {D/BT_DOT_CURSE}를 걸며, 이 효과는 그녀의 턴이 시작될 때마다 갱신되고, S3로 이 효과를 폭발시킵니다: {B/IMMUNITY}으로 이를 막거나 {B/DEBUFF_REMOVAL}로 제거하세요.",
       "zh": "她的S1技能会对你所有角色施加{D/BT_DOT_CURSE}，该效果会在她每个回合开始时自动刷新，而她的S3技能会引爆该效果：请使用{B/IMMUNITY}来防止其生效，或使用{B/DEBUFF_REMOVAL}来移除该效果。",
-      "fr": "Sa compétence S1 inflige {D/BT_DOT_CURSE} à tous vos personnages ; cet effet se renouvelle au début de chacun de ses tours, et sa compétence S3 le déclenche : empêchez-le avec {B/IMMUNITY} ou supprimez-le avec {B/DEBUFF_REMOVAL}.",
+      "fr": "Sa compétence S1 inflige {D/BT_DOT_CURSE} à tous vos personnages ; cet effet se renouvelle au début de chacun de ses tours, et sa compétence S3 le fait exploser : empêchez-le avec {B/IMMUNITY} ou supprimez-le avec {B/DEBUFF_REMOVAL}.",
       "es": "Su S1 inflige {D/BT_DOT_CURSE} a todos tus personajes; se renueva al comienzo de cada uno de sus turnos, y su S3 lo detona: evítalo con {B/IMMUNITY} o elimínalo con {B/DEBUFF_REMOVAL}."
     },
     {
