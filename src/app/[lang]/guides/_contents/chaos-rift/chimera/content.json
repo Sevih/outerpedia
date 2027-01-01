@@ -9,12 +9,12 @@
   },
   "tips": [
     {
-      "en": "His S2 inflicts {D/BT_DOT_POISON_IR} on all your characters for 4 turns, and he deals 100% more damage to Poisoned enemies while ignoring 40% of their Defense: use {B/BT_IMMUNE} to keep it off your team.",
-      "jp": "彼のS2は味方全員に4ターンの{D/BT_DOT_POISON_IR}を付与し、中毒状態の敵には与えるダメージが100%UPし、防御力を40%無視する。{B/BT_IMMUNE}で付与を防ごう。",
-      "kr": "보스의 S2는 아군 전원에게 4턴 동안 {D/BT_DOT_POISON_IR}을 부여하며, 중독 상태인 적에게 100% 추가 피해를 주고 방어력을 40% 무시합니다. {B/BT_IMMUNE}으로 이 효과를 막으세요.",
-      "zh": "他的S2会对你方所有角色施加{D/BT_DOT_POISON_IR}，持续4回合，且他对中毒的敌人造成的伤害增加100%，同时无视其40%的防御力：使用{B/BT_IMMUNE}防止我方中招。",
-      "fr": "Sa compétence S2 inflige l'effet {D/BT_DOT_POISON_IR} à tous vos personnages pendant 4 tours, et il inflige 100 % de dégâts supplémentaires aux ennemis empoisonnés tout en ignorant 40 % de leur Défense : utilisez {B/BT_IMMUNE} pour protéger votre équipe de cet effet.",
-      "es": "Su S2 inflige {D/BT_DOT_POISON_IR} a todos tus personajes durante 4 turnos, y causa un 100 % más de daño a los enemigos envenenados, al tiempo que ignora el 40 % de su defensa: utiliza {B/BT_IMMUNE} para evitar que afecte a tu equipo."
+      "en": "His S2 inflicts {D/BT_DOT_POISON_IR} on your whole team for 4 turns, and he deals 100% more damage to Poisoned enemies while ignoring 40% of their Defense. It can't be removed: have {B/BT_IMMUNE} up before it lands.",
+      "jp": "S2で味方全体に4ターンの{D/BT_DOT_POISON_IR}を付与し、毒状態の敵には防御力を40％無視して100％増加したダメージを与える。この毒は解除できないため、受ける前に{B/BT_IMMUNE}を付与しておこう。",
+      "kr": "S2로 아군 전체에 4턴 동안 {D/BT_DOT_POISON_IR} 효과를 부여하며, 중독된 적에게는 방어력을 40% 무시하고 100% 증가한 피해를 줍니다. 이 중독은 해제할 수 없으니, 맞기 전에 {B/BT_IMMUNE} 효과를 걸어 두세요.",
+      "zh": "他的S2会对你的全队施加{D/BT_DOT_POISON_IR}，持续4回合，并且他对中毒的敌人造成的伤害提高100%，同时无视其40%的防御力。该中毒无法解除：务必在其命中前获得{B/BT_IMMUNE}。",
+      "fr": "Sa S2 inflige {D/BT_DOT_POISON_IR} à toute votre équipe pendant 4 tours, et il inflige 100 % de dégâts en plus aux ennemis empoisonnés en ignorant 40 % de leur Défense. Ce poison ne peut pas être retiré : ayez {B/BT_IMMUNE} avant qu'il ne tombe.",
+      "es": "Su S2 inflige {D/BT_DOT_POISON_IR} a todo tu equipo durante 4 turnos, y hace un 100 % más de daño a los enemigos envenenados ignorando el 40 % de su Defensa. Este veneno no se puede eliminar: ten {B/BT_IMMUNE} activa antes de recibirlo."
     },
     {
       "en": "His S2 and S3 restore his Health: {D/BT_SEALED_RECEIVE_HEAL} stops it.",
@@ -114,12 +114,12 @@
     {
       "characters": ["Resonance Hanbyul Lee"],
       "reason": {
-        "en": "{C/Defender} option outside {E/Fire}: she removes debuffs from the whole team and grants {B/BT_IMMUNE}.",
-        "jp": "{E/Fire}以外の{C/Defender}候補：チーム全体のデバフを解除し、{B/BT_IMMUNE}を付与する。",
-        "kr": "{E/Fire} 이외의 {C/Defender} 선택지: 팀 전체의 디버프를 제거하고 {B/BT_IMMUNE} 효과를 부여합니다.",
-        "zh": "{E/Fire}以外的{C/Defender}选择：为全队移除减益效果并提供{B/BT_IMMUNE}。",
-        "fr": "Option de {C/Defender} hors {E/Fire} : elle retire des debuffs à toute l'équipe et lui confère {B/BT_IMMUNE}.",
-        "es": "Opción de {C/Defender} que no es de {E/Fire}: elimina debuffs de todo el equipo y le otorga {B/BT_IMMUNE}."
+        "en": "{C/Defender} option outside {E/Fire}: she grants {B/BT_IMMUNE} to the whole team.",
+        "jp": "{E/Fire}以外の{C/Defender}候補：チーム全体に{B/BT_IMMUNE}を付与する。",
+        "kr": "{E/Fire} 이외의 {C/Defender} 선택지: 팀 전체에 {B/BT_IMMUNE} 효과를 부여합니다.",
+        "zh": "{E/Fire}以外的{C/Defender}选择：能为全队提供{B/BT_IMMUNE}。",
+        "fr": "Option de {C/Defender} hors {E/Fire} : elle confère {B/BT_IMMUNE} à toute l'équipe.",
+        "es": "Opción de {C/Defender} que no es de {E/Fire}: otorga {B/BT_IMMUNE} a todo el equipo."
       }
     },
     {
