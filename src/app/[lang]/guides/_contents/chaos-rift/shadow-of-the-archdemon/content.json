@@ -13,7 +13,7 @@
       "jp": "弱体効果を受けているキャラクターからのダメージを50%軽減し、S2とS3で味方全員に{D/BT_STAT|ST_DEF}、{D/BT_STAT|ST_ATK}、{D/BT_STAT|ST_CRITICAL_RATE}を付与する。{B/DEBUFF_REMOVAL}と{B/IMMUNITY}を用意しよう。",
       "kr": "디버프가 걸린 캐릭터로부터 받는 피해가 50% 감소하며, 그의 S2와 S3는 아군 전 캐릭터에게 {D/BT_STAT|ST_DEF}, {D/BT_STAT|ST_ATK}, {D/BT_STAT|ST_CRITICAL_RATE}를 부여하므로, {B/DEBUFF_REMOVAL}와 {B/IMMUNITY} 스킬을 준비하세요.",
       "zh": "他受到带有减益效果的角色造成的伤害降低50%，且他的S2和S3技能会对我方所有角色造成{D/BT_STAT|ST_DEF}、{D/BT_STAT|ST_ATK}和{D/BT_STAT|ST_CRITICAL_RATE}：请携带{B/DEBUFF_REMOVAL}和{B/IMMUNITY}技能。",
-      "fr": "Il subit 50 % de dégâts en moins de la part des personnages affectés par des malus, et ses compétences S2 et S3 infligent {D/BT_STAT|ST_DEF}, {D/BT_STAT|ST_ATK} et {D/BT_STAT|ST_CRITICAL_RATE} à tous vos personnages : prévoyez {B/DEBUFF_REMOVAL} et {B/IMMUNITY}.",
+      "fr": "Il subit 50 % de dégâts en moins de la part des personnages affectés par des debuffs, et ses compétences S2 et S3 infligent {D/BT_STAT|ST_DEF}, {D/BT_STAT|ST_ATK} et {D/BT_STAT|ST_CRITICAL_RATE} à tous vos personnages : prévoyez {B/DEBUFF_REMOVAL} et {B/IMMUNITY}.",
       "es": "Recibe un 50 % menos de daño de los personajes con efectos negativos, y sus habilidades S2 y S3 infligen {D/BT_STAT|ST_DEF}, {D/BT_STAT|ST_ATK} y {D/BT_STAT|ST_CRITICAL_RATE} a todos tus personajes: lleva {B/DEBUFF_REMOVAL} e {B/IMMUNITY}."
     },
     {
@@ -37,71 +37,100 @@
     {
       "characters": ["Dianne", "Viella", "Primine"],
       "reason": {
-        "en": "The best {C/Healer} options here: they all provide {B/DEBUFF_REMOVAL} and {B/IMMUNITY} to your team. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Primine}.",
-        "jp": "ここで最適な{C/Healer}の選択肢：いずれもチームに{B/DEBUFF_REMOVAL}と{B/IMMUNITY}をもたらす。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Primine}。",
-        "kr": "여기서 가장 좋은 {C/Healer} 옵션은 다음과 같습니다. 이 옵션들은 모두 아군 팀원들에게 {B/DEBUFF_REMOVAL}와 {B/IMMUNITY}을 제공합니다. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Primine}.",
-        "zh": "这里列出的最佳{C/Healer}选项：它们都能为你的队伍{B/DEBUFF_REMOVAL}并提供{B/IMMUNITY}。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Primine}。",
-        "fr": "Les meilleures options de {C/Healer} ici : elles apportent toutes {B/DEBUFF_REMOVAL} et {B/IMMUNITY} à votre équipe. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Primine}.",
-        "es": "Estas son las mejores opciones de {C/Healer}: todas proporcionan {B/DEBUFF_REMOVAL} e {B/IMMUNITY} a tu equipo. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Primine}."
+        "en": "The best {C/Healer} options here: {B/DEBUFF_REMOVAL} and {B/IMMUNITY} for the whole team.",
+        "jp": "この戦いに最適な{C/Healer}候補：チーム全体に{B/DEBUFF_REMOVAL}と{B/IMMUNITY}を付与する。",
+        "kr": "이 전투에서 가장 좋은 {C/Healer} 선택지: 팀 전체에 {B/DEBUFF_REMOVAL}, {B/IMMUNITY} 효과를 부여합니다.",
+        "zh": "这场战斗的最佳{C/Healer}选择：为全队提供{B/DEBUFF_REMOVAL}和{B/IMMUNITY}。",
+        "fr": "Les meilleures options de {C/Healer} ici : {B/DEBUFF_REMOVAL} et {B/IMMUNITY} pour toute l'équipe.",
+        "es": "Las mejores opciones de {C/Healer} aquí: {B/DEBUFF_REMOVAL} e {B/IMMUNITY} para todo el equipo."
       }
     },
     {
       "characters": ["Anarky", "Aisla", "Fran"],
       "reason": {
-        "en": "The boss often hits your whole team, so a team-wide {B/COUNTERATTACK} pays off here: bring one of them. {P/Anarky} also grants {B/BT_BARRIER} and triggers {B/DUAL_ATTACK} with her {SK/Anarky|S1}. {P/Aisla} also inflicts {D/BT_STAT|ST_DEF} and reduces the damage your team takes. {P/Fran} also grants {B/BT_BARRIER} and {B/BT_STAT|ST_SPEED}.",
-        "jp": "ボスは頻繁に全体攻撃をしてくるため、チーム全体への{B/COUNTERATTACK}が活きる：このうち1人を編成しよう。{P/Anarky}は{B/BT_BARRIER}も付与し、{SK/Anarky|S1}で{B/DUAL_ATTACK}を発動する。{P/Aisla}は{D/BT_STAT|ST_DEF}も付与し、チーム全体の被ダメージを減少させる。{P/Fran}は{B/BT_BARRIER}と{B/BT_STAT|ST_SPEED}も付与する。",
-        "kr": "보스가 아군 전체를 자주 공격하므로 팀 전체 {B/COUNTERATTACK} 효과가 유용합니다. 이 중 한 명을 편성하세요. {P/Anarky}: 추가로 {B/BT_BARRIER} 부여, {SK/Anarky|S1} 사용 시 {B/DUAL_ATTACK} 발동. {P/Aisla}: 추가로 {D/BT_STAT|ST_DEF} 부여, 아군 전체가 받는 피해 감소. {P/Fran}: 추가로 {B/BT_BARRIER}, {B/BT_STAT|ST_SPEED} 부여.",
-        "zh": "首领经常攻击我方全体，因此全队{B/COUNTERATTACK}在这里很有用：带上其中一名即可。{P/Anarky}还会提供{B/BT_BARRIER}，并能用{SK/Anarky|S1}触发{B/DUAL_ATTACK}。{P/Aisla}还会施加{D/BT_STAT|ST_DEF}，并减少全队受到的伤害。{P/Fran}还会提供{B/BT_BARRIER}和{B/BT_STAT|ST_SPEED}。",
-        "fr": "Le boss frappe souvent toute l'équipe, {B/COUNTERATTACK} pour tout le monde est donc très utile ici : prenez l'une d'elles. {P/Anarky} confère aussi {B/BT_BARRIER} et déclenche {B/DUAL_ATTACK} avec sa {SK/Anarky|S1}. {P/Aisla} inflige aussi {D/BT_STAT|ST_DEF} et réduit les dégâts subis par votre équipe. {P/Fran} confère aussi {B/BT_BARRIER} et {B/BT_STAT|ST_SPEED}.",
-        "es": "El jefe golpea a menudo a todo el equipo, así que {B/COUNTERATTACK} para todos es muy útil aquí: lleva a una de ellas. {P/Anarky} también otorga {B/BT_BARRIER} y activa {B/DUAL_ATTACK} con su {SK/Anarky|S1}. {P/Aisla} también inflige {D/BT_STAT|ST_DEF} y reduce el daño que recibe tu equipo. {P/Fran} también otorga {B/BT_BARRIER} y {B/BT_STAT|ST_SPEED}."
+        "en": "The boss often hits your whole team, so team-wide {B/COUNTERATTACK} pays off: bring one of them. {P/Aisla} also inflicts {D/BT_STAT|ST_DEF}.",
+        "jp": "ボスは全体攻撃が多く、チーム全体への{B/COUNTERATTACK}が活きる：いずれか1人を編成しよう。{P/Aisla}は{D/BT_STAT|ST_DEF}も付与する。",
+        "kr": "보스가 전체 공격을 자주 하므로 팀 전체 {B/COUNTERATTACK} 효과가 유용합니다. 셋 중 한 명을 편성하세요. {P/Aisla}: 추가로 {D/BT_STAT|ST_DEF} 부여.",
+        "zh": "首领经常攻击全队，因此全队{B/COUNTERATTACK}收益很高：带上其中一名即可。{P/Aisla}还会施加{D/BT_STAT|ST_DEF}。",
+        "fr": "Le boss frappe souvent toute l'équipe, {B/COUNTERATTACK} pour tous est donc rentable : prenez l'une des trois. {P/Aisla} inflige aussi {D/BT_STAT|ST_DEF}.",
+        "es": "El jefe golpea a menudo a todo el equipo, así que {B/COUNTERATTACK} para todos sale rentable: lleva a una de las tres. {P/Aisla} también inflige {D/BT_STAT|ST_DEF}."
       }
     },
     {
       "characters": ["Monad Eva"],
       "reason": {
-        "en": "Another {C/Healer} option: her {SK/Monad Eva|S2} grants {B/BT_EXTEND_DEBUFF} to your team and her Skill Chain deals bonus {D/BT_WG_DMG}. At 5 stars, her burst 3 also gives her {B/DEBUFF_REMOVAL}.",
-        "jp": "もう1つの{C/Healer}の選択肢：彼女の{SK/Monad Eva|S2}は味方チームに{B/BT_EXTEND_DEBUFF}効果を付与し、彼女のチェーンスキルは追加の{D/BT_WG_DMG}を与える。5星になると、バースト3で{B/DEBUFF_REMOVAL}効果も得られる。",
-        "kr": "또 다른 {C/Healer} 옵션: 그녀의 {SK/Monad Eva|S2}은 아군에게 {B/BT_EXTEND_DEBUFF} 효과를 부여하며, 스킬 체인은 추가 {D/BT_WG_DMG}를 입힙니다. 5성 등급에서는 버스트 3을 사용할 때 {B/DEBUFF_REMOVAL} 효과도 얻을 수 있습니다.",
-        "zh": "另一种{C/Healer}选择：她的{SK/Monad Eva|S2}技能能为队伍提供{B/BT_EXTEND_DEBUFF}效果，而她的连携技能可造成额外的{D/BT_WG_DMG}。在5星时，她的爆发3还能{B/DEBUFF_REMOVAL}。",
-        "fr": "Autre option de {C/Healer} : sa {SK/Monad Eva|S2} confère {B/BT_EXTEND_DEBUFF} à votre équipe, et sa chaîne de compétences inflige des {D/BT_WG_DMG} supplémentaires. À 5 étoiles, son Burst 3 lui donne aussi {B/DEBUFF_REMOVAL}.",
-        "es": "Otra opción de {C/Healer}: su habilidad {SK/Monad Eva|S2} otorga {B/BT_EXTEND_DEBUFF} a tu equipo y su Cadena de Habilidades inflige {D/BT_WG_DMG} adicional. Con 5 estrellas, su Burst 3 también le otorga {B/DEBUFF_REMOVAL}."
+        "en": "{E/Light} {C/Healer} option: her {SK/Monad Eva|S2} shortens your team's debuffs, and her Burst 3 removes them.",
+        "jp": "{E/Light}の{C/Healer}候補：{SK/Monad Eva|S2}で味方のデバフの持続ターンを短縮し、バースト3で解除する。",
+        "kr": "{E/Light} {C/Healer} 선택지: {SK/Monad Eva|S2} 발동 시 아군의 디버프 지속 시간을 줄이고, 버스트 3 사용 시 제거합니다.",
+        "zh": "{E/Light}{C/Healer}选择：她的{SK/Monad Eva|S2}可缩短队伍的减益效果持续时间，爆发3则能将其移除。",
+        "fr": "Option de {C/Healer} {E/Light} : sa {SK/Monad Eva|S2} raccourcit les debuffs de votre équipe, et son Burst 3 les retire.",
+        "es": "Opción de {C/Healer} de {E/Light}: su {SK/Monad Eva|S2} acorta los debuffs de tu equipo y su Burst 3 los elimina."
       }
     },
     {
-      "characters": ["Akari", "Gnosis Nella"],
+      "characters": ["Demiurge Drakhan"],
       "reason": {
-        "en": "Reliable {E/Light} debuffers: {P/Akari} reduces the boss's damage with {D/BT_STAT|ST_ATK} and {D/REDUCED_CRIT_HIT_CHANCE}, while {P/Gnosis Nella}'s main purpose here is to increase the boss's cooldowns with her {SK/Gnosis Nella|S2}.",
-        "jp": "信頼性の高い{E/Light}のデバッファー：{P/Akari}は{D/BT_STAT|ST_ATK}と{D/REDUCED_CRIT_HIT_CHANCE}でボスの与ダメージを低下させ、一方、{P/Gnosis Nella}の主な役割は{SK/Gnosis Nella|S2}でボスのスキルターンを延長することだ。",
-        "kr": "신뢰할 수 있는 {E/Light} 디버퍼: {P/Akari}는 {D/BT_STAT|ST_ATK}와 {D/REDUCED_CRIT_HIT_CHANCE}로 보스의 피해를 감소시키는 반면, {P/Gnosis Nella}의 주된 역할은 {SK/Gnosis Nella|S2}을 통해 보스의 쿨타임을 늘리는 것입니다.",
-        "zh": "可靠的{E/Light}减益角色：{P/Akari}通过{D/BT_STAT|ST_ATK}和{D/REDUCED_CRIT_HIT_CHANCE}降低首领的伤害，而{P/Gnosis Nella}在此处的主要作用则是利用她的{SK/Gnosis Nella|S2}延长首领的技能冷却时间。",
-        "fr": "Des débuffeurs {E/Light} fiables : {P/Akari} réduit les dégâts infligés par le boss grâce à {D/BT_STAT|ST_ATK} et {D/REDUCED_CRIT_HIT_CHANCE}, tandis que le rôle principal de {P/Gnosis Nella} consiste ici à allonger les temps de recharge du boss grâce à sa compétence {SK/Gnosis Nella|S2}.",
-        "es": "Personajes de {E/Light} fiables para aplicar debuffs: {P/Akari} reduce el daño del jefe con {D/BT_STAT|ST_ATK} y {D/REDUCED_CRIT_HIT_CHANCE}, mientras que el objetivo principal de {P/Gnosis Nella} aquí es aumentar los tiempos de recarga del jefe con su habilidad {SK/Gnosis Nella|S2}."
+        "en": "{E/Light} {C/Defender} option: {B/BT_BARRIER}, {B/BT_STAT|ST_DEF} and {B/BT_STAT|ST_PIERCE_POWER_RATE} for the whole team.",
+        "jp": "{E/Light}の{C/Defender}候補：チーム全体に{B/BT_BARRIER}、{B/BT_STAT|ST_DEF}、{B/BT_STAT|ST_PIERCE_POWER_RATE}を付与する。",
+        "kr": "{E/Light} {C/Defender} 선택지: 팀 전체에 {B/BT_BARRIER}, {B/BT_STAT|ST_DEF}, {B/BT_STAT|ST_PIERCE_POWER_RATE} 효과를 부여합니다.",
+        "zh": "{E/Light}{C/Defender}选择：为全队提供{B/BT_BARRIER}、{B/BT_STAT|ST_DEF}和{B/BT_STAT|ST_PIERCE_POWER_RATE}。",
+        "fr": "Option de {C/Defender} {E/Light} : {B/BT_BARRIER}, {B/BT_STAT|ST_DEF} et {B/BT_STAT|ST_PIERCE_POWER_RATE} pour toute l'équipe.",
+        "es": "Opción de {C/Defender} de {E/Light}: {B/BT_BARRIER}, {B/BT_STAT|ST_DEF} y {B/BT_STAT|ST_PIERCE_POWER_RATE} para todo el equipo."
       }
     },
     {
-      "characters": ["Demiurge Lambda", "Demiurge Luna", "Mystic Sage Ame", "Regina"],
+      "characters": ["Resonance Hanbyul Lee"],
       "reason": {
-        "en": "{E/Light} DPS options. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Mystic Sage Ame}, {P/Demiurge Lambda}.",
-        "jp": "{E/Light}のDPS選択肢。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Mystic Sage Ame}、{P/Demiurge Lambda}。",
-        "kr": "{E/Light} DPS 선택지. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Mystic Sage Ame}, {P/Demiurge Lambda}.",
-        "zh": "{E/Light}的输出职业选择。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Mystic Sage Ame}、{P/Demiurge Lambda}。",
-        "fr": "Options de DPS {E/Light}. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Mystic Sage Ame}, {P/Demiurge Lambda}.",
-        "es": "Opciones de DPS de {E/Light}. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Mystic Sage Ame}, {P/Demiurge Lambda}."
+        "en": "{C/Defender} option outside {E/Light}: {B/DEBUFF_REMOVAL} and {B/IMMUNITY} for the whole team.",
+        "jp": "{E/Light}以外の{C/Defender}候補：チーム全体に{B/DEBUFF_REMOVAL}と{B/IMMUNITY}を付与する。",
+        "kr": "{E/Light} 이외의 {C/Defender} 선택지: 팀 전체에 {B/DEBUFF_REMOVAL}, {B/IMMUNITY} 효과를 부여합니다.",
+        "zh": "{E/Light}以外的{C/Defender}选择：为全队提供{B/DEBUFF_REMOVAL}和{B/IMMUNITY}。",
+        "fr": "Option de {C/Defender} hors {E/Light} : {B/DEBUFF_REMOVAL} et {B/IMMUNITY} pour toute l'équipe.",
+        "es": "Opción de {C/Defender} que no es de {E/Light}: {B/DEBUFF_REMOVAL} e {B/IMMUNITY} para todo el equipo."
+      }
+    },
+    {
+      "characters": ["Gnosis Nella", "Akari"],
+      "reason": {
+        "en": "{E/Light} support options: {P/Gnosis Nella} increases the boss's cooldowns by 2 turns, {P/Akari} inflicts {D/BT_STAT|ST_ATK} and {D/BT_STAT|ST_DEF}.",
+        "jp": "{E/Light}のサポート候補：{P/Gnosis Nella}はボスのスキルターンを2ターン増加させ、{P/Akari}は{D/BT_STAT|ST_ATK}と{D/BT_STAT|ST_DEF}を付与する。",
+        "kr": "{E/Light} 서포트 선택지. {P/Gnosis Nella}: 보스의 쿨타임 2턴 증가. {P/Akari}: {D/BT_STAT|ST_ATK}, {D/BT_STAT|ST_DEF} 부여.",
+        "zh": "{E/Light}辅助选择：{P/Gnosis Nella}使首领的技能冷却时间增加2回合，{P/Akari}施加{D/BT_STAT|ST_ATK}和{D/BT_STAT|ST_DEF}。",
+        "fr": "Options de soutien {E/Light} : {P/Gnosis Nella} augmente les temps de recharge du boss de 2 tours, {P/Akari} inflige {D/BT_STAT|ST_ATK} et {D/BT_STAT|ST_DEF}.",
+        "es": "Opciones de apoyo de {E/Light}: {P/Gnosis Nella} aumenta los tiempos de recarga del jefe en 2 turnos, {P/Akari} inflige {D/BT_STAT|ST_ATK} y {D/BT_STAT|ST_DEF}."
+      }
+    },
+    {
+      "characters": [
+        "Demiurge Lambda",
+        "Demiurge Luna",
+        "Mystic Sage Ame",
+        "Drakhan",
+        "Demiurge Stella",
+        "Regina"
+      ],
+      "reason": {
+        "en": "{E/Light} DPS options. {P/Mystic Sage Ame} and {P/Demiurge Lambda} are recommended for their bonus {D/BT_WG_DMG}.",
+        "jp": "{E/Light}のDPS候補。{P/Mystic Sage Ame}と{P/Demiurge Lambda}は追加の{D/BT_WG_DMG}があるためおすすめ。",
+        "kr": "{E/Light} DPS 선택지. 추가 {D/BT_WG_DMG} 효과가 있는 추천 캐릭터: {P/Mystic Sage Ame}, {P/Demiurge Lambda}.",
+        "zh": "{E/Light}输出选择。推荐{P/Mystic Sage Ame}和{P/Demiurge Lambda}，因为她们附带额外的{D/BT_WG_DMG}。",
+        "fr": "Options de DPS {E/Light}. {P/Mystic Sage Ame} et {P/Demiurge Lambda} sont recommandées pour leur bonus de {D/BT_WG_DMG}.",
+        "es": "Opciones de DPS de {E/Light}. {P/Mystic Sage Ame} y {P/Demiurge Lambda} son recomendables por su {D/BT_WG_DMG} adicional."
       }
     },
     {
       "characters": ["Tamara"],
       "reason": {
-        "en": "Support option outside {E/Light}: {SK/Tamara|S3} can inflict {D/BT_COOL_CHARGE} and {D/BT_STAT|ST_DEF} on the boss.",
-        "jp": "{E/Light}以外のサポート候補：{SK/Tamara|S3}はボスに{D/BT_COOL_CHARGE}と{D/BT_STAT|ST_DEF}を付与できる。",
-        "kr": "{E/Light} 이외의 서포트 선택지: {SK/Tamara|S3}은 보스에게 {D/BT_COOL_CHARGE}와 {D/BT_STAT|ST_DEF}를 부여할 수 있습니다.",
-        "zh": "{E/Light}以外的辅助选择：{SK/Tamara|S3}可对首领施加{D/BT_COOL_CHARGE}和{D/BT_STAT|ST_DEF}。",
-        "fr": "Option de soutien hors {E/Light} : {SK/Tamara|S3} peut infliger {D/BT_COOL_CHARGE} et {D/BT_STAT|ST_DEF} au boss.",
-        "es": "Opción de apoyo que no es de {E/Light}: {SK/Tamara|S3} puede infligir {D/BT_COOL_CHARGE} y {D/BT_STAT|ST_DEF} al jefe."
+        "en": "Support option outside {E/Light}: her {SK/Tamara|S3} inflicts {D/BT_COOL_CHARGE} and {D/BT_STAT|ST_DEF}.",
+        "jp": "{E/Light}以外のサポート候補：{SK/Tamara|S3}で{D/BT_COOL_CHARGE}と{D/BT_STAT|ST_DEF}を付与する。",
+        "kr": "{E/Light} 이외의 서포트 선택지: {SK/Tamara|S3} 사용 시 {D/BT_COOL_CHARGE}, {D/BT_STAT|ST_DEF} 효과를 부여합니다.",
+        "zh": "{E/Light}以外的辅助选择：她的{SK/Tamara|S3}会施加{D/BT_COOL_CHARGE}和{D/BT_STAT|ST_DEF}。",
+        "fr": "Option de soutien hors {E/Light} : sa {SK/Tamara|S3} inflige {D/BT_COOL_CHARGE} et {D/BT_STAT|ST_DEF}.",
+        "es": "Opción de apoyo que no es de {E/Light}: su {SK/Tamara|S3} inflige {D/BT_COOL_CHARGE} y {D/BT_STAT|ST_DEF}."
       }
     },
     {
-      "characters": ["Santa Sweetheart Luna", "Heatwave Cop Delta"],
+      "characters": ["Santa Sweetheart Luna", "Gnosis Dahlia", "Heatwave Cop Delta", "Kanon"],
       "reason": {
         "en": "DPS options outside {E/Light}.",
         "jp": "{E/Light}以外のDPS候補。",
@@ -112,6 +141,25 @@
       }
     }
   ],
+  "teams": {
+    "sections": [
+      {
+        "slots": [
+          ["Anarky", "Aisla", "Fran", "Resonance Hanbyul Lee", "Demiurge Drakhan"],
+          ["Dianne", "Monad Eva", "Viella", "Primine"],
+          ["Gnosis Nella", "Tamara", "Akari"],
+          [
+            "Demiurge Lambda",
+            "Demiurge Luna",
+            "Mystic Sage Ame",
+            "Drakhan",
+            "Demiurge Stella",
+            "Regina"
+          ]
+        ]
+      }
+    ]
+  },
   "videos": [
     {
       "platform": "youtube",
