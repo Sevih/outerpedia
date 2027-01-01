@@ -98,14 +98,14 @@
       }
     },
     {
-      "characters": ["Resonance Hanbyul Lee", "Luna", "Christina"],
+      "characters": ["Resonance Hanbyul Lee", "Luna"],
       "reason": {
-        "en": "{C/Defender} options outside {E/Light}: all three inflict {D/BT_SEALED}.",
-        "jp": "{E/Light}以外の{C/Defender}候補：3人とも{D/BT_SEALED}を付与する。",
-        "kr": "{E/Light} 이외의 {C/Defender} 선택지: 세 명 모두 {D/BT_SEALED} 효과를 부여합니다.",
-        "zh": "{E/Light}以外的{C/Defender}选择：三者都能施加{D/BT_SEALED}。",
-        "fr": "Options de {C/Defender} hors {E/Light} : les trois infligent {D/BT_SEALED}.",
-        "es": "Opciones de {C/Defender} que no son de {E/Light}: las tres infligen {D/BT_SEALED}."
+        "en": "{C/Defender} options outside {E/Light}: both inflict {D/BT_SEALED}.",
+        "jp": "{E/Light}以外の{C/Defender}候補：どちらも{D/BT_SEALED}を付与する。",
+        "kr": "{E/Light} 이외의 {C/Defender} 선택지: 둘 다 {D/BT_SEALED} 효과를 부여합니다.",
+        "zh": "{E/Light}以外的{C/Defender}选择：两者都能施加{D/BT_SEALED}。",
+        "fr": "Options de {C/Defender} hors {E/Light} : les deux infligent {D/BT_SEALED}.",
+        "es": "Opciones de {C/Defender} que no son de {E/Light}: ambas infligen {D/BT_SEALED}."
       }
     },
     {
@@ -130,7 +130,7 @@
     "sections": [
       {
         "slots": [
-          ["Anarky", "Demiurge Drakhan", "Resonance Hanbyul Lee", "Luna", "Christina"],
+          ["Anarky", "Demiurge Drakhan", "Resonance Hanbyul Lee", "Luna"],
           ["Monad Eva", "Dianne"],
           ["Akari", "Gnosis Nella", "Stella"],
           [
