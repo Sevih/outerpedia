@@ -41,12 +41,12 @@
       "es": "Su habilidad S2 reduce tu Resistencia en un 100 % y aumenta la suya en un 100 % durante 3 turnos."
     },
     {
-      "en": "Counterattacks deal no Weakness Gauge damage to her: count on your Skill Chains to break her instead.",
-      "jp": "反撃は彼女のWGを減らせない。ブレイクはチェーンスキルで狙おう。",
-      "kr": "반격은 그녀의 약점 게이지에 피해를 주지 않습니다. 대신 스킬 체인으로 브레이크를 노리세요.",
-      "zh": "反击不会对她的弱点槽造成伤害：请依靠连携技能来击破她。",
-      "fr": "Les contre-attaques n'infligent aucun dégât à sa jauge de faiblesse : comptez plutôt sur vos chaînes de compétences pour la briser.",
-      "es": "Los contraataques no dañan su Indicador de Debilidad: cuenta con tus Cadenas de Habilidades para romperla."
+      "en": "Counterattacks deal no Weakness Gauge damage to her, but they still generate Chain Points: use them for more Skill Chains to break her.",
+      "jp": "反撃は彼女のWGを減らせないが、チェーンポイントは溜まる。チェーンスキルの回数を増やしてブレイクを狙おう。",
+      "kr": "반격은 그녀의 약점 게이지에 피해를 주지 않지만 체인 포인트는 생성합니다. 스킬 체인을 더 자주 사용해 브레이크를 노리세요.",
+      "zh": "反击不会对她的弱点槽造成伤害，但仍会产生连携点数：借此更频繁地使用连携技能，使她力竭。",
+      "fr": "Les contre-attaques n'infligent aucun dégât à sa jauge de faiblesse, mais elles génèrent quand même des points de chaîne : profitez-en pour lancer plus de chaînes de compétences et la briser.",
+      "es": "Los contraataques no dañan su Indicador de Debilidad, pero siguen generando puntos de cadena: aprovéchalos para usar más Cadenas de Habilidades y provocar su Ruptura."
     }
   ],
   "recommended": [
@@ -103,6 +103,17 @@
         "zh": "能为全队提供{B/DEBUFF_REMOVAL}和{B/IMMUNITY}的{C/Defender}选择。",
         "fr": "Option de {C/Defender} qui apporte {B/DEBUFF_REMOVAL} et {B/IMMUNITY} à toute l'équipe.",
         "es": "Opción de {C/Defender} que proporciona {B/DEBUFF_REMOVAL} e {B/IMMUNITY} a todo el equipo."
+      }
+    },
+    {
+      "characters": ["Anarky", "Fran", "Aisla"],
+      "reason": {
+        "en": "Team-wide {B/COUNTERATTACK} options, for the extra Chain Points: one of them is enough. {P/Anarky} and {P/Fran} also grant {B/BT_BARRIER}, and {P/Aisla} inflicts {D/BT_STAT|ST_DEF}.",
+        "jp": "チーム全体に{B/COUNTERATTACK}を付与し、チェーンポイントを稼げる候補：1人いれば十分だ。{P/Anarky}と{P/Fran}は{B/BT_BARRIER}も、{P/Aisla}は{D/BT_STAT|ST_DEF}も付与する。",
+        "kr": "팀 전체에 {B/COUNTERATTACK} 효과를 주어 체인 포인트를 추가로 얻는 선택지: 한 명이면 충분합니다. {P/Anarky}, {P/Fran}: 추가로 {B/BT_BARRIER} 부여. {P/Aisla}: 추가로 {D/BT_STAT|ST_DEF} 부여.",
+        "zh": "能为全队提供{B/COUNTERATTACK}，从而获得更多连携点数的选择：带一名就够了。{P/Anarky}和{P/Fran}还能提供{B/BT_BARRIER}，{P/Aisla}还能施加{D/BT_STAT|ST_DEF}。",
+        "fr": "Options de {B/COUNTERATTACK} pour toute l'équipe, pour gagner plus de points de chaîne : une seule suffit. {P/Anarky} et {P/Fran} confèrent aussi {B/BT_BARRIER}, et {P/Aisla} inflige {D/BT_STAT|ST_DEF}.",
+        "es": "Opciones de {B/COUNTERATTACK} para todo el equipo, para ganar más puntos de cadena: con una basta. {P/Anarky} y {P/Fran} también otorgan {B/BT_BARRIER}, y {P/Aisla} inflige {D/BT_STAT|ST_DEF}."
       }
     },
     {
@@ -187,7 +198,7 @@
     "sections": [
       {
         "slots": [
-          ["Resonance Hanbyul Lee", "Hilde", "Omega Nadja"],
+          ["Resonance Hanbyul Lee", "Anarky", "Fran", "Aisla", "Hilde", "Omega Nadja"],
           ["Primine", "Viella", "Monad Eva", "Nella", "Dianne", "Demiurge Delta"],
           ["Demiurge Vlada", "Monad Iota", "Tamara", "Gnosis Nella"],
           [
