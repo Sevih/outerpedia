@@ -1,93 +1,171 @@
 {
   "intro": {
-    "en": "It fights alongside Maxwell. At the start of each of its turns it revives and fully heals its allies, then inflicts {D/BT_DOT_LIGHTNING} on all enemies while an ally is up. Lightning Storm adds 2 turns to the cooldowns of Shocked targets before inflicting more {D/BT_DOT_LIGHTNING} (cannot be dispelled), and it deals 30% more damage per debuff on its target. It is immune to damage over time. Like every Chaos Rift boss, its Speed cannot be reduced. Before a basic attack it dispels 2 buffs from a target with Invulnerability, its Ultimate instantly kills targets at 1% Health or less (ignoring {B/BT_UNDEAD}), and counterattacks deal 50% less Weakness Gauge damage to it. Every 3 turns it becomes Enraged: its Enraged Ultimate inflicts {D/BUFF_REMOVAL} then {D/BT_SEALED_IR} on all enemies, ignoring Resilience.",
-    "jp": "マクスウェルと共に戦う。自身のターン開始時、味方を復活させてHPを全回復させた後、味方が生存している間はすべての敵に{D/BT_DOT_LIGHTNING}を付与する。ライトニングストームは、感電状態のターゲットのスキルターンを2ターン増加させた後、さらに{D/BT_DOT_LIGHTNING}を付与する（解除不可）。また、ターゲットに付与されているデバフ1つにつき、与えるダメージが30%増加する。継続ダメージには免疫を持つ。すべてのカオスリフトのボスと同様に、スピードを減少させることはできない。通常攻撃の前に、無敵状態のターゲットからバフを2つ解除する。必殺スキルは、HPが1%以下のターゲットを即死させる（{B/BT_UNDEAD}を無視）。また、反撃で受ける弱点ゲージダメージは50%減少する。3ターンごとに狂暴化する。狂暴化時の必殺スキルは、効果抵抗を無視して、すべての敵に{D/BUFF_REMOVAL}を行った後、{D/BT_SEALED_IR}を付与する。",
-    "kr": "맥스웰과 함께 싸웁니다. 자신의 턴이 시작될 때마다 아군을 부활시키고 체력을 완전히 회복시킨 뒤, 아군이 살아 있는 동안 모든 적에게 {D/BT_DOT_LIGHTNING} 상태를 부여합니다. 라이트닝 스톰은 감전 상태인 대상의 쿨타임을 2턴 증가시킨 뒤 {D/BT_DOT_LIGHTNING} 상태를 추가로 부여하며(해제 불가), 대상에게 걸린 디버프 1개당 30%의 추가 피해를 입힙니다. 지속 피해에 면역입니다. 모든 카오스 리프트 보스와 마찬가지로 속도를 감소시킬 수 없습니다. 기본 공격 전, 무적 상태인 대상에게서 버프 2개를 해제하며, 필살기는 체력이 1% 이하인 대상을 즉사시킵니다({B/BT_UNDEAD} 무시). 또한 반격으로 받는 약점 게이지 피해가 50% 감소합니다. 3턴마다 광폭화합니다. 광폭화 상태의 필살기는 효과 저항을 무시하고 모든 적에게 {D/BUFF_REMOVAL}를 적용한 뒤 {D/BT_SEALED_IR}를 부여합니다.",
-    "zh": "它与麦克斯威尔并肩作战。在自身每个回合开始时，它会复活队友并使其生命值完全恢复，随后在有队友存活时对所有敌人施加{D/BT_DOT_LIGHTNING}。闪电风暴会先使处于触电状态的目标的冷却时间增加2回合，再施加{D/BT_DOT_LIGHTNING}（无法解除），并且目标身上每有一个弱化效果，对其造成的伤害增加30%。它免疫持续伤害。与所有混沌裂隙的首领一样，其速度无法被降低。进行基本攻击前，它会解除处于无敌状态的目标身上的2个增益效果；其必杀技会使生命值在1%以下的目标即死（无视{B/BT_UNDEAD}）；反击对其造成的WG伤害降低50%。每3回合它会进入狂暴化状态：狂暴化时的必杀技会无视效果抵抗，对所有敌人先施加{D/BUFF_REMOVAL}，再施加{D/BT_SEALED_IR}。",
-    "fr": "Il combat aux côtés de Maxwell. Au début de chacun de ses tours, il ressuscite et soigne entièrement ses alliés, puis inflige {D/BT_DOT_LIGHTNING} à tous les ennemis tant qu’un allié est en vie. Foudre Temps de tempête ajoute 2 tours au temps de recharge des cibles sous l’effet de « Choqué » avant d’infliger un nouvel effet {D/BT_DOT_LIGHTNING} (qui ne peut pas être dissipé), et inflige 30 % de dégâts supplémentaires par affaiblissement sur sa cible. Il est immunisé contre les dégâts sur la durée. Comme tous les boss de la Faille du Chaos, sa vitesse ne peut pas être réduite. Avant une attaque de base, il dissipe 2 buffs d’une cible dotée d’Invulnérabilité ; son ultime tue instantanément les cibles dont la santé est inférieure ou égale à 1 % (en ignorant l’{B/BT_UNDEAD}) ; et les contre-attaques lui infligent 50 % de dégâts en moins sur la jauge de Faiblesse. Tous les 3 tours, il entre en rage : son ultime de rage inflige {D/BUFF_REMOVAL} puis {D/BT_SEALED_IR} à tous les ennemis, en ignorant la Résilience.",
-    "es": "Lucha junto a Maxwell. Al comienzo de cada uno de sus turnos, resucita y cura por completo a sus aliados; a continuación, inflige {D/BT_DOT_LIGHTNING} a todos los enemigos mientras haya un aliado en pie. Tormenta de Relámpagos añade 2 turnos a los tiempos de recarga de los objetivos con «Electr.» antes de infligir más {D/BT_DOT_LIGHTNING} (no se puede disipar), e inflige un 30 % más de daño por cada debuff que tenga su objetivo. Es inmune al daño por turno. Al igual que todos los jefes de la Grieta del Caos, su Velocidad no se puede reducir. Antes de un ataque básico, disipa 2 buffs de un objetivo con Invulnerabilidad; su habilidad definitiva mata al instante a los objetivos con un 1 % de Vida o menos (ignorando {B/BT_UNDEAD}); y los contraataques le infligen un 50 % menos de daño a la Barra de Debilidad. Cada 3 turnos entra en Furia: su habilidad definitiva en Furia inflige {D/BUFF_REMOVAL} y, a continuación, {D/BT_SEALED_IR} a todos los enemigos, ignorando la RES."
+    "en": "Keep debuffs off your team, above all {D/BT_DOT_LIGHTNING}, and get rid of Maxwell for good.",
+    "jp": "味方のデバフ、特に{D/BT_DOT_LIGHTNING}を防ぎ、マクスウェルを復活できないように倒そう。",
+    "kr": "아군에게 디버프, 특히 {D/BT_DOT_LIGHTNING} 효과가 남지 않게 하고 맥스웰을 부활하지 못하게 처치하세요.",
+    "zh": "让队伍远离减益效果，尤其是{D/BT_DOT_LIGHTNING}，并彻底击败麦克斯威尔。",
+    "fr": "Gardez votre équipe à l'abri des débuffs, surtout de {D/BT_DOT_LIGHTNING}, et débarrassez-vous de Maxwell pour de bon.",
+    "es": "Mantén a tu equipo libre de debuffs, sobre todo de {D/BT_DOT_LIGHTNING}, y deshazte de Maxwell definitivamente."
   },
   "tips": [
     {
-      "en": "Equipping your characters with {AS/Immunity Set} makes them immune for the first turn, so they don't get the boss's initial {D/SHOCKED_IR}. With no debuff on your team, the boss doesn't get its damage bonus per debuff, which makes the fight easier.",
-      "jp": "キャラクターに{AS/Immunity Set}を装備させると最初のターンは免疫状態になり、ボスの最初の{D/SHOCKED_IR}を受けない。味方にデバフがなければ、ボスのデバフ1つにつきダメージが増加する効果が発動しないため、戦闘が楽になる。",
-      "kr": "캐릭터에게 {AS/Immunity Set}를 장착하면 첫 턴 동안 면역 상태가 되어 보스의 초기 {D/SHOCKED_IR}을 받지 않습니다. 아군에게 디버프가 없으면 디버프 1개당 보스의 피해가 증가하는 효과가 적용되지 않아 전투가 더 수월해집니다.",
-      "zh": "为角色装备{AS/Immunity Set}可使其在第一回合处于免疫状态，从而不会受到首领开场的{D/SHOCKED_IR}。我方身上没有弱化效果时，首领按弱化效果数量获得的伤害加成就不会生效，战斗会更轻松。",
-      "fr": "Équiper vos personnages de l'{AS/Immunity Set} les rend immunisés pendant le premier tour : ils ne subissent pas l'effet {D/SHOCKED_IR} initial du boss. Sans affaiblissement sur votre équipe, le boss ne gagne pas son bonus de dégâts par affaiblissement, ce qui facilite le combat.",
-      "es": "Equipar a tus personajes con el {AS/Immunity Set} los hace inmunes durante el primer turno, así que no reciben el {D/SHOCKED_IR} inicial del jefe. Sin debuffs en tu equipo, el jefe no obtiene su bonificación de daño por debuff, lo que facilita el combate."
+      "en": "Deckard deals 30% more damage for each debuff on his target, and his S1 ignores 50% of its Defense if it has one: bring {B/DEBUFF_REMOVAL} or {B/IMMUNITY}.",
+      "jp": "デカールはターゲットのデバフ1つにつき与えるダメージが30%増加し、S1はデバフがあるターゲットの防御力を50%無視する。{B/DEBUFF_REMOVAL}や{B/IMMUNITY}を用意しよう。",
+      "kr": "데카르는 대상에게 걸린 디버프 1개당 피해가 30% 증가하며, S1은 디버프가 있는 대상의 방어력을 50% 무시합니다. {B/DEBUFF_REMOVAL}나 {B/IMMUNITY} 효과를 준비하세요.",
+      "zh": "目标身上每有一个减益效果，德卡尔造成的伤害提高30%；若目标带有减益效果，他的S1还会无视其50%的防御力：请准备{B/DEBUFF_REMOVAL}或{B/IMMUNITY}。",
+      "fr": "Deckard inflige 30 % de dégâts en plus par débuff sur sa cible, et sa S1 ignore 50 % de sa Défense si elle en a un : prévoyez {B/DEBUFF_REMOVAL} ou {B/IMMUNITY}.",
+      "es": "Deckard hace un 30 % más de daño por cada debuff de su objetivo, y su S1 ignora el 50 % de su Defensa si tiene alguno: lleva {B/DEBUFF_REMOVAL} o {B/IMMUNITY}."
     },
     {
-      "en": "You can prevent the {B/BT_RESURRECTION} by killing Maxwell with {D/EXTINCTION}.",
-      "jp": "{B/BT_RESURRECTION}を防ぐには、{D/EXTINCTION}の効果でマクスウェルを倒せばよい。",
-      "kr": "{D/EXTINCTION} 효과로 맥스웰을 처치하면 {B/BT_RESURRECTION}을 막을 수 있습니다.",
-      "zh": "通过带有{D/EXTINCTION}效果的攻击击杀麦克斯威尔，可以阻止其{B/BT_RESURRECTION}。",
-      "fr": "Vous pouvez empêcher la {B/BT_RESURRECTION} en tuant Maxwell avec {D/EXTINCTION}.",
-      "es": "Puedes evitar la {B/BT_RESURRECTION} matando a Maxwell con {D/EXTINCTION}."
+      "en": "At the start of each of his turns, he revives and fully heals Maxwell, then inflicts {D/BT_DOT_LIGHTNING} on your whole team while Maxwell is up. Killing Maxwell with {D/EXTINCTION} stops both: {P/Poolside Trickster Regina}, {P/Santa Sweetheart Luna}, {P/Demiurge Drakhan} and {P/Fatal} can do it.",
+      "jp": "デカールは自身のターン開始時にマクスウェルを復活・全回復させ、マクスウェルがいる間は味方全体に{D/BT_DOT_LIGHTNING}を付与する。{D/EXTINCTION}でマクスウェルを倒せば、どちらも止められる：{P/Poolside Trickster Regina}、{P/Santa Sweetheart Luna}、{P/Demiurge Drakhan}、{P/Fatal}が使用できる。",
+      "kr": "데카르는 자신의 턴이 시작될 때마다 맥스웰을 부활시키고 체력을 완전히 회복시킨 뒤, 맥스웰이 살아 있으면 아군 전체에 {D/BT_DOT_LIGHTNING} 효과를 부여합니다. {D/EXTINCTION} 효과로 맥스웰을 처치하면 둘 다 막을 수 있습니다. 사용 가능한 캐릭터: {P/Poolside Trickster Regina}, {P/Santa Sweetheart Luna}, {P/Demiurge Drakhan}, {P/Fatal}.",
+      "zh": "德卡尔在自身每个回合开始时会复活麦克斯威尔并使其生命值完全恢复，随后在麦克斯威尔存活时对我方全体施加{D/BT_DOT_LIGHTNING}。用{D/EXTINCTION}击败麦克斯威尔可同时阻止这两点：{P/Poolside Trickster Regina}、{P/Santa Sweetheart Luna}、{P/Demiurge Drakhan}和{P/Fatal}都能做到。",
+      "fr": "Au début de chacun de ses tours, il ressuscite et soigne entièrement Maxwell, puis inflige {D/BT_DOT_LIGHTNING} à toute votre équipe tant que Maxwell est en vie. Tuer Maxwell avec {D/EXTINCTION} arrête les deux : {P/Poolside Trickster Regina}, {P/Santa Sweetheart Luna}, {P/Demiurge Drakhan} et {P/Fatal} en sont capables.",
+      "es": "Al comienzo de cada uno de sus turnos, resucita y cura por completo a Maxwell y luego inflige {D/BT_DOT_LIGHTNING} a todo tu equipo mientras Maxwell siga en pie. Matar a Maxwell con {D/EXTINCTION} detiene ambas cosas: {P/Poolside Trickster Regina}, {P/Santa Sweetheart Luna}, {P/Demiurge Drakhan} y {P/Fatal} pueden hacerlo."
     },
     {
-      "en": "If damage isn't an issue but breaking the boss is, try using {I-T/Sage's Charm} over {I-T/Rogue's Charm} on your {E/Water} characters. The extra {D/BT_WG_DMG} should help.",
-      "jp": "ダメージは足りているのにボスをブレイクできない場合は、{E/Water}のキャラクターに{I-T/Rogue's Charm}ではなく{I-T/Sage's Charm}を装備させてみよう。追加の{D/BT_WG_DMG}が役立つはずだ。",
-      "kr": "피해량은 충분한데 보스를 브레이크하기 어렵다면, {E/Water} 캐릭터에게 {I-T/Rogue's Charm} 대신 {I-T/Sage's Charm}을 사용해 보세요. 추가로 적용되는 {D/BT_WG_DMG}가 도움이 될 것입니다.",
-      "zh": "如果伤害足够但难以让首领力竭，不妨让{E/Water}角色使用{I-T/Sage's Charm}而非{I-T/Rogue's Charm}。额外的{D/BT_WG_DMG}应该会有帮助。",
-      "fr": "Si les dégâts ne posent pas de problème, mais que vous avez du mal à faire tomber la jauge de faiblesse du boss, essayez d'utiliser {I-T/Sage's Charm} plutôt que {I-T/Rogue's Charm} sur vos personnages {E/Water}. Les {D/BT_WG_DMG} supplémentaires devraient vous aider.",
-      "es": "Si el daño no es un problema, pero sí lo es provocar la Ruptura del jefe, prueba a usar {I-T/Sage's Charm} en lugar de {I-T/Rogue's Charm} en tus personajes de {E/Water}. El {D/BT_WG_DMG} adicional debería ayudarte."
+      "en": "His ultimate adds 2 turns to the cooldowns of characters affected by {D/BT_DOT_LIGHTNING}: remove it before he uses it.",
+      "jp": "必殺スキルは{D/BT_DOT_LIGHTNING}状態の味方のスキルターンを2ターン増加させる。使われる前に解除しよう。",
+      "kr": "그의 필살기는 {D/BT_DOT_LIGHTNING} 상태인 아군의 쿨타임을 2턴 증가시킵니다. 사용하기 전에 해제하세요.",
+      "zh": "他的必杀技会使处于{D/BT_DOT_LIGHTNING}状态的角色的技能冷却时间增加2回合：请在他使用之前将其解除。",
+      "fr": "Son ultime ajoute 2 tours aux temps de recharge des personnages sous {D/BT_DOT_LIGHTNING} : retirez-le avant qu'il ne l'utilise.",
+      "es": "Su habilidad definitiva añade 2 turnos a los tiempos de recarga de los personajes con {D/BT_DOT_LIGHTNING}: elimínalo antes de que la use."
+    },
+    {
+      "en": "Equipping your characters with {AS/Immunity Set} makes them immune for the first turn, so they avoid the initial {D/BT_DOT_LIGHTNING}.",
+      "jp": "キャラクターに{AS/Immunity Set}を装備させると最初のターンは免疫状態になり、最初の{D/BT_DOT_LIGHTNING}を受けない。",
+      "kr": "캐릭터에게 {AS/Immunity Set}를 장착하면 첫 턴 동안 면역 상태가 되어 첫 {D/BT_DOT_LIGHTNING} 효과를 받지 않습니다.",
+      "zh": "为角色装备{AS/Immunity Set}可使其在第一回合处于免疫状态，从而避开开场的{D/BT_DOT_LIGHTNING}。",
+      "fr": "Équiper vos personnages de l'{AS/Immunity Set} les rend immunisés pendant le premier tour : ils évitent ainsi le premier {D/BT_DOT_LIGHTNING}.",
+      "es": "Equipar a tus personajes con el {AS/Immunity Set} los hace inmunes durante el primer turno, así que evitan el {D/BT_DOT_LIGHTNING} inicial."
+    },
+    {
+      "en": "Deckard is immune to all damage over time.",
+      "jp": "デカールはすべての持続ダメージを無効にする。",
+      "kr": "데카르는 모든 지속 피해에 면역입니다.",
+      "zh": "德卡尔免疫所有持续伤害。",
+      "fr": "Deckard est immunisé contre tous les dégâts sur la durée.",
+      "es": "Deckard es inmune a todo el daño por turno."
     }
   ],
   "recommended": [
     {
       "characters": ["Primine"],
       "reason": {
-        "en": "Her {B/DEBUFF_REMOVAL}, {B/IMMUNITY} and bonus {D/BT_WG_DMG} on her Skill Chain make her the best {C/Healer} option here.",
-        "jp": "彼女の{B/DEBUFF_REMOVAL}、{B/IMMUNITY}、そしてチェーンスキルによる{D/BT_WG_DMG}のボーナスにより、ここでは彼女が{C/Healer}として最適な選択肢となる。",
-        "kr": "그녀의 {B/DEBUFF_REMOVAL}, {B/IMMUNITY}, 그리고 스킬 체인에서 발휘되는 추가 {D/BT_WG_DMG} 덕분에, 그녀는 이곳에서 최고의 {C/Healer} 선택지입니다.",
-        "zh": "她的{B/DEBUFF_REMOVAL}、{B/IMMUNITY}以及连携技能带来的额外{D/BT_WG_DMG}，使她成为此处最佳的{C/Healer}选择。",
-        "fr": "Son {B/DEBUFF_REMOVAL}, son {B/IMMUNITY} et le bonus de {D/BT_WG_DMG} de sa chaîne de compétences font d’elle le meilleur choix de {C/Healer} dans ce contexte.",
-        "es": "Su {B/DEBUFF_REMOVAL}, su {B/IMMUNITY} y el {D/BT_WG_DMG} adicional que inflige con su Cadena de Habilidades la convierten en la mejor opción como {C/Healer} en este caso."
+        "en": "The best {C/Healer} option here: {B/DEBUFF_REMOVAL}, {B/IMMUNITY} and bonus {D/BT_WG_DMG} on her Skill Chain.",
+        "jp": "ここで最適な{C/Healer}の候補：{B/DEBUFF_REMOVAL}、{B/IMMUNITY}に加え、チェーンスキルで追加の{D/BT_WG_DMG}を与える。",
+        "kr": "이 전투에서 가장 좋은 {C/Healer} 선택지: {B/DEBUFF_REMOVAL}, {B/IMMUNITY}, 스킬 체인의 추가 {D/BT_WG_DMG} 효과를 모두 갖추고 있습니다.",
+        "zh": "这里最佳的{C/Healer}选择：拥有{B/DEBUFF_REMOVAL}、{B/IMMUNITY}，连携技能还附带额外{D/BT_WG_DMG}。",
+        "fr": "La meilleure option de {C/Healer} ici : {B/DEBUFF_REMOVAL}, {B/IMMUNITY} et un bonus de {D/BT_WG_DMG} sur sa chaîne de compétences.",
+        "es": "La mejor opción de {C/Healer} aquí: {B/DEBUFF_REMOVAL}, {B/IMMUNITY} y {D/BT_WG_DMG} adicional en su Cadena de Habilidades."
       }
     },
     {
-      "characters": ["Poolside Trickster Regina"],
+      "characters": ["Monad Eva", "Viella", "Dianne"],
       "reason": {
-        "en": "{D/BT_WG_DMG} on her Skill Chain, good damage, and she can prevent Maxwell's resurrection with the {D/EXTINCTION} from her {SK/Poolside Trickster Regina|S1}.",
-        "jp": "チェーンスキルに{D/BT_WG_DMG}があり、火力も高い。さらに{SK/Poolside Trickster Regina|S1}の{D/EXTINCTION}でマクスウェルの復活を防ぐことができる。",
-        "kr": "스킬 체인에 {D/BT_WG_DMG}가 있고 피해도 뛰어나며, {SK/Poolside Trickster Regina|S1}의 {D/EXTINCTION} 효과로 맥스웰의 부활을 막을 수 있습니다.",
-        "zh": "她的连携技能具备{D/BT_WG_DMG}，伤害可观，而且她可以通过{SK/Poolside Trickster Regina|S1}的{D/EXTINCTION}效果阻止麦克斯威尔复活。",
-        "fr": "Elle inflige des {D/BT_WG_DMG} grâce à sa chaîne de compétences, ses dégâts sont importants, et elle peut empêcher la résurrection de Maxwell grâce à l'{D/EXTINCTION} de sa {SK/Poolside Trickster Regina|S1}.",
-        "es": "{D/BT_WG_DMG} en su Cadena de Habilidades, buen daño, y puede impedir la resurrección de Maxwell con la {D/EXTINCTION} de su {SK/Poolside Trickster Regina|S1}."
+        "en": "{C/Healer} options outside {E/Water}: all three help against debuffs.",
+        "jp": "{E/Water}以外の{C/Healer}の候補：3人ともデバフ対策になる。",
+        "kr": "{E/Water} 이외의 {C/Healer} 선택지: 세 명 모두 디버프 대처에 도움이 됩니다.",
+        "zh": "{E/Water}以外的{C/Healer}选择：三者都能应对减益效果。",
+        "fr": "Options de {C/Healer} hors {E/Water} : toutes les trois aident contre les débuffs.",
+        "es": "Opciones de {C/Healer} que no son de {E/Water}: las tres ayudan contra los debuffs."
       }
     },
     {
-      "characters": ["Anarky", "Aisla"],
+      "characters": ["Aisla", "Anarky", "Fran"],
       "reason": {
-        "en": "Both provide a team-wide {B/COUNTERATTACK} buff. {P/Anarky} makes the team tankier with {B/BARRIER} and has access to {B/DUAL_ATTACK} on her {SK/Anarky|S1}, while {P/Aisla} reduces the boss's {S/PEN} with {EE/Aisla} and deals {D/FIXED_DAMAGE} on Skill Chains and Dual Attacks.",
-        "jp": "どちらもチーム全体に{B/COUNTERATTACK}バフを付与する。{P/Anarky}は{B/BARRIER}でチームの耐久力を高め、{SK/Anarky|S1}で{B/DUAL_ATTACK}を発動できる一方、{P/Aisla}は{EE/Aisla}でボスの{S/PEN}を低下させ、チェーンスキルや連携で{D/FIXED_DAMAGE}を与える。",
-        "kr": "두 캐릭터 모두 팀 전체에 {B/COUNTERATTACK} 버프를 제공합니다. {P/Anarky}는 {B/BARRIER}로 팀의 내구력을 높여주고 {SK/Anarky|S1} 스킬로 {B/DUAL_ATTACK}을 사용할 수 있으며, {P/Aisla}는 {EE/Aisla} 효과로 보스의 {S/PEN}을 감소시키고 스킬 체인 및 협공 시 {D/FIXED_DAMAGE}를 입힙니다.",
-        "zh": "两者都能为全队提供{B/COUNTERATTACK}增益效果。{P/Anarky}通过{B/BARRIER}提升了队伍的抗伤能力，并能在{SK/Anarky|S1}中触发{B/DUAL_ATTACK}；而{P/Aisla}则通过{EE/Aisla}降低首领的{S/PEN}，并在连携技能和夹攻中造成{D/FIXED_DAMAGE}。",
-        "fr": "Les deux confèrent à toute l'équipe un bonus de {B/COUNTERATTACK}. {P/Anarky} renforce la résistance de l'équipe grâce à {B/BARRIER} et peut bénéficier d'{B/DUAL_ATTACK} grâce à sa compétence {SK/Anarky|S1}, tandis qu'{P/Aisla} réduit la {S/PEN} du boss avec {EE/Aisla} et inflige des {D/FIXED_DAMAGE} lors des enchaînements de compétences et des attaques doubles.",
-        "es": "Ambas proporcionan una mejora de {B/COUNTERATTACK} a todo el equipo. {P/Anarky} aumenta la resistencia del equipo con {B/BARRIER} y puede usar {B/DUAL_ATTACK} gracias a su habilidad {SK/Anarky|S1}, mientras que {P/Aisla} reduce la {S/PEN} del jefe con {EE/Aisla} e inflige {D/FIXED_DAMAGE} en las Cadenas de Habilidades y los ataques duales."
+        "en": "Maxwell hits your whole team, so bring one of them for the team-wide {B/COUNTERATTACK}. {P/Aisla} is recommended: she is {E/Water} and inflicts {D/BT_STAT|ST_DEF}.",
+        "jp": "マクスウェルは全体攻撃をしてくるので、チーム全体に{B/COUNTERATTACK}を付与できるこのうち1人を編成しよう。おすすめは{E/Water}で{D/BT_STAT|ST_DEF}も付与できる{P/Aisla}。",
+        "kr": "맥스웰이 아군 전체를 공격하므로, 팀 전체에 {B/COUNTERATTACK} 효과를 주는 이 중 한 명을 편성하세요. 추천 캐릭터: {P/Aisla} ({E/Water}, {D/BT_STAT|ST_DEF} 부여).",
+        "zh": "麦克斯威尔会攻击我方全体，因此带上其中一名，为全队提供{B/COUNTERATTACK}。推荐{P/Aisla}：她是{E/Water}，还能施加{D/BT_STAT|ST_DEF}。",
+        "fr": "Maxwell frappe toute l'équipe : prenez l'une d'elles pour donner {B/COUNTERATTACK} à tout le monde. {P/Aisla} est recommandée : elle est {E/Water} et inflige {D/BT_STAT|ST_DEF}.",
+        "es": "Maxwell golpea a todo el equipo: lleva a una de ellas para dar {B/COUNTERATTACK} a todos. Se recomienda a {P/Aisla}: es de {E/Water} e inflige {D/BT_STAT|ST_DEF}."
       }
     },
     {
-      "characters": ["Resonance Rin", "Lambda", "Fatal"],
+      "characters": ["Core Fusion Veronica", "Summer Knight's Dream Ember"],
       "reason": {
-        "en": "{E/Water} DPS options for the last spot: {P/Resonance Rin} has bonus {D/BT_WG_DMG} on her Skill Chain, while {P/Lambda} gives {B/BARRIER} to the whole team and {P/Fatal} got access to {D/EXTINCTION}",
-        "jp": "最後の枠の{E/Water}DPS候補：{P/Resonance Rin}はチェーンスキルに{D/BT_WG_DMG}のボーナスがあり、{P/Lambda}はチーム全体に{B/BARRIER}を付与し、{P/Fatal}は{D/EXTINCTION}を使用できる。",
-        "kr": "마지막 자리를 채울 {E/Water} DPS 후보: {P/Resonance Rin}은 스킬 체인에 추가 {D/BT_WG_DMG}가 있고, {P/Lambda}는 팀 전체에 {B/BARRIER}를 부여하며, {P/Fatal}은 {D/EXTINCTION}를 사용할 수 있습니다.",
-        "zh": "最后一个位置的{E/Water}输出选择：{P/Resonance Rin}的连携技能带有{D/BT_WG_DMG}加成，而{P/Lambda}能为全队提供{B/BARRIER}，{P/Fatal}则拥有{D/EXTINCTION}",
-        "fr": "Options DPS {E/Water} pour la dernière place : {P/Resonance Rin} offre un bonus de {D/BT_WG_DMG} sur sa chaîne de compétences, tandis que {P/Lambda} confère une {B/BARRIER} à toute l'équipe et que {P/Fatal} a désormais accès à {D/EXTINCTION}.",
-        "es": "Opciones de DPS de {E/Water} para la última plaza: {P/Resonance Rin} tiene un bonus de {D/BT_WG_DMG} en su Cadena de Habilidades, mientras que {P/Lambda} otorga {B/BARRIER} a todo el equipo y {P/Fatal} tiene acceso a {D/EXTINCTION}."
+        "en": "Other {E/Water} {C/Defender} options. {P/Core Fusion Veronica} removes debuffs from herself and the ally with the lowest Health every turn.",
+        "jp": "その他の{E/Water}の{C/Defender}の候補。{P/Core Fusion Veronica}は毎ターン、自身とHPが最も低い味方のデバフを解除する。",
+        "kr": "그 밖의 {E/Water} {C/Defender} 선택지. {P/Core Fusion Veronica}: 매 턴 자신과 체력이 가장 낮은 아군의 디버프 해제.",
+        "zh": "其他{E/Water}{C/Defender}选择。{P/Core Fusion Veronica}每回合都能解除自身和生命值最低的友军的减益效果。",
+        "fr": "Autres options de {C/Defender} {E/Water}. {P/Core Fusion Veronica} retire à chaque tour des débuffs à elle-même et à l'allié le plus bas en PV.",
+        "es": "Otras opciones de {C/Defender} de {E/Water}. {P/Core Fusion Veronica} elimina cada turno debuffs de sí misma y del aliado con menos Vida."
       }
     },
     {
-      "characters": ["Demiurge Lambda", "Santa Sweetheart Luna"],
+      "characters": ["Resonance Hanbyul Lee", "Demiurge Drakhan"],
       "reason": {
-        "en": "Other DPS options. {P/Santa Sweetheart Luna} also has access to {D/EXTINCTION}.",
-        "jp": "その他のDPSの選択肢。{P/Santa Sweetheart Luna}も{D/EXTINCTION}を使用できる。",
-        "kr": "다른 DPS 옵션들. {P/Santa Sweetheart Luna} 역시 {D/EXTINCTION}를 사용할 수 있습니다.",
-        "zh": "其他DPS选项。{P/Santa Sweetheart Luna}也拥有{D/EXTINCTION}的能力。",
-        "fr": "Autres options de DPS. {P/Santa Sweetheart Luna} a également accès à {D/EXTINCTION}.",
-        "es": "Otras opciones de DPS. {P/Santa Sweetheart Luna} también tiene acceso a {D/EXTINCTION}."
+        "en": "{C/Defender} options outside {E/Water}. {P/Resonance Hanbyul Lee} provides {B/DEBUFF_REMOVAL} and {B/IMMUNITY} to the whole team.",
+        "jp": "{E/Water}以外の{C/Defender}の候補。{P/Resonance Hanbyul Lee}はチーム全体に{B/DEBUFF_REMOVAL}と{B/IMMUNITY}をもたらす。",
+        "kr": "{E/Water} 이외의 {C/Defender} 선택지. {P/Resonance Hanbyul Lee}: 팀 전체에 {B/DEBUFF_REMOVAL}, {B/IMMUNITY} 제공.",
+        "zh": "{E/Water}以外的{C/Defender}选择。{P/Resonance Hanbyul Lee}能为全队提供{B/DEBUFF_REMOVAL}和{B/IMMUNITY}。",
+        "fr": "Options de {C/Defender} hors {E/Water}. {P/Resonance Hanbyul Lee} apporte {B/DEBUFF_REMOVAL} et {B/IMMUNITY} à toute l'équipe.",
+        "es": "Opciones de {C/Defender} que no son de {E/Water}. {P/Resonance Hanbyul Lee} proporciona {B/DEBUFF_REMOVAL} e {B/IMMUNITY} a todo el equipo."
+      }
+    },
+    {
+      "characters": ["Tamara", "Gnosis Nella"],
+      "reason": {
+        "en": "Support options who increase the boss's cooldowns, so he uses his ultimate less often.",
+        "jp": "ボスのスキルターンを延長し、必殺スキルの使用回数を減らせるサポート候補。",
+        "kr": "보스의 쿨타임을 늘려 필살기를 덜 사용하게 하는 서포트 선택지.",
+        "zh": "能增加首领技能冷却时间、使其更少使用必杀技的辅助选择。",
+        "fr": "Options de soutien qui augmentent les temps de recharge du boss : il utilise moins souvent son ultime.",
+        "es": "Opciones de apoyo que aumentan los tiempos de recarga del jefe: usa menos su habilidad definitiva."
+      }
+    },
+    {
+      "characters": ["Poolside Trickster Regina", "Resonance Rin", "Lambda", "Caren", "Fatal"],
+      "reason": {
+        "en": "{E/Water} DPS options. {P/Poolside Trickster Regina} and {P/Resonance Rin} are recommended for the bonus {D/BT_WG_DMG} on their Skill Chain.",
+        "jp": "{E/Water}のDPS候補。チェーンスキルで追加の{D/BT_WG_DMG}を与える{P/Poolside Trickster Regina}と{P/Resonance Rin}がおすすめ。",
+        "kr": "{E/Water} DPS 선택지. 스킬 체인의 추가 {D/BT_WG_DMG} 효과로 추천하는 캐릭터: {P/Poolside Trickster Regina}, {P/Resonance Rin}.",
+        "zh": "{E/Water}输出选择。推荐{P/Poolside Trickster Regina}和{P/Resonance Rin}，她们的连携技能附带额外{D/BT_WG_DMG}。",
+        "fr": "Options de DPS {E/Water}. {P/Poolside Trickster Regina} et {P/Resonance Rin} sont recommandées pour le bonus de {D/BT_WG_DMG} sur leur chaîne de compétences.",
+        "es": "Opciones de DPS de {E/Water}. Se recomiendan {P/Poolside Trickster Regina} y {P/Resonance Rin} por el {D/BT_WG_DMG} adicional en su Cadena de Habilidades."
+      }
+    },
+    {
+      "characters": ["Demiurge Lambda", "Santa Sweetheart Luna", "Gnosis Dahlia", "Demiurge Luna"],
+      "reason": {
+        "en": "DPS options outside {E/Water}.",
+        "jp": "{E/Water}以外のDPS候補。",
+        "kr": "{E/Water} 이외의 DPS 선택지.",
+        "zh": "{E/Water}以外的输出选择。",
+        "fr": "Options de DPS hors {E/Water}.",
+        "es": "Opciones de DPS que no son de {E/Water}."
       }
     }
-  ]
+  ],
+  "teams": {
+    "sections": [
+      {
+        "slots": [
+          [
+            "Aisla",
+            "Core Fusion Veronica",
+            "Anarky",
+            "Fran",
+            "Resonance Hanbyul Lee",
+            "Demiurge Drakhan",
+            "Summer Knight's Dream Ember"
+          ],
+          ["Primine", "Monad Eva", "Viella", "Dianne"],
+          ["Tamara", "Gnosis Nella", "Poolside Trickster Regina"],
+          [
+            "Resonance Rin",
+            "Caren",
+            "Lambda",
+            "Fatal",
+            "Demiurge Lambda",
+            "Demiurge Luna",
+            "Santa Sweetheart Luna",
+            "Gnosis Dahlia"
+          ]
+        ]
+      }
+    ]
+  }
 }
