@@ -109,6 +109,17 @@
       }
     },
     {
+      "characters": ["Demiurge Saeran"],
+      "reason": {
+        "en": "{E/Dark} {C/Ranger} DPS option.",
+        "jp": "{E/Dark}・{C/Ranger}のDPS候補。",
+        "kr": "{E/Dark} {C/Ranger} DPS 선택지.",
+        "zh": "{E/Dark}{C/Ranger}输出选择。",
+        "fr": "Option de DPS {C/Ranger} {E/Dark}.",
+        "es": "Opción de DPS {C/Ranger} de {E/Dark}."
+      }
+    },
+    {
       "characters": ["Resonance Eliza", "Francesca"],
       "reason": {
         "en": "{E/Dark} DPS options who stack {D/BT_DOT_BLEED} on the boss and detonate it. {P/Resonance Eliza} is also a {C/Ranger}.",
@@ -120,14 +131,14 @@
       }
     },
     {
-      "characters": ["Demiurge Saeran", "Gnosis Dahlia"],
+      "characters": ["Gnosis Dahlia"],
       "reason": {
-        "en": "Other {E/Dark} DPS options. {P/Demiurge Saeran} is also a {C/Ranger}.",
-        "jp": "その他の{E/Dark}のDPS候補。{P/Demiurge Saeran}は{C/Ranger}でもある。",
-        "kr": "그 밖의 {E/Dark} DPS 선택지. {P/Demiurge Saeran}: {C/Ranger} 클래스.",
-        "zh": "其他{E/Dark}输出选择。{P/Demiurge Saeran}同时也是{C/Ranger}。",
-        "fr": "Autres options de DPS {E/Dark}. {P/Demiurge Saeran} est aussi de classe {C/Ranger}.",
-        "es": "Otras opciones de DPS de {E/Dark}. {P/Demiurge Saeran} también es de clase {C/Ranger}."
+        "en": "Other {E/Dark} DPS option.",
+        "jp": "その他の{E/Dark}のDPS候補。",
+        "kr": "그 밖의 {E/Dark} DPS 선택지.",
+        "zh": "其他{E/Dark}输出选择。",
+        "fr": "Autre option de DPS {E/Dark}.",
+        "es": "Otra opción de DPS de {E/Dark}."
       }
     },
     {
@@ -177,8 +188,8 @@
           ["Primine", "Viella", "Monad Eva", "Nella", "Dianne"],
           ["Monad Iota", "Eliza", "Demiurge Vlada", "Tamara", "Akari"],
           [
-            "Resonance Eliza",
             "Demiurge Saeran",
+            "Resonance Eliza",
             "Francesca",
             "Gnosis Dahlia",
             "Ryu Lion",
