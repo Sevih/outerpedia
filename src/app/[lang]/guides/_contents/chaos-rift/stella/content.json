@@ -41,108 +41,169 @@
       "es": "Su habilidad S2 reduce tu Resistencia en un 100 % y aumenta la suya en un 100 % durante 3 turnos."
     },
     {
-      "en": "Counterattacks deal no Weakness Gauge damage to her: a team-wide {B/COUNTERATTACK} only helps you gain Chain Points here.",
-      "jp": "反撃は彼女のWGを減らせない。チーム全体への{B/COUNTERATTACK}は、ここではチェーンポイントを溜める役にしか立たない。",
-      "kr": "반격은 그녀의 약점 게이지에 피해를 주지 않습니다. 팀 전체 {B/COUNTERATTACK} 효과는 여기서 체인 포인트를 모으는 데에만 도움이 됩니다.",
-      "zh": "反击不会对她的弱点槽造成伤害：全队{B/COUNTERATTACK}在这里只能帮助积攒连携点数。",
-      "fr": "Les contre-attaques n'infligent aucun dégât de jauge de faiblesse à la boss : {B/COUNTERATTACK} pour toute l'équipe ne sert ici qu'à gagner des points de chaîne.",
-      "es": "Los contraataques no infligen daño al Indicador de Debilidad de la jefa: aquí, {B/COUNTERATTACK} para todo el equipo solo sirve para ganar puntos de cadena."
+      "en": "Counterattacks deal no Weakness Gauge damage to her: count on your Skill Chains to break her instead.",
+      "jp": "反撃は彼女のWGを減らせない。ブレイクはチェーンスキルで狙おう。",
+      "kr": "반격은 그녀의 약점 게이지에 피해를 주지 않습니다. 대신 스킬 체인으로 브레이크를 노리세요.",
+      "zh": "反击不会对她的弱点槽造成伤害：请依靠连携技能来击破她。",
+      "fr": "Les contre-attaques n'infligent aucun dégât à sa jauge de faiblesse : comptez plutôt sur vos chaînes de compétences pour la briser.",
+      "es": "Los contraataques no dañan su Indicador de Debilidad: cuenta con tus Cadenas de Habilidades para romperla."
     }
   ],
   "recommended": [
     {
       "characters": ["Demiurge Vlada"],
       "reason": {
-        "en": "The MVP of this fight: at 5 stars, she reduces the efficiency of the boss's Priority increase effects by 50%, which counters the 40% Priority the boss gains every time she is hit. Her {SK/Demiurge Vlada|S1} and her Dual Attacks also inflict {D/BT_COOL_CHARGE} on the boss's ultimate, which delays the {D/BT_DOT_CURSE} detonation of her S3.",
-        "jp": "この戦いのMVP。★5では、ボスの行動ゲージUPの効率を50%DOWNさせ、攻撃を受けるたびにボスが得る40%の行動ゲージを抑える。さらに彼女の{SK/Demiurge Vlada|S1}と連携は、ボスの必殺スキルに{D/BT_COOL_CHARGE}を付与し、S3による{D/BT_DOT_CURSE}の起爆を遅らせる。",
-        "kr": "이 전투의 MVP: 5성에서 보스의 행동 게이지 증가 효율을 50% 감소시켜, 보스가 피격될 때마다 얻는 40%의 행동 게이지를 억제합니다. 또한 그녀의 {SK/Demiurge Vlada|S1}과 협공은 보스의 필살기에 {D/BT_COOL_CHARGE}를 부여하여, S3의 {D/BT_DOT_CURSE} 폭발을 늦춥니다.",
-        "zh": "本场战斗的MVP：5星时，她能使首领的行动值提升效率降低50%，从而抑制首领每次受击时获得的40%行动值。她的{SK/Demiurge Vlada|S1}和夹攻还会对首领的必杀技施加{D/BT_COOL_CHARGE}，从而推迟其S3对{D/BT_DOT_CURSE}的引爆。",
-        "fr": "La MVP de ce combat : à 5 étoiles, elle réduit de 50 % l'efficacité des effets d'augmentation de Priorité du boss, ce qui contrebalance les 40 % de Priorité que le boss gagne à chaque coup reçu. Sa {SK/Demiurge Vlada|S1} et ses ATQ doubles infligent aussi {D/BT_COOL_CHARGE} à l'ultime du boss, ce qui retarde la détonation de {D/BT_DOT_CURSE} par sa S3.",
-        "es": "La MVP de este combate: con 5 estrellas, reduce en un 50 % la eficacia de los efectos de aumento de Prioridad del jefe, lo que contrarresta el 40 % de Prioridad que gana cada vez que recibe un golpe. Su {SK/Demiurge Vlada|S1} y sus Ataques Duales también infligen {D/BT_COOL_CHARGE} a la habilidad definitiva del jefe, lo que retrasa la detonación de {D/BT_DOT_CURSE} de su S3."
+        "en": "The MVP of this fight: at 5 stars she halves the boss's Priority gains, and her {SK/Demiurge Vlada|S1} delays the boss's ultimate.",
+        "jp": "この戦いのMVP。★5でボスの行動ゲージUPの効率を半減させ、{SK/Demiurge Vlada|S1}でボスの必殺スキルを遅らせる。",
+        "kr": "이 전투의 MVP: 5성에서 보스의 행동 게이지 증가 효율을 절반으로 줄이고, {SK/Demiurge Vlada|S1} 사용 시 보스의 필살기를 지연시킵니다.",
+        "zh": "本场战斗的MVP：5星时使首领的行动值提升效率减半，她的{SK/Demiurge Vlada|S1}还能延后首领的必杀技。",
+        "fr": "La MVP de ce combat : à 5 étoiles, elle réduit de moitié les gains de Priorité du boss, et sa {SK/Demiurge Vlada|S1} retarde son ultime.",
+        "es": "La MVP de este combate: con 5 estrellas reduce a la mitad la Prioridad que gana el jefe, y su {SK/Demiurge Vlada|S1} retrasa su habilidad definitiva."
       }
     },
     {
-      "characters": ["Nella"],
+      "characters": ["Primine", "Viella", "Dianne"],
       "reason": {
-        "en": "The best {C/Healer} option here: her {SK/Nella|S3} grants {B/IMMUNITY} to all allies and resurrects fallen ones.",
-        "jp": "ここで最適な{C/Healer}の選択肢。彼女の{SK/Nella|S3}は味方全体に{B/IMMUNITY}を付与し、倒れた味方を蘇生させる。",
-        "kr": "이 전투에서 가장 좋은 {C/Healer} 선택지: 그녀의 {SK/Nella|S3}은 아군 전체에게 {B/IMMUNITY}을 부여하고 쓰러진 아군을 부활시킵니다.",
-        "zh": "这里最强的{C/Healer}选择：她的{SK/Nella|S3}能为所有盟友提供{B/IMMUNITY}，并复活阵亡的盟友。",
-        "fr": "La meilleure option de {C/Healer} ici : sa compétence {SK/Nella|S3} confère l'{B/IMMUNITY} à tous les alliés et ressuscite ceux qui sont tombés.",
-        "es": "La mejor opción de {C/Healer} aquí: su habilidad {SK/Nella|S3} otorga {B/IMMUNITY} a todos los aliados y resucita a los caídos."
+        "en": "{C/Healer} options: all three provide {B/DEBUFF_REMOVAL} and {B/IMMUNITY} to the whole team.",
+        "jp": "{C/Healer}の候補：3人ともチーム全体に{B/DEBUFF_REMOVAL}と{B/IMMUNITY}をもたらす。",
+        "kr": "{C/Healer} 선택지: 세 명 모두 팀 전체에 {B/DEBUFF_REMOVAL}, {B/IMMUNITY} 효과를 제공합니다.",
+        "zh": "{C/Healer}选择：三者都能为全队提供{B/DEBUFF_REMOVAL}和{B/IMMUNITY}。",
+        "fr": "Options de {C/Healer} : toutes les trois apportent {B/DEBUFF_REMOVAL} et {B/IMMUNITY} à toute l'équipe.",
+        "es": "Opciones de {C/Healer}: las tres proporcionan {B/DEBUFF_REMOVAL} e {B/IMMUNITY} a todo el equipo."
       }
     },
     {
-      "characters": ["Demiurge Delta"],
+      "characters": ["Monad Eva"],
       "reason": {
-        "en": "Another {C/Healer} option: her {SK/Demiurge Delta|S2} removes 2 debuffs from an ally, she can grant {B/INCREASED_RESILIENCE} to counter the boss's S2, and her ultimate grants {B/REVIVAL} to the whole team and {B/ETHER_BOOST} to the ally with the highest Attack. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Demiurge Delta}.",
-        "jp": "もう1つの{C/Healer}の選択肢として、彼女の{SK/Demiurge Delta|S2}は味方1人からデバフを2つ解除し、ボスのS2に対抗するために{B/INCREASED_RESILIENCE}を付与でき、さらに彼女の必殺スキルはチーム全体に{B/REVIVAL}効果を与え、攻撃力が最も高い味方に{B/ETHER_BOOST}効果を付与する。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Demiurge Delta}。",
-        "kr": "또 다른 {C/Healer} 옵션: 그녀의 {SK/Demiurge Delta|S2}는 아군에게 걸린 디버프 2개를 제거하며, 보스의 S2에 대응하기 위해 {B/INCREASED_RESILIENCE}를 부여할 수 있고, 필살기는 팀 전체에 {B/REVIVAL}을, 공격력이 가장 높은 아군에게는 {B/ETHER_BOOST}를 부여합니다. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Demiurge Delta}.",
-        "zh": "另一个{C/Healer}的选择：她的{SK/Demiurge Delta|S2}技能可为一名队友清除2个减益效果，她能提供{B/INCREASED_RESILIENCE}来对抗首领的S2技能，而她的必杀技可为全队提供{B/REVIVAL}，并为攻击力最高的队友提供{B/ETHER_BOOST}。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Demiurge Delta}。",
-        "fr": "Autre option de {C/Healer} : son {SK/Demiurge Delta|S2} supprime 2 effets négatifs d'un allié, elle peut conférer une {B/INCREASED_RESILIENCE} pour contrer la S2 du boss, et son ultime confère {B/REVIVAL} à toute l'équipe ainsi qu'un {B/ETHER_BOOST} à l'allié ayant l'Attaque la plus élevée. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Demiurge Delta}.",
-        "es": "Otra opción de {C/Healer}: su {SK/Demiurge Delta|S2} elimina 2 efectos negativos de un aliado; puede otorgar {B/INCREASED_RESILIENCE} para contrarrestar la Habilidad 2 del jefe; y su habilidad definitiva otorga {B/REVIVAL} a todo el equipo y {B/ETHER_BOOST} al aliado con mayor Ataque. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Demiurge Delta}."
+        "en": "Shortens your team's debuffs whenever an ally receives one, which keeps {D/BT_DOT_CURSE} in check.",
+        "jp": "味方がデバフを受けるたびに味方のデバフの持続ターンを短縮し、{D/BT_DOT_CURSE}を抑える。",
+        "kr": "아군이 디버프를 받을 때마다 아군의 디버프 지속 시간을 줄여 {D/BT_DOT_CURSE} 효과를 억제합니다.",
+        "zh": "每当友军受到减益效果时，缩短我方减益效果的持续时间，从而抑制{D/BT_DOT_CURSE}。",
+        "fr": "Réduit la durée des débuffs de l'équipe dès qu'un allié en reçoit un, ce qui limite {D/BT_DOT_CURSE}.",
+        "es": "Reduce la duración de los debuffs del equipo cada vez que un aliado recibe uno, lo que limita {D/BT_DOT_CURSE}."
+      }
+    },
+    {
+      "characters": ["Nella", "Demiurge Delta"],
+      "reason": {
+        "en": "{E/Dark} {C/Healer} options: {P/Nella} grants {B/IMMUNITY} to the whole team, and {P/Demiurge Delta} removes 2 debuffs from one ally.",
+        "jp": "{E/Dark}の{C/Healer}の候補：{P/Nella}はチーム全体に{B/IMMUNITY}を付与し、{P/Demiurge Delta}は味方1人のデバフを2つ解除する。",
+        "kr": "{E/Dark} {C/Healer} 선택지. {P/Nella}: 팀 전체에 {B/IMMUNITY} 부여. {P/Demiurge Delta}: 아군 한 명의 디버프 2개 해제.",
+        "zh": "{E/Dark}{C/Healer}选择：{P/Nella}能为全队提供{B/IMMUNITY}，{P/Demiurge Delta}能解除一名友军的2个减益效果。",
+        "fr": "Options de {C/Healer} {E/Dark} : {P/Nella} confère {B/IMMUNITY} à toute l'équipe, et {P/Demiurge Delta} retire 2 débuffs à un allié.",
+        "es": "Opciones de {C/Healer} de {E/Dark}: {P/Nella} otorga {B/IMMUNITY} a todo el equipo, y {P/Demiurge Delta} elimina 2 debuffs de un aliado."
+      }
+    },
+    {
+      "characters": ["Resonance Hanbyul Lee"],
+      "reason": {
+        "en": "{C/Defender} option who provides {B/DEBUFF_REMOVAL} and {B/IMMUNITY} to the whole team.",
+        "jp": "チーム全体に{B/DEBUFF_REMOVAL}と{B/IMMUNITY}をもたらす{C/Defender}の候補。",
+        "kr": "팀 전체에 {B/DEBUFF_REMOVAL}, {B/IMMUNITY} 효과를 제공하는 {C/Defender} 선택지.",
+        "zh": "能为全队提供{B/DEBUFF_REMOVAL}和{B/IMMUNITY}的{C/Defender}选择。",
+        "fr": "Option de {C/Defender} qui apporte {B/DEBUFF_REMOVAL} et {B/IMMUNITY} à toute l'équipe.",
+        "es": "Opción de {C/Defender} que proporciona {B/DEBUFF_REMOVAL} e {B/IMMUNITY} a todo el equipo."
+      }
+    },
+    {
+      "characters": ["Hilde", "Omega Nadja"],
+      "reason": {
+        "en": "{E/Dark} {C/Defender} options: both reduce the damage your team takes, and {P/Omega Nadja} also grants {B/BT_BARRIER}.",
+        "jp": "{E/Dark}の{C/Defender}の候補：どちらも味方の被ダメージを減少させ、{P/Omega Nadja}は{B/BT_BARRIER}も付与する。",
+        "kr": "{E/Dark} {C/Defender} 선택지: 둘 다 아군이 받는 피해를 줄입니다. {P/Omega Nadja}: 추가로 {B/BT_BARRIER} 부여.",
+        "zh": "{E/Dark}{C/Defender}选择：两者都能减少我方受到的伤害，{P/Omega Nadja}还能提供{B/BT_BARRIER}。",
+        "fr": "Options de {C/Defender} {E/Dark} : les deux réduisent les dégâts subis par votre équipe, et {P/Omega Nadja} confère aussi {B/BT_BARRIER}.",
+        "es": "Opciones de {C/Defender} de {E/Dark}: ambas reducen el daño que recibe tu equipo, y {P/Omega Nadja} también otorga {B/BT_BARRIER}."
       }
     },
     {
       "characters": ["Demiurge Saeran"],
       "reason": {
-        "en": "Her {SK/Demiurge Saeran|S1} removes 1 debuff from all allies, and she inflicts {D/PUNISHMENT}, the only damage over time the boss isn't immune to, which also reduces the boss's damage dealt by 30%.",
-        "jp": "彼女の{SK/Demiurge Saeran|S1}は、すべての味方からデバフを1つ解除し、ボスが免疫を持たない唯一の持続ダメージである{D/PUNISHMENT}を付与する。これにより、ボスの与えるダメージも30%減少する。",
-        "kr": "그녀의 {SK/Demiurge Saeran|S1}는 모든 아군의 디버프 1개를 제거하며, 보스가 면역이 아닌 유일한 지속 피해 효과인 {D/PUNISHMENT}을 부여합니다. 또한 이 효과는 보스가 가하는 피해를 30% 감소시킵니다.",
-        "zh": "她的{SK/Demiurge Saeran|S1}会为所有队友移除1个减益效果，并施加{D/PUNISHMENT}——这是该首领无法免疫的唯一一种持续伤害效果，同时还能使首领造成的伤害降低30%。",
-        "fr": "Sa compétence {SK/Demiurge Saeran|S1} supprime 1 effet négatif de tous les alliés, et elle inflige {D/PUNISHMENT}, le seul effet de dégâts dans le temps auquel le boss n'est pas immunisé, qui réduit également les dégâts infligés par le boss de 30 %.",
-        "es": "Su habilidad {SK/Demiurge Saeran|S1} elimina 1 efecto negativo de todos los aliados, y ella inflige {D/PUNISHMENT}, el único daño prolongado al que el jefe no es inmune, lo que además reduce el daño infligido por el jefe en un 30 %."
-      }
-    },
-    {
-      "characters": ["Omega Nadja"],
-      "reason": {
-        "en": "{E/Dark} {C/Defender} option: she grants {B/BARRIER} to the whole team, and her {D/BT_UNIQUE_BUFF} halves the boss's damage and shortens your debuffs, {D/CURSED} included, by 1 turn every turn.",
-        "jp": "{E/Dark}・{C/Defender}の選択肢：チーム全体に{B/BARRIER}を付与し、その{D/BT_UNIQUE_BUFF}の効果により、ボスの与えるダメージを半減させ、{D/CURSED}を含むデバフの効果持続時間を毎ターン1ターンずつ短縮する。",
-        "kr": "{E/Dark} {C/Defender} 옵션: 팀 전체에 {B/BARRIER}를 부여하며, 그녀의 {D/BT_UNIQUE_BUFF} 스킬은 보스의 피해를 절반으로 줄이고, {D/CURSED}를 포함한 모든 디버프의 지속 시간을 매 턴마다 1턴씩 단축시킵니다.",
-        "zh": "{E/Dark}{C/Defender}方案：她能为全队提供{B/BARRIER}，其{D/BT_UNIQUE_BUFF}技能可使首领造成的伤害减半，并每回合缩短包括{D/CURSED}在内的所有减益效果持续时间1回合。",
-        "fr": "Option {C/Defender} {E/Dark} : elle confère {B/BARRIER} à toute l'équipe, et son {D/BT_UNIQUE_BUFF} réduit de moitié les dégâts infligés par le boss et raccourcit vos débuffs, y compris {D/CURSED}, d'un tour à chaque tour.",
-        "es": "Opción {C/Defender} de {E/Dark}: otorga {B/BARRIER} a todo el equipo, y su {D/BT_UNIQUE_BUFF} reduce a la mitad el daño del jefe y acorta tus efectos negativos, incluida {D/CURSED}, en 1 turno cada turno."
+        "en": "{E/Dark} DPS option who inflicts {D/PUNISHMENT}, the only damage over time the boss isn't immune to.",
+        "jp": "ボスに唯一効く持続ダメージ、{D/PUNISHMENT}を付与できる{E/Dark}のDPS候補。",
+        "kr": "보스가 면역이 아닌 유일한 지속 피해인 {D/PUNISHMENT} 효과를 부여하는 {E/Dark} DPS 선택지.",
+        "zh": "能施加{D/PUNISHMENT}的{E/Dark}输出选择，这是首领唯一不免疫的持续伤害。",
+        "fr": "Option de DPS {E/Dark} qui inflige {D/PUNISHMENT}, le seul effet de dégâts sur la durée auquel le boss n'est pas immunisé.",
+        "es": "Opción de DPS de {E/Dark} que inflige {D/PUNISHMENT}, el único daño por turno al que el jefe no es inmune."
       }
     },
     {
       "characters": [
-        "Gnosis Dahlia",
         "Gnosis Domine",
-        "Core Fusion Epsilon",
         "Demiurge Astei",
-        "Maxwell"
+        "Core Fusion Epsilon",
+        "Maxwell",
+        "Gnosis Dahlia"
       ],
       "reason": {
-        "en": "{E/Dark} DPS options. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Demiurge Astei}, {P/Gnosis Domine}.",
-        "jp": "{E/Dark}のDPS選択肢。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Demiurge Astei}、{P/Gnosis Domine}。",
-        "kr": "{E/Dark} DPS 선택지. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Demiurge Astei}, {P/Gnosis Domine}.",
-        "zh": "{E/Dark}的输出职业选择。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Demiurge Astei}、{P/Gnosis Domine}。",
-        "fr": "Options de DPS {E/Dark}. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Demiurge Astei}, {P/Gnosis Domine}.",
-        "es": "Opciones de DPS de {E/Dark}. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Demiurge Astei}, {P/Gnosis Domine}."
+        "en": "Other {E/Dark} DPS options.",
+        "jp": "その他の{E/Dark}のDPS候補。",
+        "kr": "그 밖의 {E/Dark} DPS 선택지.",
+        "zh": "其他{E/Dark}输出选择。",
+        "fr": "Autres options de DPS {E/Dark}.",
+        "es": "Otras opciones de DPS de {E/Dark}."
       }
     },
     {
-      "characters": ["Dianne", "Viella"],
+      "characters": ["Monad Iota"],
       "reason": {
-        "en": "{C/Healer} options outside {E/Dark}: both remove debuffs from all allies and grant them {B/BT_IMMUNE} for 3 turns.",
-        "jp": "{E/Dark}以外の{C/Healer}の選択肢：どちらも味方全体のデバフを解除し、{B/BT_IMMUNE}を3ターン付与する。",
-        "kr": "{E/Dark} 이외의 {C/Healer} 선택지: 둘 다 아군 전체의 디버프를 해제하고 3턴 동안 {B/BT_IMMUNE}을 부여합니다.",
-        "zh": "{E/Dark}以外的{C/Healer}选择：两者都能解除全体友军的减益效果，并提供3回合的{B/BT_IMMUNE}。",
-        "fr": "Options de {C/Healer} hors {E/Dark} : toutes deux dissipent les débuffs de tous les alliés et leur confèrent {B/BT_IMMUNE} pendant 3 tours.",
-        "es": "Opciones de {C/Healer} que no son de {E/Dark}: ambas eliminan los debuffs de todos los aliados y les otorgan {B/BT_IMMUNE} durante 3 turnos."
+        "en": "{E/Dark} support option: she triggers {B/DUAL_ATTACK} and inflicts {D/BT_STAT|ST_DEF}.",
+        "jp": "{E/Dark}のサポート候補：{B/DUAL_ATTACK}を発動し、{D/BT_STAT|ST_DEF}を付与する。",
+        "kr": "{E/Dark} 서포트 선택지: {B/DUAL_ATTACK} 발동, {D/BT_STAT|ST_DEF} 부여.",
+        "zh": "{E/Dark}辅助选择：能触发{B/DUAL_ATTACK}，并施加{D/BT_STAT|ST_DEF}。",
+        "fr": "Option de soutien {E/Dark} : elle déclenche {B/DUAL_ATTACK} et inflige {D/BT_STAT|ST_DEF}.",
+        "es": "Opción de apoyo de {E/Dark}: activa {B/DUAL_ATTACK} e inflige {D/BT_STAT|ST_DEF}."
       }
     },
     {
-      "characters": ["Gnosis Nella"],
+      "characters": ["Tamara", "Gnosis Nella"],
       "reason": {
-        "en": "Support option outside {E/Dark}: her {SK/Gnosis Nella|S2} increases the boss's cooldowns by 2 turns.",
-        "jp": "{E/Dark}以外のサポート候補：{SK/Gnosis Nella|S2}でボスのスキルターンを2ターン延長する。",
-        "kr": "{E/Dark} 이외의 서포트 선택지: {SK/Gnosis Nella|S2} 사용 시 보스의 쿨타임이 2턴 증가합니다.",
-        "zh": "{E/Dark}以外的辅助选择：她的{SK/Gnosis Nella|S2}能使首领的技能冷却时间增加2回合。",
-        "fr": "Option de soutien hors {E/Dark} : sa {SK/Gnosis Nella|S2} augmente de 2 tours les temps de recharge du boss.",
-        "es": "Opción de apoyo que no es de {E/Dark}: su {SK/Gnosis Nella|S2} aumenta 2 turnos los tiempos de recarga del jefe."
+        "en": "Support options outside {E/Dark}: both increase the boss's cooldowns.",
+        "jp": "{E/Dark}以外のサポート候補：どちらもボスのスキルターンを延長する。",
+        "kr": "{E/Dark} 이외의 서포트 선택지: 둘 다 보스의 쿨타임을 늘립니다.",
+        "zh": "{E/Dark}以外的辅助选择：两者都能增加首领的技能冷却时间。",
+        "fr": "Options de soutien hors {E/Dark} : les deux augmentent les temps de recharge du boss.",
+        "es": "Opciones de apoyo que no son de {E/Dark}: ambas aumentan los tiempos de recarga del jefe."
+      }
+    },
+    {
+      "characters": [
+        "Demiurge Lambda",
+        "Demiurge Luna",
+        "Poolside Trickster Regina",
+        "Santa Sweetheart Luna"
+      ],
+      "reason": {
+        "en": "DPS options outside {E/Dark}.",
+        "jp": "{E/Dark}以外のDPS候補。",
+        "kr": "{E/Dark} 이외의 DPS 선택지.",
+        "zh": "{E/Dark}以外的输出选择。",
+        "fr": "Options de DPS hors {E/Dark}.",
+        "es": "Opciones de DPS que no son de {E/Dark}."
       }
     }
-  ]
+  ],
+  "teams": {
+    "sections": [
+      {
+        "slots": [
+          ["Resonance Hanbyul Lee", "Hilde", "Omega Nadja"],
+          ["Primine", "Viella", "Monad Eva", "Nella", "Dianne", "Demiurge Delta"],
+          ["Demiurge Vlada", "Monad Iota", "Tamara", "Gnosis Nella"],
+          [
+            "Demiurge Saeran",
+            "Gnosis Domine",
+            "Demiurge Astei",
+            "Core Fusion Epsilon",
+            "Maxwell",
+            "Gnosis Dahlia",
+            "Demiurge Lambda",
+            "Demiurge Luna",
+            "Poolside Trickster Regina",
+            "Santa Sweetheart Luna"
+          ]
+        ]
+      }
+    ]
+  }
 }
