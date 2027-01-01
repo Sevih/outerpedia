@@ -46,7 +46,7 @@
       }
     },
     {
-      "characters": ["Fran", "Anarky"],
+      "characters": ["Anarky", "Fran"],
       "reason": {
         "en": "Team-wide {B/COUNTERATTACK} and {B/BT_BARRIER}: bring one of them.",
         "jp": "チーム全体に{B/COUNTERATTACK}と{B/BT_BARRIER}を付与する：どちらか1人を編成しよう。",
@@ -101,7 +101,7 @@
       }
     },
     {
-      "characters": ["Midnight Rush Skadi", "Eris", "Titia", "Kanon", "Bryn"],
+      "characters": ["Titia", "Midnight Rush Skadi", "Eris", "Kanon", "Bryn"],
       "reason": {
         "en": "{E/Fire} DPS options. {P/Eris} has bonus {D/BT_WG_DMG} on her Skill Chain, and {P/Bryn} also buffs the whole team.",
         "jp": "{E/Fire}のDPS候補。{P/Eris}はチェーンスキルで追加の{D/BT_WG_DMG}を与え、{P/Bryn}はチーム全体にバフも付与する。",
@@ -120,6 +120,17 @@
         "zh": "{E/Fire}以外的{C/Healer}选择：两者都能为全队提供{B/BT_IMMUNE}。",
         "fr": "Options de {C/Healer} hors {E/Fire} : les deux confèrent {B/BT_IMMUNE} à toute l'équipe.",
         "es": "Opciones de {C/Healer} que no son de {E/Fire}: ambas otorgan {B/BT_IMMUNE} a todo el equipo."
+      }
+    },
+    {
+      "characters": ["Monad Eva"],
+      "reason": {
+        "en": "{C/Healer} option outside {E/Fire}: {B/BT_CALL_BACKUP} on her {SK/Monad Eva|S1} adds damage, and her {SK/Monad Eva|S3} and Burst 3 buff the whole team.",
+        "jp": "{E/Fire}以外の{C/Healer}候補：{SK/Monad Eva|S1}の{B/BT_CALL_BACKUP}でダメージを上乗せでき、{SK/Monad Eva|S3}とバースト3でチーム全体にバフを付与する。",
+        "kr": "{E/Fire} 이외의 {C/Healer} 선택지: {SK/Monad Eva|S1} 사용 시 {B/BT_CALL_BACKUP} 효과로 피해를 더하고, {SK/Monad Eva|S3} 및 버스트 3 사용 시 팀 전체에 버프를 부여합니다.",
+        "zh": "{E/Fire}以外的{C/Healer}选择：{SK/Monad Eva|S1}的{B/BT_CALL_BACKUP}可增加伤害，{SK/Monad Eva|S3}和爆发3还能为全队提供增益效果。",
+        "fr": "Option de {C/Healer} hors {E/Fire} : {B/BT_CALL_BACKUP} sur sa {SK/Monad Eva|S1} ajoute des dégâts, et sa {SK/Monad Eva|S3} et son Burst 3 donnent des buffs à toute l'équipe.",
+        "es": "Opción de {C/Healer} que no es de {E/Fire}: {B/BT_CALL_BACKUP} en su {SK/Monad Eva|S1} añade daño, y su {SK/Monad Eva|S3} y su Burst 3 dan buffs a todo el equipo."
       }
     },
     {
@@ -144,10 +155,10 @@
     "sections": [
       {
         "slots": [
-          ["Fran", "Anarky", "Christina"],
-          ["Liselotte", "Astei", "Dianne", "Viella"],
-          ["Valentine", "Skadi", "Mero", "Bryn"],
-          ["Holy Night's Blessing Dianne", "Midnight Rush Skadi", "Eris", "Titia", "Kanon"]
+          ["Anarky", "Fran", "Christina"],
+          ["Liselotte", "Astei", "Dianne", "Viella", "Monad Eva"],
+          ["Holy Night's Blessing Dianne", "Valentine", "Skadi", "Mero", "Bryn"],
+          ["Titia", "Midnight Rush Skadi", "Eris", "Kanon"]
         ]
       }
     ]
