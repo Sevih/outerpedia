@@ -9,12 +9,12 @@
   },
   "tips": [
     {
-      "en": "He takes 100% less damage from characters slower than him, so Speed is everything here: compare your Speed with his in the boss stats panel, and remember that Enrage gives him 30% more Speed for 3 turns.",
-      "jp": "自分よりスピードが遅いキャラクターからのダメージを100%軽減するため、ここではスピードがすべて。ボスのステータス画面で味方とボスのスピードを比べよう。狂暴化中は3ターンの間、ボスのスピードが30%UPすることも忘れずに。",
-      "kr": "자신보다 속도가 느린 캐릭터에게 받는 피해가 100% 감소하므로, 여기서는 속도가 전부입니다. 보스 정보 창에서 아군과 보스의 속도를 비교하고, 광폭화 시 3턴 동안 보스의 속도가 30% 증가한다는 점을 기억하세요.",
-      "zh": "他受到速度比他慢的角色造成的伤害降低100%，因此速度在这里至关重要：请在首领属性面板中对比你与他的速度，并记住狂暴化会使他的速度在3回合内提升30%。",
-      "fr": "Il subit 100 % de dégâts en moins de la part des personnages plus lents que lui : la Vitesse est donc primordiale ici. Comparez votre Vitesse à la sienne dans la fenêtre des statistiques du boss, et n'oubliez pas que la Rage lui donne 30 % de Vitesse en plus pendant 3 tours.",
-      "es": "Recibe un 100 % menos de daño de los personajes más lentos que él, así que la Velocidad lo es todo aquí: compara tu Velocidad con la suya en el panel de estadísticas del jefe y recuerda que la Furia le otorga un 30 % más de Velocidad durante 3 turnos."
+      "en": "He takes 100% less damage from characters slower than him: compare your Speed with his in the boss stats panel, and count the 30% Speed he gains for 3 turns when Enraged.",
+      "jp": "自分より遅いキャラクターから受けるダメージを100％軽減する。ボスのステータス画面で速度を比べ、狂暴化時に3ターンの間30％増加する分も計算に入れよう。",
+      "kr": "자신보다 느린 캐릭터에게 받는 피해가 100% 감소합니다. 보스 정보 창에서 속도를 비교하고, 광폭화 시 3턴 동안 증가하는 속도 30%도 계산에 넣으세요.",
+      "zh": "他受到比自己慢的角色造成的伤害降低100%：请在首领属性面板中对比速度，并把狂暴化时3回合内提升的30%速度也计算在内。",
+      "fr": "Il subit 100 % de dégâts en moins des personnages plus lents que lui : comparez votre Vitesse à la sienne dans la fenêtre des statistiques du boss, en comptant les 30 % de Vitesse qu'il gagne pendant 3 tours en Rage.",
+      "es": "Recibe un 100 % menos de daño de los personajes más lentos que él: compara tu Velocidad con la suya en el panel de estadísticas del jefe, contando el 30 % de Velocidad que gana durante 3 turnos con la Furia."
     },
     {
       "en": "His S3 inflicts {D/REDUCED_SPEED_IR} on all your characters for 3 turns, then his S2 inflicts {D/BT_FREEZE_IR} on every slowed character, and he deals 100% more damage to Frozen targets. Neither can be cleansed: grant {B/IMMUNITY} before his S3 lands.",
@@ -37,90 +37,120 @@
     {
       "characters": ["Viella"],
       "reason": {
-        "en": "The best {C/Healer} option here: her {SK/Viella|S3} grants {B/IMMUNITY} to all allies.",
-        "jp": "ここで最適な{C/Healer}の選択肢。彼女の{SK/Viella|S3}は味方全体に{B/IMMUNITY}を付与する。",
-        "kr": "이곳에서 가장 좋은 {C/Healer} 선택지: 그녀의 {SK/Viella|S3}은 모든 아군에게 {B/IMMUNITY}을 부여합니다.",
-        "zh": "这里最好的{C/Healer}选择是：她的{SK/Viella|S3}技能能为所有队友提供{B/IMMUNITY}。",
-        "fr": "La meilleure option de {C/Healer} ici : sa {SK/Viella|S3} confère {B/IMMUNITY} à tous les alliés.",
-        "es": "La mejor opción de {C/Healer} aquí: su habilidad {SK/Viella|S3} otorga {B/IMMUNITY} a todos los aliados."
+        "en": "The best {C/Healer} here: her {SK/Viella|S3} grants {B/IMMUNITY} to the whole team.",
+        "jp": "この戦いに最適な{C/Healer}：{SK/Viella|S3}でチーム全体に{B/IMMUNITY}を付与する。",
+        "kr": "이 전투에서 가장 좋은 {C/Healer}: {SK/Viella|S3} 사용 시 팀 전체에 {B/IMMUNITY} 효과를 부여합니다.",
+        "zh": "这场战斗的最佳{C/Healer}：她的{SK/Viella|S3}能为全队提供{B/IMMUNITY}。",
+        "fr": "La meilleure {C/Healer} ici : sa {SK/Viella|S3} confère {B/IMMUNITY} à toute l'équipe.",
+        "es": "La mejor {C/Healer} aquí: su {SK/Viella|S3} otorga {B/IMMUNITY} a todo el equipo."
       }
     },
     {
       "characters": ["Fran", "Anarky"],
       "reason": {
-        "en": "The boss often hits your whole team, so a team-wide {B/COUNTERATTACK} pays off here: bring one of them. {P/Fran} also grants {B/BT_BARRIER} and {B/BT_STAT|ST_SPEED}. {P/Anarky} also grants {B/BT_BARRIER} and triggers {B/DUAL_ATTACK} with her {SK/Anarky|S1}.",
-        "jp": "ボスは頻繁に全体攻撃をしてくるため、チーム全体への{B/COUNTERATTACK}が活きる：このうち1人を編成しよう。{P/Fran}は{B/BT_BARRIER}と{B/BT_STAT|ST_SPEED}も付与する。{P/Anarky}は{B/BT_BARRIER}も付与し、{SK/Anarky|S1}で{B/DUAL_ATTACK}を発動する。",
-        "kr": "보스가 아군 전체를 자주 공격하므로 팀 전체 {B/COUNTERATTACK} 효과가 유용합니다. 이 중 한 명을 편성하세요. {P/Fran}: 추가로 {B/BT_BARRIER}, {B/BT_STAT|ST_SPEED} 부여. {P/Anarky}: 추가로 {B/BT_BARRIER} 부여, {SK/Anarky|S1} 사용 시 {B/DUAL_ATTACK} 발동.",
-        "zh": "首领经常攻击我方全体，因此全队{B/COUNTERATTACK}在这里很有用：带上其中一名即可。{P/Fran}还会提供{B/BT_BARRIER}和{B/BT_STAT|ST_SPEED}。{P/Anarky}还会提供{B/BT_BARRIER}，并能用{SK/Anarky|S1}触发{B/DUAL_ATTACK}。",
-        "fr": "Le boss frappe souvent toute l'équipe, {B/COUNTERATTACK} pour tout le monde est donc très utile ici : prenez l'une d'elles. {P/Fran} confère aussi {B/BT_BARRIER} et {B/BT_STAT|ST_SPEED}. {P/Anarky} confère aussi {B/BT_BARRIER} et déclenche {B/DUAL_ATTACK} avec sa {SK/Anarky|S1}.",
-        "es": "El jefe golpea a menudo a todo el equipo, así que {B/COUNTERATTACK} para todos es muy útil aquí: lleva a una de ellas. {P/Fran} también otorga {B/BT_BARRIER} y {B/BT_STAT|ST_SPEED}. {P/Anarky} también otorga {B/BT_BARRIER} y activa {B/DUAL_ATTACK} con su {SK/Anarky|S1}."
+        "en": "Team-wide {B/COUNTERATTACK} and {B/BT_BARRIER}: bring one of them. {P/Fran} also grants {B/BT_STAT|ST_SPEED}.",
+        "jp": "チーム全体に{B/COUNTERATTACK}と{B/BT_BARRIER}を付与する：どちらか1人を編成しよう。{P/Fran}は{B/BT_STAT|ST_SPEED}も付与する。",
+        "kr": "팀 전체에 {B/COUNTERATTACK}, {B/BT_BARRIER} 효과를 부여합니다. 둘 중 한 명을 편성하세요. {P/Fran}: 추가로 {B/BT_STAT|ST_SPEED} 부여.",
+        "zh": "为全队提供{B/COUNTERATTACK}和{B/BT_BARRIER}：带上其中一名即可。{P/Fran}还会提供{B/BT_STAT|ST_SPEED}。",
+        "fr": "{B/COUNTERATTACK} et {B/BT_BARRIER} pour toute l'équipe : prenez l'une des deux. {P/Fran} confère aussi {B/BT_STAT|ST_SPEED}.",
+        "es": "{B/COUNTERATTACK} y {B/BT_BARRIER} para todo el equipo: lleva a una de las dos. {P/Fran} también otorga {B/BT_STAT|ST_SPEED}."
       }
     },
     {
       "characters": ["Resonance Hanbyul Lee"],
       "reason": {
-        "en": "Her {SK/Resonance Hanbyul Lee|S2} grants {B/IMMUNITY} to all allies, which prevents the boss's {D/REDUCED_SPEED_IR} and {D/BT_FREEZE_IR}.",
-        "jp": "彼女の{SK/Resonance Hanbyul Lee|S2}は、すべての味方に{B/IMMUNITY}効果を与え、ボスの{D/REDUCED_SPEED_IR}や{D/BT_FREEZE_IR}を防ぐ。",
-        "kr": "그녀의 {SK/Resonance Hanbyul Lee|S2}은 모든 아군에게 {B/IMMUNITY} 효과를 부여하여, 보스의 {D/REDUCED_SPEED_IR} 및 {D/BT_FREEZE_IR}을 막아줍니다.",
-        "zh": "她的{SK/Resonance Hanbyul Lee|S2}技能能使所有队友获得{B/IMMUNITY}，从而避免受到首领的{D/REDUCED_SPEED_IR}和{D/BT_FREEZE_IR}效果。",
-        "fr": "Son {SK/Resonance Hanbyul Lee|S2} confère l'{B/IMMUNITY} à tous les alliés, ce qui les protège contre les effets {D/REDUCED_SPEED_IR} et {D/BT_FREEZE_IR} du boss.",
-        "es": "Su {SK/Resonance Hanbyul Lee|S2} otorga {B/IMMUNITY} a todos los aliados, lo que evita que el jefe aplique {D/REDUCED_SPEED_IR} y {D/BT_FREEZE_IR}."
+        "en": "{E/Earth} {C/Defender} option: she grants {B/IMMUNITY} to the whole team.",
+        "jp": "{E/Earth}の{C/Defender}候補：チーム全体に{B/IMMUNITY}を付与する。",
+        "kr": "{E/Earth} {C/Defender} 선택지: 팀 전체에 {B/IMMUNITY} 효과를 부여합니다.",
+        "zh": "{E/Earth}{C/Defender}选择：能为全队提供{B/IMMUNITY}。",
+        "fr": "Option de {C/Defender} {E/Earth} : elle confère {B/IMMUNITY} à toute l'équipe.",
+        "es": "Opción de {C/Defender} de {E/Earth}: otorga {B/IMMUNITY} a todo el equipo."
       }
     },
     {
       "characters": ["Heatwave Cop Delta", "Ryu Lion"],
       "reason": {
-        "en": "They grant {B/BT_STAT|ST_SPEED} to all allies ({SK/Heatwave Cop Delta|S2}, {SK/Ryu Lion|S2}), and deal more damage the faster they are.",
-        "jp": "味方全体に{B/BT_STAT|ST_SPEED}を付与する（{SK/Heatwave Cop Delta|S2}、{SK/Ryu Lion|S2}）。スピードが高いほど与えるダメージも増加する。",
-        "kr": "아군 전체에 {B/BT_STAT|ST_SPEED}를 부여합니다({SK/Heatwave Cop Delta|S2}, {SK/Ryu Lion|S2}). 속도가 높을수록 더 많은 피해를 입힙니다.",
-        "zh": "为全体友方提供{B/BT_STAT|ST_SPEED}（{SK/Heatwave Cop Delta|S2}、{SK/Ryu Lion|S2}），且速度越快，造成的伤害越高。",
-        "fr": "Elles confèrent {B/BT_STAT|ST_SPEED} à tous les alliés ({SK/Heatwave Cop Delta|S2}, {SK/Ryu Lion|S2}) et infligent d'autant plus de dégâts qu'elles sont rapides.",
-        "es": "Otorgan {B/BT_STAT|ST_SPEED} a todos los aliados ({SK/Heatwave Cop Delta|S2}, {SK/Ryu Lion|S2}) e infligen más daño cuanto más rápidas son."
+        "en": "{E/Earth} DPS options that grant {B/BT_STAT|ST_SPEED} to the whole team.",
+        "jp": "チーム全体に{B/BT_STAT|ST_SPEED}を付与できる{E/Earth}のDPS候補。",
+        "kr": "팀 전체에 {B/BT_STAT|ST_SPEED} 효과를 부여하는 {E/Earth} DPS 선택지.",
+        "zh": "能为全队提供{B/BT_STAT|ST_SPEED}的{E/Earth}输出选择。",
+        "fr": "Options de DPS {E/Earth} qui confèrent {B/BT_STAT|ST_SPEED} à toute l'équipe.",
+        "es": "Opciones de DPS de {E/Earth} que otorgan {B/BT_STAT|ST_SPEED} a todo el equipo."
       }
     },
     {
-      "characters": ["Ame", "Santa Sweetheart Luna", "Rey", "Kitsune of Eternity Tamamo-no-Mae"],
+      "characters": ["Santa Sweetheart Luna", "Rey", "Ame", "Kitsune of Eternity Tamamo-no-Mae"],
       "reason": {
-        "en": "Other {E/Earth} DPS options. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Santa Sweetheart Luna}.",
-        "jp": "その他の{E/Earth}のDPS選択肢。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Santa Sweetheart Luna}。",
-        "kr": "그 밖의 {E/Earth} DPS 선택지. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Santa Sweetheart Luna}.",
-        "zh": "其他{E/Earth}的输出职业选择。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Santa Sweetheart Luna}。",
-        "fr": "Autres options de DPS {E/Earth}. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Santa Sweetheart Luna}.",
-        "es": "Otras opciones de DPS de {E/Earth}. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Santa Sweetheart Luna}."
+        "en": "Other {E/Earth} DPS options. {P/Santa Sweetheart Luna} can't be inflicted with {D/BT_FREEZE}.",
+        "jp": "その他の{E/Earth}のDPS候補。{P/Santa Sweetheart Luna}は{D/BT_FREEZE}にならない。",
+        "kr": "그 밖의 {E/Earth} DPS 선택지. {P/Santa Sweetheart Luna}: {D/BT_FREEZE} 면역.",
+        "zh": "其他{E/Earth}输出选择。{P/Santa Sweetheart Luna}不会陷入{D/BT_FREEZE}。",
+        "fr": "Autres options de DPS {E/Earth}. {P/Santa Sweetheart Luna} ne peut pas subir {D/BT_FREEZE}.",
+        "es": "Otras opciones de DPS de {E/Earth}. {P/Santa Sweetheart Luna} no puede sufrir {D/BT_FREEZE}."
       }
     },
     {
       "characters": ["Dianne", "Primine"],
       "reason": {
-        "en": "{C/Healer} options outside {E/Earth}: both grant {B/IMMUNITY} to all allies for 3 turns. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Primine}.",
-        "jp": "{E/Earth}以外の{C/Healer}の選択肢：どちらも味方全体に{B/IMMUNITY}を3ターン付与する。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Primine}。",
-        "kr": "{E/Earth} 이외의 {C/Healer} 선택지: 둘 다 아군 전체에게 3턴 동안 {B/IMMUNITY}을 부여합니다. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Primine}.",
-        "zh": "{E/Earth}以外的{C/Healer}选择：两者都能为全体友军提供3回合的{B/IMMUNITY}。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Primine}。",
-        "fr": "Options de {C/Healer} hors {E/Earth} : toutes deux confèrent {B/IMMUNITY} à tous les alliés pendant 3 tours. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Primine}.",
-        "es": "Opciones de {C/Healer} que no son de {E/Earth}: ambas otorgan {B/IMMUNITY} a todos los aliados durante 3 turnos. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Primine}."
+        "en": "{C/Healer} options outside {E/Earth}: both grant {B/IMMUNITY} to the whole team.",
+        "jp": "{E/Earth}以外の{C/Healer}候補：どちらもチーム全体に{B/IMMUNITY}を付与する。",
+        "kr": "{E/Earth} 이외의 {C/Healer} 선택지: 둘 다 팀 전체에 {B/IMMUNITY} 효과를 부여합니다.",
+        "zh": "{E/Earth}以外的{C/Healer}选择：两者都能为全队提供{B/IMMUNITY}。",
+        "fr": "Options de {C/Healer} hors {E/Earth} : les deux confèrent {B/IMMUNITY} à toute l'équipe.",
+        "es": "Opciones de {C/Healer} que no son de {E/Earth}: ambas otorgan {B/IMMUNITY} a todo el equipo."
       }
     },
     {
       "characters": ["Monad Eva"],
       "reason": {
-        "en": "Another {C/Healer} option: she can't be inflicted with {D/BT_FREEZE}, and her {SK/Monad Eva|S3} grants {B/BT_STAT|ST_SPEED} to all allies. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Monad Eva}.",
-        "jp": "もう1人の{C/Healer}の選択肢：自身は{D/BT_FREEZE}にならず、{SK/Monad Eva|S3}は味方全体に{B/BT_STAT|ST_SPEED}を付与する。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Monad Eva}。",
-        "kr": "또 다른 {C/Healer} 선택지: 자신은 {D/BT_FREEZE}에 걸리지 않으며, {SK/Monad Eva|S3}은 아군 전체에게 {B/BT_STAT|ST_SPEED}를 부여합니다. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Monad Eva}.",
-        "zh": "另一位{C/Healer}选择：她不会陷入{D/BT_FREEZE}，且{SK/Monad Eva|S3}可为全体友军提供{B/BT_STAT|ST_SPEED}。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Monad Eva}。",
-        "fr": "Autre option de {C/Healer} : elle ne peut pas subir {D/BT_FREEZE}, et sa {SK/Monad Eva|S3} confère {B/BT_STAT|ST_SPEED} à tous les alliés. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Monad Eva}.",
-        "es": "Otra opción de {C/Healer}: no puede sufrir {D/BT_FREEZE}, y su {SK/Monad Eva|S3} otorga {B/BT_STAT|ST_SPEED} a todos los aliados. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Monad Eva}."
+        "en": "Another {C/Healer} option: she grants {B/BT_STAT|ST_SPEED} to the whole team and can't be inflicted with {D/BT_FREEZE}.",
+        "jp": "もう1人の{C/Healer}候補：チーム全体に{B/BT_STAT|ST_SPEED}を付与し、自身は{D/BT_FREEZE}にならない。",
+        "kr": "또 다른 {C/Healer} 선택지: 팀 전체에 {B/BT_STAT|ST_SPEED} 효과를 부여하며, 자신은 {D/BT_FREEZE} 면역입니다.",
+        "zh": "另一位{C/Healer}选择：能为全队提供{B/BT_STAT|ST_SPEED}，且自身不会陷入{D/BT_FREEZE}。",
+        "fr": "Autre option de {C/Healer} : elle confère {B/BT_STAT|ST_SPEED} à toute l'équipe et ne peut pas subir {D/BT_FREEZE}.",
+        "es": "Otra opción de {C/Healer}: otorga {B/BT_STAT|ST_SPEED} a todo el equipo y no puede sufrir {D/BT_FREEZE}."
       }
     },
     {
-      "characters": ["Gnosis Nella"],
+      "characters": ["Gnosis Nella", "Tamara"],
       "reason": {
-        "en": "Support option outside {E/Earth}: her {SK/Gnosis Nella|S2} increases the boss's cooldowns by 2 turns.",
-        "jp": "{E/Earth}以外のサポート候補：{SK/Gnosis Nella|S2}でボスのスキルターンを2ターン延長する。",
-        "kr": "{E/Earth} 이외의 서포트 선택지: {SK/Gnosis Nella|S2} 사용 시 보스의 쿨타임이 2턴 증가합니다.",
-        "zh": "{E/Earth}以外的辅助选择：她的{SK/Gnosis Nella|S2}能使首领的技能冷却时间增加2回合。",
-        "fr": "Option de soutien hors {E/Earth} : sa {SK/Gnosis Nella|S2} augmente de 2 tours les temps de recharge du boss.",
-        "es": "Opción de apoyo que no es de {E/Earth}: su {SK/Gnosis Nella|S2} aumenta 2 turnos los tiempos de recarga del jefe."
+        "en": "Support options outside {E/Earth}: both delay the boss's S2 and S3 with {D/BT_COOL_CHARGE}.",
+        "jp": "{E/Earth}以外のサポート候補：どちらも{D/BT_COOL_CHARGE}でボスのS2とS3を遅らせる。",
+        "kr": "{E/Earth} 이외의 서포트 선택지: 둘 다 {D/BT_COOL_CHARGE} 효과로 보스의 S2, S3를 늦춥니다.",
+        "zh": "{E/Earth}以外的辅助选择：两者都能用{D/BT_COOL_CHARGE}推迟首领的S2和S3。",
+        "fr": "Options de soutien hors {E/Earth} : les deux retardent la S2 et la S3 du boss avec {D/BT_COOL_CHARGE}.",
+        "es": "Opciones de apoyo que no son de {E/Earth}: ambas retrasan la S2 y la S3 del jefe con {D/BT_COOL_CHARGE}."
+      }
+    },
+    {
+      "characters": ["Mystic Sage Ame", "Demiurge Luna", "Gnosis Dahlia", "Drakhan"],
+      "reason": {
+        "en": "DPS options outside {E/Earth}.",
+        "jp": "{E/Earth}以外のDPS候補。",
+        "kr": "{E/Earth} 이외의 DPS 선택지.",
+        "zh": "{E/Earth}以外的输出选择。",
+        "fr": "Options de DPS hors {E/Earth}.",
+        "es": "Opciones de DPS que no son de {E/Earth}."
       }
     }
-  ]
+  ],
+  "teams": {
+    "sections": [
+      {
+        "slots": [
+          ["Fran", "Anarky", "Resonance Hanbyul Lee"],
+          ["Viella", "Monad Eva", "Dianne", "Primine"],
+          ["Kitsune of Eternity Tamamo-no-Mae", "Gnosis Nella", "Tamara"],
+          [
+            "Heatwave Cop Delta",
+            "Ryu Lion",
+            "Santa Sweetheart Luna",
+            "Rey",
+            "Ame",
+            "Mystic Sage Ame"
+          ]
+        ]
+      }
+    ]
+  }
 }
