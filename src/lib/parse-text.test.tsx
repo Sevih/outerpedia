@@ -103,6 +103,22 @@ describe('{U/ContentType} — condition de déblocage lue dans les tables', () =
   });
 });
 
+describe('ponctuation collée à un tag', () => {
+  const html = (text: string) => renderToStaticMarkup(<>{parseText(text, ctx)}</>);
+
+  it.each(['.', ',', '\u00a0:', '、', '。', ').'])('« %s » ne se sépare pas du chip', (p) => {
+    const out = html(`avant {E/Dark}${p} après`);
+    // Le bloc du chip est l'enfant DIRECT du nowrap, la ponctuation le suit.
+    expect(out).toMatch(/<span class="whitespace-nowrap [^"]*"><span class="inline-flex /);
+    expect(out).toContain(`</span>${p}</span> après`);
+  });
+
+  it('un tag suivi d’une espace ou d’un mot reste tel quel', () => {
+    expect(html('{E/Dark} après')).not.toContain('whitespace-nowrap');
+    expect(html('{E/Dark}を')).not.toContain('whitespace-nowrap');
+  });
+});
+
 describe('{V/clé} — valeur du jeu (registre game-values)', () => {
   const fr: ParseCtx = { ...ctx, lang: 'fr' };
   const html = (text: string, c: ParseCtx) => renderToStaticMarkup(<>{parseText(text, c)}</>);

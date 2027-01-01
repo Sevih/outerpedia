@@ -46,7 +46,7 @@ export function StatInline({
         </div>
       }
     >
-      <button type="button" className="cursor-default">
+      <button type="button" className="cursor-default text-left">
         {body}
       </button>
     </InlineTooltip>

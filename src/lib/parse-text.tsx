@@ -753,6 +753,20 @@ export function checkText(text: string, opts?: CheckOptions): TagCheck[] {
 }
 
 /**
+ * Ponctuation fermante collée à un tag. Le chip est un bloc en ligne : le
+ * navigateur s'autorise à couper juste après, et laisse un point seul sur sa ligne.
+ */
+const GLUED_PUNCTUATION = /^[\u00a0\u202f]?[.,;:!?)\]。、，．！？；：）」』】]+/;
+
+/**
+ * `nowrap` n'agit que s'il entoure DIRECTEMENT le bloc du chip : un élément
+ * intermédiaire en `normal` rouvre la coupure. Le retour à la ligne est donc
+ * rendu au bloc lui-même, pour qu'un long libellé puisse toujours se replier.
+ */
+const GLUED_CLASS =
+  'whitespace-nowrap [&_.inline-flex]:whitespace-normal [&_button]:whitespace-normal';
+
+/**
  * Parse un texte éditorial (tags inline + sauts de ligne) en nœuds React.
  * Server-safe : appeler depuis un Server Component avec `{ lang, t }`.
  */
@@ -780,8 +794,24 @@ export function parseText(text: string, ctx: ParseCtx): ReactNode {
     }
     const [, tagType, value] = match;
     const handler = TAG_MAP[tagType];
-    parts.push(handler ? handler(value, ctx, key++) : unknownRef(match[0], match[0], ctx, key++));
+    const chip = handler ? handler(value, ctx, key++) : unknownRef(match[0], match[0], ctx, key++);
     lastIndex = TAG_REGEX.lastIndex;
+    // `{U/…}` et `{V/…}` sont du simple texte : il se coupe déjà correctement.
+    const glued =
+      tagType !== 'U' && tagType !== 'V'
+        ? GLUED_PUNCTUATION.exec(text.slice(lastIndex))?.[0]
+        : undefined;
+    if (glued) {
+      parts.push(
+        <span key={`g${key++}`} className={GLUED_CLASS}>
+          {chip}
+          {glued}
+        </span>,
+      );
+      lastIndex += glued.length;
+    } else {
+      parts.push(chip);
+    }
   }
   if (lastIndex < text.length) parts.push(...splitLineBreaks(text.slice(lastIndex), key));
 
