@@ -38,7 +38,7 @@
       "kr": "보스에게 부여한 {D/BT_DOT_BLEED}의 피해는 150% 증가하고, 다른 지속 피해는 90% 감소합니다.",
       "zh": "你对它施加的{D/BT_DOT_BLEED}伤害提高150%，其他持续伤害则降低90%。",
       "fr": "Le {D/BT_DOT_BLEED} que vous lui infligez fait 150 % de dégâts en plus, tandis que les autres dégâts sur la durée en font 90 % de moins.",
-      "es": "El {D/BT_DOT_BLEED} que le infliges hace un 150 % más de daño, mientras que el resto del daño por turno hace un 90 % menos."
+      "es": "El {D/BT_DOT_BLEED} que le infliges hace un 150 % más de daño, mientras que el resto del daño continuo hace un 90 % menos."
     }
   ],
   "recommended": [

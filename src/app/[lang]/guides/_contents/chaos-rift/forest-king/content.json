@@ -10,19 +10,19 @@
   "tips": [
     {
       "en": "He takes 150% less damage, but each buff on your characters increases their damage by 30%: stack as many buffs as you can on the whole team.",
-      "jp": "受けるダメージが150％減少しますが、キャラクターに付与されたバフ1つにつき、そのキャラクターの与えるダメージが30％増加します。チーム全体にできるだけ多くのバフを積み重ねてください。",
-      "kr": "이 효과로 받는 피해가 150% 감소하지만, 캐릭터에게 적용된 버프 하나당 입히는 피해가 30% 증가합니다. 팀 전체에 가능한 한 많은 버프를 중첩시키세요.",
+      "jp": "受けるダメージが150%減少するが、キャラクターに付与されたバフ1つにつき、そのキャラクターの与えるダメージが30%増加する。チーム全体にできるだけ多くのバフを重ねよう。",
+      "kr": "보스는 받는 피해가 150% 감소하지만, 캐릭터에게 적용된 버프 하나당 입히는 피해가 30% 증가합니다. 팀 전체에 가능한 한 많은 버프를 중첩시키세요.",
       "zh": "他所受伤害减少150%，但你队伍中每个角色身上的增益效果都会使其伤害提高30%：尽量为整个队伍叠加尽可能多的增益效果。",
       "fr": "Il subit 150 % de dégâts en moins, mais chaque bonus appliqué à vos personnages augmente leurs dégâts de 30 % : accumulez autant de bonus que possible sur toute l'équipe.",
-      "es": "Recibe un 150 % menos de daño, pero cada mejora que tengan tus personajes aumenta su daño en un 30 %: acumula tantas mejoras como puedas en todo el equipo."
+      "es": "Recibe un 150 % menos de daño, pero cada buff que tengan tus personajes aumenta su daño en un 30 %: acumula tantos buffs como puedas en todo el equipo."
     },
     {
       "en": "Characters without buffs are his targets: his S1 ignores 50% of their Defense and his Enraged Strike inflicts {D/BT_STUN_IR} on them for 2 turns. His S2 starts with {D/BT_REMOVE_BUFF} on 2 buffs, so keep more than 2 buffs on everyone.",
-      "jp": "バフを受けていないキャラクターが彼の標的となる。彼のS1は相手の防御力の50％を無視し、怒りの一撃は相手に2ターンの{D/BT_STUN_IR}状態を付与する。彼のS2は、2つのバフに対して{D/BT_REMOVE_BUFF}から始まるため、全員に2つ以上のバフを維持しておくようにしよう。",
-      "kr": "버프를 받지 않은 캐릭터들이 그의 공격 대상입니다. 그의 S1은 상대의 방어력을 50% 무시하며, 분노의 일격은 상대를 2턴 동안 {D/BT_STUN_IR} 상태로 만듭니다. 그의 S2는 처음부터 버프 2개에 대해 {D/BT_REMOVE_BUFF}를 적용하므로, 모든 캐릭터에게 2개 이상의 버프를 유지해야 합니다.",
-      "zh": "没有增益效果的角色是他的攻击目标：他的S1技能会无视对方50%的防御，而愤怒一击技能会使目标{D/BT_STUN_IR}2回合。他的S2技能会先{D/BT_REMOVE_BUFF}2个增益效果，因此请确保每个角色身上都保持2个以上的增益效果。",
+      "jp": "バフを受けていないキャラクターが彼の標的となる。彼のS1は相手の防御力の50％を無視し、怒りの一撃は相手に2ターンの{D/BT_STUN_IR}状態を付与する。彼のS2は、2つのバフに対して{D/BT_REMOVE_BUFF}から始まるため、全員に3つ以上のバフを維持しておくようにしよう。",
+      "kr": "버프를 받지 않은 캐릭터들이 그의 공격 대상입니다. 그의 S1은 상대의 방어력을 50% 무시하며, 분노의 일격은 상대를 2턴 동안 {D/BT_STUN_IR} 상태로 만듭니다. 그의 S2는 처음부터 버프 2개에 대해 {D/BT_REMOVE_BUFF}를 적용하므로, 모든 캐릭터에게 3개 이상의 버프를 유지해야 합니다.",
+      "zh": "没有增益效果的角色是他的攻击目标：他的S1技能会无视对方50%的防御，而愤怒一击技能会使目标{D/BT_STUN_IR}2回合。他的S2技能会先{D/BT_REMOVE_BUFF}2个增益效果，因此请确保每个角色身上都保持3个以上的增益效果。",
       "fr": "Les personnages sans buffs sont ses cibles : sa S1 ignore 50 % de leur Défense et son Enraged frappe leur inflige {D/BT_STUN_IR} pendant 2 tours. Sa S2 commence par {D/BT_REMOVE_BUFF} sur 2 buffs : gardez plus de 2 buffs sur chacun de vos personnages.",
-      "es": "Sus objetivos son los personajes sin potenciadores: su S1 ignora el 50 % de su Defensa y su Golpe Furioso les inflige {D/BT_STUN_IR} durante 2 turnos. Su S2 empieza con {D/BT_REMOVE_BUFF} sobre 2 potenciadores, así que mantén más de 2 potenciadores en todos los personajes."
+      "es": "Sus objetivos son los personajes sin buffs: su S1 ignora el 50 % de su Defensa y su Golpe Furioso les inflige {D/BT_STUN_IR} durante 2 turnos. Su S2 empieza con {D/BT_REMOVE_BUFF} sobre 2 buffs, así que mantén más de 2 buffs en todos los personajes."
     },
     {
       "en": "His Enraged Ultimate inflicts {D/BUFF_REMOVAL}: break him before it lands, or your team loses its damage bonus.",

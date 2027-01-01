@@ -22,7 +22,7 @@
       "kr": "그의 S2와 S3는 체력을 회복시키지만, {D/BT_SEALED_RECEIVE_HEAL}로 막을 수 있습니다.",
       "zh": "他的S2和S3技能可以恢复生命值：{D/BT_SEALED_RECEIVE_HEAL}效果会阻止这一效果。",
       "fr": "Ses compétences S2 et S3 lui rendent des PV : {D/BT_SEALED_RECEIVE_HEAL} l'en empêche.",
-      "es": "Sus habilidades S2 y S3 le restauran la salud: {D/BT_SEALED_RECEIVE_HEAL} lo impide."
+      "es": "Sus habilidades S2 y S3 le restauran la Vida: {D/BT_SEALED_RECEIVE_HEAL} lo impide."
     },
     {
       "en": "Each time one of your characters dies, the cooldown of his S3 is reset and he heals again right away: keep everyone alive.",

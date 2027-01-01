@@ -22,7 +22,7 @@
       "kr": "그의 S3는 아군의 버프 지속 시간을 2턴 줄이고, 자신에게 3턴 동안 {B/COUNTERATTACK}을 부여합니다. 이것도 제거하거나, 반격을 발동시키지 않는 스킬을 사용하세요.",
       "zh": "他的S3会使你的增益效果缩短2回合，并为自己提供3回合的{B/COUNTERATTACK}：请一并移除，或使用不会触发反击的技能。",
       "fr": "Sa S3 réduit la durée de vos buffs de 2 tours et lui confère {B/COUNTERATTACK} pendant 3 tours : retirez-le aussi, ou utilisez des compétences qui ne déclenchent pas la contre-attaque.",
-      "es": "Su S3 reduce la duración de tus potenciadores en 2 turnos y le otorga {B/COUNTERATTACK} durante 3 turnos: elimínalo también o usa habilidades que no activen el contraataque."
+      "es": "Su S3 reduce la duración de tus buffs en 2 turnos y le otorga {B/COUNTERATTACK} durante 3 turnos: elimínalo también o usa habilidades que no activen el contraataque."
     },
     {
       "en": "His S1 deals 20% more damage each time he uses it, and inflicts {D/BT_STUN_IR} on targets at 30% Health or less.",
@@ -30,15 +30,15 @@
       "kr": "그의 S1은 사용할 때마다 피해량이 20% 증가하며, 체력이 30% 이하인 대상에게 {D/BT_STUN_IR}을 부여합니다.",
       "zh": "每次使用他的S1技能时，造成的伤害会增加20%，并且当目标生命值低于或等于30%时，会使其{D/BT_STUN_IR}。",
       "fr": "Sa compétence S1 inflige 20 % de dégâts supplémentaires à chaque utilisation et provoque l'effet {D/BT_STUN_IR} sur les cibles dont la santé est inférieure ou égale à 30 %.",
-      "es": "Su habilidad S1 inflige un 20 % más de daño cada vez que la utiliza y provoca {D/BT_STUN_IR} en los objetivos que tengan un 30 % o menos de salud."
+      "es": "Su habilidad S1 inflige un 20 % más de daño cada vez que la utiliza y provoca {D/BT_STUN_IR} en los objetivos que tengan un 30 % o menos de Vida."
     },
     {
-      "en": "Below 40% Health he becomes Enraged for the rest of the fight: more Attack and Speed, and 40% less damage taken.",
-      "jp": "HPが40%を下回ると、戦闘終了まで狂暴化する：攻撃力とスピードがUPし、受けるダメージが40%DOWNする。",
-      "kr": "체력이 40% 미만으로 떨어지면 전투가 끝날 때까지 광폭화합니다: 공격력과 속도가 증가하고, 받는 피해가 40% 감소합니다.",
-      "zh": "生命值低于40%时，他会在剩余战斗中进入狂暴化：攻击力和速度提升，所受伤害降低40%。",
-      "fr": "Sous 40 % de PV, il entre en Rage jusqu'à la fin du combat : son Attaque et sa Vitesse augmentent, et il subit 40 % de dégâts en moins.",
-      "es": "Por debajo del 40 % de salud entra en Furia durante el resto del combate: aumentan su Ataque y su Velocidad, y recibe un 40 % menos de daño."
+      "en": "At 40% Health or less, he becomes Enraged for the rest of the fight: more Attack and Speed, and 40% less damage taken.",
+      "jp": "HPが40%以下になると、戦闘終了まで狂暴化する：攻撃力とスピードがUPし、受けるダメージが40%DOWNする。",
+      "kr": "체력이 40% 이하가 되면 전투가 끝날 때까지 광폭화합니다: 공격력과 속도가 증가하고, 받는 피해가 40% 감소합니다.",
+      "zh": "生命值不高于40%时，他会在剩余战斗中进入狂暴化：攻击力和速度提升，所受伤害降低40%。",
+      "fr": "À 40 % de PV ou moins, il entre en Rage jusqu'à la fin du combat : son Attaque et sa Vitesse augmentent, et il subit 40 % de dégâts en moins.",
+      "es": "Con un 40 % de Vida o menos, entra en Furia durante el resto del combate: aumentan su Ataque y su Velocidad, y recibe un 40 % menos de daño."
     }
   ],
   "recommended": [
