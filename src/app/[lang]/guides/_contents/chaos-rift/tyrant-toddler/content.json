@@ -123,7 +123,7 @@
       }
     },
     {
-      "characters": ["Mystic Sage Ame", "Demiurge Luna", "Gnosis Dahlia", "Drakhan"],
+      "characters": ["Demiurge Lambda", "Mystic Sage Ame", "Demiurge Luna", "Gnosis Dahlia"],
       "reason": {
         "en": "DPS options outside {E/Earth}.",
         "jp": "{E/Earth}以外のDPS候補。",
