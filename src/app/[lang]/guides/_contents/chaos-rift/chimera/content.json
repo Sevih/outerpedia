@@ -37,82 +37,99 @@
     {
       "characters": ["Astei"],
       "reason": {
-        "en": "The best {E/Fire} {C/Healer} option here: her {SK/Astei|S3} heals the whole team and grants {B/BT_IMMUNE}, which keeps the boss's {D/BT_DOT_POISON_IR} away.",
-        "jp": "ここで最適な{E/Fire}の{C/Healer}。{SK/Astei|S3}はチーム全体を回復し、{B/BT_IMMUNE}を付与するため、ボスの{D/BT_DOT_POISON_IR}を防げる。",
-        "kr": "이곳에서 가장 좋은 {E/Fire} {C/Healer} 선택지: 그녀의 {SK/Astei|S3}는 팀 전체를 치유하고 {B/BT_IMMUNE}을 부여하여, 보스의 {D/BT_DOT_POISON_IR}을 막아 줍니다.",
-        "zh": "这里最强的{E/Fire}{C/Healer}选择：她的{SK/Astei|S3}技能能为全队恢复生命值并提供{B/BT_IMMUNE}效果，从而避免受到首领的{D/BT_DOT_POISON_IR}影响。",
-        "fr": "La meilleure option de {C/Healer} {E/Fire} ici : sa {SK/Astei|S3} soigne toute l'équipe et confère {B/BT_IMMUNE}, ce qui protège de l'effet {D/BT_DOT_POISON_IR} du boss.",
-        "es": "La mejor opción de {C/Healer} de {E/Fire} aquí: su habilidad {SK/Astei|S3} cura a todo el equipo y otorga {B/BT_IMMUNE}, lo que mantiene a raya el {D/BT_DOT_POISON_IR} del jefe."
+        "en": "The best {C/Healer} here: her {SK/Astei|S3} heals and grants {B/BT_IMMUNE} to the whole team.",
+        "jp": "この戦いに最適な{C/Healer}：{SK/Astei|S3}で味方全体を回復し、{B/BT_IMMUNE}を付与する。",
+        "kr": "이 전투에서 가장 좋은 {C/Healer}: {SK/Astei|S3} 사용 시 팀 전체를 회복하고 {B/BT_IMMUNE} 효과를 부여합니다.",
+        "zh": "这场战斗的最佳{C/Healer}：她的{SK/Astei|S3}能治疗全队并提供{B/BT_IMMUNE}。",
+        "fr": "La meilleure {C/Healer} ici : sa {SK/Astei|S3} soigne toute l'équipe et lui confère {B/BT_IMMUNE}.",
+        "es": "La mejor {C/Healer} aquí: su {SK/Astei|S3} cura a todo el equipo y le otorga {B/BT_IMMUNE}."
       }
     },
     {
-      "characters": ["Fran", "Anarky"],
+      "characters": ["Anarky", "Fran"],
       "reason": {
-        "en": "They grant {B/COUNTERATTACK} to the whole team: one of them is enough. {P/Fran} also grants {B/BT_BARRIER} and {B/BT_STAT|ST_SPEED}. {P/Anarky} also grants {B/BT_BARRIER} and triggers {B/DUAL_ATTACK} with her {SK/Anarky|S1}.",
-        "jp": "チーム全体に{B/COUNTERATTACK}を付与する：1人いれば十分だ。{P/Fran}は{B/BT_BARRIER}と{B/BT_STAT|ST_SPEED}も付与する。{P/Anarky}は{B/BT_BARRIER}も付与し、{SK/Anarky|S1}で{B/DUAL_ATTACK}を発動する。",
-        "kr": "팀 전체에 {B/COUNTERATTACK} 효과를 부여합니다. 한 명이면 충분합니다. {P/Fran}: 추가로 {B/BT_BARRIER}, {B/BT_STAT|ST_SPEED} 부여. {P/Anarky}: 추가로 {B/BT_BARRIER} 부여, {SK/Anarky|S1} 사용 시 {B/DUAL_ATTACK} 발동.",
-        "zh": "她们能为全队提供{B/COUNTERATTACK}：带一名就够了。{P/Fran}还会提供{B/BT_BARRIER}和{B/BT_STAT|ST_SPEED}。{P/Anarky}还会提供{B/BT_BARRIER}，并能用{SK/Anarky|S1}触发{B/DUAL_ATTACK}。",
-        "fr": "Elles confèrent {B/COUNTERATTACK} à toute l'équipe : une seule suffit. {P/Fran} confère aussi {B/BT_BARRIER} et {B/BT_STAT|ST_SPEED}. {P/Anarky} confère aussi {B/BT_BARRIER} et déclenche {B/DUAL_ATTACK} avec sa {SK/Anarky|S1}.",
-        "es": "Otorgan {B/COUNTERATTACK} a todo el equipo: con una basta. {P/Fran} también otorga {B/BT_BARRIER} y {B/BT_STAT|ST_SPEED}. {P/Anarky} también otorga {B/BT_BARRIER} y activa {B/DUAL_ATTACK} con su {SK/Anarky|S1}."
+        "en": "Team-wide {B/COUNTERATTACK} and {B/BT_BARRIER}: bring one of them.",
+        "jp": "チーム全体に{B/COUNTERATTACK}と{B/BT_BARRIER}を付与する：どちらか1人を編成しよう。",
+        "kr": "팀 전체에 {B/COUNTERATTACK}, {B/BT_BARRIER} 효과를 부여합니다. 둘 중 한 명을 편성하세요.",
+        "zh": "为全队提供{B/COUNTERATTACK}和{B/BT_BARRIER}：带上其中一名即可。",
+        "fr": "{B/COUNTERATTACK} et {B/BT_BARRIER} pour toute l'équipe : prenez l'une des deux.",
+        "es": "{B/COUNTERATTACK} y {B/BT_BARRIER} para todo el equipo: lleva a una de las dos."
       }
     },
     {
-      "characters": ["Dianne", "Viella"],
+      "characters": ["Dianne", "Viella", "Nella"],
       "reason": {
-        "en": "{C/Healer} options outside {E/Fire}: both remove debuffs from all allies and grant them {B/BT_IMMUNE} for 3 turns.",
-        "jp": "{E/Fire}以外の{C/Healer}の選択肢：どちらも味方全体のデバフを解除し、{B/BT_IMMUNE}を3ターン付与する。",
-        "kr": "{E/Fire} 이외의 {C/Healer} 선택지: 둘 다 아군 전체의 디버프를 해제하고 3턴 동안 {B/BT_IMMUNE}을 부여합니다.",
-        "zh": "{E/Fire}以外的{C/Healer}选择：两者都能解除全体友军的减益效果，并提供3回合的{B/BT_IMMUNE}。",
-        "fr": "Options de {C/Healer} hors {E/Fire} : toutes deux dissipent les débuffs de tous les alliés et leur confèrent {B/BT_IMMUNE} pendant 3 tours.",
-        "es": "Opciones de {C/Healer} que no son de {E/Fire}: ambas eliminan los debuffs de todos los aliados y les otorgan {B/BT_IMMUNE} durante 3 turnos."
+        "en": "{C/Healer} options outside {E/Fire}: all three grant {B/BT_IMMUNE} to the whole team.",
+        "jp": "{E/Fire}以外の{C/Healer}候補：3人ともチーム全体に{B/BT_IMMUNE}を付与する。",
+        "kr": "{E/Fire} 이외의 {C/Healer} 선택지: 세 명 모두 팀 전체에 {B/BT_IMMUNE} 효과를 부여합니다.",
+        "zh": "{E/Fire}以外的{C/Healer}选择：三者都能为全队提供{B/BT_IMMUNE}。",
+        "fr": "Options de {C/Healer} hors {E/Fire} : les trois confèrent {B/BT_IMMUNE} à toute l'équipe.",
+        "es": "Opciones de {C/Healer} que no son de {E/Fire}: las tres otorgan {B/BT_IMMUNE} a todo el equipo."
       }
     },
     {
       "characters": ["Core Fusion Eternal", "Eternal"],
       "reason": {
-        "en": "Their {SK/Core Fusion Eternal|S3} and {SK/Eternal|S3} can inflict {D/BT_SEALED_RECEIVE_HEAL} on all enemies, which stops the boss from healing, along with {D/BT_STAT|ST_DEF}.",
-        "jp": "{SK/Core Fusion Eternal|S3}と{SK/Eternal|S3}は、敵全体に{D/BT_SEALED_RECEIVE_HEAL}を付与してボスの回復を防ぎ、さらに{D/BT_STAT|ST_DEF}も付与できる。",
-        "kr": "{SK/Core Fusion Eternal|S3}와 {SK/Eternal|S3}는 적 전체에게 {D/BT_SEALED_RECEIVE_HEAL}를 부여해 보스의 회복을 막고, {D/BT_STAT|ST_DEF}도 부여할 수 있습니다.",
-        "zh": "{SK/Core Fusion Eternal|S3}和{SK/Eternal|S3}可对所有敌人施加{D/BT_SEALED_RECEIVE_HEAL}，阻止首领回复生命值，同时还能施加{D/BT_STAT|ST_DEF}。",
-        "fr": "Leurs {SK/Core Fusion Eternal|S3} et {SK/Eternal|S3} peuvent infliger {D/BT_SEALED_RECEIVE_HEAL} à tous les ennemis, ce qui empêche le boss de se soigner, ainsi que {D/BT_STAT|ST_DEF}.",
-        "es": "Sus {SK/Core Fusion Eternal|S3} y {SK/Eternal|S3} pueden infligir {D/BT_SEALED_RECEIVE_HEAL} a todos los enemigos, lo que impide que el jefe se cure, además de {D/BT_STAT|ST_DEF}."
+        "en": "{E/Fire} options to stop the boss from healing: their S3 inflicts {D/BT_SEALED_RECEIVE_HEAL} and {D/BT_STAT|ST_DEF}.",
+        "jp": "ボスの回復を止められる{E/Fire}の候補：S3で{D/BT_SEALED_RECEIVE_HEAL}と{D/BT_STAT|ST_DEF}を付与する。",
+        "kr": "보스의 회복을 막는 {E/Fire} 선택지: S3 사용 시 {D/BT_SEALED_RECEIVE_HEAL}, {D/BT_STAT|ST_DEF} 효과를 부여합니다.",
+        "zh": "能阻止首领恢复生命值的{E/Fire}选择：S3会施加{D/BT_SEALED_RECEIVE_HEAL}和{D/BT_STAT|ST_DEF}。",
+        "fr": "Options {E/Fire} pour empêcher le boss de se soigner : leur S3 inflige {D/BT_SEALED_RECEIVE_HEAL} et {D/BT_STAT|ST_DEF}.",
+        "es": "Opciones de {E/Fire} para evitar que el jefe se cure: su S3 inflige {D/BT_SEALED_RECEIVE_HEAL} y {D/BT_STAT|ST_DEF}."
       }
     },
     {
       "characters": ["Holy Night's Blessing Dianne", "Valentine"],
       "reason": {
-        "en": "Team-wide buffs to boost your damage: {B/GIFT_OF_BUFFS} from {P/Holy Night's Blessing Dianne}, {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} and {B/BT_STAT|ST_ATK} from {P/Valentine}.",
-        "jp": "チーム全体のダメージをアップさせるバフ：{B/GIFT_OF_BUFFS}（{P/Holy Night's Blessing Dianne}）、{B/BT_STAT|ST_CRITICAL_RATE}、{B/BT_STAT|ST_CRITICAL_DMG_RATE}、そして{B/BT_STAT|ST_ATK}（{P/Valentine}）。",
-        "kr": "팀 전체의 피해를 높여주는 버프: {B/GIFT_OF_BUFFS} ({P/Holy Night's Blessing Dianne} 제공), {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE}, {B/BT_STAT|ST_ATK} ({P/Valentine} 제공).",
-        "zh": "全队增益效果，助你提升伤害：来自{P/Holy Night's Blessing Dianne}的{B/GIFT_OF_BUFFS}，以及来自{P/Valentine}的{B/BT_STAT|ST_CRITICAL_RATE}、{B/BT_STAT|ST_CRITICAL_DMG_RATE}和{B/BT_STAT|ST_ATK}。",
-        "fr": "Des buffs pour toute l'équipe qui augmentent vos dégâts : {B/GIFT_OF_BUFFS} de {P/Holy Night's Blessing Dianne}, {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} et {B/BT_STAT|ST_ATK} de {P/Valentine}.",
-        "es": "Mejoras para todo el equipo que aumentan tu daño: {B/GIFT_OF_BUFFS} de {P/Holy Night's Blessing Dianne}, {B/BT_STAT|ST_CRITICAL_RATE}, {B/BT_STAT|ST_CRITICAL_DMG_RATE} y {B/BT_STAT|ST_ATK} de {P/Valentine}."
+        "en": "{E/Fire} support options with team-wide buffs.",
+        "jp": "チーム全体にバフを付与できる{E/Fire}のサポート候補。",
+        "kr": "팀 전체에 버프를 부여하는 {E/Fire} 서포트 선택지.",
+        "zh": "能为全队提供增益效果的{E/Fire}辅助选择。",
+        "fr": "Options de soutien {E/Fire} avec des buffs pour toute l'équipe.",
+        "es": "Opciones de apoyo de {E/Fire} con buffs para todo el equipo."
       }
     },
     {
-      "characters": ["Midnight Rush Skadi", "Titia", "Eris", "Aer", "Bryn"],
+      "characters": ["Titia", "Midnight Rush Skadi", "Eris", "Kanon", "Aer", "Bryn"],
       "reason": {
-        "en": "{E/Fire} DPS options. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Eris}.",
-        "jp": "{E/Fire}のDPS選択肢。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Eris}。",
-        "kr": "{E/Fire} DPS 선택지. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Eris}.",
-        "zh": "{E/Fire}的输出职业选择。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Eris}。",
-        "fr": "Options de DPS {E/Fire}. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Eris}.",
-        "es": "Opciones de DPS de {E/Fire}. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Eris}."
+        "en": "{E/Fire} DPS options.",
+        "jp": "{E/Fire}のDPS候補。",
+        "kr": "{E/Fire} DPS 선택지.",
+        "zh": "{E/Fire}输出选择。",
+        "fr": "Options de DPS {E/Fire}.",
+        "es": "Opciones de DPS de {E/Fire}."
       }
     },
     {
       "characters": ["Demiurge Vlada", "Sterope"],
       "reason": {
-        "en": "Options outside {E/Fire} to stop the boss from healing: {SK/Demiurge Vlada|S3} and {SK/Sterope|S3} can inflict {D/BT_SEALED_RECEIVE_HEAL}.",
-        "jp": "ボスの回復を防ぐ{E/Fire}以外の候補：{SK/Demiurge Vlada|S3}と{SK/Sterope|S3}は{D/BT_SEALED_RECEIVE_HEAL}を付与できる。",
-        "kr": "보스의 회복을 막는 {E/Fire} 이외의 선택지: {SK/Demiurge Vlada|S3}와 {SK/Sterope|S3}는 {D/BT_SEALED_RECEIVE_HEAL}를 부여할 수 있습니다.",
-        "zh": "{E/Fire}以外可阻止首领回复的选择：{SK/Demiurge Vlada|S3}和{SK/Sterope|S3}可施加{D/BT_SEALED_RECEIVE_HEAL}。",
-        "fr": "Options hors {E/Fire} pour empêcher le boss de se soigner : {SK/Demiurge Vlada|S3} et {SK/Sterope|S3} peuvent infliger {D/BT_SEALED_RECEIVE_HEAL}.",
-        "es": "Opciones que no son de {E/Fire} para impedir que el jefe se cure: {SK/Demiurge Vlada|S3} y {SK/Sterope|S3} pueden infligir {D/BT_SEALED_RECEIVE_HEAL}."
+        "en": "Options outside {E/Fire} to stop the boss from healing with {D/BT_SEALED_RECEIVE_HEAL}.",
+        "jp": "{D/BT_SEALED_RECEIVE_HEAL}でボスの回復を止められる、{E/Fire}以外の候補。",
+        "kr": "{D/BT_SEALED_RECEIVE_HEAL} 효과로 보스의 회복을 막는 {E/Fire} 이외의 선택지.",
+        "zh": "{E/Fire}以外的选择，可用{D/BT_SEALED_RECEIVE_HEAL}阻止首领恢复生命值。",
+        "fr": "Options hors {E/Fire} pour empêcher le boss de se soigner avec {D/BT_SEALED_RECEIVE_HEAL}.",
+        "es": "Opciones que no son de {E/Fire} para evitar que el jefe se cure con {D/BT_SEALED_RECEIVE_HEAL}."
       }
     },
     {
-      "characters": ["Santa Sweetheart Luna", "Heatwave Cop Delta"],
+      "characters": ["Resonance Hanbyul Lee"],
+      "reason": {
+        "en": "{C/Defender} option outside {E/Fire}: she removes debuffs from the whole team and grants {B/BT_IMMUNE}.",
+        "jp": "{E/Fire}以外の{C/Defender}候補：チーム全体のデバフを解除し、{B/BT_IMMUNE}を付与する。",
+        "kr": "{E/Fire} 이외의 {C/Defender} 선택지: 팀 전체의 디버프를 제거하고 {B/BT_IMMUNE} 효과를 부여합니다.",
+        "zh": "{E/Fire}以外的{C/Defender}选择：为全队移除减益效果并提供{B/BT_IMMUNE}。",
+        "fr": "Option de {C/Defender} hors {E/Fire} : elle retire des debuffs à toute l'équipe et lui confère {B/BT_IMMUNE}.",
+        "es": "Opción de {C/Defender} que no es de {E/Fire}: elimina debuffs de todo el equipo y le otorga {B/BT_IMMUNE}."
+      }
+    },
+    {
+      "characters": [
+        "Santa Sweetheart Luna",
+        "Demiurge Lambda",
+        "Gnosis Dahlia",
+        "Demiurge Luna",
+        "Heatwave Cop Delta"
+      ],
       "reason": {
         "en": "DPS options outside {E/Fire}.",
         "jp": "{E/Fire}以外のDPS候補。",
@@ -122,5 +139,23 @@
         "es": "Opciones de DPS que no son de {E/Fire}."
       }
     }
-  ]
+  ],
+  "teams": {
+    "sections": [
+      {
+        "slots": [
+          ["Anarky", "Fran", "Resonance Hanbyul Lee", "Sterope"],
+          ["Astei", "Dianne", "Viella", "Nella"],
+          [
+            "Core Fusion Eternal",
+            "Eternal",
+            "Demiurge Vlada",
+            "Holy Night's Blessing Dianne",
+            "Valentine"
+          ],
+          ["Titia", "Midnight Rush Skadi", "Eris", "Kanon", "Aer", "Bryn"]
+        ]
+      }
+    ]
+  }
 }
