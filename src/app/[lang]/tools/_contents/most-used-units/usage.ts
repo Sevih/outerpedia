@@ -14,6 +14,7 @@ export const USAGE_CATEGORIES = [
   'joint-challenge',
   'guild-raid',
   'adventure',
+  'chaos-rift',
   'special-request',
   'irregular-extermination',
   'dimensional-singularity',

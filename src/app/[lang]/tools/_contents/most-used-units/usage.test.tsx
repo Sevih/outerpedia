@@ -2,6 +2,9 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { buttons, click, links, mount, type, unmount } from '@/lib/testing/dom';
 import { MostUsedUnitsBrowser, type MostUsedLabels, type UsageRow } from './MostUsedUnitsBrowser';
+import { listGuides } from '@/lib/data/guides';
+import { GUIDE_CATEGORIES } from '@/lib/data/guide-categories';
+import { LANGS } from '@/lib/i18n/config';
 import { computeUsage, USAGE_CATEGORIES } from './usage';
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/most-used-units' }));
@@ -21,6 +24,18 @@ it('guides réels : chaque catégorie compte, un guide visible une fois par pers
       }
     }
   expect([...seen].sort()).toEqual([...USAGE_CATEGORIES].sort());
+});
+
+it('Chaos Rift : tous ses guides visibles comptent, libellé dans les six langues', () => {
+  const visible = listGuides().filter((g) => g.category === 'chaos-rift' && !g.hidden);
+  const counted = new Set(
+    [...computeUsage().values()].flatMap((usage) =>
+      (usage.get('chaos-rift') ?? []).map((g) => g.slug),
+    ),
+  );
+  expect(visible.length).toBeGreaterThan(0);
+  expect([...counted].sort()).toEqual(visible.map((g) => g.slug).sort());
+  for (const lang of LANGS) expect(GUIDE_CATEGORIES['chaos-rift'].label[lang], lang).toBeTruthy();
 });
 
 const guides = (n: number) =>
