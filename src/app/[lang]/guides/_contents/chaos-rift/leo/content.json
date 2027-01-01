@@ -43,72 +43,109 @@
   ],
   "recommended": [
     {
-      "characters": ["Dianne", "Monad Eva"],
+      "characters": ["Monad Eva", "Dianne"],
       "reason": {
-        "en": "{C/Healer} options: keeping your team above 30% Health is what protects it from Leo's {D/BT_STUN_IR}. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Monad Eva}.",
-        "jp": "{C/Healer}の選択肢：チームのHPを30％以上に保つことが、レオの{D/BT_STUN_IR}からチームを守る鍵となります。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Monad Eva}。",
-        "kr": "{C/Healer} 선택지: 팀의 체력을 30% 이상으로 유지하는 것이 레오의 {D/BT_STUN_IR}으로부터 팀을 지키는 방법입니다. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Monad Eva}.",
-        "zh": "{C/Healer}选择：保持队伍生命值在30%以上，才能使其免受雷欧的{D/BT_STUN_IR}。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Monad Eva}。",
-        "fr": "Options de {C/Healer} : maintenir votre équipe au-dessus de 30 % de PV est ce qui la protège de l'{D/BT_STUN_IR} de Leo. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Monad Eva}.",
-        "es": "Opciones de {C/Healer}: mantener a tu equipo por encima del 30 % de salud es lo que lo protege del {D/BT_STUN_IR} de Leo. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Monad Eva}."
+        "en": "{E/Light} {C/Healer} options: keep everyone above 30% Health to avoid his {D/BT_STUN_IR}.",
+        "jp": "{E/Light}の{C/Healer}候補：全員のHPを30％より高く保ち、{D/BT_STUN_IR}を防ごう。",
+        "kr": "{E/Light} {C/Healer} 선택지: 모두의 체력을 30%보다 높게 유지해 {D/BT_STUN_IR} 효과를 피하세요.",
+        "zh": "{E/Light}{C/Healer}选择：让全员生命值保持在30%以上，以避免他的{D/BT_STUN_IR}。",
+        "fr": "Options de {C/Healer} {E/Light} : gardez tout le monde au-dessus de 30 % de PV pour éviter son {D/BT_STUN_IR}.",
+        "es": "Opciones de {C/Healer} de {E/Light}: mantén a todos por encima del 30 % de Vida para evitar su {D/BT_STUN_IR}."
       }
     },
     {
       "characters": ["Akari", "Gnosis Nella"],
       "reason": {
-        "en": "They can inflict {D/BT_SEALED} to stop Leo from getting his {B/BT_SHIELD_BASED_CASTER} and {B/COUNTERATTACK}, and their {SK/Gnosis Nella|S3} and {SK/Akari|S3} don't trigger Counterattack. {P/Gnosis Nella} can also remove a buff with her {SK/Gnosis Nella|S3}.",
-        "jp": "2人とも{D/BT_SEALED}を付与して、レオが{B/BT_SHIELD_BASED_CASTER}や{B/COUNTERATTACK}を得るのを防げる。また{SK/Gnosis Nella|S3}と{SK/Akari|S3}は反撃を発動させない。さらに{P/Gnosis Nella}は{SK/Gnosis Nella|S3}でバフを1つ解除できる。",
-        "kr": "두 캐릭터 모두 {D/BT_SEALED}를 부여해 레오가 {B/BT_SHIELD_BASED_CASTER}와 {B/COUNTERATTACK}을 얻지 못하게 막을 수 있으며, {SK/Gnosis Nella|S3}와 {SK/Akari|S3}는 반격을 발동시키지 않습니다. 또한 {P/Gnosis Nella}는 {SK/Gnosis Nella|S3}로 버프 1개를 제거할 수 있습니다.",
-        "zh": "她们可以施加{D/BT_SEALED}，阻止雷欧获得{B/BT_SHIELD_BASED_CASTER}和{B/COUNTERATTACK}，而且她们的{SK/Gnosis Nella|S3}和{SK/Akari|S3}不会触发反击。{P/Gnosis Nella}还能用她的{SK/Gnosis Nella|S3}移除一个增益效果。",
-        "fr": "Elles peuvent infliger {D/BT_SEALED} pour empêcher Leo d'obtenir son {B/BT_SHIELD_BASED_CASTER} et son {B/COUNTERATTACK}, et leurs compétences {SK/Gnosis Nella|S3} et {SK/Akari|S3} ne déclenchent pas la contre-attaque. {P/Gnosis Nella} peut aussi retirer un buff avec sa {SK/Gnosis Nella|S3}.",
-        "es": "Pueden infligir {D/BT_SEALED} para impedir que Leo consiga su {B/BT_SHIELD_BASED_CASTER} y su {B/COUNTERATTACK}, y sus habilidades {SK/Gnosis Nella|S3} y {SK/Akari|S3} no activan el contraataque. {P/Gnosis Nella} también puede eliminar un buff con su {SK/Gnosis Nella|S3}."
+        "en": "{E/Light} support options: both inflict {D/BT_SEALED}, which blocks his buffs.",
+        "jp": "{E/Light}のサポート候補：どちらも{D/BT_SEALED}を付与し、ボスのバフを防ぐ。",
+        "kr": "{E/Light} 서포트 선택지: 둘 다 {D/BT_SEALED} 효과로 보스의 버프를 막습니다.",
+        "zh": "{E/Light}辅助选择：两者都能施加{D/BT_SEALED}，阻止他获得增益效果。",
+        "fr": "Options de soutien {E/Light} : les deux infligent {D/BT_SEALED}, qui bloque ses buffs.",
+        "es": "Opciones de apoyo de {E/Light}: ambas infligen {D/BT_SEALED}, que bloquea sus buffs."
       }
     },
     {
       "characters": ["Demiurge Lambda", "Stella", "Regina"],
       "reason": {
-        "en": "All 3 can remove Leo's buffs: {P/Demiurge Lambda} and {P/Stella} with {D/BT_STEAL_BUFF}, {P/Regina} with {D/BUFF_REMOVAL}. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Demiurge Lambda}.",
-        "jp": "3人ともレオのバフを解除できる：{P/Demiurge Lambda}と{P/Stella}は{D/BT_STEAL_BUFF}で、{P/Regina}は{D/BUFF_REMOVAL}で解除する。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Demiurge Lambda}。",
-        "kr": "이 3명 모두 레오의 버프를 제거할 수 있습니다: {P/Demiurge Lambda}와 {P/Stella}는 {D/BT_STEAL_BUFF} 스킬로, {P/Regina}는 {D/BUFF_REMOVAL} 스킬로 제거합니다. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Demiurge Lambda}.",
-        "zh": "以下3位角色均可移除雷欧的增益效果：{P/Demiurge Lambda}和{P/Stella}拥有{D/BT_STEAL_BUFF}技能，{P/Regina}则拥有{D/BUFF_REMOVAL}技能。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Demiurge Lambda}。",
-        "fr": "Ces trois personnages peuvent supprimer les buffs de Leo : {P/Demiurge Lambda} et {P/Stella} grâce à {D/BT_STEAL_BUFF}, et {P/Regina} grâce à {D/BUFF_REMOVAL}. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Demiurge Lambda}.",
-        "es": "Los tres pueden eliminar los beneficios de Leo: {P/Demiurge Lambda} y {P/Stella} con {D/BT_STEAL_BUFF}, y {P/Regina} con {D/BUFF_REMOVAL}. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Demiurge Lambda}."
+        "en": "{E/Light} options that remove his buffs with their S3.",
+        "jp": "S3でボスのバフを取り除ける{E/Light}の候補。",
+        "kr": "S3로 보스의 버프를 없애는 {E/Light} 선택지.",
+        "zh": "能用S3移除他增益效果的{E/Light}选择。",
+        "fr": "Options {E/Light} qui retirent ses buffs avec leur S3.",
+        "es": "Opciones de {E/Light} que eliminan sus buffs con su S3."
+      }
+    },
+    {
+      "characters": ["Demiurge Luna", "Mystic Sage Ame", "Drakhan"],
+      "reason": {
+        "en": "Other {E/Light} DPS options.",
+        "jp": "その他の{E/Light}のDPS候補。",
+        "kr": "그 밖의 {E/Light} DPS 선택지.",
+        "zh": "其他{E/Light}输出选择。",
+        "fr": "Autres options de DPS {E/Light}.",
+        "es": "Otras opciones de DPS de {E/Light}."
       }
     },
     {
       "characters": ["Anarky", "Demiurge Drakhan", "Leo"],
       "reason": {
-        "en": "{E/Light} {C/Defender} options: {P/Anarky} is recommended for the {B/BT_BARRIER} and {B/COUNTERATTACK} she grants to the whole team. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Demiurge Drakhan}.",
-        "jp": "{E/Light}・{C/Defender}の選択肢：チーム全体に{B/BT_BARRIER}と{B/COUNTERATTACK}を付与してくれるため、{P/Anarky}がおすすめだ。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Demiurge Drakhan}。",
-        "kr": "{E/Light} {C/Defender} 옵션: {P/Anarky}는 팀 전체에 {B/BT_BARRIER}와 {B/COUNTERATTACK} 효과를 부여하므로 추천합니다. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Demiurge Drakhan}.",
-        "zh": "{E/Light}{C/Defender}选项：推荐选择{P/Anarky}，因为她能为全队提供{B/BT_BARRIER}和{B/COUNTERATTACK}。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Demiurge Drakhan}。",
-        "fr": "Options de {C/Defender} {E/Light} : {P/Anarky} est recommandée pour la {B/BT_BARRIER} et le {B/COUNTERATTACK} qu'elle confère à toute l'équipe. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Demiurge Drakhan}.",
-        "es": "Opciones de {C/Defender} de {E/Light}: se recomienda {P/Anarky} por la {B/BT_BARRIER} y el {B/COUNTERATTACK} que otorga a todo el equipo. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Demiurge Drakhan}."
+        "en": "{E/Light} {C/Defender} options. {P/Anarky} also grants {B/COUNTERATTACK} and {B/BT_BARRIER} to the whole team.",
+        "jp": "{E/Light}の{C/Defender}候補。{P/Anarky}はチーム全体に{B/COUNTERATTACK}と{B/BT_BARRIER}も付与する。",
+        "kr": "{E/Light} {C/Defender} 선택지. {P/Anarky}: 추가로 팀 전체에 {B/COUNTERATTACK}, {B/BT_BARRIER} 부여.",
+        "zh": "{E/Light}{C/Defender}选择。{P/Anarky}还能为全队提供{B/COUNTERATTACK}和{B/BT_BARRIER}。",
+        "fr": "Options de {C/Defender} {E/Light}. {P/Anarky} confère aussi {B/COUNTERATTACK} et {B/BT_BARRIER} à toute l'équipe.",
+        "es": "Opciones de {C/Defender} de {E/Light}. {P/Anarky} también otorga {B/COUNTERATTACK} y {B/BT_BARRIER} a todo el equipo."
       }
     },
     {
-      "characters": ["Resonance Hanbyul Lee", "Christina"],
+      "characters": ["Resonance Hanbyul Lee", "Luna", "Christina"],
       "reason": {
-        "en": "Support options outside {E/Light}: {SK/Resonance Hanbyul Lee|S3} steals 2 buffs, {SK/Christina|S3} removes 1, and both can inflict {D/BT_SEALED} without triggering Counterattack.",
-        "jp": "{E/Light}以外のサポート候補：{SK/Resonance Hanbyul Lee|S3}はバフを2つ奪い、{SK/Christina|S3}は1つ解除する。どちらも反撃を発動させずに{D/BT_SEALED}を付与できる。",
-        "kr": "{E/Light} 이외의 서포트 선택지: {SK/Resonance Hanbyul Lee|S3}은 버프 2개를 훔치고, {SK/Christina|S3}는 1개를 해제하며, 둘 다 반격을 발동시키지 않고 {D/BT_SEALED}를 부여할 수 있습니다.",
-        "zh": "{E/Light}以外的辅助选择：{SK/Resonance Hanbyul Lee|S3}可夺取2个增益效果，{SK/Christina|S3}可解除1个，两者都能施加{D/BT_SEALED}且不会触发反击。",
-        "fr": "Options de soutien hors {E/Light} : {SK/Resonance Hanbyul Lee|S3} vole 2 buffs, {SK/Christina|S3} en retire 1, et toutes deux peuvent infliger {D/BT_SEALED} sans déclencher de contre-attaque.",
-        "es": "Opciones de apoyo que no son de {E/Light}: {SK/Resonance Hanbyul Lee|S3} roba 2 buffs, {SK/Christina|S3} elimina 1, y ambas pueden infligir {D/BT_SEALED} sin activar Contraataque."
+        "en": "{C/Defender} options outside {E/Light}: all three inflict {D/BT_SEALED}.",
+        "jp": "{E/Light}以外の{C/Defender}候補：3人とも{D/BT_SEALED}を付与する。",
+        "kr": "{E/Light} 이외의 {C/Defender} 선택지: 세 명 모두 {D/BT_SEALED} 효과를 부여합니다.",
+        "zh": "{E/Light}以外的{C/Defender}选择：三者都能施加{D/BT_SEALED}。",
+        "fr": "Options de {C/Defender} hors {E/Light} : les trois infligent {D/BT_SEALED}.",
+        "es": "Opciones de {C/Defender} que no son de {E/Light}: las tres infligen {D/BT_SEALED}."
       }
     },
     {
-      "characters": ["Santa Sweetheart Luna"],
+      "characters": [
+        "Kanon",
+        "Caren",
+        "Poolside Trickster Regina",
+        "Santa Sweetheart Luna",
+        "Gnosis Dahlia"
+      ],
       "reason": {
-        "en": "DPS option outside {E/Light}.",
+        "en": "DPS options outside {E/Light}.",
         "jp": "{E/Light}以外のDPS候補。",
         "kr": "{E/Light} 이외의 DPS 선택지.",
         "zh": "{E/Light}以外的输出选择。",
-        "fr": "Option de DPS hors {E/Light}.",
-        "es": "Opción de DPS que no es de {E/Light}."
+        "fr": "Options de DPS hors {E/Light}.",
+        "es": "Opciones de DPS que no son de {E/Light}."
       }
     }
   ],
+  "teams": {
+    "sections": [
+      {
+        "slots": [
+          ["Anarky", "Demiurge Drakhan", "Resonance Hanbyul Lee", "Luna", "Christina"],
+          ["Monad Eva", "Dianne"],
+          ["Akari", "Gnosis Nella", "Stella"],
+          [
+            "Demiurge Lambda",
+            "Regina",
+            "Demiurge Luna",
+            "Mystic Sage Ame",
+            "Drakhan",
+            "Caren",
+            "Poolside Trickster Regina"
+          ]
+        ]
+      }
+    ]
+  },
   "videos": [
     {
       "platform": "youtube",
