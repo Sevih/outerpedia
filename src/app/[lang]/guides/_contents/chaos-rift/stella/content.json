@@ -86,12 +86,12 @@
     {
       "characters": ["Nella", "Demiurge Delta"],
       "reason": {
-        "en": "{E/Dark} {C/Healer} options: {P/Nella} grants {B/IMMUNITY} to the whole team, and {P/Demiurge Delta} removes 2 debuffs from one ally.",
-        "jp": "{E/Dark}の{C/Healer}の候補：{P/Nella}はチーム全体に{B/IMMUNITY}を付与し、{P/Demiurge Delta}は味方1人のデバフを2つ解除する。",
-        "kr": "{E/Dark} {C/Healer} 선택지. {P/Nella}: 팀 전체에 {B/IMMUNITY} 부여. {P/Demiurge Delta}: 아군 한 명의 디버프 2개 해제.",
-        "zh": "{E/Dark}{C/Healer}选择：{P/Nella}能为全队提供{B/IMMUNITY}，{P/Demiurge Delta}能解除一名友军的2个减益效果。",
-        "fr": "Options de {C/Healer} {E/Dark} : {P/Nella} confère {B/IMMUNITY} à toute l'équipe, et {P/Demiurge Delta} retire 2 débuffs à un allié.",
-        "es": "Opciones de {C/Healer} de {E/Dark}: {P/Nella} otorga {B/IMMUNITY} a todo el equipo, y {P/Demiurge Delta} elimina 2 debuffs de un aliado."
+        "en": "{E/Dark} {C/Healer} options: {P/Nella} grants {B/IMMUNITY} to the whole team, and {P/Demiurge Delta} removes all debuffs from one ally (S2 Lv5).",
+        "jp": "{E/Dark}の{C/Healer}の候補：{P/Nella}はチーム全体に{B/IMMUNITY}を付与し、{P/Demiurge Delta}は味方1人のデバフをすべて解除する（S2 Lv5）。",
+        "kr": "{E/Dark} {C/Healer} 선택지. {P/Nella}: 팀 전체에 {B/IMMUNITY} 부여. {P/Demiurge Delta}: 아군 한 명의 모든 디버프 해제 (S2 Lv5).",
+        "zh": "{E/Dark}{C/Healer}选择：{P/Nella}能为全队提供{B/IMMUNITY}，{P/Demiurge Delta}能解除一名友军的所有减益效果（S2 Lv5）。",
+        "fr": "Options de {C/Healer} {E/Dark} : {P/Nella} confère {B/IMMUNITY} à toute l'équipe, et {P/Demiurge Delta} retire tous les débuffs à un allié (S2 Lv5).",
+        "es": "Opciones de {C/Healer} de {E/Dark}: {P/Nella} otorga {B/IMMUNITY} a todo el equipo, y {P/Demiurge Delta} elimina todos los debuffs de un aliado (S2 Lv5)."
       }
     },
     {
