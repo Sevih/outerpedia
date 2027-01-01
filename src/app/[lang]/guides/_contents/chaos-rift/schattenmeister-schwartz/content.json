@@ -9,12 +9,12 @@
   },
   "tips": [
     {
-      "en": "He deals 20% more damage for each buff he carries, every critical hit you land on him grants him {B/BT_STAT|ST_PIERCE_POWER_RATE}, and his S1 grants him 50% Priority while he is buffed: remove his buffs with {D/BT_REMOVE_BUFF} or {D/BT_STEAL_BUFF}, or prevent them with {D/BT_SEALED}.",
-      "jp": "自身に付いているバフ1つにつき与えるダメージが20%UPし、こちらが会心を発生させるたびに{B/BT_STAT|ST_PIERCE_POWER_RATE}を得る。さらにバフが付いている間はS1で行動ゲージが50%UPする。{D/BT_REMOVE_BUFF}や{D/BT_STEAL_BUFF}でバフを解除するか、{D/BT_SEALED}で付与を防ごう。",
-      "kr": "자신에게 걸린 버프 하나당 주는 피해가 20% 증가하고, 아군이 치명타를 적중시킬 때마다 {B/BT_STAT|ST_PIERCE_POWER_RATE}를 얻으며, 버프가 있는 동안 S1으로 행동 게이지가 50% 증가합니다. {D/BT_REMOVE_BUFF}나 {D/BT_STEAL_BUFF}로 버프를 제거하거나, {D/BT_SEALED}로 버프 적용을 막으세요.",
-      "zh": "他每拥有一个增益效果，造成的伤害就提高20%；你对他打出的每次暴击都会使他获得{B/BT_STAT|ST_PIERCE_POWER_RATE}；他处于增益状态时，S1会使他的行动值提升50%：使用{D/BT_REMOVE_BUFF}或{D/BT_STEAL_BUFF}移除他的增益效果，或使用{D/BT_SEALED}阻止他获得增益效果。",
-      "fr": "Il inflige 20 % de dégâts supplémentaires pour chaque buff qu'il porte, chaque coup critique que vous lui portez lui confère une {B/BT_STAT|ST_PIERCE_POWER_RATE}, et sa S1 lui donne 50 % de Priorité tant qu'il a un buff : retirez ses buffs avec {D/BT_REMOVE_BUFF} ou {D/BT_STEAL_BUFF}, ou empêchez-les avec {D/BT_SEALED}.",
-      "es": "Inflige un 20 % más de daño por cada mejora que tenga; cada golpe crítico que le asestes le otorga {B/BT_STAT|ST_PIERCE_POWER_RATE}, y su S1 le otorga un 50 % de Prioridad mientras tenga mejoras: elimina sus mejoras con {D/BT_REMOVE_BUFF} o {D/BT_STEAL_BUFF}, o evítalas con {D/BT_SEALED}."
+      "en": "He deals 20% more damage for each buff he carries, and every critical hit you land grants him {B/BT_STAT|ST_PIERCE_POWER_RATE}: remove his buffs with {D/BT_REMOVE_BUFF} or {D/BT_STEAL_BUFF}, or prevent them with {D/BT_SEALED}.",
+      "jp": "自身に付いているバフ1つにつき与えるダメージが20％増加し、クリティカルを受けるたびに{B/BT_STAT|ST_PIERCE_POWER_RATE}を得る。{D/BT_REMOVE_BUFF}や{D/BT_STEAL_BUFF}でバフを取り除くか、{D/BT_SEALED}で付与を防ごう。",
+      "kr": "자신에게 걸린 버프 하나당 주는 피해가 20% 증가하고, 치명타를 맞을 때마다 {B/BT_STAT|ST_PIERCE_POWER_RATE} 효과를 얻습니다. {D/BT_REMOVE_BUFF}, {D/BT_STEAL_BUFF} 효과로 버프를 없애거나 {D/BT_SEALED} 효과로 버프 적용을 막으세요.",
+      "zh": "他每拥有一个增益效果，造成的伤害就提高20%；每次受到暴击都会获得{B/BT_STAT|ST_PIERCE_POWER_RATE}：使用{D/BT_REMOVE_BUFF}或{D/BT_STEAL_BUFF}移除他的增益效果，或使用{D/BT_SEALED}阻止他获得增益效果。",
+      "fr": "Il inflige 20 % de dégâts en plus pour chaque buff qu'il porte, et chaque coup critique reçu lui confère {B/BT_STAT|ST_PIERCE_POWER_RATE} : retirez ses buffs avec {D/BT_REMOVE_BUFF} ou {D/BT_STEAL_BUFF}, ou empêchez-les avec {D/BT_SEALED}.",
+      "es": "Inflige un 20 % más de daño por cada buff que tenga, y cada golpe crítico que recibe le otorga {B/BT_STAT|ST_PIERCE_POWER_RATE}: elimina sus buffs con {D/BT_REMOVE_BUFF} o {D/BT_STEAL_BUFF}, o evítalos con {D/BT_SEALED}."
     },
     {
       "en": "He takes 50% more damage while affected by {D/BT_DOT_CURSE}.",
@@ -29,60 +29,60 @@
     {
       "characters": ["Kitsune of Eternity Tamamo-no-Mae"],
       "reason": {
-        "en": "The best pick for this fight: she inflicts {D/BT_DOT_CURSE} with almost every skill, which makes the boss take 50% more damage, and her {EE/Kitsune of Eternity Tamamo-no-Mae} can inflict {D/BT_SEALED}.",
-        "jp": "この戦いで最適な選択：彼女はほぼすべてのスキルで{D/BT_DOT_CURSE}を付与し、これによりボスが受けるダメージが50％増加するほか、彼女の{EE/Kitsune of Eternity Tamamo-no-Mae}は{D/BT_SEALED}状態を付与することができる。",
-        "kr": "이 전투에서 가장 좋은 선택: 그녀는 거의 모든 스킬로 {D/BT_DOT_CURSE} 효과를 부여하여 보스가 받는 피해를 50% 증가시키며, {EE/Kitsune of Eternity Tamamo-no-Mae} 스킬로 {D/BT_SEALED} 상태를 유발할 수 있습니다.",
-        "zh": "这场战斗的最佳选择：她几乎每个技能都会附加{D/BT_DOT_CURSE}效果，使首领承受的伤害增加50%，而她的{EE/Kitsune of Eternity Tamamo-no-Mae}技能还能附加{D/BT_SEALED}效果。",
-        "fr": "Le meilleur choix pour ce combat : elle inflige {D/BT_DOT_CURSE} avec presque toutes ses compétences, ce qui fait que le boss subit 50 % de dégâts supplémentaires, et sa compétence {EE/Kitsune of Eternity Tamamo-no-Mae} peut infliger {D/BT_SEALED}.",
-        "es": "La mejor elección para esta batalla: inflige {D/BT_DOT_CURSE} con casi todas sus habilidades, lo que hace que el jefe reciba un 50 % más de daño, y su {EE/Kitsune of Eternity Tamamo-no-Mae} puede infligir {D/BT_SEALED}."
+        "en": "The best pick for this fight: she keeps {D/BT_DOT_CURSE} on the boss, and her {EE/Kitsune of Eternity Tamamo-no-Mae} inflicts {D/BT_SEALED}.",
+        "jp": "この戦いに最適：ボスに{D/BT_DOT_CURSE}を維持でき、{EE/Kitsune of Eternity Tamamo-no-Mae}で{D/BT_SEALED}も付与する。",
+        "kr": "이 전투에서 가장 좋은 선택: 보스에게 {D/BT_DOT_CURSE} 효과를 유지하며, {EE/Kitsune of Eternity Tamamo-no-Mae} 장착 시 {D/BT_SEALED} 효과도 부여합니다.",
+        "zh": "这场战斗的最佳选择：她能让首领持续处于{D/BT_DOT_CURSE}，{EE/Kitsune of Eternity Tamamo-no-Mae}还能施加{D/BT_SEALED}。",
+        "fr": "Le meilleur choix pour ce combat : elle maintient {D/BT_DOT_CURSE} sur le boss, et son {EE/Kitsune of Eternity Tamamo-no-Mae} inflige {D/BT_SEALED}.",
+        "es": "La mejor opción para este combate: mantiene {D/BT_DOT_CURSE} en el jefe y su {EE/Kitsune of Eternity Tamamo-no-Mae} inflige {D/BT_SEALED}."
       }
     },
     {
       "characters": ["Resonance Hanbyul Lee"],
       "reason": {
-        "en": "Her {SK/Resonance Hanbyul Lee|S3} applies {D/BT_STEAL_BUFF} to the enemy with the highest Attack and inflicts {D/BT_SEALED} on all enemies, and her Dual Attacks also apply {D/BT_STEAL_BUFF}.",
-        "jp": "彼女の{SK/Resonance Hanbyul Lee|S3}は、攻撃力が最も高い敵に{D/BT_STEAL_BUFF}を行い、敵全体に{D/BT_SEALED}を付与する。さらに連携でも{D/BT_STEAL_BUFF}を行う。",
-        "kr": "그녀의 {SK/Resonance Hanbyul Lee|S3}은 공격력이 가장 높은 적에게 {D/BT_STEAL_BUFF}을 적용하고 모든 적에게 {D/BT_SEALED}를 부여하며, 그녀의 협공도 {D/BT_STEAL_BUFF}을 적용합니다.",
-        "zh": "她的{SK/Resonance Hanbyul Lee|S3}会对攻击力最高的敌人施加{D/BT_STEAL_BUFF}，并对所有敌人施加{D/BT_SEALED}；她的夹攻也会施加{D/BT_STEAL_BUFF}。",
-        "fr": "Sa {SK/Resonance Hanbyul Lee|S3} applique {D/BT_STEAL_BUFF} à l'ennemi ayant l'Attaque la plus élevée et inflige {D/BT_SEALED} à tous les ennemis ; ses ATQ doubles appliquent aussi {D/BT_STEAL_BUFF}.",
-        "es": "Su {SK/Resonance Hanbyul Lee|S3} aplica {D/BT_STEAL_BUFF} al enemigo con mayor Ataque e inflige {D/BT_SEALED} a todos los enemigos, y sus Ataques Duales también aplican {D/BT_STEAL_BUFF}."
+        "en": "Her {SK/Resonance Hanbyul Lee|S3} applies {D/BT_STEAL_BUFF} and inflicts {D/BT_SEALED}.",
+        "jp": "{SK/Resonance Hanbyul Lee|S3}で{D/BT_STEAL_BUFF}を行い、{D/BT_SEALED}も付与する。",
+        "kr": "{SK/Resonance Hanbyul Lee|S3} 사용 시 {D/BT_STEAL_BUFF}, {D/BT_SEALED} 효과를 적용합니다.",
+        "zh": "她的{SK/Resonance Hanbyul Lee|S3}会施加{D/BT_STEAL_BUFF}和{D/BT_SEALED}。",
+        "fr": "Sa {SK/Resonance Hanbyul Lee|S3} applique {D/BT_STEAL_BUFF} et inflige {D/BT_SEALED}.",
+        "es": "Su {SK/Resonance Hanbyul Lee|S3} aplica {D/BT_STEAL_BUFF} e inflige {D/BT_SEALED}."
       }
     },
     {
       "characters": ["Kappa"],
       "reason": {
-        "en": "{SK/Kappa|S3} removes all of the boss's buffs, and since he is {E/Water} it also triggers {SK/Kappa|S2}, which grants {B/BT_STAT|ST_DEF} to all allies.",
-        "jp": "{SK/Kappa|S3}はボスのバフをすべて解除し、ボスが{E/Water}であるため、{SK/Kappa|S2}も発動し、これにより味方全員に{B/BT_STAT|ST_DEF}が与えられる。",
-        "kr": "{SK/Kappa|S3}는 보스의 모든 버프를 제거하며, 보스가 {E/Water}이기 때문에 {SK/Kappa|S2}도 발동되어 모든 아군에게 {B/BT_STAT|ST_DEF} 효과를 부여합니다.",
-        "zh": "{SK/Kappa|S3}会清除首领身上的所有增益效果，而且由于他是{E/Water}，还会触发{SK/Kappa|S2}，该效果会为所有队友提供{B/BT_STAT|ST_DEF}。",
-        "fr": "{SK/Kappa|S3} supprime tous les bonus du boss, et comme il est de type {E/Water}, cela déclenche également {SK/Kappa|S2}, qui confère une {B/BT_STAT|ST_DEF} à tous les alliés.",
-        "es": "{SK/Kappa|S3} elimina todas las mejoras del jefe y, dado que es de tipo {E/Water}, también activa {SK/Kappa|S2}, que otorga {B/BT_STAT|ST_DEF} a todos los aliados."
+        "en": "{SK/Kappa|S3} removes all of the boss's buffs, but also his debuffs.",
+        "jp": "{SK/Kappa|S3}でボスのバフをすべて解除するが、デバフも解除してしまう。",
+        "kr": "{SK/Kappa|S3} 사용 시 보스의 버프를 모두 제거하지만, 디버프도 함께 제거합니다.",
+        "zh": "{SK/Kappa|S3}会移除首领的所有增益效果，但减益效果也会一并移除。",
+        "fr": "{SK/Kappa|S3} retire tous les buffs du boss, mais aussi ses debuffs.",
+        "es": "{SK/Kappa|S3} elimina todos los buffs del jefe, pero también sus debuffs."
       }
     },
     {
       "characters": ["Alice"],
       "reason": {
-        "en": "Her {SK/Alice|S2} and her Skill Chain remove buffs from all enemies, and her {SK/Alice|S3} can inflict {D/BT_SEALED} and makes the boss take more damage from {E/Earth} enemies.",
-        "jp": "彼女の{SK/Alice|S2}とチェーンスキルは、すべての敵からバフを解除し、{SK/Alice|S3}は{D/BT_SEALED}状態を付与し、ボスが{E/Earth}の敵から受けるダメージを増大させる。",
-        "kr": "그녀의 {SK/Alice|S2}과 스킬 체인은 모든 적의 버프를 제거하며, {SK/Alice|S3}는 {D/BT_SEALED} 상태를 부여하고 보스가 {E/Earth} 적들로부터 더 많은 피해를 입게 만듭니다.",
-        "zh": "她的{SK/Alice|S2}和连携技能能清除所有敌人的增益效果，而她的{SK/Alice|S3}可以施加{D/BT_SEALED}状态，并使首领受到{E/Earth}敌人的伤害增加。",
-        "fr": "Sa {SK/Alice|S2} et sa chaîne de compétences retirent les buffs de tous les ennemis, et sa {SK/Alice|S3} peut infliger {D/BT_SEALED} et fait subir au boss plus de dégâts de la part des ennemis {E/Earth}.",
-        "es": "Su {SK/Alice|S2} y su Cadena de Habilidades eliminan los buffs de todos los enemigos, y su {SK/Alice|S3} puede infligir {D/BT_SEALED} y hace que el jefe reciba más daño de los enemigos de {E/Earth}."
+        "en": "Her {SK/Alice|S2} applies {D/BT_REMOVE_BUFF}, and her {SK/Alice|S3} inflicts {D/BT_SEALED} and makes the boss take more damage from your {E/Earth} characters.",
+        "jp": "{SK/Alice|S2}で{D/BT_REMOVE_BUFF}を行い、{SK/Alice|S3}で{D/BT_SEALED}を付与し、{E/Earth}の味方がボスに与えるダメージも増加させる。",
+        "kr": "{SK/Alice|S2} 사용 시 {D/BT_REMOVE_BUFF}, {SK/Alice|S3} 사용 시 {D/BT_SEALED} 효과를 적용하고 보스가 {E/Earth} 아군에게 받는 피해를 증가시킵니다.",
+        "zh": "她的{SK/Alice|S2}会施加{D/BT_REMOVE_BUFF}，{SK/Alice|S3}会施加{D/BT_SEALED}，并使首领受到{E/Earth}友方的伤害增加。",
+        "fr": "Sa {SK/Alice|S2} applique {D/BT_REMOVE_BUFF}, et sa {SK/Alice|S3} inflige {D/BT_SEALED} et augmente les dégâts que le boss subit de vos personnages {E/Earth}.",
+        "es": "Su {SK/Alice|S2} aplica {D/BT_REMOVE_BUFF}, y su {SK/Alice|S3} inflige {D/BT_SEALED} y aumenta el daño que el jefe recibe de tus personajes de {E/Earth}."
       }
     },
     {
-      "characters": ["Fran", "Anarky"],
+      "characters": ["Anarky", "Fran"],
       "reason": {
-        "en": "They grant {B/COUNTERATTACK} to the whole team: one of them is enough. {P/Fran} also grants {B/BT_BARRIER} and {B/BT_STAT|ST_SPEED}. {P/Anarky} also grants {B/BT_BARRIER} and triggers {B/DUAL_ATTACK} with her {SK/Anarky|S1}.",
-        "jp": "チーム全体に{B/COUNTERATTACK}を付与する：1人いれば十分だ。{P/Fran}は{B/BT_BARRIER}と{B/BT_STAT|ST_SPEED}も付与する。{P/Anarky}は{B/BT_BARRIER}も付与し、{SK/Anarky|S1}で{B/DUAL_ATTACK}を発動する。",
-        "kr": "팀 전체에 {B/COUNTERATTACK} 효과를 부여합니다. 한 명이면 충분합니다. {P/Fran}: 추가로 {B/BT_BARRIER}, {B/BT_STAT|ST_SPEED} 부여. {P/Anarky}: 추가로 {B/BT_BARRIER} 부여, {SK/Anarky|S1} 사용 시 {B/DUAL_ATTACK} 발동.",
-        "zh": "她们能为全队提供{B/COUNTERATTACK}：带一名就够了。{P/Fran}还会提供{B/BT_BARRIER}和{B/BT_STAT|ST_SPEED}。{P/Anarky}还会提供{B/BT_BARRIER}，并能用{SK/Anarky|S1}触发{B/DUAL_ATTACK}。",
-        "fr": "Elles confèrent {B/COUNTERATTACK} à toute l'équipe : une seule suffit. {P/Fran} confère aussi {B/BT_BARRIER} et {B/BT_STAT|ST_SPEED}. {P/Anarky} confère aussi {B/BT_BARRIER} et déclenche {B/DUAL_ATTACK} avec sa {SK/Anarky|S1}.",
-        "es": "Otorgan {B/COUNTERATTACK} a todo el equipo: con una basta. {P/Fran} también otorga {B/BT_BARRIER} y {B/BT_STAT|ST_SPEED}. {P/Anarky} también otorga {B/BT_BARRIER} y activa {B/DUAL_ATTACK} con su {SK/Anarky|S1}."
+        "en": "Team-wide {B/COUNTERATTACK} and {B/BT_BARRIER}: bring one of them.",
+        "jp": "チーム全体に{B/COUNTERATTACK}と{B/BT_BARRIER}を付与する：どちらか1人を編成しよう。",
+        "kr": "팀 전체에 {B/COUNTERATTACK}, {B/BT_BARRIER} 효과를 부여합니다. 둘 중 한 명을 편성하세요.",
+        "zh": "为全队提供{B/COUNTERATTACK}和{B/BT_BARRIER}：带上其中一名即可。",
+        "fr": "{B/COUNTERATTACK} et {B/BT_BARRIER} pour toute l'équipe : prenez l'une des deux.",
+        "es": "{B/COUNTERATTACK} y {B/BT_BARRIER} para todo el equipo: lleva a una de las dos."
       }
     },
     {
-      "characters": ["Saeran", "Viella"],
+      "characters": ["Viella", "Saeran"],
       "reason": {
         "en": "{E/Earth} {C/Healer} options.",
         "jp": "{E/Earth}の{C/Healer}の選択肢。",
@@ -94,43 +94,75 @@
     },
     {
       "characters": [
-        "Ame",
-        "Ryu Lion",
         "Santa Sweetheart Luna",
+        "Ryu Lion",
+        "Heatwave Cop Delta",
+        "Ame",
         "Rey",
-        "Rhona",
-        "Heatwave Cop Delta"
+        "Rhona"
       ],
       "reason": {
-        "en": "{E/Earth} DPS options. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Santa Sweetheart Luna}.",
-        "jp": "{E/Earth}のDPSの選択肢。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Santa Sweetheart Luna}。",
-        "kr": "{E/Earth} DPS 선택지. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Santa Sweetheart Luna}.",
-        "zh": "{E/Earth}的输出选择。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Santa Sweetheart Luna}。",
-        "fr": "Options de DPS {E/Earth}. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Santa Sweetheart Luna}.",
-        "es": "Opciones de DPS de {E/Earth}. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Santa Sweetheart Luna}."
+        "en": "{E/Earth} DPS options.",
+        "jp": "{E/Earth}のDPS候補。",
+        "kr": "{E/Earth} DPS 선택지.",
+        "zh": "{E/Earth}输出选择。",
+        "fr": "Options de DPS {E/Earth}.",
+        "es": "Opciones de DPS de {E/Earth}."
       }
     },
     {
       "characters": ["Gnosis Nella", "Akari"],
       "reason": {
-        "en": "Support options outside {E/Earth}: both can inflict {D/BT_SEALED} to prevent his buffs. {P/Gnosis Nella}'s attacks can't land critical hits, so they never grant him {B/BT_STAT|ST_PIERCE_POWER_RATE}.",
-        "jp": "{E/Earth}以外のサポート候補：どちらも{D/BT_SEALED}でボスのバフを防げる。{P/Gnosis Nella}の攻撃はクリティカルが発生しないため、ボスに{B/BT_STAT|ST_PIERCE_POWER_RATE}を与えない。",
-        "kr": "{E/Earth} 이외의 서포트 선택지: 둘 다 {D/BT_SEALED}로 보스의 버프를 막을 수 있습니다. {P/Gnosis Nella}의 공격은 치명타가 발생하지 않아 보스에게 {B/BT_STAT|ST_PIERCE_POWER_RATE}를 주지 않습니다.",
-        "zh": "{E/Earth}以外的辅助选择：两者都能通过{D/BT_SEALED}阻止他获得增益效果。{P/Gnosis Nella}的攻击不会暴击，因此不会让他获得{B/BT_STAT|ST_PIERCE_POWER_RATE}。",
-        "fr": "Options de soutien hors {E/Earth} : toutes deux peuvent infliger {D/BT_SEALED} pour empêcher ses buffs. Les attaques de {P/Gnosis Nella} ne font jamais de coup critique et ne lui donnent donc pas {B/BT_STAT|ST_PIERCE_POWER_RATE}.",
-        "es": "Opciones de apoyo que no son de {E/Earth}: ambas pueden infligir {D/BT_SEALED} para evitar sus buffs. Los ataques de {P/Gnosis Nella} no pueden ser críticos, así que nunca le otorgan {B/BT_STAT|ST_PIERCE_POWER_RATE}."
+        "en": "Support options outside {E/Earth}: both inflict {D/BT_SEALED}.",
+        "jp": "{E/Earth}以外のサポート候補：どちらも{D/BT_SEALED}を付与する。",
+        "kr": "{E/Earth} 이외의 서포트 선택지: 둘 다 {D/BT_SEALED} 효과를 부여합니다.",
+        "zh": "{E/Earth}以外的辅助选择：两者都能施加{D/BT_SEALED}。",
+        "fr": "Options de soutien hors {E/Earth} : les deux infligent {D/BT_SEALED}.",
+        "es": "Opciones de apoyo que no son de {E/Earth}: ambas infligen {D/BT_SEALED}."
       }
     },
     {
-      "characters": ["Drakhan"],
+      "characters": ["Monad Eva", "Dianne"],
       "reason": {
-        "en": "DPS option outside {E/Earth}.",
+        "en": "{C/Healer} options outside {E/Earth}.",
+        "jp": "{E/Earth}以外の{C/Healer}候補。",
+        "kr": "{E/Earth} 이외의 {C/Healer} 선택지.",
+        "zh": "{E/Earth}以外的{C/Healer}选择。",
+        "fr": "Options de {C/Healer} hors {E/Earth}.",
+        "es": "Opciones de {C/Healer} que no son de {E/Earth}."
+      }
+    },
+    {
+      "characters": ["Drakhan", "Demiurge Lambda", "Gnosis Dahlia", "Demiurge Luna"],
+      "reason": {
+        "en": "DPS options outside {E/Earth}.",
         "jp": "{E/Earth}以外のDPS候補。",
         "kr": "{E/Earth} 이외의 DPS 선택지.",
         "zh": "{E/Earth}以外的输出选择。",
-        "fr": "Option de DPS hors {E/Earth}.",
-        "es": "Opción de DPS que no es de {E/Earth}."
+        "fr": "Options de DPS hors {E/Earth}.",
+        "es": "Opciones de DPS que no son de {E/Earth}."
       }
     }
-  ]
+  ],
+  "teams": {
+    "sections": [
+      {
+        "slots": [
+          ["Anarky", "Fran", "Resonance Hanbyul Lee", "Kappa"],
+          ["Monad Eva", "Viella", "Saeran", "Dianne"],
+          ["Alice", "Gnosis Nella", "Akari"],
+          [
+            "Kitsune of Eternity Tamamo-no-Mae",
+            "Santa Sweetheart Luna",
+            "Ryu Lion",
+            "Heatwave Cop Delta",
+            "Ame",
+            "Rey",
+            "Rhona",
+            "Drakhan"
+          ]
+        ]
+      }
+    ]
+  }
 }
