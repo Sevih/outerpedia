@@ -43,81 +43,151 @@
   ],
   "recommended": [
     {
+      "characters": ["Viella", "Dianne", "Primine"],
+      "reason": {
+        "en": "{C/Healer} options: all three provide {B/DEBUFF_REMOVAL} and {B/IMMUNITY} to the whole team.",
+        "jp": "{C/Healer}の候補：3人ともチーム全体に{B/DEBUFF_REMOVAL}と{B/IMMUNITY}をもたらす。",
+        "kr": "{C/Healer} 선택지: 세 명 모두 팀 전체에 {B/DEBUFF_REMOVAL}, {B/IMMUNITY} 효과를 제공합니다.",
+        "zh": "{C/Healer}选择：三者都能为全队提供{B/DEBUFF_REMOVAL}和{B/IMMUNITY}。",
+        "fr": "Options de {C/Healer} : toutes les trois apportent {B/DEBUFF_REMOVAL} et {B/IMMUNITY} à toute l'équipe.",
+        "es": "Opciones de {C/Healer}: las tres proporcionan {B/DEBUFF_REMOVAL} e {B/IMMUNITY} a todo el equipo."
+      }
+    },
+    {
+      "characters": ["Monad Eva"],
+      "reason": {
+        "en": "Shortens your team's debuffs whenever an ally receives one, which keeps {D/BT_DOT_BLEED} in check.",
+        "jp": "味方がデバフを受けるたびに味方のデバフの持続ターンを短縮し、{D/BT_DOT_BLEED}を抑える。",
+        "kr": "아군이 디버프를 받을 때마다 아군의 디버프 지속 시간을 줄여 {D/BT_DOT_BLEED} 효과를 억제합니다.",
+        "zh": "每当友军受到减益效果时，缩短我方减益效果的持续时间，从而抑制{D/BT_DOT_BLEED}。",
+        "fr": "Réduit la durée des débuffs de l'équipe dès qu'un allié en reçoit un, ce qui limite {D/BT_DOT_BLEED}.",
+        "es": "Reduce la duración de los debuffs del equipo cada vez que un aliado recibe uno, lo que limita {D/BT_DOT_BLEED}."
+      }
+    },
+    {
       "characters": ["Nella"],
       "reason": {
-        "en": "{E/Dark} {C/Healer} option: her {SK/Nella|S3} grants {B/IMMUNITY} to all allies and resurrects fallen ones.",
-        "jp": "{E/Dark}の{C/Healer}の選択肢：{SK/Nella|S3}は味方全体に{B/IMMUNITY}を付与し、倒れた味方を蘇生させる。",
-        "kr": "{E/Dark} {C/Healer} 선택지: 그녀의 {SK/Nella|S3}은 아군 전체에게 {B/IMMUNITY}을 부여하고 쓰러진 아군을 부활시킵니다.",
-        "zh": "{E/Dark}{C/Healer}的选择：她的{SK/Nella|S3}能为所有盟友提供{B/IMMUNITY}，并复活阵亡的盟友。",
-        "fr": "Option de {C/Healer} {E/Dark} : sa compétence {SK/Nella|S3} confère l'{B/IMMUNITY} à tous les alliés et ressuscite ceux qui sont tombés.",
-        "es": "Opción de {C/Healer} de {E/Dark}: su habilidad {SK/Nella|S3} otorga {B/IMMUNITY} a todos los aliados y resucita a los caídos."
+        "en": "{E/Dark} {C/Healer} option: her {SK/Nella|S3} grants {B/IMMUNITY} to the whole team.",
+        "jp": "{E/Dark}の{C/Healer}の候補：{SK/Nella|S3}でチーム全体に{B/IMMUNITY}を付与する。",
+        "kr": "{E/Dark} {C/Healer} 선택지: {SK/Nella|S3} 사용 시 팀 전체에 {B/IMMUNITY} 부여.",
+        "zh": "{E/Dark}{C/Healer}选择：她的{SK/Nella|S3}能为全队提供{B/IMMUNITY}。",
+        "fr": "Option de {C/Healer} {E/Dark} : sa {SK/Nella|S3} confère {B/IMMUNITY} à toute l'équipe.",
+        "es": "Opción de {C/Healer} de {E/Dark}: su {SK/Nella|S3} otorga {B/IMMUNITY} a todo el equipo."
       }
     },
     {
-      "characters": ["Anarky", "Aisla", "Fran"],
+      "characters": ["Anarky", "Fran", "Aisla"],
       "reason": {
-        "en": "The boss often hits your whole team, so a team-wide {B/COUNTERATTACK} pays off here: bring one of them. {P/Anarky} also grants {B/BT_BARRIER} and triggers {B/DUAL_ATTACK} with her {SK/Anarky|S1}. {P/Aisla} also inflicts {D/BT_STAT|ST_DEF} and reduces the damage your team takes. {P/Fran} also grants {B/BT_BARRIER} and {B/BT_STAT|ST_SPEED}.",
-        "jp": "ボスは頻繁に全体攻撃をしてくるため、チーム全体への{B/COUNTERATTACK}が活きる：このうち1人を編成しよう。{P/Anarky}は{B/BT_BARRIER}も付与し、{SK/Anarky|S1}で{B/DUAL_ATTACK}を発動する。{P/Aisla}は{D/BT_STAT|ST_DEF}も付与し、チーム全体の被ダメージを減少させる。{P/Fran}は{B/BT_BARRIER}と{B/BT_STAT|ST_SPEED}も付与する。",
-        "kr": "보스가 아군 전체를 자주 공격하므로 팀 전체 {B/COUNTERATTACK} 효과가 유용합니다. 이 중 한 명을 편성하세요. {P/Anarky}: 추가로 {B/BT_BARRIER} 부여, {SK/Anarky|S1} 사용 시 {B/DUAL_ATTACK} 발동. {P/Aisla}: 추가로 {D/BT_STAT|ST_DEF} 부여, 아군 전체가 받는 피해 감소. {P/Fran}: 추가로 {B/BT_BARRIER}, {B/BT_STAT|ST_SPEED} 부여.",
-        "zh": "首领经常攻击我方全体，因此全队{B/COUNTERATTACK}在这里很有用：带上其中一名即可。{P/Anarky}还会提供{B/BT_BARRIER}，并能用{SK/Anarky|S1}触发{B/DUAL_ATTACK}。{P/Aisla}还会施加{D/BT_STAT|ST_DEF}，并减少全队受到的伤害。{P/Fran}还会提供{B/BT_BARRIER}和{B/BT_STAT|ST_SPEED}。",
-        "fr": "Le boss frappe souvent toute l'équipe, {B/COUNTERATTACK} pour tout le monde est donc très utile ici : prenez l'une d'elles. {P/Anarky} confère aussi {B/BT_BARRIER} et déclenche {B/DUAL_ATTACK} avec sa {SK/Anarky|S1}. {P/Aisla} inflige aussi {D/BT_STAT|ST_DEF} et réduit les dégâts subis par votre équipe. {P/Fran} confère aussi {B/BT_BARRIER} et {B/BT_STAT|ST_SPEED}.",
-        "es": "El jefe golpea a menudo a todo el equipo, así que {B/COUNTERATTACK} para todos es muy útil aquí: lleva a una de ellas. {P/Anarky} también otorga {B/BT_BARRIER} y activa {B/DUAL_ATTACK} con su {SK/Anarky|S1}. {P/Aisla} también inflige {D/BT_STAT|ST_DEF} y reduce el daño que recibe tu equipo. {P/Fran} también otorga {B/BT_BARRIER} y {B/BT_STAT|ST_SPEED}."
+        "en": "Every attack hits your whole team, so bring one of them for the team-wide {B/COUNTERATTACK}. {P/Fran} is also a {C/Ranger}, and {P/Aisla} inflicts {D/BT_STAT|ST_DEF}.",
+        "jp": "ボスの攻撃はすべて全体攻撃なので、チーム全体に{B/COUNTERATTACK}を付与できるこのうち1人を編成しよう。{P/Fran}は{C/Ranger}でもあり、{P/Aisla}は{D/BT_STAT|ST_DEF}も付与する。",
+        "kr": "보스의 모든 공격이 아군 전체를 대상으로 하므로, 팀 전체에 {B/COUNTERATTACK} 효과를 주는 이 중 한 명을 편성하세요. {P/Fran}: {C/Ranger} 클래스. {P/Aisla}: 추가로 {D/BT_STAT|ST_DEF} 부여.",
+        "zh": "首领的所有攻击都会命中我方全体，因此带上其中一名，为全队提供{B/COUNTERATTACK}。{P/Fran}同时也是{C/Ranger}，{P/Aisla}还能施加{D/BT_STAT|ST_DEF}。",
+        "fr": "Toutes ses attaques touchent toute l'équipe : prenez l'une d'elles pour donner {B/COUNTERATTACK} à tout le monde. {P/Fran} est aussi une {C/Ranger}, et {P/Aisla} inflige {D/BT_STAT|ST_DEF}.",
+        "es": "Todos sus ataques golpean a todo el equipo: lleva a una de ellas para dar {B/COUNTERATTACK} a todos. {P/Fran} también es {C/Ranger}, y {P/Aisla} inflige {D/BT_STAT|ST_DEF}."
       }
     },
     {
-      "characters": ["Viella", "Primine"],
+      "characters": ["Resonance Hanbyul Lee"],
       "reason": {
-        "en": "Other {C/Healer} options: both provide {B/DEBUFF_REMOVAL} and {B/IMMUNITY} to the whole team. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Primine}.",
-        "jp": "その他の{C/Healer}の選択肢：どちらもチーム全体に{B/DEBUFF_REMOVAL}と{B/IMMUNITY}をもたらす。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Primine}。",
-        "kr": "다른 {C/Healer} 선택지: 둘 다 아군 전체에 {B/DEBUFF_REMOVAL}와 {B/IMMUNITY}을 제공합니다. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Primine}.",
-        "zh": "其他{C/Healer}选择：两者都能为全队{B/DEBUFF_REMOVAL}并提供{B/IMMUNITY}。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Primine}。",
-        "fr": "Autres options de {C/Healer} : toutes deux apportent {B/DEBUFF_REMOVAL} et {B/IMMUNITY} à toute l'équipe. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Primine}.",
-        "es": "Otras opciones de {C/Healer}: ambas proporcionan {B/DEBUFF_REMOVAL} e {B/IMMUNITY} a todo el equipo. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Primine}."
-      }
-    },
-    {
-      "characters": ["Resonance Eliza", "Eliza"],
-      "reason": {
-        "en": "{E/Dark} {C/Ranger} options who inflict {D/BT_DOT_BLEED}, so they use both of the boss's weaknesses. {SK/Resonance Eliza|S3} also detonates it.",
-        "jp": "{D/BT_DOT_BLEED}を付与する{E/Dark}の{C/Ranger}の選択肢で、ボスの弱点を両方突ける。{SK/Resonance Eliza|S3}はさらにそれを起爆させる。",
-        "kr": "{D/BT_DOT_BLEED}을 부여하는 {E/Dark} {C/Ranger} 선택지로, 보스의 약점 두 가지를 모두 활용합니다. {SK/Resonance Eliza|S3}은 이를 폭발시키기도 합니다.",
-        "zh": "能施加{D/BT_DOT_BLEED}的{E/Dark}{C/Ranger}选择，可同时利用首领的两个弱点。{SK/Resonance Eliza|S3}还能将其引爆。",
-        "fr": "Options {C/Ranger} {E/Dark} qui infligent {D/BT_DOT_BLEED} : elles exploitent les deux faiblesses du boss. {SK/Resonance Eliza|S3} le fait aussi exploser.",
-        "es": "Opciones {C/Ranger} de {E/Dark} que infligen {D/BT_DOT_BLEED}: aprovechan las dos debilidades del jefe. {SK/Resonance Eliza|S3} además lo detona."
-      }
-    },
-    {
-      "characters": ["Demiurge Saeran", "Demiurge Vlada", "Monad Iota"],
-      "reason": {
-        "en": "Other {E/Dark} {C/Ranger} options. {SK/Demiurge Saeran|S1} removes 1 debuff from all allies, and {SK/Demiurge Vlada|S1} inflicts {D/BT_COOL_CHARGE} on the boss's ultimate.",
-        "jp": "その他の{E/Dark}の{C/Ranger}の選択肢。{SK/Demiurge Saeran|S1}は味方全体のデバフを1つ解除し、{SK/Demiurge Vlada|S1}はボスの必殺スキルに{D/BT_COOL_CHARGE}を付与する。",
-        "kr": "다른 {E/Dark} {C/Ranger} 선택지. {SK/Demiurge Saeran|S1}는 아군 전체의 디버프를 1개 해제하고, {SK/Demiurge Vlada|S1}은 보스의 필살기에 {D/BT_COOL_CHARGE}를 부여합니다.",
-        "zh": "其他{E/Dark}{C/Ranger}选择。{SK/Demiurge Saeran|S1}可解除全体友军的1个减益效果，{SK/Demiurge Vlada|S1}可对首领的必杀技施加{D/BT_COOL_CHARGE}。",
-        "fr": "Autres options {C/Ranger} {E/Dark}. {SK/Demiurge Saeran|S1} retire 1 débuff à tous les alliés, et {SK/Demiurge Vlada|S1} inflige {D/BT_COOL_CHARGE} à l'ultime du boss.",
-        "es": "Otras opciones {C/Ranger} de {E/Dark}. {SK/Demiurge Saeran|S1} elimina 1 debuff de todos los aliados, y {SK/Demiurge Vlada|S1} inflige {D/BT_COOL_CHARGE} a la habilidad definitiva del jefe."
-      }
-    },
-    {
-      "characters": ["Francesca"],
-      "reason": {
-        "en": "{E/Dark} DPS option: she stacks {D/BT_DOT_BLEED} on the boss and detonates it with her {SK/Francesca|S3}. Bonus {D/BT_WG_DMG} on the Skill Chain: {P/Francesca}.",
-        "jp": "{E/Dark}のDPS選択肢：ボスに{D/BT_DOT_BLEED}を重ね、{SK/Francesca|S3}で起爆させる。チェーンスキルで追加の{D/BT_WG_DMG}を与えるキャラクター：{P/Francesca}。",
-        "kr": "{E/Dark} DPS 선택지: 보스에게 {D/BT_DOT_BLEED}을 중첩시키고 {SK/Francesca|S3}로 폭발시킵니다. 스킬 체인에 추가 {D/BT_WG_DMG}가 있는 캐릭터: {P/Francesca}.",
-        "zh": "{E/Dark}的输出选择：她会对首领叠加{D/BT_DOT_BLEED}，并用{SK/Francesca|S3}将其引爆。连携技能附带额外{D/BT_WG_DMG}的角色：{P/Francesca}。",
-        "fr": "Option de DPS {E/Dark} : elle cumule {D/BT_DOT_BLEED} sur le boss et le fait exploser avec sa {SK/Francesca|S3}. Bonus de {D/BT_WG_DMG} sur la chaîne de compétences : {P/Francesca}.",
-        "es": "Opción de DPS de {E/Dark}: acumula {D/BT_DOT_BLEED} en el jefe y lo detona con su {SK/Francesca|S3}. {D/BT_WG_DMG} adicional en la Cadena de Habilidades: {P/Francesca}."
+        "en": "{C/Defender} option who provides {B/DEBUFF_REMOVAL} and {B/IMMUNITY} to the whole team.",
+        "jp": "チーム全体に{B/DEBUFF_REMOVAL}と{B/IMMUNITY}をもたらす{C/Defender}の候補。",
+        "kr": "팀 전체에 {B/DEBUFF_REMOVAL}, {B/IMMUNITY} 효과를 제공하는 {C/Defender} 선택지.",
+        "zh": "能为全队提供{B/DEBUFF_REMOVAL}和{B/IMMUNITY}的{C/Defender}选择。",
+        "fr": "Option de {C/Defender} qui apporte {B/DEBUFF_REMOVAL} et {B/IMMUNITY} à toute l'équipe.",
+        "es": "Opción de {C/Defender} que proporciona {B/DEBUFF_REMOVAL} e {B/IMMUNITY} a todo el equipo."
       }
     },
     {
       "characters": ["Omega Nadja"],
       "reason": {
-        "en": "{E/Dark} {C/Defender} option: she grants {B/BARRIER} to the whole team, and her {D/BT_UNIQUE_BUFF} halves the boss's damage and shortens your debuffs, {D/BT_DOT_BLEED} included, by 1 turn every turn.",
-        "jp": "{E/Dark}・{C/Defender}の選択肢：チーム全体に{B/BARRIER}を付与し、その{D/BT_UNIQUE_BUFF}の効果により、ボスの与えるダメージを半減させ、{D/BT_DOT_BLEED}を含むデバフの効果持続時間を毎ターン1ターンずつ短縮する。",
-        "kr": "{E/Dark} {C/Defender} 옵션: 팀 전체에 {B/BARRIER}를 부여하며, 그녀의 {D/BT_UNIQUE_BUFF} 스킬은 보스의 피해를 절반으로 줄이고, {D/BT_DOT_BLEED}을 포함한 모든 디버프의 지속 시간을 매 턴마다 1턴씩 단축시킵니다.",
-        "zh": "{E/Dark}{C/Defender}方案：她能为全队提供{B/BARRIER}，其{D/BT_UNIQUE_BUFF}技能可使首领造成的伤害减半，并每回合缩短包括{D/BT_DOT_BLEED}在内的所有减益效果持续时间1回合。",
-        "fr": "Option {C/Defender} {E/Dark} : elle confère {B/BARRIER} à toute l'équipe, et son {D/BT_UNIQUE_BUFF} réduit de moitié les dégâts infligés par le boss et raccourcit vos débuffs, y compris {D/BT_DOT_BLEED}, d'un tour à chaque tour.",
-        "es": "Opción {C/Defender} de {E/Dark}: otorga {B/BARRIER} a todo el equipo, y su {D/BT_UNIQUE_BUFF} reduce a la mitad el daño del jefe y acorta tus efectos negativos, incluido {D/BT_DOT_BLEED}, en 1 turno cada turno."
+        "en": "{E/Dark} {C/Defender} option: she grants {B/BT_BARRIER} to the whole team and reduces the boss's damage.",
+        "jp": "{E/Dark}の{C/Defender}の候補：チーム全体に{B/BT_BARRIER}を付与し、ボスの与えるダメージを減少させる。",
+        "kr": "{E/Dark} {C/Defender} 선택지: 팀 전체에 {B/BT_BARRIER} 부여, 보스가 주는 피해 감소.",
+        "zh": "{E/Dark}{C/Defender}选择：为全队提供{B/BT_BARRIER}，并降低首领造成的伤害。",
+        "fr": "Option de {C/Defender} {E/Dark} : elle confère {B/BT_BARRIER} à toute l'équipe et réduit les dégâts du boss.",
+        "es": "Opción de {C/Defender} de {E/Dark}: otorga {B/BT_BARRIER} a todo el equipo y reduce el daño del jefe."
+      }
+    },
+    {
+      "characters": ["Resonance Eliza", "Francesca"],
+      "reason": {
+        "en": "{E/Dark} DPS options who stack {D/BT_DOT_BLEED} on the boss and detonate it. {P/Resonance Eliza} is also a {C/Ranger}.",
+        "jp": "ボスに{D/BT_DOT_BLEED}を重ねて起爆させる{E/Dark}のDPS候補。{P/Resonance Eliza}は{C/Ranger}でもある。",
+        "kr": "보스에게 {D/BT_DOT_BLEED} 효과를 중첩시키고 폭발시키는 {E/Dark} DPS 선택지. {P/Resonance Eliza}: {C/Ranger} 클래스.",
+        "zh": "能对首领叠加{D/BT_DOT_BLEED}并将其引爆的{E/Dark}输出选择。{P/Resonance Eliza}同时也是{C/Ranger}。",
+        "fr": "Options de DPS {E/Dark} qui cumulent {D/BT_DOT_BLEED} sur le boss et le font exploser. {P/Resonance Eliza} est aussi une {C/Ranger}.",
+        "es": "Opciones de DPS de {E/Dark} que acumulan {D/BT_DOT_BLEED} en el jefe y lo detonan. {P/Resonance Eliza} también es {C/Ranger}."
+      }
+    },
+    {
+      "characters": ["Demiurge Saeran", "Gnosis Dahlia"],
+      "reason": {
+        "en": "Other {E/Dark} DPS options. {P/Demiurge Saeran} is also a {C/Ranger}.",
+        "jp": "その他の{E/Dark}のDPS候補。{P/Demiurge Saeran}は{C/Ranger}でもある。",
+        "kr": "그 밖의 {E/Dark} DPS 선택지. {P/Demiurge Saeran}: {C/Ranger} 클래스.",
+        "zh": "其他{E/Dark}输出选择。{P/Demiurge Saeran}同时也是{C/Ranger}。",
+        "fr": "Autres options de DPS {E/Dark}. {P/Demiurge Saeran} est aussi de classe {C/Ranger}.",
+        "es": "Otras opciones de DPS de {E/Dark}. {P/Demiurge Saeran} también es de clase {C/Ranger}."
+      }
+    },
+    {
+      "characters": ["Monad Iota", "Eliza", "Demiurge Vlada"],
+      "reason": {
+        "en": "{E/Dark} {C/Ranger} support options: {P/Monad Iota} and {P/Eliza} inflict {D/BT_STAT|ST_DEF}, and {P/Demiurge Vlada} delays the boss's ultimate.",
+        "jp": "{E/Dark}・{C/Ranger}のサポート候補：{P/Monad Iota}と{P/Eliza}は{D/BT_STAT|ST_DEF}を付与し、{P/Demiurge Vlada}はボスの必殺スキルを遅らせる。",
+        "kr": "{E/Dark} {C/Ranger} 서포트 선택지. {P/Monad Iota}, {P/Eliza}: {D/BT_STAT|ST_DEF} 부여. {P/Demiurge Vlada}: 보스의 필살기 지연.",
+        "zh": "{E/Dark}{C/Ranger}辅助选择：{P/Monad Iota}和{P/Eliza}能施加{D/BT_STAT|ST_DEF}，{P/Demiurge Vlada}能延后首领的必杀技。",
+        "fr": "Options de soutien {C/Ranger} {E/Dark} : {P/Monad Iota} et {P/Eliza} infligent {D/BT_STAT|ST_DEF}, et {P/Demiurge Vlada} retarde l'ultime du boss.",
+        "es": "Opciones de apoyo {C/Ranger} de {E/Dark}: {P/Monad Iota} y {P/Eliza} infligen {D/BT_STAT|ST_DEF}, y {P/Demiurge Vlada} retrasa la habilidad definitiva del jefe."
+      }
+    },
+    {
+      "characters": ["Tamara", "Akari"],
+      "reason": {
+        "en": "{C/Ranger} support options outside {E/Dark}: both inflict {D/BT_STAT|ST_DEF}.",
+        "jp": "{E/Dark}以外の{C/Ranger}のサポート候補：どちらも{D/BT_STAT|ST_DEF}を付与する。",
+        "kr": "{E/Dark} 이외의 {C/Ranger} 서포트 선택지: 둘 다 {D/BT_STAT|ST_DEF} 효과를 부여합니다.",
+        "zh": "{E/Dark}以外的{C/Ranger}辅助选择：两者都能施加{D/BT_STAT|ST_DEF}。",
+        "fr": "Options de soutien {C/Ranger} hors {E/Dark} : les deux infligent {D/BT_STAT|ST_DEF}.",
+        "es": "Opciones de apoyo {C/Ranger} que no son de {E/Dark}: ambas infligen {D/BT_STAT|ST_DEF}."
+      }
+    },
+    {
+      "characters": [
+        "Ryu Lion",
+        "Heatwave Cop Delta",
+        "Mystic Sage Ame",
+        "Holy Night's Blessing Dianne"
+      ],
+      "reason": {
+        "en": "{C/Ranger} DPS options outside {E/Dark}.",
+        "jp": "{E/Dark}以外の{C/Ranger}のDPS候補。",
+        "kr": "{E/Dark} 이외의 {C/Ranger} DPS 선택지.",
+        "zh": "{E/Dark}以外的{C/Ranger}输出选择。",
+        "fr": "Options de DPS {C/Ranger} hors {E/Dark}.",
+        "es": "Opciones de DPS {C/Ranger} que no son de {E/Dark}."
       }
     }
-  ]
+  ],
+  "teams": {
+    "sections": [
+      {
+        "slots": [
+          ["Anarky", "Fran", "Resonance Hanbyul Lee", "Aisla", "Omega Nadja"],
+          ["Viella", "Monad Eva", "Nella", "Dianne", "Primine"],
+          ["Monad Iota", "Eliza", "Demiurge Vlada", "Tamara", "Akari"],
+          [
+            "Resonance Eliza",
+            "Demiurge Saeran",
+            "Francesca",
+            "Gnosis Dahlia",
+            "Ryu Lion",
+            "Heatwave Cop Delta",
+            "Mystic Sage Ame",
+            "Holy Night's Blessing Dianne"
+          ]
+        ]
+      }
+    ]
+  }
 }
