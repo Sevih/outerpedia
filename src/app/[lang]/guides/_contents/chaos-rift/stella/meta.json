@@ -20,6 +20,5 @@
   "updated": "2027-01-01",
   "order": 11,
   "bossId": "724004003",
-  "dungeons": ["76000111"],
-  "hidden": true
+  "dungeons": ["76000111"]
 }
