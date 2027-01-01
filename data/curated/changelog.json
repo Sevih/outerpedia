@@ -1,5 +1,54 @@
 [
   {
+    "id": "c4a05f11",
+    "date": "2027-01-01",
+    "type": "guide",
+    "title": {
+      "en": "Chaos Rift: all boss guides",
+      "jp": "カオスリフト：全ボスのガイド",
+      "kr": "카오스 리프트: 모든 보스 가이드",
+      "zh": "混沌裂隙：全首领指南",
+      "fr": "Faille du chaos : les guides de tous les boss",
+      "es": "Grieta del Caos: guías de todos los jefes"
+    },
+    "content": {
+      "en": [
+        "Ten new Chaos Rift guides: [Gustav](/guides/chaos-rift/gustav), [Core Guardian](/guides/chaos-rift/core-guardian), [Forest King](/guides/chaos-rift/forest-king), [Schattenmeister Schwartz](/guides/chaos-rift/schattenmeister-schwartz), [Chimera](/guides/chaos-rift/chimera), [Shadow of the Archdemon](/guides/chaos-rift/shadow-of-the-archdemon), [Tyrant Toddler](/guides/chaos-rift/tyrant-toddler), [Leo](/guides/chaos-rift/leo), [Ksai](/guides/chaos-rift/ksai), [Stella](/guides/chaos-rift/stella).",
+        "The [Deckard & Maxwell](/guides/chaos-rift/deckard) guide has been updated.",
+        "Each guide has advice, recommended characters, a suggested team and boss stats."
+      ],
+      "jp": [
+        "カオスリフトの新しいガイドを10本追加しました：[グスタフ](/guides/chaos-rift/gustav)、[コアガーディアン](/guides/chaos-rift/core-guardian)、[森の王](/guides/chaos-rift/forest-king)、[シャッテンマイスター・シュヴァルツ](/guides/chaos-rift/schattenmeister-schwartz)、[キメラ](/guides/chaos-rift/chimera)、[魔王の隻影](/guides/chaos-rift/shadow-of-the-archdemon)、[タイラントの幼生](/guides/chaos-rift/tyrant-toddler)、[レオ](/guides/chaos-rift/leo)、[ザイ](/guides/chaos-rift/ksai)、[ステラ](/guides/chaos-rift/stella)。",
+        "[デカール & マクスウェル](/guides/chaos-rift/deckard)のガイドを更新しました。",
+        "各ガイドに攻略のコツ、おすすめキャラクター、編成例、ボスのステータスを掲載しています。"
+      ],
+      "kr": [
+        "카오스 리프트 신규 가이드 10종: [구스타프](/guides/chaos-rift/gustav), [코어 가디언](/guides/chaos-rift/core-guardian), [숲의 왕](/guides/chaos-rift/forest-king), [샤텐 마이스터 슈바르츠](/guides/chaos-rift/schattenmeister-schwartz), [키메라](/guides/chaos-rift/chimera), [마왕의 그림자](/guides/chaos-rift/shadow-of-the-archdemon), [타일런트 유생체](/guides/chaos-rift/tyrant-toddler), [레오](/guides/chaos-rift/leo), [크사이](/guides/chaos-rift/ksai), [스텔라](/guides/chaos-rift/stella).",
+        "[데카르 & 맥스웰](/guides/chaos-rift/deckard) 가이드를 업데이트했습니다.",
+        "각 가이드에 공략 팁, 추천 캐릭터, 추천 팀, 보스 스탯을 정리했습니다."
+      ],
+      "zh": [
+        "新增10篇混沌裂隙指南：[古斯塔夫](/guides/chaos-rift/gustav)、[核心守护者](/guides/chaos-rift/core-guardian)、[奴隶角斗士蜥蜴人](/guides/chaos-rift/forest-king)、[夜影团长施瓦兹](/guides/chaos-rift/schattenmeister-schwartz)、[奇美拉](/guides/chaos-rift/chimera)、[魔王弗洛森](/guides/chaos-rift/shadow-of-the-archdemon)、[幼体泰兰特](/guides/chaos-rift/tyrant-toddler)、[雷欧](/guides/chaos-rift/leo)、[科赛](/guides/chaos-rift/ksai)、[斯黛拉](/guides/chaos-rift/stella)。",
+        "[德卡尔 & 麦克斯威尔](/guides/chaos-rift/deckard)指南已更新。",
+        "每篇指南都包含攻略建议、推荐角色、推荐队伍和首领属性。"
+      ],
+      "fr": [
+        "Dix nouveaux guides de la Faille du chaos : [Gustav](/guides/chaos-rift/gustav), [Gardien du noyau](/guides/chaos-rift/core-guardian), [Roi de la forêt](/guides/chaos-rift/forest-king), [Schattenmeister Schwartz](/guides/chaos-rift/schattenmeister-schwartz), [Chimère](/guides/chaos-rift/chimera), [Ombre de l'archidémon](/guides/chaos-rift/shadow-of-the-archdemon), [Petit Tyran](/guides/chaos-rift/tyrant-toddler), [Leo](/guides/chaos-rift/leo), [Ksai](/guides/chaos-rift/ksai), [Stella](/guides/chaos-rift/stella).",
+        "Le guide [Deckard & Maxwell](/guides/chaos-rift/deckard) a été mis à jour.",
+        "Chaque guide contient des conseils, les personnages recommandés, une équipe proposée et les stats du boss."
+      ],
+      "es": [
+        "Diez nuevas guías de la Grieta del Caos: [Gustav](/guides/chaos-rift/gustav), [Guardián del núcleo](/guides/chaos-rift/core-guardian), [Rey del bosque](/guides/chaos-rift/forest-king), [Schattenmeister Schwartz](/guides/chaos-rift/schattenmeister-schwartz), [Quimera](/guides/chaos-rift/chimera), [Sombra del Archidemonio](/guides/chaos-rift/shadow-of-the-archdemon), [Tyrant bebé](/guides/chaos-rift/tyrant-toddler), [Leo](/guides/chaos-rift/leo), [Ksai](/guides/chaos-rift/ksai), [Stella](/guides/chaos-rift/stella).",
+        "La guía de [Deckard & Maxwell](/guides/chaos-rift/deckard) se ha actualizado.",
+        "Cada guía incluye consejos, personajes recomendados, un equipo sugerido y las estadísticas del jefe."
+      ]
+    },
+    "link": {
+      "kind": "guide",
+      "href": "/guides/chaos-rift"
+    }
+  },
+  {
     "id": "98a6ad69",
     "date": "2026-12-24",
     "type": "update",
